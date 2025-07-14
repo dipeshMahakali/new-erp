@@ -32,7 +32,7 @@ class Helpers
 
     // default data array
     $DefaultData = [
-      'myLayout' => 'vertical',
+      'myLayout' => 'horizontal',
       'myTheme' => 'light',
       'mySkins' => 'default',
       'hasSemiDark' => false,
