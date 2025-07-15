@@ -25,19 +25,39 @@ class AuthenticatedSessionController extends Controller
      * Handle an incoming authentication request.
      */
 
-    public function store(LoginRequest $request): RedirectResponse
+    public function store(LoginRequest $request): JsonResponse | RedirectResponse
     {
-        // dd($request->all());
+        // dd($request);
         $request->authenticate();
+
+        if (!auth()->user()->is_approved) {
+            Auth::logout();
+            $request->session()->invalidate();
+
+            if ($request->ajax()) {
+                return response()->json([
+                    'status' => false,
+                    'code' => 403,
+                    'message' => 'Your account is not yet approved by the administrator.'
+                ], 403);
+            }
+
+            return redirect()->route('login')->withErrors([
+                'email' => 'Your account is not yet approved by the administrator.',
+            ]);
+        }
+
 
         $request->session()->regenerate();
 
-        // if ($request->ajax()) {
-        //     return response()->json([
-        //         'message' => 'Login successful',
-        //         'redirect_url' => route('dashboard', absolute: false),
-        //     ]);
-        // }
+        if ($request->ajax()) {
+            return response()->json([
+                'status' => true,
+                'code' => 200,
+                'message' => 'Login successful',
+                'redirect_url' => route('dashboard', absolute: false),
+            ], 200);
+        }
 
         return redirect()->intended(route('dashboard', absolute: false));
     }

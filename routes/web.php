@@ -162,7 +162,6 @@ use App\Http\Controllers\maps\Leaflet;
 
 Route::middleware('auth')->group(
   function () {
-
     Route::get('/', [Analytics::class, 'index'])->name('dashboard');
   }
 );

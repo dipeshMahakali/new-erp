@@ -19,6 +19,7 @@
 @stack('pricing-script')
 <!-- END: Pricing Modal JS-->
 
+@include('layouts.sections.js-route')
 <!-- BEGIN: Page JS-->
 @yield('page-script')
 <!-- END: Page JS-->

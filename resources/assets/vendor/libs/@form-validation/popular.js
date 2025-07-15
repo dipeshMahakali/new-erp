@@ -5,4 +5,3 @@ try {
 } catch (e) {}
 
 export { FormValidation };
-
