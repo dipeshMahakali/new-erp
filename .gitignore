@@ -18,7 +18,6 @@ composer.lock
 /public/storage
 /public/hot
 /public/mix-manifest.json
-/public/build/
 bootstrap/cache/*
 !/bootstrap/cache/.gitignore
 
