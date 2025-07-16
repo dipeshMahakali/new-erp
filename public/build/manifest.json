@@ -4043,9 +4043,15 @@
     "isEntry": true
   },
   "resources/js/auth/login.js": {
-    "file": "assets/login-CYvth1dw.js",
+    "file": "assets/login-mQrnUThe.js",
     "name": "login",
     "src": "resources/js/auth/login.js",
+    "isEntry": true
+  },
+  "resources/js/auth/register.js": {
+    "file": "assets/register-MayPoRgi.js",
+    "name": "register",
+    "src": "resources/js/auth/register.js",
     "isEntry": true
   },
   "resources/js/laravel-user-management.js": {
