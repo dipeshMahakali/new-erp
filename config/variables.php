@@ -3,7 +3,7 @@
 return [
   "creatorName" => "Mahakali Software",
   "creatorUrl" => "https://www.sm-software.in/",
-  "templateName" => "",
+  "templateName" => "ERP",
   "templateSuffix" => " ",
   "templateVersion" => "3.0.0",
   "templateFree" => false,

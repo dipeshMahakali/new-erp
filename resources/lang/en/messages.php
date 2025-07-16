@@ -8,7 +8,7 @@ return [
   'login' => [
     'failed' => 'Invalid login credentials.',
     'success' => 'Login successful.',
-    'unapproved' => 'Your account is pending approval.',
+    'unapproved' => 'Your account is pending approval by an administrator.',
   ],
   'common' => [
     'unexpected_error' => 'Something went wrong. Please try again later.',

@@ -71,10 +71,11 @@ document.addEventListener('DOMContentLoaded', function () {
               error: function (xhr) {
                 if (xhr.status === 403) {
                   Swal.fire({
-                    icon: 'info',
-                    title: 'Info',
+                    icon: 'warning',
+                    // title: 'Info',
                     text: xhr.responseJSON?.message || 'Please contact the administrator.',
                     customClass: {
+                      icon: 'animate__animated animate__tada', // "tanda" like tada animation
                       confirmButton: 'btn btn-primary waves-effect waves-light'
                     },
                     buttonsStyling: false
