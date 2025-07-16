@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
@@ -38,12 +39,12 @@ class AuthenticatedSessionController extends Controller
                 return response()->json([
                     'status' => false,
                     'code' => 403,
-                    'message' => 'Your account is not yet approved by the administrator.'
+                    'message' => Lang::get('messages.login.unapproved'),
                 ], 403);
             }
 
             return redirect()->route('login')->withErrors([
-                'email' => 'Your account is not yet approved by the administrator.',
+                'email' => Lang::get('messages.login.unapproved'),
             ]);
         }
 
@@ -54,7 +55,7 @@ class AuthenticatedSessionController extends Controller
             return response()->json([
                 'status' => true,
                 'code' => 200,
-                'message' => 'Login successful',
+                'message' => Lang::get('messages.login.success'),
                 'redirect_url' => route('dashboard', absolute: false),
             ], 200);
         }

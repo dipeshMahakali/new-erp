@@ -72,8 +72,11 @@ $customizerHidden = 'customizer-hide';
                 </span>
               </div>
             </div>
-
-            <button class="btn btn-primary d-grid w-100">Sign up</button>
+<button class="btn btn-primary w-100" type="submit" id="signUpBtn">
+  <span class="spinner-border spinner-border-sm me-1 waves-effect d-none" id="signUpSpinner" role="status"
+    aria-hidden="true"></span>
+  <span id="signUpText">Sign up</span>
+</button>
           </form>
 
           <p class="text-center">
@@ -83,11 +86,11 @@ $customizerHidden = 'customizer-hide';
             </a>
           </p>
 
-          <div class="divider my-6">
+{{-- <div class="divider my-6">
             <div class="divider-text">or</div>
-          </div>
+</div> --}}
 
-          <div class="d-flex justify-content-center">
+{{-- <div class="d-flex justify-content-center">
             <a href="javascript:;" class="btn btn-icon rounded-circle btn-text-facebook me-1_5">
               <i class="icon-base ti tabler-brand-facebook-filled icon-20px"></i>
             </a>
@@ -103,7 +106,7 @@ $customizerHidden = 'customizer-hide';
             <a href="javascript:;" class="btn btn-icon rounded-circle btn-text-google-plus">
               <i class="icon-base ti tabler-brand-google-filled icon-20px"></i>
             </a>
-          </div>
+</div> --}}
         </div>
       </div>
       <!-- Register Card -->

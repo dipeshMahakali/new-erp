@@ -89,18 +89,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
             $.ajax({
               type: 'POST',
-              url: login,
+              url: signUp,
               data: formData,
               beforeSend: function () {
-                $('#loginSpinner').removeClass('d-none');
-                $('#loginBtn').prop('disabled', true);
+                $('#signUpSpinner').removeClass('d-none');
+                $('#signUpBtn').prop('disabled', true);
               },
               success: function (response) {
                 console.log(response);
 
-                if (response.status) {
-                  window.location.href = response.redirect_url;
-                }
+                // if (response.status) {
+                //   window.location.href = response.redirect_url;
+                // }
               },
               error: function (xhr) {
                 let errorMessage = 'An error occurred. Please try again.';
@@ -121,8 +121,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 $('#formError').text(errorMessage).show();
               },
               complete: function () {
-                $('#loginSpinner').addClass('d-none');
-                $('#loginBtn').prop('disabled', false);
+                $('#signUpSpinner').addClass('d-none');
+                $('#signUpBtn').prop('disabled', false);
               }
             });
           });

@@ -1,56 +1,366 @@
 {
   "menu": [
     {
-      "name": "Dashboards",
-      "icon": "menu-icon icon-base ti tabler-smart-home",
+      "name": "Dashboard",
+      "icon": "menu-icon icon-base ti tabler-dashboard",
       "slug": "dashboard",
       "submenu": [
         {
-          "url": "/",
-          "name": "General",
-          "icon": "menu-icon icon-base ti tabler-chart-pie-2",
-          "slug": "dashboard-general"
+          "url": "/dashboard/overview",
+          "name": "Overview",
+          "icon": "menu-icon icon-base ti tabler-chart-pie",
+          "slug": "dashboard-overview"
+        },
+        {
+          "url": "/dashboard/analytics",
+          "name": "Analytics",
+          "icon": "menu-icon icon-base ti tabler-chart-line",
+          "slug": "dashboard-analytics"
+        },
+        {
+          "url": "/dashboard/reports",
+          "name": "Quick Reports",
+          "icon": "menu-icon icon-base ti tabler-file-analytics",
+          "slug": "dashboard-reports"
         }
       ]
     },
     {
-      "name": "Module",
-      "icon": "menu-icon icon-base ti tabler-toggle-left",
-      "slug": "module",
+      "name": "Sales",
+      "icon": "menu-icon icon-base ti tabler-currency-dollar",
+      "slug": "sales",
       "submenu": [
         {
-          "url": "/sale",
-          "name": "Sale",
-          "icon": "menu-icon icon-base ti tabler-file-dollar",
-          "slug": "sale"
+          "url": "/sales/quotations",
+          "name": "Quotations",
+          "icon": "menu-icon icon-base ti tabler-file-text",
+          "slug": "sales-quotations"
         },
         {
-          "url": "/purchase",
-          "name": "Purchase",
+          "url": "/sales/orders",
+          "name": "Sales Orders",
           "icon": "menu-icon icon-base ti tabler-shopping-cart",
-          "slug": "purchase"
+          "slug": "sales-orders"
+        },
+        {
+          "url": "/sales/invoices",
+          "name": "Invoices",
+          "icon": "menu-icon icon-base ti tabler-file-invoice",
+          "slug": "sales-invoices"
+        },
+        {
+          "url": "/sales/customers",
+          "name": "Customers",
+          "icon": "menu-icon icon-base ti tabler-users",
+          "slug": "sales-customers"
+        },
+        {
+          "url": "/sales/products",
+          "name": "Products",
+          "icon": "menu-icon icon-base ti tabler-package",
+          "slug": "sales-products"
+        }
+      ]
+    },
+    {
+      "name": "Purchase",
+      "icon": "menu-icon icon-base ti tabler-shopping-bag",
+      "slug": "purchase",
+      "submenu": [
+        {
+          "url": "/purchase/requisitions",
+          "name": "Purchase Requisitions",
+          "icon": "menu-icon icon-base ti tabler-file-plus",
+          "slug": "purchase-requisitions"
+        },
+        {
+          "url": "/purchase/orders",
+          "name": "Purchase Orders",
+          "icon": "menu-icon icon-base ti tabler-clipboard-list",
+          "slug": "purchase-orders"
+        },
+        {
+          "url": "/purchase/receipts",
+          "name": "Goods Receipt",
+          "icon": "menu-icon icon-base ti tabler-truck-delivery",
+          "slug": "purchase-receipts"
+        },
+        {
+          "url": "/purchase/suppliers",
+          "name": "Suppliers",
+          "icon": "menu-icon icon-base ti tabler-building-store",
+          "slug": "purchase-suppliers"
+        },
+        {
+          "url": "/purchase/bills",
+          "name": "Bills & Payments",
+          "icon": "menu-icon icon-base ti tabler-receipt",
+          "slug": "purchase-bills"
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "icon": "menu-icon icon-base ti tabler-package",
+      "slug": "inventory",
+      "submenu": [
+        {
+          "url": "/inventory/stock",
+          "name": "Stock Overview",
+          "icon": "menu-icon icon-base ti tabler-boxes",
+          "slug": "inventory-stock"
+        },
+        {
+          "url": "/inventory/warehouses",
+          "name": "Warehouses",
+          "icon": "menu-icon icon-base ti tabler-building-warehouse",
+          "slug": "inventory-warehouses"
+        },
+        {
+          "url": "/inventory/adjustments",
+          "name": "Stock Adjustments",
+          "icon": "menu-icon icon-base ti tabler-adjustments",
+          "slug": "inventory-adjustments"
+        },
+        {
+          "url": "/inventory/transfers",
+          "name": "Stock Transfers",
+          "icon": "menu-icon icon-base ti tabler-truck",
+          "slug": "inventory-transfers"
+        },
+        {
+          "url": "/inventory/valuation",
+          "name": "Stock Valuation",
+          "icon": "menu-icon icon-base ti tabler-calculator",
+          "slug": "inventory-valuation"
+        }
+      ]
+    },
+    {
+      "name": "Accounting",
+      "icon": "menu-icon icon-base ti tabler-calculator",
+      "slug": "accounting",
+      "submenu": [
+        {
+          "url": "/accounting/chart-of-accounts",
+          "name": "Chart of Accounts",
+          "icon": "menu-icon icon-base ti tabler-list-tree",
+          "slug": "accounting-coa"
+        },
+        {
+          "url": "/accounting/journal-entries",
+          "name": "Journal Entries",
+          "icon": "menu-icon icon-base ti tabler-notebook",
+          "slug": "accounting-journal"
+        },
+        {
+          "url": "/accounting/payment-voucher",
+          "name": "Payment Voucher",
+          "icon": "menu-icon icon-base ti tabler-cash",
+          "slug": "accounting-payment-voucher"
+        },
+        {
+          "url": "/accounting/receipt-voucher",
+          "name": "Receipt Voucher",
+          "icon": "menu-icon icon-base ti tabler-receipt-2",
+          "slug": "accounting-receipt-voucher"
+        },
+        {
+          "url": "/accounting/general-ledger",
+          "name": "General Ledger",
+          "icon": "menu-icon icon-base ti tabler-book",
+          "slug": "accounting-ledger"
+        },
+        {
+          "url": "/accounting/trial-balance",
+          "name": "Trial Balance",
+          "icon": "menu-icon icon-base ti tabler-balance",
+          "slug": "accounting-trial-balance"
+        },
+        {
+          "url": "/accounting/account-daybook",
+          "name": "Account Daybook",
+          "icon": "menu-icon icon-base ti tabler-calendar-event",
+          "slug": "accounting-account-daybook"
+        },
+        {
+          "url": "/accounting/bank-reconciliation",
+          "name": "Bank Reconciliation",
+          "icon": "menu-icon icon-base ti tabler-building-bank",
+          "slug": "accounting-bank-recon"
+        }
+      ]
+    },
+    {
+      "name": "Masters",
+      "icon": "menu-icon icon-base ti tabler-database",
+      "slug": "masters",
+      "submenu": [
+        {
+          "url": "/masters/items",
+          "name": "Items/Products",
+          "icon": "menu-icon icon-base ti tabler-package",
+          "slug": "masters-items"
+        },
+        {
+          "url": "/masters/customers",
+          "name": "Customer Master",
+          "icon": "menu-icon icon-base ti tabler-user",
+          "slug": "masters-customers"
+        },
+        {
+          "url": "/masters/suppliers",
+          "name": "Supplier Master",
+          "icon": "menu-icon icon-base ti tabler-building-store",
+          "slug": "masters-suppliers"
+        },
+        {
+          "url": "/masters/accounts",
+          "name": "Account Master",
+          "icon": "menu-icon icon-base ti tabler-credit-card",
+          "slug": "masters-accounts"
+        },
+        {
+          "url": "/masters/units",
+          "name": "Unit Master",
+          "icon": "menu-icon icon-base ti tabler-ruler",
+          "slug": "masters-units"
+        },
+        {
+          "url": "/masters/tax-codes",
+          "name": "Tax Codes",
+          "icon": "menu-icon icon-base ti tabler-percentage",
+          "slug": "masters-tax-codes"
+        },
+        {
+          "url": "/masters/categories",
+          "name": "Item Categories",
+          "icon": "menu-icon icon-base ti tabler-category",
+          "slug": "masters-categories"
+        },
+        {
+          "url": "/masters/price-lists",
+          "name": "Price Lists",
+          "icon": "menu-icon icon-base ti tabler-tag",
+          "slug": "masters-price-lists"
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "icon": "menu-icon icon-base ti tabler-file-analytics",
+      "slug": "reports",
+      "submenu": [
+        {
+          "url": "/reports/sales",
+          "name": "Sales Reports",
+          "icon": "menu-icon icon-base ti tabler-chart-bar",
+          "slug": "reports-sales"
+        },
+        {
+          "url": "/reports/purchase",
+          "name": "Purchase Reports",
+          "icon": "menu-icon icon-base ti tabler-chart-area",
+          "slug": "reports-purchase"
+        },
+        {
+          "url": "/reports/inventory",
+          "name": "Inventory Reports",
+          "icon": "menu-icon icon-base ti tabler-chart-dots",
+          "slug": "reports-inventory"
+        },
+        {
+          "url": "/reports/financial",
+          "name": "Financial Reports",
+          "icon": "menu-icon icon-base ti tabler-chart-pie",
+          "slug": "reports-financial"
+        },
+        {
+          "url": "/reports/gst-all",
+          "name": "GST All Reports",
+          "icon": "menu-icon icon-base ti tabler-file-certificate",
+          "slug": "reports-gst-all"
+        },
+        {
+          "url": "/reports/gst-reconciliation",
+          "name": "GST Reconciliation",
+          "icon": "menu-icon icon-base ti tabler-git-compare",
+          "slug": "reports-gst-reconciliation"
+        },
+        {
+          "url": "/reports/gst-returns",
+          "name": "GST Returns",
+          "icon": "menu-icon icon-base ti tabler-file-report",
+          "slug": "reports-gst-returns"
+        },
+        {
+          "url": "/reports/gst-summary",
+          "name": "GST Summary",
+          "icon": "menu-icon icon-base ti tabler-file-text",
+          "slug": "reports-gst-summary"
+        },
+        {
+          "url": "/reports/all-payment",
+          "name": "All Payment Reports",
+          "icon": "menu-icon icon-base ti tabler-cash-banknote",
+          "slug": "reports-all-payment"
+        },
+        {
+          "url": "/reports/all-receipt",
+          "name": "All Receipt Reports",
+          "icon": "menu-icon icon-base ti tabler-receipt-tax",
+          "slug": "reports-all-receipt"
+        },
+        {
+          "url": "/reports/custom",
+          "name": "Custom Reports",
+          "icon": "menu-icon icon-base ti tabler-file-settings",
+          "slug": "reports-custom"
         }
       ]
     },
     {
       "name": "Settings",
       "icon": "menu-icon icon-base ti tabler-settings",
-      "slug": "module",
+      "slug": "settings",
       "submenu": [
         {
-          "url": "/general-settings",
+          "url": "/settings/general",
           "name": "General Settings",
-          "icon": "menu-icon icon-base ti tabler-file-dollar",
-          "slug": "general-settings"
+          "icon": "menu-icon icon-base ti tabler-tool",
+          "slug": "settings-general"
         },
         {
-          "url": "/backup-restore",
+          "url": "/settings/company",
+          "name": "Company Profile",
+          "icon": "menu-icon icon-base ti tabler-building",
+          "slug": "settings-company"
+        },
+        {
+          "url": "/settings/users",
+          "name": "User Management",
+          "icon": "menu-icon icon-base ti tabler-user-cog",
+          "slug": "settings-users"
+        },
+        {
+          "url": "/settings/permissions",
+          "name": "Roles & Permissions",
+          "icon": "menu-icon icon-base ti tabler-shield-lock",
+          "slug": "settings-permissions"
+        },
+        {
+          "url": "/settings/backup",
           "name": "Backup & Restore",
-          "icon": "menu-icon icon-base ti tabler-shopping-cart",
-          "slug": "backup-restore"
+          "icon": "menu-icon icon-base ti tabler-database-export",
+          "slug": "settings-backup"
+        },
+        {
+          "url": "/settings/integrations",
+          "name": "Integrations",
+          "icon": "menu-icon icon-base ti tabler-plug",
+          "slug": "settings-integrations"
         }
       ]
     }
-
   ]
 }

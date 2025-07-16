@@ -98,7 +98,7 @@ $customizerHidden = "customizer-hide";
 						<div class="divider-text">or</div>
 					</div>
 
-					<div class="d-flex justify-content-center">
+{{-- <div class="d-flex justify-content-center">
 						<a href="javascript:;" class="btn btn-icon rounded-circle btn-text-facebook me-1_5">
 							<i class="icon-base ti tabler-brand-facebook-filled icon-20px"></i>
 						</a>
@@ -114,7 +114,7 @@ $customizerHidden = "customizer-hide";
 						<a href="javascript:;" class="btn btn-icon rounded-circle btn-text-google-plus">
 							<i class="icon-base ti tabler-brand-google-filled icon-20px"></i>
 						</a>
-					</div>
+</div> --}}
 				</div>
 			</div>
 			<!-- /Login -->
