@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
               type: 'POST',
               url: login,
               data: formData,
+              dataType: 'json',
               beforeSend: function () {
                 $('#loginSpinner').removeClass('d-none');
                 $('#loginBtn').prop('disabled', true);
