@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
@@ -98,7 +99,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate(true);
 
 
-        \DB::table('sessions')->where('id', $oldSessionId)->delete();
+        DB::table('sessions')->where('id', $oldSessionId)->delete();
 
         // Final login response
         if ($request->ajax()) {
