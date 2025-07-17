@@ -7,7 +7,7 @@ $customizerHidden = 'customizer-hide';
 @section('title', 'Register')
 
 @section('vendor-style')
-@vite(['resources/assets/vendor/libs/@form-validation/form-validation.scss'])
+@vite(['resources/assets/vendor/libs/sweetalert2/sweetalert2.scss','resources/assets/vendor/libs/@form-validation/form-validation.scss'])
 @endsection
 
 @section('page-style')
@@ -15,7 +15,10 @@ $customizerHidden = 'customizer-hide';
 @endsection
 
 @section('vendor-script')
-@vite(['resources/assets/vendor/libs/@form-validation/popular.js',
+@vite([
+
+"resources/assets/vendor/libs/sweetalert2/sweetalert2.js",
+'resources/assets/vendor/libs/@form-validation/popular.js',
 'resources/assets/vendor/libs/@form-validation/bootstrap5.js',
 'resources/assets/vendor/libs/@form-validation/auto-focus.js'])
 @endsection
@@ -42,6 +45,7 @@ $customizerHidden = 'customizer-hide';
           <h4 class="mb-1">Start Your ERP Journey 📊</h4>
           <p class="mb-6">Empower Your Business with ERP 💼</p>
 
+<div id="formError" class="text-danger mt-2" style="display: none;"></div>
           <form id="formAuthentication">
             <div class="mb-6 form-control-validation">
               <label for="username" class="form-label">Username</label>

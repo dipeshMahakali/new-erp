@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Helpers\AjaxResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
@@ -45,18 +46,14 @@ class RegisteredUserController extends Controller
 
             event(new Registered($user));
 
-            return response()->json([
-                'status' => true,
-                'code' => 200,
-                'message' => Lang::get('messages.register.unapproved'),
-            ], 200);
+            return AjaxResponse::success(Lang::get('messages.register.unapproved'));
         } catch (Exception $e) {
-            return response()->json([
-                'status' => false,
-                'code' => 500,
-                'message' => Lang::get('messages.register.error'),
-                'error' => $e->getMessage(),
-            ], 500);
+
+            return AjaxResponse::error(
+                Lang::get('messages.register.error'),
+                ['exception' => $e->getMessage()],
+                500
+            );
         }
     }
 }

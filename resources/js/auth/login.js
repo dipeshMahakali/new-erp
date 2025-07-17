@@ -75,10 +75,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     // title: 'Info',
                     text: xhr.responseJSON?.message || 'Please contact the administrator.',
                     customClass: {
-                      icon: 'animate__animated animate__tada', // "tanda" like tada animation
+                      icon: 'animate__animated animate__tada',
                       confirmButton: 'btn btn-primary waves-effect waves-light'
                     },
-                    buttonsStyling: false
+                    buttonsStyling: false,
+                    confirmButtonText: 'OK, Got it!'
                   }).then(() => {
                     window.location.reload();
                   });

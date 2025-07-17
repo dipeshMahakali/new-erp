@@ -94,29 +94,48 @@ document.addEventListener('DOMContentLoaded', function () {
               beforeSend: function () {
                 $('#signUpSpinner').removeClass('d-none');
                 $('#signUpBtn').prop('disabled', true);
+                $('#formError').hide().text('');
               },
               success: function (response) {
                 console.log(response);
 
-                // if (response.status) {
-                //   window.location.href = response.redirect_url;
-                // }
+                if (response.success) {
+                  // Handle success
+                  Swal.fire({
+                    icon: 'info',
+                    title: 'Registration Successful',
+                    text: response.message || 'Your account is pending approval.',
+                    confirmButtonText: 'OK',
+                    customClass: {
+                      confirmButton: 'btn btn-primary'
+                    },
+                    buttonsStyling: false
+                  }).then(() => {
+                    window.location.href = response.redirect_url || '/login';
+                  });
+                } else {
+                  // Handle failure
+                  $('#formError')
+                    .text(response.message || 'Unexpected error occurred.')
+                    .show();
+                }
+                
               },
               error: function (xhr) {
                 let errorMessage = 'An error occurred. Please try again.';
 
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                  errorMessage = xhr.responseJSON.message;
-                } else if (xhr.responseText) {
-                  try {
-                    const response = JSON.parse(xhr.responseText);
-                    if (response.message) {
-                      errorMessage = response.message;
-                    }
-                  } catch (e) {
-                    errorMessage = xhr.status === 401 ? 'Invalid credentials' : 'Server error. Please try again.';
+              if (xhr.responseJSON && xhr.responseJSON.message) {
+                errorMessage = xhr.responseJSON.message;
+              } else if (xhr.responseText) {
+                try {
+                  const response = JSON.parse(xhr.responseText);
+                  if (response.message) {
+                    errorMessage = response.message;
                   }
+                } catch (e) {
+                  errorMessage = xhr.status === 401 ? 'Invalid credentials' : 'Server error. Please try again.';
                 }
+              }
 
                 $('#formError').text(errorMessage).show();
               },
