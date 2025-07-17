@@ -27,8 +27,44 @@ class AuthenticatedSessionController extends Controller
      * Handle an incoming authentication request.
      */
 
-    public function store(LoginRequest $request): JsonResponse | RedirectResponse
+    public function store(Request $request): JsonResponse | RedirectResponse
     {
+
+        $credentials = [
+            'email' => $request->email,
+            'password' => $request->password,
+        ];
+
+        if (Auth::attempt($credentials)) {
+            if (!auth()->user()->is_approved) {
+                Auth::logout();
+                $request->session()->invalidate();
+
+                if ($request->ajax()) {
+                    return response()->json([
+                        'status' => false,
+                        'code' => 403,
+                        'message' => Lang::get('messages.login.unapproved'),
+                    ], 403);
+                }
+
+                return redirect()->route('login')->withErrors([
+                    'email' => Lang::get('messages.login.unapproved'),
+                ]);
+            }
+
+            if ($request->ajax()) {
+                return response()->json([
+                    'status' => true,
+                    'code' => 200,
+                    'message' => Lang::get('messages.login.success'),
+                    'redirect_url' => route('dashboard', absolute: false),
+                ], 200);
+            }
+
+            return redirect()->intended(route('dashboard', absolute: false));
+        }
+
         // dd($request);
         $request->authenticate();
 
