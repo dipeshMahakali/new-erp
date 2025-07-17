@@ -62,8 +62,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 $('#loginBtn').prop('disabled', true);
               },
               success: function (response) {
-                console.log(response);
-
                 if (response.status) {
                   window.location.href = '/';
                 }
