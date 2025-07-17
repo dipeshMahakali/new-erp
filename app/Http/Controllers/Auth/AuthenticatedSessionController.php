@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
@@ -50,6 +51,8 @@ class AuthenticatedSessionController extends Controller
 
 
         $request->session()->regenerate();
+        Log::info('Logged in user', ['user' => auth()->user()]);
+
 
         if ($request->ajax()) {
             return response()->json([
