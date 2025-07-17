@@ -57,7 +57,6 @@ document.addEventListener('DOMContentLoaded', function () {
               type: 'POST',
               url: login,
               data: formData,
-              dataType: 'json',
               beforeSend: function () {
                 $('#loginSpinner').removeClass('d-none');
                 $('#loginBtn').prop('disabled', true);
@@ -66,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.log(response);
 
                 if (response.status) {
-                  window.location.href = response.redirect_url;
+                  window.location.href = '/';
                 }
               },
               error: function (xhr) {
