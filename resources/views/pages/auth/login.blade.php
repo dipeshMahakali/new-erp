@@ -33,6 +33,10 @@ $customizerHidden = "customizer-hide";
 							title: 'Registration Successful',
 							text: @json(session('unapproved')),
 							confirmButtonText: 'OK',
+confirmButtonText: 'OK, Got It',
+allowOutsideClick: false,
+allowEscapeKey: false,
+allowEnterKey: true,
 							customClass: {
 									confirmButton: 'btn btn-primary'
 							},
