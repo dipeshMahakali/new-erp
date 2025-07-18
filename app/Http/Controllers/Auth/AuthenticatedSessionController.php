@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Http\Controllers\authentications\LoginCover;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\JsonResponse;
@@ -27,78 +28,67 @@ class AuthenticatedSessionController extends Controller
      * Handle an incoming authentication request.
      */
 
-    public function store(Request $request): JsonResponse | RedirectResponse
+    // public function store(LoginRequest $request): RedirectResponse
+    // {
+    //     $credentials = $request->only('email', 'password');
+
+    //     // Attempt login
+    //     if (!Auth::attempt($credentials)) {
+    //         if ($request->ajax()) {
+    //             return response()->json([
+    //                 'status' => false,
+    //                 'code' => 401,
+    //                 'message' => Lang::get('auth.failed'),
+    //             ], 401);
+    //         }
+
+    //         return redirect()->route('login')->withErrors([
+    //             'email' => Lang::get('auth.failed'),
+    //         ]);
+    //     }
+
+    //     // Check approval
+    //     if (!auth()->user()->is_approved) {
+    //         Auth::logout();
+    //         $request->session()->invalidate();
+
+    //         if ($request->ajax()) {
+    //             return response()->json([
+    //                 'status' => false,
+    //                 'code' => 403,
+    //                 'message' => Lang::get('messages.login.unapproved'),
+    //             ], 403);
+    //         }
+
+    //         return redirect()->route('login')->withErrors([
+    //             'email' => Lang::get('messages.login.unapproved'),
+    //         ]);
+    //     }
+
+    //     // Regenerate session
+    //     $request->session()->regenerate();
+
+    //     Log::info('User logged in', ['user_id' => auth()->id()]);
+
+    //     if ($request->ajax()) {
+    //         return response()->json([
+    //             'status' => true,
+    //             'code' => 200,
+    //             'message' => Lang::get('messages.login.success'),
+    //             'redirect_url' => route('dashboard', absolute: false),
+    //         ], 200);
+    //     }
+
+    //     return redirect()->intended(route('dashboard', absolute: false));
+    // }
+
+    public function store(LoginRequest $request): RedirectResponse
     {
+        // dd($request->all());
 
-        $credentials = [
-            'email' => $request->email,
-            'password' => $request->password,
-        ];
-
-        if (Auth::attempt($credentials)) {
-            if (!auth()->user()->is_approved) {
-                Auth::logout();
-                $request->session()->invalidate();
-
-                if ($request->ajax()) {
-                    return response()->json([
-                        'status' => false,
-                        'code' => 403,
-                        'message' => Lang::get('messages.login.unapproved'),
-                    ], 403);
-                }
-
-                return redirect()->route('login')->withErrors([
-                    'email' => Lang::get('messages.login.unapproved'),
-                ]);
-            }
-
-            if ($request->ajax()) {
-                return response()->json([
-                    'status' => true,
-                    'code' => 200,
-                    'message' => Lang::get('messages.login.success'),
-                    'redirect_url' => route('dashboard', absolute: false),
-                ], 200);
-            }
-
-            return redirect()->intended(route('dashboard', absolute: false));
-        }
-
-        // dd($request);
         $request->authenticate();
 
-        if (!auth()->user()->is_approved) {
-            Auth::logout();
-            $request->session()->invalidate();
-
-            if ($request->ajax()) {
-                return response()->json([
-                    'status' => false,
-                    'code' => 403,
-                    'message' => Lang::get('messages.login.unapproved'),
-                ], 403);
-            }
-
-            return redirect()->route('login')->withErrors([
-                'email' => Lang::get('messages.login.unapproved'),
-            ]);
-        }
-
-
         $request->session()->regenerate();
-
-        Log::info('Logged in user', ['user' => auth()->user()]);
-
-
-        if ($request->ajax()) {
-            return response()->json([
-                'status' => true,
-                'code' => 200,
-                'message' => Lang::get('messages.login.success'),
-                'redirect_url' => route('dashboard', absolute: false),
-            ], 200);
-        }
 
         return redirect()->intended(route('dashboard', absolute: false));
     }

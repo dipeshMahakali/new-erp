@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
             rowSelector: '.form-control-validation'
           }),
           submitButton: new FormValidation.plugins.SubmitButton(),
-          // defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
+          defaultSubmit: new FormValidation.plugins.DefaultSubmit(),
           autoFocus: new FormValidation.plugins.AutoFocus()
         },
         init: instance => {
@@ -50,64 +50,64 @@ document.addEventListener('DOMContentLoaded', function () {
             }
           });
 
-          instance.on('core.form.valid', function () {
-            const formData = $(formAuthentication).serialize();
+          // instance.on('core.form.valid', function () {
+          //   const formData = $(formAuthentication).serialize();
 
-            $.ajax({
-              type: 'POST',
-              url: login,
-              data: formData,
-              beforeSend: function () {
-                $('#loginSpinner').removeClass('d-none');
-                $('#loginBtn').prop('disabled', true);
-              },
-              success: function (response) {
-                if (response.status) {
-                  window.location.href = '/';
-                }
-              },
-              error: function (xhr) {
-                if (xhr.status === 403) {
-                  Swal.fire({
-                    icon: 'warning',
-                    // title: 'Info',
-                    text: xhr.responseJSON?.message || 'Please contact the administrator.',
-                    customClass: {
-                      icon: 'animate__animated animate__tada',
-                      confirmButton: 'btn btn-primary waves-effect waves-light'
-                    },
-                    buttonsStyling: false,
-                    confirmButtonText: 'OK, Got it!'
-                  }).then(() => {
-                    window.location.reload();
-                  });
+          //   $.ajax({
+          //     type: 'POST',
+          //     url: login,
+          //     data: formData,
+          //     beforeSend: function () {
+          //       $('#loginSpinner').removeClass('d-none');
+          //       $('#loginBtn').prop('disabled', true);
+          //     },
+          //     success: function (response) {
+          //       if (response.status) {
+          //         window.location.href = '/';
+          //       }
+          //     },
+          //     error: function (xhr) {
+          //       if (xhr.status === 403) {
+          //         Swal.fire({
+          //           icon: 'warning',
+          //           // title: 'Info',
+          //           text: xhr.responseJSON?.message || 'Please contact the administrator.',
+          //           customClass: {
+          //             icon: 'animate__animated animate__tada',
+          //             confirmButton: 'btn btn-primary waves-effect waves-light'
+          //           },
+          //           buttonsStyling: false,
+          //           confirmButtonText: 'OK, Got it!'
+          //         }).then(() => {
+          //           window.location.reload();
+          //         });
 
-                  return;
-                }
+          //         return;
+          //       }
 
-                let errorMessage = 'An error occurred. Please try again.';
+          //       let errorMessage = 'An error occurred. Please try again.';
 
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                  errorMessage = xhr.responseJSON.message;
-                } else if (xhr.responseText) {
-                  try {
-                    const response = JSON.parse(xhr.responseText);
-                    if (response.message) {
-                      errorMessage = response.message;
-                    }
-                  } catch (e) {
-                    errorMessage = xhr.status === 401 ? 'Invalid credentials' : 'Server error. Please try again.';
-                  }
-                }
+          //       if (xhr.responseJSON && xhr.responseJSON.message) {
+          //         errorMessage = xhr.responseJSON.message;
+          //       } else if (xhr.responseText) {
+          //         try {
+          //           const response = JSON.parse(xhr.responseText);
+          //           if (response.message) {
+          //             errorMessage = response.message;
+          //           }
+          //         } catch (e) {
+          //           errorMessage = xhr.status === 401 ? 'Invalid credentials' : 'Server error. Please try again.';
+          //         }
+          //       }
 
-                $('#formError').text(errorMessage).show();
-              },
-              complete: function () {
-                $('#loginSpinner').addClass('d-none');
-                $('#loginBtn').prop('disabled', false);
-              }
-            });
-          });
+          //       $('#formError').text(errorMessage).show();
+          //     },
+          //     complete: function () {
+          //       $('#loginSpinner').addClass('d-none');
+          //       $('#loginBtn').prop('disabled', false);
+          //     }
+          //   });
+          // });
         }
       });
     }

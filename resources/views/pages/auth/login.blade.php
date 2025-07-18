@@ -47,7 +47,8 @@ $customizerHidden = "customizer-hide";
 
 					<div id="formError" class="text-danger mt-2" style="display: none;"></div>
 
-					<form id="formAuthentication" class="mb-4" method="post">
+<form id="formAuthentication" class="mb-4" method="post" action="{{ route('login.request') }}">
+	@csrf
 						<div class="form-control-validation mb-6">
 							<label for="email" class="form-label">Email</label>
 							<input type="email" class="form-control" id="email" name="email"
@@ -79,7 +80,7 @@ $customizerHidden = "customizer-hide";
 								<span class="spinner-border me-1" role="status" aria-hidden="true"></span>
 								Loading...
 							</button> --}}
-							<button class="btn btn-primary w-100" type="submit" id="loginBtn">
+<button class="btn btn-primary w-100" type="submit">
 								<span class="spinner-border spinner-border-sm me-1 waves-effect d-none" id="loginSpinner" role="status"
 									aria-hidden="true"></span>
 								<span id="loginText">Login</span>

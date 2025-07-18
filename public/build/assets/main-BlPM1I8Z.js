@@ -77,4 +77,4 @@ window.Helpers.switchImage(u),window.Helpers.setTheme(window.Helpers.getPreferre
                       <small class="text-body-secondary">${t.subtitle}</small>
                     </div>
                   </a>
-                `}}})}return o}})}document.addEventListener("keydown",r=>{(r.ctrlKey||r.metaKey)&&r.key==="k"&&(r.preventDefault(),document.querySelector(".aa-DetachedSearchButton").click())});document.documentElement.querySelector("#autocomplete")&&L();$.ajaxSetup({headers:{"X-CSRF-TOKEN":$('meta[name="csrf-token"]').attr("content")}});
+                `}}})}return o}})}document.addEventListener("keydown",r=>{(r.ctrlKey||r.metaKey)&&r.key==="k"&&(r.preventDefault(),document.querySelector(".aa-DetachedSearchButton").click())});document.documentElement.querySelector("#autocomplete")&&L();$.ajaxSetup({headers:{"X-CSRF-TOKEN":$('meta[name="csrf-token"]').attr("content")},xhrFields:{withCredentials:!0}});
