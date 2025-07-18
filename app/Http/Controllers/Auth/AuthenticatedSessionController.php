@@ -84,20 +84,7 @@ class AuthenticatedSessionController extends Controller
 
     public function store(LoginRequest $request): RedirectResponse
     {
-        $request->authenticate();
-
-
-        $user = Auth::user();
-
-        if (!$user->is_approved) {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect()->route('login')->withErrors([
-                'email' => Lang::get('messages.login.unapproved'),
-            ]);
-        }
+        $request->authenticate(); // All logic handled inside request
 
         $request->session()->regenerate();
 
