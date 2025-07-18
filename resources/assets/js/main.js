@@ -697,12 +697,8 @@ if (document.documentElement.querySelector('#autocomplete')) {
   loadSearchData();
 }
 
-
 $.ajaxSetup({
   headers: {
     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-  },
-  xhrFields: {
-    withCredentials: true // important for cookies
   }
 });   
