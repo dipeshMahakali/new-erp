@@ -25,6 +25,22 @@ $customizerHidden = "customizer-hide";
 
 @section("page-script")
 @vite(["resources/js/auth/login.js"])
+@if (session('unapproved'))
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+					Swal.fire({
+							icon: 'info',
+							title: 'Registration Successful',
+							text: @json(session('unapproved')),
+							confirmButtonText: 'OK',
+							customClass: {
+									confirmButton: 'btn btn-primary'
+							},
+							buttonsStyling: false
+					});
+			});
+</script>
+@endif
 @endsection
 
 @section("content")
@@ -45,7 +61,6 @@ $customizerHidden = "customizer-hide";
 					<h4 class="mb-1">Welcome to {{ config("variables.templateName") }}! 👋</h4>
 					<p class="mb-6">Please sign-in to your account</p>
 
-					<div id="formError" class="text-danger mt-2" style="display: none;"></div>
 @if ($errors->any())
 <div class="alert alert-danger">
 	<ul class="mb-0">

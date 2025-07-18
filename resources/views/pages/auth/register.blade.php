@@ -45,8 +45,17 @@ $customizerHidden = 'customizer-hide';
           <h4 class="mb-1">Start Your ERP Journey 📊</h4>
           <p class="mb-6">Empower Your Business with ERP 💼</p>
 
-<div id="formError" class="text-danger mt-2" style="display: none;"></div>
-          <form id="formAuthentication">
+@if ($errors->any())
+<div class="alert alert-danger">
+  <ul class="mb-0">
+    @foreach ($errors->all() as $error)
+    <li>{{ $error }}</li>
+    @endforeach
+  </ul>
+</div>
+@endif
+<form id="formAuthentication" action="{{ route('register.request') }}" method="post">
+  @csrf
             <div class="mb-6 form-control-validation">
               <label for="username" class="form-label">Username</label>
               <input type="text" class="form-control" id="username" name="username" placeholder="Enter your username"

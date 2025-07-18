@@ -59,6 +59,8 @@ class LoginRequest extends FormRequest
 
         $user = User::where('email', $this->email)->first();
 
+        // dd($this->password);
+
         if (!$user || !Hash::check($this->password, $user->password)) {
             RateLimiter::hit($this->throttleKey());
 
@@ -73,7 +75,12 @@ class LoginRequest extends FormRequest
             ]);
         }
 
-        // All checks passed, now log in
+        if (!$user->is_active) {
+            throw ValidationException::withMessages([
+                'email' => trans('messages.login.inactive'),
+            ]);
+        }
+
         Auth::login($user, $this->boolean('remember'));
 
         RateLimiter::clear($this->throttleKey());

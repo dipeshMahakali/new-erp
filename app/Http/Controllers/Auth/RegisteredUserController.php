@@ -33,10 +33,9 @@ class RegisteredUserController extends Controller
      *
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function store(RegisterRequest $request): JsonResponse
+    public function store(RegisterRequest $request): RedirectResponse
     {
         try {
-
             $user = User::create([
                 'name' => $request->username,
                 'email' => $request->email,
@@ -46,14 +45,16 @@ class RegisteredUserController extends Controller
 
             event(new Registered($user));
 
-            return AjaxResponse::success(Lang::get('messages.register.unapproved'));
+            return redirect()
+                ->route('login')
+                ->with('unapproved', trans('messages.register.unapproved'));
         } catch (Exception $e) {
 
-            return AjaxResponse::error(
-                Lang::get('messages.register.error'),
-                ['exception' => $e->getMessage()],
-                500
-            );
+
+            return redirect()
+                ->back()
+                ->withInput()
+                ->withErrors(['error' => trans('messages.register.error')]);
         }
     }
 }

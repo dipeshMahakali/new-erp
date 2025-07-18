@@ -9,6 +9,7 @@ return [
     'failed' => 'Invalid login credentials.',
     'success' => 'Login successful.',
     'unapproved' => 'Your account is pending approval by an administrator.',
+    'inactive' => 'Your account is inactive. Please contact administrator.',
   ],
   'common' => [
     'unexpected_error' => 'Something went wrong. Please try again later.',
