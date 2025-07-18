@@ -46,7 +46,15 @@ $customizerHidden = "customizer-hide";
 					<p class="mb-6">Please sign-in to your account</p>
 
 					<div id="formError" class="text-danger mt-2" style="display: none;"></div>
-
+@if ($errors->any())
+<div class="alert alert-danger">
+	<ul class="mb-0">
+		@foreach ($errors->all() as $error)
+		<li>{{ $error }}</li>
+		@endforeach
+	</ul>
+</div>
+@endif
 <form id="formAuthentication" class="mb-4" method="post" action="{{ route('login.request') }}">
 	@csrf
 						<div class="form-control-validation mb-6">
