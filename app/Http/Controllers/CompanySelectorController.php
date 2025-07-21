@@ -2,27 +2,70 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\AjaxResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 
 class CompanySelectorController extends Controller
 {
-
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $pageConfigs = ['myLayout' => 'blank'];
+        return view('pages.select-company.index', ['pageConfigs' => $pageConfigs]);
+    }
 
     /**
-     * Show the company selection form.
-     *
-     * @return \Illuminate\View\View
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        $request->validate(['company_id' => 'required|exists:companies,id']);
+        //
+    }
 
-        if (!auth()->user()->companies->contains('id', $request->company_id)) {
-            abort(403, 'Unauthorized company selection');
-        }
+    /**
+     * Display the specified resource.
+     */
+    public function show(): JsonResponse
+    {
+        $selectCompanyModal = view('pages.select-company.modal-select-company')->render();
 
-        session(['selected_company_id' => $request->company_id]);
+        return AjaxResponse::success('Company selector modal loaded successfully.', [
+            'html' => $selectCompanyModal,
+        ]);
+    }
 
-        return redirect()->route('dashboard');
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
     }
 }

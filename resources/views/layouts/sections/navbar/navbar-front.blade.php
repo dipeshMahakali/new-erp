@@ -35,7 +35,7 @@ $activeClass = in_array($currentRouteName, $activeRoutes) ? 'active' : '';
           aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
           <i class="icon-base ti tabler-x icon-lg"></i>
         </button>
-        <ul class="navbar-nav me-auto">
+{{-- <ul class="navbar-nav me-auto">
           <li class="nav-item">
             <a class="nav-link fw-medium" aria-current="page"
               href="{{ url('front-pages/landing') }}#landingHero">Home</a>
@@ -241,7 +241,7 @@ $activeClass = in_array($currentRouteName, $activeRoutes) ? 'active' : '';
           <li class="nav-item">
             <a class="nav-link fw-medium" href="{{ url('/') }}" target="_blank">Admin</a>
           </li>
-        </ul>
+</ul> --}}
       </div>
       <div class="landing-menu-overlay d-lg-none"></div>
       <!-- Menu wrapper: End -->

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('print_name')->nullable();
+            $table->string('legal_name')->nullable();
             $table->string('country')->nullable();
             $table->string('state')->nullable();
             $table->text('address')->nullable();
@@ -23,6 +24,11 @@ return new class extends Migration
             $table->string('phone_no')->nullable();
             $table->string('email')->nullable();
             $table->string('gstin')->nullable();
+            $table->string('owner_name')->nullable();
+            $table->string('industry_type')->nullable();
+            $table->string('currency')->default('INR');
+
+            // $table->date('financial_year_start')->nullable();
 
             $table->enum('type_of_dealer', [
                 'regular',
@@ -31,7 +37,17 @@ return new class extends Migration
                 'consumer',
                 'overseas',
             ])->nullable();
-            $table->enum('is_active', ['active', 'inactive',])->nullable();
+
+            $table->enum('is_active', ['active', 'inactive'])->default('active');
+
+            $table->string('bank_acc_no')->nullable();
+            $table->string('bank_ifsc_code')->nullable();
+            $table->string('bank_name')->nullable();
+            $table->string('bank_branch')->nullable();
+
+
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
 
             $table->timestamps();
         });

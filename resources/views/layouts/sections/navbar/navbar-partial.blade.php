@@ -29,8 +29,15 @@
 				</a>
 		</div>
 @endif
-
 <div class="navbar-nav-right d-flex align-items-center justify-content-end" id="navbar-collapse">
+<div class="d-flex align-items-center px-3 py-2 rounded bg-primary bg-opacity-10 cursor-pointer"
+	data-bs-toggle="tooltip" data-bs-placement="right" title="Change Org. [CTRL + O]">
+	<span class="fw-semibold text-primary-emphasis me-2">
+		Shree Mahakali Agro Feed Pvt Ltd [2025 - 2026]
+	</span>
+	{{-- <i class="icon-base ti tabler-switch-vertical text-primary-emphasis" data-bs-toggle="tooltip"
+		data-bs-placement="right" title="Switch Organization"></i> --}}
+</div>
 
 		@if (!isset($menuHorizontal))
 				<!-- Search -->
