@@ -38,7 +38,12 @@ class CompanySelectorController extends Controller
      */
     public function show(): JsonResponse
     {
-        $selectCompanyModal = view('pages.select-company.modal-select-company')->render();
+        $companies = [
+            ['id' => 1, 'name' => 'Company A'],
+            ['id' => 2, 'name' => 'Company B'],
+            ['id' => 3, 'name' => 'Company C'],
+        ];
+        $selectCompanyModal = view('pages.select-company.modal-select-company', compact('companies'))->render();
 
         return AjaxResponse::success('Company selector modal loaded successfully.', [
             'html' => $selectCompanyModal,

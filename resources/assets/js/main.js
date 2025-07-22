@@ -701,4 +701,67 @@ $.ajaxSetup({
   headers: {
     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
   }
-});   
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') {
+    const active = document.activeElement;
+    console.log('active.classList', active.classList);
+
+    if (active.classList.contains('enter-input')) {
+      console.log('call here');
+
+      e.preventDefault();
+
+      const inputs = Array.from(document.querySelectorAll('.enter-input')).filter(el => el.offsetParent !== null); // only visible inputs
+
+      const index = inputs.indexOf(active);
+
+      if (index < inputs.length - 1) {
+        inputs[index + 1].focus(); // move to next input
+      } else {
+        // last input, trigger save
+        document.getElementById('saveBtn')?.click();
+      }
+    } else {
+      console.log('in else');
+    }
+  }
+});
+
+$(document).on('select2:open', '.enter-select', function () {
+  const selectElement = $(this); // actual select triggering Select2
+  const searchInput = $('.select2-container--open .select2-search__field');
+
+  // Unbind previous Enter handler
+  searchInput.off('keydown.enter');
+
+  // Only bind Enter key
+  searchInput.on('keydown.enter', function (event) {
+    if (event.key === 'Enter' || event.which === 13) {
+      event.preventDefault();
+
+      selectElement.select2('close');
+
+      // Use requestAnimationFrame to ensure DOM updates (like closing Select2) are applied
+      requestAnimationFrame(() => {
+        moveFocusToNextField(selectElement);
+      });
+    }
+  });
+});
+
+function moveFocusToNextField(currentField) {
+  console.log('call focus');
+
+  const inputs = $('.enter-input:visible:not([readonly]):not([disabled])');
+  const currentIndex = inputs.index(currentField);
+  const nextIndex = currentIndex + 1;
+
+  if (nextIndex < inputs.length) {
+    inputs[nextIndex].focus();
+  } else {
+    // Optional: focus save button or perform save
+    $('#saveBtn')?.click();
+  }
+}
