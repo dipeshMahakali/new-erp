@@ -783,7 +783,7 @@
     "isEntry": true
   },
   "resources/assets/js/main.js": {
-    "file": "assets/main-BlPM1I8Z.js",
+    "file": "assets/main-Wp0pTnaK.js",
     "name": "main",
     "src": "resources/assets/js/main.js",
     "isEntry": true
@@ -4058,6 +4058,12 @@
     "file": "assets/laravel-user-management-Cxu_LAn_.js",
     "name": "laravel-user-management",
     "src": "resources/js/laravel-user-management.js",
+    "isEntry": true
+  },
+  "resources/js/select-company.js": {
+    "file": "assets/select-company-F_qbohqe.js",
+    "name": "select-company",
+    "src": "resources/js/select-company.js",
     "isEntry": true
   }
 }
