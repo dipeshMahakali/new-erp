@@ -82,10 +82,10 @@
           </button>
         </div> --}}
       </div>
-      <div class="bs-stepper-content">
+<div class="bs-stepper-content bg-primary-subtle">
         <form id="wizard-company-details-form" onSubmit="return false">
           <!-- Personal Details -->
-          <div id="company-details" class="content">
+<div id="company-details" class="content">
             <div class="row g-6">
               {{-- <div class="col-12">
                 <div class="row g-6">
@@ -169,46 +169,45 @@
                 <input type="text" id="legalName" name="legal_name" class="form-control enter-input"
                   placeholder="Legal Company Name" />
               </div>
-              <div class="col-sm-4 form-control-validation">
+<div class="col-sm-3 form-control-validation">
                 <label class="form-label" for="state">State</label>
                 <select id="state" name="state" class="select2 form-select">
                   <option value="India" selected>India</option>
                 </select>
-              </div>
-              {{-- <div class="col-sm-4 form-control-validation">
-                <label class="form-label" for="state">City</label>
-                <select id="state" name="state" class="select2 form-select">
-                  <option value="India" selected>India</option>
-                </select>
-              </div> --}}
-              <div class="col-sm-4 form-control-validation">
+</div>
+<div class="col-sm-3 form-control-validation">
                 <label class="form-label" for="country">Country</label>
                 <select id="country" name="country" class="select2 form-select enter-select">
                   <option value="India" selected>India</option>
                 </select>
               </div>
-              <div class="col-sm-6 form-password-toggle form-control-validation">
-                <label class="form-label" for="plPassWord">Password</label>
-                <div class="input-group input-group-merge">
-                  <input type="password" id="plPassWord" class="form-control" name="plPassWord"
-                    placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
-                    aria-describedby="passwordToggler" />
-                  <span id="passwordToggler" class="input-group-text cursor-pointer"><i
-                      class="icon-base ti tabler-eye-off"></i></span>
-                </div>
-              </div>
+<div class="col-sm-6 form-control-validation">
+  <label class="form-label" for="address">Address</label>
+  <input type="text" id="address" name="address" class="form-control enter-input" placeholder="Company Address" />
+</div>
+<div class="col-sm-3  form-control-validation">
+  <label class="form-label" for="cin">CIN</label>
+
+  <input type="text" id="cin" name="cin" class="form-control enter-input" placeholder="CIN" />
+</div>
+<div class="col-sm-3  form-control-validation">
+  <label class="form-label" for="pan">PAN</label>
+
+  <input type="text" id="pan" name="pan" class="form-control enter-input" placeholder="PAN" />
+</div>
               <div class="col-sm-6 form-control-validation">
-                <label class="form-label" for="plEmail">Email</label>
-                <input type="text" id="plEmail" name="plEmail" class="form-control"
+<label class="form-label" for="email">Email</label>
+<input type="email" id="email" name="email" class="form-control enter-input"
                   placeholder="john.doe@example.com" />
               </div>
+
               <div class="col-sm-6">
-                <label class="form-label" for="plContact">Contact</label>
+<label class="form-label" for="phone_no">Contact</label>
                 <div class="input-group input-group-merge">
-                  <span class="input-group-text">US (+1)</span>
-                  <input type="text" id="plContact" name="plContact" class="form-control contact-number-mask"
-                    placeholder="202 555 0111" />
+<span class="input-group-text">IN (+91)</span>
+<input type="text" id="phone_no" name="phoneNo" class="form-control contact-number-mask" placeholder="98765 43210" />
                 </div>
+
               </div>
               <div class="col-12 d-flex justify-content-between">
                 <button class="btn btn-label-secondary btn-prev" disabled>

@@ -3,3 +3,18 @@
 // .card {
 //    background-color: #fd0000;
 //  }
+input {
+  border-radius: 0px !important;
+}
+
+input:focus {
+  background-color: $gray-900-dark !important;
+}
+
+select {
+  border-radius: 0px !important;
+}
+
+.select2 {
+  border-radius: 0px !important;
+}

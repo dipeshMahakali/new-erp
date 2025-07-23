@@ -24,8 +24,6 @@ return new class extends Migration
             $table->string('phone_no')->nullable();
             $table->string('email')->nullable();
             $table->string('gstin')->nullable();
-            $table->string('owner_name')->nullable();
-            $table->string('industry_type')->nullable();
             $table->string('currency')->default('INR');
 
             // $table->date('financial_year_start')->nullable();
