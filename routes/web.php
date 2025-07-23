@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanySelectorController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\dashboard\Analytics;
@@ -11,6 +12,11 @@ Route::middleware('auth')->group(
     Route::prefix('select-company')->group(function () {
       Route::get('/', [CompanySelectorController::class, 'index'])->name('select-company.index');
       Route::get('/modal', [CompanySelectorController::class, 'show'])->name('select-company.show');
+    });
+
+    Route::prefix('company')->group(function () {
+      Route::get('/create', [CompanyController::class, 'index'])->name('company.index');
+      Route::post('/store', [CompanyController::class, 'store'])->name('company.store');
     });
 
 

@@ -42,6 +42,23 @@ class CompanySelectorController extends Controller
             ['id' => 1, 'name' => 'Company A'],
             ['id' => 2, 'name' => 'Company B'],
             ['id' => 3, 'name' => 'Company C'],
+            ['id' => 3, 'name' => 'Company C'],
+            ['id' => 1, 'name' => 'Company A'],
+            ['id' => 2, 'name' => 'Company B'],
+            ['id' => 3, 'name' => 'Company C'],
+            ['id' => 3, 'name' => 'Company C'],
+            ['id' => 1, 'name' => 'Company A'],
+            ['id' => 2, 'name' => 'Company B'],
+            ['id' => 3, 'name' => 'Company C'],
+            ['id' => 3, 'name' => 'Company C'],
+            ['id' => 1, 'name' => 'Company A'],
+            ['id' => 2, 'name' => 'Company B'],
+            ['id' => 3, 'name' => 'Company C'],
+            ['id' => 3, 'name' => 'Company C'],
+            ['id' => 1, 'name' => 'Company A'],
+            ['id' => 2, 'name' => 'Company B'],
+            ['id' => 3, 'name' => 'Company C'],
+            ['id' => 3, 'name' => 'Company C'],
         ];
         $selectCompanyModal = view('pages.select-company.modal-select-company', compact('companies'))->render();
 

@@ -765,3 +765,7 @@ function moveFocusToNextField(currentField) {
     $('#saveBtn')?.click();
   }
 }
+
+$('.enter-input').on('focus', function () {
+  $(this).select();
+});

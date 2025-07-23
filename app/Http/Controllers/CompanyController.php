@@ -14,16 +14,14 @@ class CompanyController extends Controller
      */
     public function index()
     {
-        //
+        $pageConfigs = ['myLayout' => 'blank'];
+        return view('pages.company.index', ['pageConfigs' => $pageConfigs]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //
-    }
+    public function create() {}
 
     /**
      * Store a newly created resource in storage.
