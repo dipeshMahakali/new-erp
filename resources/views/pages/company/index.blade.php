@@ -4,23 +4,29 @@
 
 <!-- Vendor Style -->
 @section('vendor-style')
-@vite(['resources/assets/vendor/libs/bs-stepper/bs-stepper.scss', 'resources/assets/vendor/libs/select2/select2.scss',
-'resources/assets/vendor/libs/tagify/tagify.scss', 'resources/assets/vendor/libs/flatpickr/flatpickr.scss',
+@vite(['resources/assets/vendor/libs/bs-stepper/bs-stepper.scss','resources/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.scss',
+'resources/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.scss',
+
+'resources/assets/vendor/libs/select2/select2.scss',
 'resources/assets/vendor/libs/@form-validation/form-validation.scss'])
 @endsection
 
 <!-- Vendor Script -->
 @section('vendor-script')
-@vite(['resources/assets/vendor/libs/cleave-zen/cleave-zen.js', 'resources/assets/vendor/libs/bs-stepper/bs-stepper.js',
-'resources/assets/vendor/libs/select2/select2.js', 'resources/assets/vendor/libs/tagify/tagify.js',
-'resources/assets/vendor/libs/flatpickr/flatpickr.js', 'resources/assets/vendor/libs/@form-validation/popular.js',
+@vite([ 'resources/assets/vendor/libs/bs-stepper/bs-stepper.js',
+'resources/assets/vendor/libs/select2/select2.js',
+'resources/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js',
+
+'resources/assets/vendor/libs/@form-validation/popular.js',
 'resources/assets/vendor/libs/@form-validation/bootstrap5.js',
+
 'resources/assets/vendor/libs/@form-validation/auto-focus.js'])
 @endsection
 
 <!-- Page Script -->
 @section('page-script')
 @vite(['resources/js/company.js'])
+{{-- @vite(['resources/assets/js/tables-datatables-basic.js']) --}}
 {{-- @vite(['resources/assets/js/wizard-ex-property-listing.js']) --}}
 @endsection
 
@@ -46,7 +52,7 @@
           <button type="button" class="step-trigger">
             <span class="bs-stepper-circle"><i class="icon-base ti tabler-users icon-md"></i></span>
             <span class="bs-stepper-label">
-              <span class="bs-stepper-title">User Permission</span>
+<span class="bs-stepper-title">Company Permission</span>
               <span class="bs-stepper-subtitle">Select Company Access for Users</span>
             </span>
           </button>
@@ -82,8 +88,8 @@
           </button>
         </div> --}}
       </div>
-<div class="bs-stepper-content bg-primary-subtle">
-        <form id="wizard-company-details-form" onSubmit="return false">
+<div class="bs-stepper-content">
+  <form id="wizard-company-details-form" method="post">
           <!-- Personal Details -->
 <div id="company-details" class="content">
             <div class="row g-6">
@@ -165,25 +171,8 @@
                   placeholder="Print Company Name" />
               </div>
               <div class="col-sm-4 form-control-validation">
-                <label class="form-label" for="legal_name">Legal Name</label>
-                <input type="text" id="legalName" name="legal_name" class="form-control enter-input"
-                  placeholder="Legal Company Name" />
-              </div>
-<div class="col-sm-3 form-control-validation">
-                <label class="form-label" for="state">State</label>
-                <select id="state" name="state" class="select2 form-select">
-                  <option value="India" selected>India</option>
-                </select>
-</div>
-<div class="col-sm-3 form-control-validation">
-                <label class="form-label" for="country">Country</label>
-                <select id="country" name="country" class="select2 form-select enter-select">
-                  <option value="India" selected>India</option>
-                </select>
-              </div>
-<div class="col-sm-6 form-control-validation">
-  <label class="form-label" for="address">Address</label>
-  <input type="text" id="address" name="address" class="form-control enter-input" placeholder="Company Address" />
+<label class="form-label" for="email">Email</label>
+<input type="email" id="email" name="email" class="form-control enter-input" placeholder="john.doe@example.com" />
 </div>
 <div class="col-sm-3  form-control-validation">
   <label class="form-label" for="cin">CIN</label>
@@ -195,26 +184,52 @@
 
   <input type="text" id="pan" name="pan" class="form-control enter-input" placeholder="PAN" />
 </div>
-              <div class="col-sm-6 form-control-validation">
-<label class="form-label" for="email">Email</label>
-<input type="email" id="email" name="email" class="form-control enter-input"
-                  placeholder="john.doe@example.com" />
+{{-- <div class="col-sm-4 form-control-validation">
+                <label class="form-label" for="legal_name">Legal Name</label>
+                <input type="text" id="legalName" name="legal_name" class="form-control enter-input"
+                  placeholder="Legal Company Name" />
+</div> --}}
+<div class="col-sm-3 form-control-validation">
+                <label class="form-label" for="state">State</label>
+<select id="state" name="state" class="select2 form-select enter-input">
+                  <option value="India" selected>India</option>
+                </select>
+</div>
+<div class="col-sm-3 form-control-validation">
+                <label class="form-label" for="country">Country</label>
+                <select id="country" name="country" class="select2 form-select enter-select">
+                  <option value="India" selected>India</option>
+                </select>
               </div>
+<div class="col-sm-6 form-control-validation">
+<label class="form-label" for="address">Address</label>
+<input type="text" id="address" name="address" class="form-control enter-input" placeholder="Company Address" />
+</div>
 
-              <div class="col-sm-6">
-<label class="form-label" for="phone_no">Contact</label>
+<div class="col-sm-3">
+  <label class="form-label" for="phone_no">Contact</label>
                 <div class="input-group input-group-merge">
 <span class="input-group-text">IN (+91)</span>
-<input type="text" id="phone_no" name="phoneNo" class="form-control contact-number-mask" placeholder="98765 43210" />
-                </div>
+<input type="text" id="phone_no" name="phoneNo" class="form-control contact-number-mask enter-input"
+  placeholder="Enter Contact No" />
+</div>
+</div>
 
+<div class="col-sm-3 form-control-validation">
+  <label class="form-label" for="registration_type">Regi. Type</label>
+  <select id="registrationType" name="registration_type" class="select2 form-select enter-input">
+    <option value="regular" selected>Regular</option>
+    <option value="composition">Composition</option>
+    <option value="unregistered">Unregistered</option>
+  </select>
               </div>
+{{-- </div> --}}
               <div class="col-12 d-flex justify-content-between">
-                <button class="btn btn-label-secondary btn-prev" disabled>
+<button class="btn btn-label-secondary btn-prev" type="button" disabled>
                   <i class="icon-base ti tabler-arrow-left icon-xs me-sm-2 me-0"></i>
                   <span class="align-middle d-sm-inline-block d-none">Previous</span>
                 </button>
-                <button class="btn btn-primary btn-next"><span
+<button class="btn btn-primary btn-next" type="button"><span
                     class="align-middle d-sm-inline-block d-none me-sm-2">Next</span> <i
                     class="icon-base ti tabler-arrow-right icon-xs"></i></button>
               </div>
@@ -224,58 +239,22 @@
           <!-- Property Details -->
           <div id="user-assign-details" class="content">
             <div class="row g-6">
-              <div class="col-12">
-                <div class="row">
-                  <div class="col-xl mb-xl-0 mb-6">
-                    <div class="form-check custom-option custom-option-icon">
-                      <label class="form-check-label custom-option-content" for="customRadioSell">
-                        <span class="custom-option-body">
-                          <svg width="41" height="40" viewBox="0 0 41 40" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path
-                              d="M24.25 33.75V23.75H16.75V33.75H6.75002V18.0469C6.7491 17.8733 6.78481 17.7015 6.85482 17.5426C6.92482 17.3838 7.02754 17.2415 7.15627 17.125L19.6563 5.76562C19.8841 5.5559 20.1825 5.43948 20.4922 5.43948C20.8019 5.43948 21.1003 5.5559 21.3281 5.76562L33.8438 17.125C33.9696 17.2438 34.0703 17.3866 34.1401 17.5449C34.2098 17.7032 34.2472 17.8739 34.25 18.0469V33.75H24.25Z"
-                              fill="currentColor" opacity="0.2" />
-                            <path
-                              d="M33.25 33.75C33.25 34.3023 33.6977 34.75 34.25 34.75C34.8023 34.75 35.25 34.3023 35.25 33.75H33.25ZM34.25 18.0469H35.25C35.25 18.0415 35.25 18.0361 35.2499 18.0307L34.25 18.0469ZM33.8437 17.125L34.5304 16.398C34.5256 16.3934 34.5207 16.389 34.5158 16.3845L33.8437 17.125ZM21.3281 5.76562L20.6509 6.50143L20.656 6.50611L21.3281 5.76562ZM19.6562 5.76562L20.3288 6.5057L20.3335 6.50141L19.6562 5.76562ZM7.15625 17.125L7.82712 17.8666L7.82878 17.8651L7.15625 17.125ZM6.75 18.0469H7.75001L7.74999 18.0416L6.75 18.0469ZM5.75 33.75C5.75 34.3023 6.19772 34.75 6.75 34.75C7.30228 34.75 7.75 34.3023 7.75 33.75H5.75ZM3 32.75C2.44772 32.75 2 33.1977 2 33.75C2 34.3023 2.44772 34.75 3 34.75V32.75ZM38 34.75C38.5523 34.75 39 34.3023 39 33.75C39 33.1977 38.5523 32.75 38 32.75V34.75ZM23.25 33.75C23.25 34.3023 23.6977 34.75 24.25 34.75C24.8023 34.75 25.25 34.3023 25.25 33.75H23.25ZM15.75 33.75C15.75 34.3023 16.1977 34.75 16.75 34.75C17.3023 34.75 17.75 34.3023 17.75 33.75H15.75ZM35.25 33.75V18.0469H33.25V33.75H35.25ZM35.2499 18.0307C35.2449 17.7243 35.1787 17.422 35.0551 17.1416L33.225 17.9481C33.2409 17.9844 33.2495 18.0235 33.2501 18.0631L35.2499 18.0307ZM35.0551 17.1416C34.9316 16.8612 34.7531 16.6084 34.5304 16.398L33.1571 17.852C33.1859 17.8792 33.209 17.9119 33.225 17.9481L35.0551 17.1416ZM34.5158 16.3845L22.0002 5.02514L20.656 6.50611L33.1717 17.8655L34.5158 16.3845ZM22.0053 5.02984C21.5929 4.6502 21.0528 4.43948 20.4922 4.43948V6.43948C20.551 6.43948 20.6076 6.46159 20.6509 6.50141L22.0053 5.02984ZM20.4922 4.43948C19.9316 4.43948 19.3915 4.6502 18.979 5.02984L20.3335 6.50141C20.3767 6.46159 20.4334 6.43948 20.4922 6.43948V4.43948ZM18.9837 5.02556L6.48371 16.3849L7.82878 17.8651L20.3288 6.50569L18.9837 5.02556ZM6.48538 16.3834C6.25236 16.5942 6.06642 16.8518 5.93971 17.1393L7.76988 17.9459C7.78318 17.9157 7.80268 17.8887 7.82712 17.8666L6.48538 16.3834ZM5.93971 17.1393C5.813 17.4269 5.74836 17.7379 5.75001 18.0521L7.74999 18.0416C7.74981 18.0087 7.75659 17.976 7.76988 17.9459L5.93971 17.1393ZM5.75 18.0469V33.75H7.75V18.0469H5.75ZM3 34.75H38V32.75H3V34.75ZM25.25 33.75V25H23.25V33.75H25.25ZM25.25 25C25.25 24.4033 25.013 23.831 24.591 23.409L23.1768 24.8232C23.2237 24.8701 23.25 24.9337 23.25 25H25.25ZM24.591 23.409C24.169 22.987 23.5967 22.75 23 22.75V24.75C23.0663 24.75 23.1299 24.7763 23.1768 24.8232L24.591 23.409ZM23 22.75H18V24.75H23V22.75ZM18 22.75C17.4033 22.75 16.831 22.9871 16.409 23.409L17.8232 24.8232C17.8701 24.7763 17.9337 24.75 18 24.75V22.75ZM16.409 23.409C15.9871 23.831 15.75 24.4033 15.75 25H17.75C17.75 24.9337 17.7763 24.8701 17.8232 24.8232L16.409 23.409ZM15.75 25V33.75H17.75V25H15.75Z"
-                              fill="currentColor" />
-                          </svg>
-                          <span class="custom-option-title">Sale the property</span>
-                          <small>Post your property for sale.<br />
-                            Unlimited free listing.</small>
-                        </span>
-                        <input name="plPropertySaleRent" class="form-check-input" type="radio" value="1"
-                          id="customRadioSell" checked />
-                      </label>
-                    </div>
-                  </div>
-                  <div class="col-xl">
-                    <div class="form-check custom-option custom-option-icon">
-                      <label class="form-check-label custom-option-content" for="customRadioRent">
-                        <span class="custom-option-body">
-                          <svg width="41" height="40" viewBox="0 0 41 40" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path
-                              d="M6.5 30C6.5 30.663 6.76339 31.2989 7.23223 31.7678C7.70107 32.2366 8.33696 32.5 9 32.5H34C34.3315 32.5 34.6495 32.3683 34.8839 32.1339C35.1183 31.8995 35.25 31.5815 35.25 31.25V13.75C35.25 13.4185 35.1183 13.1005 34.8839 12.8661C34.6495 12.6317 34.3315 12.5 34 12.5H9C8.33696 12.5 7.70107 12.2366 7.23223 11.7678C6.76339 11.2989 6.5 10.663 6.5 10V30Z"
-                              fill="currentColor" fill-opacity="0.2" />
-                            <path
-                              d="M6.5 10V30C6.5 30.663 6.76339 31.2989 7.23223 31.7678C7.70107 32.2366 8.33696 32.5 9 32.5H34C34.3315 32.5 34.6495 32.3683 34.8839 32.1339C35.1183 31.8995 35.25 31.5815 35.25 31.25V13.75C35.25 13.4185 35.1183 13.1005 34.8839 12.8661C34.6495 12.6317 34.3315 12.5 34 12.5H9C8.33696 12.5 7.70107 12.2366 7.23223 11.7678C6.76339 11.2989 6.5 10.663 6.5 10ZM6.5 10C6.5 9.33696 6.76339 8.70107 7.23223 8.23223C7.70107 7.76339 8.33696 7.5 9 7.5H30.25"
-                              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <path
-                              d="M28.375 24.375C29.4105 24.375 30.25 23.5355 30.25 22.5C30.25 21.4645 29.4105 20.625 28.375 20.625C27.3395 20.625 26.5 21.4645 26.5 22.5C26.5 23.5355 27.3395 24.375 28.375 24.375Z"
-                              fill="currentColor" />
-                          </svg>
-                          <span class="custom-option-title">Rent the property</span>
-                          <small>Post your property for rent.<br />
-                            Unlimited free listing.</small>
-                        </span>
-                        <input name="plPropertySaleRent" class="form-check-input" type="radio" value="2"
-                          id="customRadioRent" />
-                      </label>
-                    </div>
-                  </div>
+<!-- DataTable with Buttons -->
+<div class="card">
+  <div class="card-datatable table-responsive pt-0">
+    <table class="datatable-user table">
+      <thead>
+        <tr>
+          <th></th>
+          <th></th>
+          <th>User</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+    </table>
                 </div>
               </div>
-              <div class="col-sm-6 form-control-validation">
+{{-- <div class="col-sm-6 form-control-validation">
                 <label class="form-label" for="plPropertyType">Property Type</label>
                 <select id="plPropertyType" name="plPropertyType" class="select2 form-select" data-allow-clear="true">
                   <option value="">Select Property Type</option>
@@ -339,266 +318,21 @@
                 <label class="form-label" for="plAddress">Address</label>
                 <textarea id="plAddress" name="plAddress" class="form-control" rows="2"
                   placeholder="12, Business Park"></textarea>
-              </div>
+</div>--}}
               <div class="col-12 d-flex justify-content-between">
-                <button class="btn btn-label-secondary btn-prev"><i
+<button class="btn btn-label-secondary btn-prev" type="button"><i
                     class="icon-base ti tabler-arrow-left icon-xs me-sm-2 me-0"></i> <span
                     class="align-middle d-sm-inline-block d-none">Previous</span></button>
-                <button class="btn btn-primary btn-next"><span
+{{-- <button class="btn btn-primary btn-next"><span
                     class="align-middle d-sm-inline-block d-none me-sm-2">Next</span> <i
-                    class="icon-base ti tabler-arrow-right icon-xs"></i></button>
-              </div>
-            </div>
-          </div>
-          {{--
-          <!-- Property Features -->
-          <div id="property-features" class="content">
-            <div class="row g-6">
-              <div class="col-sm-6 form-control-validation">
-                <label class="form-label d-block" for="plBedrooms">Bedrooms</label>
-                <input type="number" id="plBedrooms" name="plBedrooms" class="form-control" placeholder="3" />
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <label class="form-label" for="plFloorNo">Floor No</label>
-                <input type="number" id="plFloorNo" name="plFloorNo" class="form-control" placeholder="12" />
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <label class="form-label d-block" for="plBathrooms">Bathrooms</label>
-                <input type="number" id="plBathrooms" name="plBathrooms" class="form-control" placeholder="4" />
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <label class="form-label" for="plFurnishedStatus">Furnished Status</label>
-                <select id="plFurnishedStatus" name="plFurnishedStatus" class="form-select">
-                  <option selected disabled value="">Select furnished status</option>
-                  <option value="1">Fully furnished</option>
-                  <option value="2">Furnished</option>
-                  <option value="3">Semi furnished</option>
-                  <option value="4">Unfurnished</option>
-                </select>
-              </div>
-              <div class="col-lg-12">
-                <label class="form-label" for="plFurnishingDetails">Furnishing Details</label>
-                <input id="plFurnishingDetails" name="plFurnishingDetails" class="form-control"
-                  placeholder="select options" value="Fridge, AC, TV, WiFi" />
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <p class="mb-2">Is there any common area?</p>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plCommonAreaRadio" id="plCommonAreaRadioYes"
-                    checked />
-                  <label class="form-check-label" for="plCommonAreaRadioYes">Yes</label>
-                </div>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plCommonAreaRadio" id="plCommonAreaRadioNo" />
-                  <label class="form-check-label" for="plCommonAreaRadioNo">No</label>
-                </div>
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <p class="mb-2">Is there any attached balcony?</p>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plAttachedBalconyRadio"
-                    id="plAttachedBalconyRadioYes" checked />
-                  <label class="form-check-label" for="plAttachedBalconyRadioYes">Yes</label>
-                </div>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plAttachedBalconyRadio"
-                    id="plAttachedBalconyRadioNo" />
-                  <label class="form-check-label" for="plAttachedBalconyRadioNo">No</label>
-                </div>
-              </div>
-              <div class="col-12 d-flex justify-content-between">
-                <button class="btn btn-label-secondary btn-prev"><i
-                    class="icon-base ti tabler-arrow-left icon-xs me-sm-2 me-0"></i> <span
-                    class="align-middle d-sm-inline-block d-none">Previous</span></button>
-                <button class="btn btn-primary btn-next"><span
-                    class="align-middle d-sm-inline-block d-none me-sm-2">Next</span> <i
-                    class="icon-base ti tabler-arrow-right icon-xs"></i></button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Property Area -->
-          <div id="property-area" class="content">
-            <div class="row g-5">
-              <div class="col-sm-6 form-control-validation">
-                <label class="form-label d-block" for="plTotalArea">Total Area</label>
-                <div class="input-group input-group-merge">
-                  <input type="number" class="form-control" id="plTotalArea" name="plTotalArea" placeholder="1000"
-                    aria-describedby="pl-total-area" />
-                  <span class="input-group-text" id="pl-total-area">sq-ft</span>
-                </div>
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <label class="form-label d-block" for="plCarpetArea">Carpet Area</label>
-                <div class="input-group input-group-merge">
-                  <input type="number" class="form-control" id="plCarpetArea" name="plCarpetArea" placeholder="800"
-                    aria-describedby="pl-carpet-area" />
-                  <span class="input-group-text" id="pl-carpet-area">sq-ft</span>
-                </div>
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <label class="form-label d-block" for="plPlotArea">Plot Area</label>
-                <div class="input-group input-group-merge">
-                  <input type="number" class="form-control" id="plPlotArea" name="plPlotArea" placeholder="800"
-                    aria-describedby="pl-plot-area" />
-                  <span class="input-group-text" id="pl-plot-area">sq-yd</span>
-                </div>
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <label class="form-label d-block" for="plAvailableFrom">Available From</label>
-                <input type="text" id="plAvailableFrom" name="plAvailableFrom" class="form-control flatpickr"
-                  placeholder="YYYY-MM-DD" />
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <p class="mb-2">Possession Status</p>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plPossessionStatus" id="plUnderConstruction"
-                    checked />
-                  <label class="form-check-label" for="plUnderConstruction">Under Construction</label>
-                </div>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plPossessionStatus" id="plReadyToMoveRadio" />
-                  <label class="form-check-label" for="plReadyToMoveRadio">Ready to Move</label>
-                </div>
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <p class="mb-2">Transaction Type</p>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plTransectionType" id="plNewProperty" checked />
-                  <label class="form-check-label" for="plNewProperty">New Property</label>
-                </div>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plTransectionType" id="plResaleProperty" />
-                  <label class="form-check-label" for="plResaleProperty">Resale</label>
-                </div>
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <p class="mb-2">Is Property Facing Main Road?</p>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plRoadFacingRadio" id="plRoadFacingRadioYes"
-                    checked />
-                  <label class="form-check-label" for="plRoadFacingRadioYes">Yes</label>
-                </div>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plRoadFacingRadio" id="plRoadFacingRadioNo" />
-                  <label class="form-check-label" for="plRoadFacingRadioNo">No</label>
-                </div>
-              </div>
-              <div class="col-sm-6 form-control-validation">
-                <p class="mb-2">Gated Colony?</p>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plGatedColonyRadio" id="plGatedColonyRadioYes"
-                    checked />
-                  <label class="form-check-label" for="plGatedColonyRadioYes">Yes</label>
-                </div>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plGatedColonyRadio" id="plGatedColonyRadioNo" />
-                  <label class="form-check-label" for="plGatedColonyRadioNo">No</label>
-                </div>
-              </div>
-              <div class="col-12 d-flex justify-content-between mt-6">
-                <button class="btn btn-label-secondary btn-prev"><i
-                    class="icon-base ti tabler-arrow-left icon-xs me-sm-2 me-0"></i> <span
-                    class="align-middle d-sm-inline-block d-none">Previous</span></button>
-                <button class="btn btn-primary btn-next"><span
-                    class="align-middle d-sm-inline-block d-none me-sm-2">Next</span> <i
-                    class="icon-base ti tabler-arrow-right icon-xs"></i></button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Price Details -->
-          <div id="price-details" class="content">
-            <div class="row g-6">
-              <div class="col-sm-6">
-                <label class="form-label d-block" for="plExpeactedPrice">Expected Price</label>
-                <div class="input-group input-group-merge">
-                  <input type="number" class="form-control" id="plExpeactedPrice" name="plExpeactedPrice"
-                    placeholder="25,000" aria-describedby="pl-expeacted-price" />
-                  <span class="input-group-text" id="pl-expeacted-price">$</span>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label d-block" for="plPriceSqft">Price per Sqft</label>
-                <div class="input-group input-group-merge">
-                  <input type="number" class="form-control" id="plPriceSqft" name="plPriceSqft" placeholder="500"
-                    aria-describedby="pl-price-sqft" />
-                  <span class="input-group-text" id="pl-price-sqft">$</span>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label d-block" for="plMaintenenceCharge">Maintenance Charge</label>
-                <div class="input-group input-group-merge">
-                  <input type="number" class="form-control" id="plMaintenenceCharge" name="plMaintenenceCharge"
-                    placeholder="50" aria-describedby="pl-mentenence-charge" />
-                  <span class="input-group-text" id="pl-mentenence-charge">$</span>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label" for="plMaintenencePer">Maintenance</label>
-                <select id="plMaintenencePer" name="plMaintenencePer" class="form-select">
-                  <option value="1" selected>Monthly</option>
-                  <option value="2">Quarterly</option>
-                  <option value="3">Yearly</option>
-                  <option value="3">One-time</option>
-                  <option value="3">Per sqft. Monthly</option>
-                </select>
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label d-block" for="plBookingAmount">Booking/Token Amount</label>
-                <div class="input-group input-group-merge">
-                  <input type="number" class="form-control" id="plBookingAmount" name="plBookingAmount"
-                    placeholder="250" aria-describedby="pl-booking-amount" />
-                  <span class="input-group-text" id="pl-booking-amount">$</span>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label d-block" for="plOtherAmount">Other Amount</label>
-                <div class="input-group input-group-merge">
-                  <input type="number" class="form-control" id="plOtherAmount" name="plOtherAmount" placeholder="500"
-                    aria-describedby="pl-other-amount" />
-                  <span class="input-group-text" id="pl-other-amount">$</span>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <p class="mb-2">Show Price as</p>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plShowPriceRadio" id="plNagotiablePrice" checked />
-                  <label class="form-check-label" for="plNagotiablePrice">Negotiable</label>
-                </div>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="radio" name="plShowPriceRadio" id="plCallForPrice" />
-                  <label class="form-check-label" for="plCallForPrice">Call for Price</label>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <p class="mb-2">Price includes</p>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="checkbox" name="plCarParking" id="plCarParking" />
-                  <label class="form-check-label" for="plCarParking">Car Parking</label>
-                </div>
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="checkbox" name="plClubMembership" id="plClubMembership" />
-                  <label class="form-check-label" for="plClubMembership">Club Membership</label>
-                </div>
-              </div>
-              <div class="col-md-12 form-control-validation">
-                <div class="form-check my-2 ms-2">
-                  <input class="form-check-input" type="checkbox" name="plOtherCharges" id="plOtherCharges" />
-                  <label class="form-check-label" for="plOtherCharges">Stamp Duty & Registration charges
-                    excluded.</label>
-                </div>
-              </div>
-              <div class="col-12 d-flex justify-content-between">
-                <button class="btn btn-label-secondary btn-prev"><i
-                    class="icon-base ti tabler-arrow-left icon-xs me-sm-2 me-0"></i> <span
-                    class="align-middle d-sm-inline-block d-none">Previous</span></button>
-                <button class="btn btn-success btn-submit btn-next"><span
+class="icon-base ti tabler-arrow-right icon-xs"></i></button> --}}
+                <button class="btn btn-success btn-submit btn-next" type="submit"><span
                     class="align-middle d-sm-inline-block d-none me-sm-2">Submit</span><i
                     class="icon-base ti tabler-check icon-xs"></i></button>
               </div>
             </div>
-          </div> --}}
+          </div>
+
         </form>
       </div>
     </div>

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('print_name')->nullable();
-            $table->string('legal_name')->nullable();
+            // $table->string('legal_name')->nullable();
             $table->string('country')->nullable();
             $table->string('state')->nullable();
             $table->text('address')->nullable();

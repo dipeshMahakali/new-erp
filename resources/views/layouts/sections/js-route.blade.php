@@ -1,6 +1,5 @@
 <script>
-  const dashboard = "{{ route('dashboard') }}";
-  const login = "{{ route('login.request') }}";
-const signUp = "{{ route('register.request') }}";
+const dashboard = "{{ route('dashboard') }}";
+const companyStore = "{{ route('company.store') }}";
 
 </script>
