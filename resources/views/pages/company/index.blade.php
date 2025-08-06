@@ -242,11 +242,11 @@
 <!-- DataTable with Buttons -->
 <div class="card">
   <div class="card-datatable table-responsive pt-0">
-    <table class="datatable-user table">
+<table class="datatable-user table" id="userDataTable">
       <thead>
         <tr>
           <th></th>
-          <th></th>
+<th><input type="checkbox" id="select-all" class="form-check-input" /></th>
           <th>User</th>
           <th>Role</th>
         </tr>

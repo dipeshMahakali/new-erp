@@ -1,6 +1,6 @@
 @php
-		$width = $width ?? "32";
-		$height = $height ?? "22";
+$width = $width ?? "60";
+$height = $height ?? "40";
 @endphp
 
 <span class="text-primary">
@@ -17,11 +17,11 @@
       d="M7.77295 16.3566L23.6563 0H32V6.88383C32 6.88383 31.8262 9.17836 30.6591 10.4057L19.7824 22H13.6938L7.77295 16.3566Z"
       fill="currentColor" />
   </svg> --}}
-		<svg width="{{ $width }}" height="{{ $height }}" viewBox="0 0 32 22" fill="none"
+{{-- <svg width="{{ $width }}" height="{{ $height }}" viewBox="0 0 32 22" fill="none"
 				xmlns="http://www.w3.org/2000/svg">
 				<!-- Left Stem -->
 				<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0V22H6V10L16 22L26 10V22H32V0H26L16 12L6 0H0Z"
 						fill="currentColor" />
-		</svg>
-
+</svg> --}}
+<img src="{{ asset('assets/img/brand-logo.png') }}" width="{{ $width }}" height="{{ $height }}">
 </span>

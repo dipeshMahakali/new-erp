@@ -69,7 +69,8 @@ export default defineConfig({
         ...FontsCssFiles,
         'resources/js/auth/login.js',
         'resources/js/auth/register.js',
-        'resources/js/select-company.js'
+        'resources/js/select-company.js',
+        'resources/js/company.js'
       ],
       refresh: true
     }),

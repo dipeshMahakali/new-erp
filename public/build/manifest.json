@@ -783,7 +783,7 @@
     "isEntry": true
   },
   "resources/assets/js/main.js": {
-    "file": "assets/main-Wp0pTnaK.js",
+    "file": "assets/main-mRB007uK.js",
     "name": "main",
     "src": "resources/assets/js/main.js",
     "isEntry": true
@@ -3896,7 +3896,7 @@
     "isEntry": true
   },
   "resources/assets/vendor/scss/core.scss": {
-    "file": "assets/core-BbYdv-TE.css",
+    "file": "assets/core-Cs0KvgKT.css",
     "src": "resources/assets/vendor/scss/core.scss",
     "isEntry": true
   },
@@ -3981,7 +3981,7 @@
     "isEntry": true
   },
   "resources/assets/vendor/scss/pages/front-page.scss": {
-    "file": "assets/front-page-DopWkCcB.css",
+    "file": "assets/front-page-DXVhxqhA.css",
     "src": "resources/assets/vendor/scss/pages/front-page.scss",
     "isEntry": true
   },
@@ -4052,6 +4052,12 @@
     "file": "assets/register-B1K11xva.js",
     "name": "register",
     "src": "resources/js/auth/register.js",
+    "isEntry": true
+  },
+  "resources/js/company.js": {
+    "file": "assets/company-WgfdtcvO.js",
+    "name": "company",
+    "src": "resources/js/company.js",
     "isEntry": true
   },
   "resources/js/laravel-user-management.js": {
