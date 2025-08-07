@@ -3,24 +3,116 @@
 // .card {
 //    background-color: #fd0000;
 //  }
-input[type="text"] {
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+input[type="time"] {
   border-radius: 0px !important;
-  font-family: 'Courier New', Courier, monospace !important;
-    font-size: 0.9rem !important;
-    font-weight: 600 !important;
+  font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.0rem !important;
+    // font-weight: 600 !important;
+    line-height: 25px;
 }
 
-input[type="text"]:focus {
-  background-color: $gray-900-dark !important;
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+input[type="url"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+input[type="datetime-local"]:focus,
+input[type="month"]:focus,
+input[type="week"]:focus,
+input[type="time"]:focus {
+  background-color: var(--secondary-color) !important;
+  line-height: 25px;
 }
 
 select {
   border-radius: 0px !important;
+  line-height: 25px !important;
 }
 
 label {
-  font-size: 0.8rem !important;
+  font-size: 0.9rem !important;
   font-weight: 600 !important;
-  font-family: 'Open Sans', sans-serif !important;
+  font-family: Arial, Helvetica, sans-serif;
   color: $gray-300-dark !important;
+  line-height: 23px;
+  }
+  
+  .input-group {
+    border-radius: 0px !important;
+    line-height: 20px;
+  }
+  
+  .input-group-merge {
+    border-radius: 0px !important;
+    line-height: 20px;
+}
+
+.input-group-text {
+  border-radius: 0px !important;
+  line-height: 20px;
+}
+
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option {
+  font-size: 13px !important;
+  font-weight: 600;
+  font-family: "Rupee Foradian";
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted {
+  font-size: 13px !important;
+  // color: white;
+  font-weight: 600;
+  background-color: #3366CC;
+  font-family: "Rupee Foradian";
+}
+
+.select2-search__field {
+  background-color: rgb(21, 20, 20) !important;
+  // color: white !important;
+  font-family: "Rupee Foradian" !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  font-size: 13px !important;
+  font-weight: bold !important;
+  padding: .180rem .45rem !important;
+  /* font-family: "Rupee Foradian" !important; */
+  font-family: "Rupee Foradian";
+}
+
+.select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.select2-container--bootstrap-5.select2-container--open .select2-selection {
+  border-color: none;
+  box-shadow: none;
+}
+
+.select2-container--bootstrap-5 .select2-selection--single {
+  padding: .280rem .75rem .375rem 1.9rem !important;
+  border-radius: 0 !important;
+  /* 375rem .75rem .375rem 2.25rem */
+}
+
+
+
+.select2-container--bootstrap-5 .select2-selection {
+  min-height: calc(1.1em + .75rem + 2px);
+}
+
+.select2-selection__rendered {
+  font-family: "Rupee Foradian";
 }

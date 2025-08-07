@@ -1,7 +1,3 @@
-// import '../assets/vendor/libs/@form-validation/popular.js';
-// import '../assets/vendor/libs/@form-validation/bootstrap5.js';
-// import '../assets/vendor/libs/@form-validation/auto-focus.js';
-
 ('use strict');
 
 $(document).ready(function () {
@@ -318,6 +314,8 @@ $(document).ready(function () {
     });
   });
 });
+const select2Fields = ['#country'];
+select2Fields.forEach(initializeSelect2);
 
 // function getSelectedCheckboxValues() {
 //   let selectedValues = [];

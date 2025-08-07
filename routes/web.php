@@ -10,19 +10,20 @@ Route::middleware('auth')->group(
   function () {
     Route::get('/', [Analytics::class, 'index'])->name('dashboard');
 
-    Route::prefix('select-company')->group(function () {
-      Route::get('/', [CompanySelectorController::class, 'index'])->name('select-company.index');
-      Route::get('/modal', [CompanySelectorController::class, 'show'])->name('select-company.show');
+    Route::group(['prefix' => 'select-company', 'as' => 'select-company.'], function () {
+      Route::get('/', [CompanySelectorController::class, 'index'])->name('index');
+      Route::get('/list', [CompanySelectorController::class, 'show'])->name('show');
     });
 
-    Route::prefix('company')->group(function () {
-      Route::get('/create', [CompanyController::class, 'index'])->name('company.index');
-      Route::post('/store', [CompanyController::class, 'store'])->name('company.store');
+    Route::group(['prefix' => 'company', 'as' => 'company.'], function () {
+      Route::get('/create', [CompanyController::class, 'index'])->name('index');
+      Route::post('/store', [CompanyController::class, 'store'])->name('store');
     });
 
     Route::prefix('lookup')->group(function () {
       Route::get('/states', [LookupController::class, 'states'])->name('lookup.states');
     });
+
 
 
 

@@ -3,7 +3,7 @@
 $(document).ready(function () {
   $.ajax({
     type: 'get',
-    url: '/select-company/modal',
+    url: '/select-company/list',
     success: function (response) {
       $('#modalContainer').html(response.data.html);
 
@@ -94,6 +94,9 @@ $(document).ready(function () {
     }
   });
 });
+
+const select2Fields = ['#country'];
+select2Fields.forEach(initializeSelect2);
 
 function setCompanySession(companyId, yearId) {
   console.log(companyId, yearId);

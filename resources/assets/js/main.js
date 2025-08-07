@@ -703,69 +703,76 @@ $.ajaxSetup({
   }
 });
 
-document.addEventListener('keydown', function (e) {
+
+
+$('body').on('keydown', 'input, select', function (e) {
   if (e.key === 'Enter') {
-    const active = document.activeElement;
-    console.log('active.classList', active.classList);
+    var self = $(this),
+      form = self.parents('form:eq(0)'),
+      focusable,
+      next;
+    // console.log(form);
 
-    if (active.classList.contains('enter-input')) {
-      console.log('call here');
+    focusable = form
+      .find('input,a,select,button')
+      .filter(':input:not([readonly])')
+      .filter(':input:not([disabled])')
+      .filter(':input:not([type=hidden])')
+      .filter(':not(.non-selectable)');
 
-      e.preventDefault();
-
-      const inputs = Array.from(document.querySelectorAll('.enter-input')).filter(el => el.offsetParent !== null); // only visible inputs
-
-      const index = inputs.indexOf(active);
-
-      if (index < inputs.length - 1) {
-        inputs[index + 1].focus(); // move to next input
-      } else {
-        // last input, trigger save
-        document.getElementById('saveBtn')?.click();
-      }
+    next = focusable.eq(focusable.index(this) + 1);
+    if (next.length) {
+      next.focus();
     } else {
-      console.log('in else');
+      form.submit();
     }
+    return false;
   }
 });
-
-$(document).on('select2:open', '.enter-select', function () {
-  const selectElement = $(this); // actual select triggering Select2
-  const searchInput = $('.select2-container--open .select2-search__field');
-
-  // Unbind previous Enter handler
-  searchInput.off('keydown.enter');
-
-  // Only bind Enter key
-  searchInput.on('keydown.enter', function (event) {
-    if (event.key === 'Enter' || event.which === 13) {
-      event.preventDefault();
-
-      selectElement.select2('close');
-
-      // Use requestAnimationFrame to ensure DOM updates (like closing Select2) are applied
-      requestAnimationFrame(() => {
-        moveFocusToNextField(selectElement);
-      });
-    }
-  });
-});
-
-function moveFocusToNextField(currentField) {
-  console.log('call focus');
-
-  const inputs = $('.enter-input:visible:not([readonly]):not([disabled])');
-  const currentIndex = inputs.index(currentField);
-  const nextIndex = currentIndex + 1;
-
-  if (nextIndex < inputs.length) {
-    inputs[nextIndex].focus();
-  } else {
-    // Optional: focus save button or perform save
-    $('#saveBtn')?.click();
-  }
-}
 
 $('.enter-input').on('focus', function () {
   $(this).select();
 });
+
+// main.js
+
+window.initializeSelect2 = function (selector) {
+  console.log('selector', selector);
+
+  $(selector).select2({
+    closeOnSelect: true,
+    theme: 'bootstrap-5'
+  });
+
+  $(selector).on('select2:open', function () {
+    var searchInput = $(this).data('select2').$dropdown.find('.select2-search__field');
+
+    searchInput.on('keydown', function (event) {
+      if (event.which === 13) {
+        let currentField = $(selector);
+        currentField.select2('close');
+        moveFocusToNextField(currentField);
+      }
+    });
+  });
+};
+
+window.moveFocusToNextField = function (currentField) {
+  var inputs = $(':input:visible:not([readonly]):not([disabled]):not(:hidden)');
+  var currentIndex = inputs.index(currentField);
+  var nextIndex = currentIndex + 1;
+
+  while (nextIndex < inputs.length) {
+    var nextField = inputs[nextIndex];
+    if (
+      !$(nextField).prop('readonly') &&
+      $(nextField).is(':visible') &&
+      !$(nextField).prop('disabled') &&
+      !$(nextField).is(':hidden')
+    ) {
+      nextField.focus();
+      break;
+    }
+    nextIndex++;
+  }
+};
