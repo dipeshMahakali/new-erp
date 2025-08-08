@@ -116,3 +116,36 @@ label {
 .select2-selection__rendered {
   font-family: "Rupee Foradian";
 }
+.data-table {
+  width: 100%;
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+}
+
+.data-table tbody tr td {
+  line-height: 1.0;
+  font-size: 1.1rem;
+  color: $dark;
+  border: 1px solid $gray-300 !important;
+}
+
+.data-table tbody tr:hover {
+  background-color: $gray-100 !important;
+  font-weight: 600;
+}
+
+.data-table thead tr th {
+  font-size: 0.9rem;
+  background-color: $gray-200;
+  border: 1px solid $gray-300 !important;
+
+  // var(--) !important;
+}
+
+.data-table-card-title h5 {
+  font-size: 1.2rem !important;
+  margin-top: 15px;
+  font-weight: 600;
+  font-family: 'Courier New', Courier, monospace;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

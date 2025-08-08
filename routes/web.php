@@ -5,6 +5,7 @@ use App\Http\Controllers\CompanySelectorController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\LookupController;
+use App\Http\Controllers\TaxController;
 
 Route::middleware('auth')->group(
   function () {
@@ -24,6 +25,17 @@ Route::middleware('auth')->group(
       Route::get('/states', [LookupController::class, 'states'])->name('lookup.states');
     });
 
+    Route::prefix('lookup')->group(function () {
+      Route::get('/states', [LookupController::class, 'states'])->name('lookup.states');
+    });
+
+    //Master 
+    Route::prefix('masters')->group(function () {
+      // dd(111);s
+      Route::group(['prefix' => 'tax', 'as' => 'tax.'], function () {
+        Route::get('/', [TaxController::class, 'index'])->name('index');
+      });
+    });
 
 
 
