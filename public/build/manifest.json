@@ -783,7 +783,7 @@
     "isEntry": true
   },
   "resources/assets/js/main.js": {
-    "file": "assets/main-mRB007uK.js",
+    "file": "assets/main-BCzEtxxN.js",
     "name": "main",
     "src": "resources/assets/js/main.js",
     "isEntry": true
@@ -3446,6 +3446,17 @@
     "src": "resources/assets/vendor/libs/datatables-select-bs5/select.bootstrap5.scss",
     "isEntry": true
   },
+  "resources/assets/vendor/libs/datatables/datatable.min.css": {
+    "file": "assets/datatable-D2CZOEEc.css",
+    "src": "resources/assets/vendor/libs/datatables/datatable.min.css",
+    "isEntry": true
+  },
+  "resources/assets/vendor/libs/datatables/datatable.min.js": {
+    "file": "assets/datatable.min-C-H3RkUn.js",
+    "name": "datatable.min",
+    "src": "resources/assets/vendor/libs/datatables/datatable.min.js",
+    "isEntry": true
+  },
   "resources/assets/vendor/libs/dropzone/dropzone.js": {
     "file": "assets/dropzone-C47UNKrz.js",
     "name": "dropzone",
@@ -3896,7 +3907,7 @@
     "isEntry": true
   },
   "resources/assets/vendor/scss/core.scss": {
-    "file": "assets/core-Cs0KvgKT.css",
+    "file": "assets/core-CI04aOZE.css",
     "src": "resources/assets/vendor/scss/core.scss",
     "isEntry": true
   },
@@ -4055,7 +4066,7 @@
     "isEntry": true
   },
   "resources/js/company.js": {
-    "file": "assets/company-WgfdtcvO.js",
+    "file": "assets/company-BtPGuL9N.js",
     "name": "company",
     "src": "resources/js/company.js",
     "isEntry": true
@@ -4067,7 +4078,7 @@
     "isEntry": true
   },
   "resources/js/select-company.js": {
-    "file": "assets/select-company-F_qbohqe.js",
+    "file": "assets/select-company-tKwT10te.js",
     "name": "select-company",
     "src": "resources/js/select-company.js",
     "isEntry": true
