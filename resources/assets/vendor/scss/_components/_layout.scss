@@ -666,7 +666,7 @@ html:not(.layout-footer-fixed) .content-wrapper {
 
   .layout-menu-fixed:not(.layout-navbar-hidden) .layout-horizontal .layout-page .menu-horizontal + [class*="container-"],
   .layout-menu-fixed-offcanvas:not(.layout-navbar-hidden) .layout-horizontal .layout-page .menu-horizontal + [class*="container-"] {
-    padding-block-start: calc($container-padding-y + 3.8rem) !important;
+    padding-block-start: calc($container-padding-y + 2.8rem) !important;
   }
 
   /* Layout fixed not off-canvas - Menu collapsed */

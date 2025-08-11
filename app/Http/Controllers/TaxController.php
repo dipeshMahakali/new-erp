@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Tax;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Js;
 
 class TaxController extends Controller
 {
@@ -18,9 +20,19 @@ class TaxController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): JsonResponse
     {
-        //
+        if (!request()->ajax()) {
+            return response()->json([
+                'message' => 'Invalid request type. Please use AJAX.',
+                'status' => 'error'
+            ], 400);
+        }
+
+        return response()->json([
+            'html' => view('pages.masters.tax.create')->render(),
+            'status' => 'success'
+        ]);
     }
 
     /**

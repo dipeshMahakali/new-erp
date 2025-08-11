@@ -227,7 +227,7 @@
           "slug": "masters-units"
         },
         {
-          "url": "/masters/tax",
+          "url": "/masters/tax-category",
           "name": "Tax Codes",
           "icon": "menu-icon icon-base ti tabler-percentage",
           "slug": "masters-tax-codes"

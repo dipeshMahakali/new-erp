@@ -32,8 +32,9 @@ Route::middleware('auth')->group(
     //Master 
     Route::prefix('masters')->group(function () {
       // dd(111);s
-      Route::group(['prefix' => 'tax', 'as' => 'tax.'], function () {
+      Route::group(['prefix' => 'tax-category', 'as' => 'tax-category.'], function () {
         Route::get('/', [TaxController::class, 'index'])->name('index');
+        Route::get('/create', [TaxController::class, 'create'])->name('create');
       });
     });
 

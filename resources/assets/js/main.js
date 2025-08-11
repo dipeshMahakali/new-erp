@@ -730,7 +730,7 @@ $('body').on('keydown', 'input, select', function (e) {
   }
 });
 
-$('.enter-input').on('focus', function () {
+$(document).on('focus', '.enter-input', function () {
   $(this).select();
 });
 
@@ -776,3 +776,11 @@ window.moveFocusToNextField = function (currentField) {
     nextIndex++;
   }
 };
+
+$(document).on('blur', '.number', function () {
+  let value = parseFloat($(this).val());
+  if (isNaN(value)) {
+    value = 0;
+  }
+  $(this).val(value.toFixed(2));
+});

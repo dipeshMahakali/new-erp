@@ -19,14 +19,62 @@
 @endsection
 
 @section('content')
-<div class="card mb-2">
-  <div>
-    <div class="data-table-card-title text-center">
-      <h5 class="bg-primary-subtle text-primary p-1 rounded-1 d-inline-block">Tax List</h5>
+<div class="container-fluid py-1">
+  <div class="d-flex justify-content-between align-items-center">
+    <!-- Left: Title & Breadcrumb -->
+    <div>
+<h4 class="mb-1 fw-bold">Tax Category List</h4>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0">
+    <li class="breadcrumb-item">
+      <a href="#">
+        <i class="bi bi-people"></i> Home
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">Notices</li>
+  </ol>
+</nav>
+</div>
+
+<!-- Right: Settings -->
+<div class="d-flex align-items-center">
+  <a href="#" class="text-decoration-none me-2">
+    <i class="bi bi-columns-gap"></i> Theme Settings
+  </a>
+  <span class="mx-1">›</span>
+  <a href="#" class="text-decoration-none">
+    <i class="bi bi-gear"></i> Configuration
+  </a>
+</div>
+</div>
+</div>
+<div class="card mb-1">
+  <div class="data-table-card-title">
+    <div class="row p-2 align-items-center">
+      <form action="">
+        <!-- Input field -->
+        <div class="col-12 col-sm-4 col-md-2">
+          <label class="form-label" for="printName">Print Name</label>
+          <input type="text" id="printName" name="print_name" class="form-control enter-input"
+            placeholder="Print Company Name" />
+        </div>
+      </form>
+      <!-- Button -->
+      <div class="col-12 col-sm-auto mt-2 mt-sm-4 text-sm-start text-md-start text-center">
+        <button type="button" class="btn btn-sm btn-primary fw-bold w-100 w-sm-auto open-master-modal"
+          data-type="tax-category" data-action="create">Add Tax
+          Category</button>
+
+        {{-- <button type="button" class="btn btn-sm btn-primary fw-bold w-100 w-sm-auto" data-bs-toggle="modal"
+            data-bs-target="#masterModal">
+            Add New
+          </button> --}}
+      </div>
     </div>
 
   </div>
 </div>
+
 <div class="card">
   <div class="card-datatable table-responsive pt-0 p-3">
     <div class="mb-2" class="advance-search">
@@ -108,4 +156,5 @@
     </table> --}}
   </div>
 </div>
+@include('pages.partials.master-modal')
 @endsection
