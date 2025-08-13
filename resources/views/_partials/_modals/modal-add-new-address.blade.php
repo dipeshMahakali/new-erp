@@ -62,9 +62,9 @@
           </div>
           <div class="col-12">
             <label class="form-label" for="modalAddressCountry">Country</label>
-            <select id="modalAddressCountry" name="modalAddressCountry" class="select2 form-select" data-allow-clear="true">
+<select id="modalAddressCountry" name="modalAddressCountry" class="select2 form-select">
               <option value="">Select</option>
-              <option value="Australia">Australia</option>
+<option value="Australia">Australisddsda</option>
               <option value="Bangladesh">Bangladesh</option>
               <option value="Belarus">Belarus</option>
               <option value="Brazil">Brazil</option>

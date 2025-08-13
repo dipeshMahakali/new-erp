@@ -784,3 +784,40 @@ $(document).on('blur', '.number', function () {
   }
   $(this).val(value.toFixed(2));
 });
+
+
+// Init on modal shown
+$(document).on('shown.bs.modal', '.modal', function () {
+  const $modal = $(this);
+
+  $modal.find('.select2').each(function () {
+      const $select = $(this);
+
+      $select.select2({
+          dropdownParent: $modal,
+          closeOnSelect: true,
+          theme: 'bootstrap-5'
+      });
+
+      // Enter key handling
+      $select.off('select2:open.moveNext').on('select2:open.moveNext', function () {
+          const selectElement = $(this);
+          const searchInput = selectElement.data('select2').$dropdown.find('.select2-search__field');
+
+          searchInput.off('keydown.nextField').on('keydown.nextField', function (event) {
+              if (event.which === 13) {
+                  event.preventDefault();
+                  selectElement.select2('close');
+                  moveFocusToNextField(selectElement);
+              }
+          });
+      });
+  });
+});
+
+$(document).on('shown.bs.modal', '.modal', function () {
+
+  $(this).find('.select2').select2({
+      dropdownParent: $(this)
+  });
+});
