@@ -47,6 +47,7 @@ return new class extends Migration
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
 
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }

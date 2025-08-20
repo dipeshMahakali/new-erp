@@ -774,16 +774,17 @@ class TemplateCustomizer {
       if (isIcon) {
         // If it's an icon, insert the icon HTML directly
         divElement.querySelector('.custom-option-body').innerHTML = image
-      } else {
-        // Otherwise, assume it's an SVG file name and fetch its content
-        fetch(`${assetsPath}img/customizer/${image}`)
-          .then(response => response.text())
-          .then(svgContent => {
-            // Insert the SVG content into the HTML
-            divElement.querySelector('.custom-option-body').innerHTML = svgContent
-          })
-          .catch(error => console.error('Error loading SVG:', error))
-      }
+      } 
+      // else {
+      //   // Otherwise, assume it's an SVG file name and fetch its content
+      //   fetch(`${assetsPath}img/customizer/${image}`)
+      //     .then(response => response.text())
+      //     .then(svgContent => {
+      //       // Insert the SVG content into the HTML
+      //       divElement.querySelector('.custom-option-body').innerHTML = svgContent
+      //     })
+      //     .catch(error => console.error('Error loading SVG:', error))
+      // }
 
       return divElement
     }

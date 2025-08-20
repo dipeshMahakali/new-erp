@@ -47,7 +47,7 @@ $(document).ready(function () {
     }
   ];
 
-  $('#example').DataTable({
+  $('#taxCategoryTable').DataTable({
     data: dataSet,
     columns: [
       { data: 'srNo' },
@@ -66,13 +66,13 @@ $(document).ready(function () {
           return `
             <div class="d-flex align-items-center">
               <a href="javascript:;" class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record">
-                <i class="icon-base ti tabler-trash icon-22px"></i>
+                <i class="icon-base ti tabler-trash "></i>
               </a>
               <a href="" class="btn btn-text-secondary rounded-pill waves-effect btn-icon">
-                <i class="icon-base ti tabler-eye icon-22px"></i>
+                <i class="icon-base ti tabler-eye "></i>
               </a>
               <a href="javascript:;" class="btn btn-text-secondary rounded-pill waves-effect btn-icon dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
-                <i class="icon-base ti tabler-dots-vertical icon-22px"></i>
+                <i class="icon-base ti tabler-dots-vertical "></i>
               </a>
               <div class="dropdown-menu dropdown-menu-end m-0">
                 <a href="javascript:;" class="dropdown-item">Edit</a>
@@ -85,23 +85,16 @@ $(document).ready(function () {
     ]
   });
 
-  $(document).on('click', '.open-master-modal', function () {
-    let type = $(this).data('type');
-    let action = $(this).data('action');
-    openMasterModal(type, action);
+  $(document).on('click', '#addTaxCategory', function () {
+    $.ajax({
+      type: 'GET',
+      url: taxCategoryCreate,
+      success: function (response) {
+        // Assuming response contains the HTML for the modal
+        $('#taxCategoryModalSection').html(response.data.html);
+        $('#taxCategoryModal').modal('show');
+      }
+    });
   });
+
 });
-
-function openMasterModal(type, action, id = null) {
-  let url = `/masters/${type}/${action}` + (id ? `/${id}` : '');
-
-  $.get(url, function (response) {
-    $('#masterModalTitle').text(id ? 'Edit ' + capitalize(type) : 'Add ' + capitalize(type));
-    $('#masterModalBody').html(response.html);
-    $('#masterModal').modal('show');
-  });
-}
-
-function capitalize(str) {
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}

@@ -703,8 +703,6 @@ $.ajaxSetup({
   }
 });
 
-
-
 $('body').on('keydown', 'input, select', function (e) {
   if (e.key === 'Enter') {
     var self = $(this),
@@ -785,39 +783,148 @@ $(document).on('blur', '.number', function () {
   $(this).val(value.toFixed(2));
 });
 
-
 // Init on modal shown
 $(document).on('shown.bs.modal', '.modal', function () {
   const $modal = $(this);
 
   $modal.find('.select2').each(function () {
-      const $select = $(this);
+    const $select = $(this);
 
-      $select.select2({
-          dropdownParent: $modal,
-          closeOnSelect: true,
-          theme: 'bootstrap-5'
+    
+    if ($.fn.select2 === undefined) {
+      console.warn("Select2 library not loaded!");
+      return false;
+    }
+
+    $select.select2({
+      dropdownParent: $modal,
+      closeOnSelect: true,
+      theme: 'bootstrap-5'
+    });
+
+    // Enter key handling
+    $select.off('select2:open.moveNext').on('select2:open.moveNext', function () {
+      const selectElement = $(this);
+      const searchInput = selectElement.data('select2').$dropdown.find('.select2-search__field');
+
+      searchInput.off('keydown.nextField').on('keydown.nextField', function (event) {
+        if (event.which === 13) {
+          event.preventDefault();
+          selectElement.select2('close');
+          moveFocusToNextField(selectElement);
+        }
       });
-
-      // Enter key handling
-      $select.off('select2:open.moveNext').on('select2:open.moveNext', function () {
-          const selectElement = $(this);
-          const searchInput = selectElement.data('select2').$dropdown.find('.select2-search__field');
-
-          searchInput.off('keydown.nextField').on('keydown.nextField', function (event) {
-              if (event.which === 13) {
-                  event.preventDefault();
-                  selectElement.select2('close');
-                  moveFocusToNextField(selectElement);
-              }
-          });
-      });
+    });
   });
 });
 
 $(document).on('shown.bs.modal', '.modal', function () {
 
-  $(this).find('.select2').select2({
+  if ($.fn.select2 === undefined) {
+    console.warn("Select2 library not loaded!");
+    return false;
+  }
+
+  $(this)
+    .find('.select2')
+    .select2({
       dropdownParent: $(this)
-  });
+    });
 });
+
+
+window.selectCompany = function () {  
+  $.ajax({
+    type: 'GET',
+    url: companySelectList,
+    success: function (response) {
+      
+      $('#selectCompanyModalSection').html(response.data.html);
+
+      const selectCompanyModal = document.getElementById('selectCompanyModal');
+
+      if (!selectCompanyModal) {
+        console.error('#selectCompanyModal not found');
+        return;
+      }
+
+      const modal = new bootstrap.Modal(selectCompanyModal);
+      modal.show();
+
+      $('#selectCompanyModal').one('shown.bs.modal', function () {
+        const $search = $('#companySearch');
+        const $rows = $('#companyList tr');
+
+        $search.focus();
+
+        // Shortcut "/" to focus search
+        $(document).on('keydown.companySearch', function (e) {
+          if (e.key === '/') {
+            e.preventDefault();
+            $search.focus();
+          }
+        });
+
+        // Filter rows
+        $search.on('input', function () {
+          const term = $(this).val().toLowerCase();
+          $rows.each(function () {
+            const text = $(this).text().toLowerCase();
+            $(this).toggle(text.includes(term));
+          });
+        });
+
+        // Arrow down from search → focus first visible row
+        $search.on('keydown', function (e) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            const $firstVisible = $rows.filter(':visible').first();
+            $firstVisible.focus().addClass('bg-primary-subtle text-white');
+          }
+        });
+
+        // Highlight row on focus
+        $rows.on('focus', function () {
+          $rows.css('outline', 'none');
+          $rows.removeClass('bg-primary-subtle text-white border border-2 border-primary rounded');
+          $(this).addClass('bg-primary-subtle text-white border border-2 border-primary rounded');
+        });
+
+        $rows.on('blur', function () {
+          $(this).removeClass('bg-primary-subtle text-white border border-2 border-primary rounded');
+        });
+
+        // Row keyboard navigation
+        $rows.on('keydown', function (e) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            const $next = $(this).nextAll(':visible').first();
+            if ($next.length) $next.focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            const $prev = $(this).prevAll(':visible').first();
+            if ($prev.length) $prev.focus();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            triggerCompanySelect($(this));
+          }
+        });
+
+        // Row click → select
+        $rows.on('click', function () {
+          triggerCompanySelect($(this));
+        });
+
+        // Main action: set company session
+        function triggerCompanySelect($row) {
+          $rows.removeClass('border border-2 border-primary rounded');
+          $row.addClass('border border-2 border-primary rounded');
+
+          const companyId = $row.data('company-id');
+          const yearId = $('#financialYear').val();
+          setCompanySession(companyId, yearId);
+        }
+      });
+    }
+  });
+}

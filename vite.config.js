@@ -67,10 +67,14 @@ export default defineConfig({
         ...FontsScssFiles,
         ...FontsJsFiles,
         ...FontsCssFiles,
+
+        
+        //======================= Custom JS Files ================================
         'resources/js/auth/login.js',
         'resources/js/auth/register.js',
-        'resources/js/select-company.js',
-        'resources/js/company.js'
+        'resources/js/company.js',
+        'resources/js/master/tax-category.js',
+        
       ],
       refresh: true
     }),

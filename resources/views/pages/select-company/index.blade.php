@@ -18,12 +18,16 @@ $customizerHidden = "customizer-hide";
 @endsection
 
 @section("page-script")
-@vite(['resources/js/select-company.js'])
+<script>
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', function () {
+  selectCompany();
+  (() => {})();
+});
+</script>
 @endsection
 
 @section("content")
-<div class="container-xxl">
-  <div id="modalContainer"></div>
-
-</div>
+  <div id="selectCompanyModalSection"></div>
 @endsection

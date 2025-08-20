@@ -33,7 +33,9 @@
 <div class="d-flex align-items-center px-3 py-2 rounded bg-primary bg-opacity-10 cursor-pointer"
 	data-bs-toggle="tooltip" data-bs-placement="right" title="Change Org. [CTRL + O]">
 	<span class="fw-semibold text-primary-emphasis me-2">
-		Shree Mahakali Agro Feed Pvt Ltd [2025 - 2026]
+		@if(session()->has('company_name') && session()->has('year_id'))
+			{{ session('company_name') }}
+		@endif
 	</span>
 	{{-- <i class="icon-base ti tabler-switch-vertical text-primary-emphasis" data-bs-toggle="tooltip"
 		data-bs-placement="right" title="Switch Organization"></i> --}}
