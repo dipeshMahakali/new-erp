@@ -27,7 +27,3 @@ $customizerHidden = "customizer-hide";
 });
 </script>
 @endsection
-
-@section("content")
-  <div id="selectCompanyModalSection"></div>
-@endsection

@@ -12,7 +12,7 @@
                   <label for="financialYear" class="form-label fw-semibold mb-1">Financial Year</label>
                   <select name="financial_year" class="form-select select2" id="financialYear">
                      @foreach ($years as $year)
-                        <option value="{{ $year->id }}">{{ $year->name }}</option>
+                     <option value="{{ $year->id }}">{{ $year->name }}</option>
                      @endforeach
                   </select>
                </div>
@@ -68,7 +68,7 @@
             </div>
 
          </div>
-         <div class="modal-footer">
+         <div class="modal-footer" id="selectCompanyModalFooter">
             <a type="button" class="btn btn-primary btn-sm text-white fw-bold" href="{{ route('company.index') }}"> <i
                   class="menu-icon icon-base ti tabler-building-plus"></i> Create
                Company</a>

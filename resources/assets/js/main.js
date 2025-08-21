@@ -775,70 +775,80 @@ window.moveFocusToNextField = function (currentField) {
   }
 };
 
-$(document).on('blur', '.number', function () {
-  let value = parseFloat($(this).val());
-  if (isNaN(value)) {
-    value = 0;
-  }
-  $(this).val(value.toFixed(2));
-});
-
-// Init on modal shown
-$(document).on('shown.bs.modal', '.modal', function () {
-  const $modal = $(this);
-
-  $modal.find('.select2').each(function () {
-    const $select = $(this);
-
-    
-    if ($.fn.select2 === undefined) {
-      console.warn("Select2 library not loaded!");
-      return false;
+$(document).ready(function () {
+  // Detect Ctrl + O
+  $(document).on('keydown', function (e) {
+    if (e.ctrlKey && e.key === 'm') {
+      e.preventDefault(); // prevent browser's default Ctrl+O (open file)
+      selectCompany();
     }
+  });
 
-    $select.select2({
-      dropdownParent: $modal,
-      closeOnSelect: true,
-      theme: 'bootstrap-5'
-    });
+  $(document).on('click', '.select-company', function () {
+    selectCompany();
+  });
 
-    // Enter key handling
-    $select.off('select2:open.moveNext').on('select2:open.moveNext', function () {
-      const selectElement = $(this);
-      const searchInput = selectElement.data('select2').$dropdown.find('.select2-search__field');
+  $(document).on('blur', '.number', function () {
+    let value = parseFloat($(this).val());
+    if (isNaN(value)) {
+      value = 0;
+    }
+    $(this).val(value.toFixed(2));
+  });
 
-      searchInput.off('keydown.nextField').on('keydown.nextField', function (event) {
-        if (event.which === 13) {
-          event.preventDefault();
-          selectElement.select2('close');
-          moveFocusToNextField(selectElement);
-        }
+  // Init on modal shown
+  $(document).on('shown.bs.modal', '.modal', function () {
+    const $modal = $(this);
+
+    $modal.find('.select2').each(function () {
+      const $select = $(this);
+
+      if ($.fn.select2 === undefined) {
+        console.warn('Select2 library not loaded!');
+        return false;
+      }
+
+      $select.select2({
+        dropdownParent: $modal,
+        closeOnSelect: true,
+        theme: 'bootstrap-5'
+      });
+
+      // Enter key handling
+      $select.off('select2:open.moveNext').on('select2:open.moveNext', function () {
+        const selectElement = $(this);
+        const searchInput = selectElement.data('select2').$dropdown.find('.select2-search__field');
+
+        searchInput.off('keydown.nextField').on('keydown.nextField', function (event) {
+          if (event.which === 13) {
+            event.preventDefault();
+            selectElement.select2('close');
+            moveFocusToNextField(selectElement);
+          }
+        });
       });
     });
   });
+
+  $(document).on('shown.bs.modal', '.modal', function () {
+    if ($.fn.select2 === undefined) {
+      console.warn('Select2 library not loaded!');
+      return false;
+    }
+
+    $(this)
+      .find('.select2')
+      .select2({
+        dropdownParent: $(this)
+      });
+  });
 });
 
-$(document).on('shown.bs.modal', '.modal', function () {
-
-  if ($.fn.select2 === undefined) {
-    console.warn("Select2 library not loaded!");
-    return false;
-  }
-
-  $(this)
-    .find('.select2')
-    .select2({
-      dropdownParent: $(this)
-    });
-});
-
-
-window.selectCompany = function () {  
+window.selectCompany = function () {
   $.ajax({
     type: 'GET',
     url: companySelectList,
     success: function (response) {
-      
       $('#selectCompanyModalSection').html(response.data.html);
 
       const selectCompanyModal = document.getElementById('selectCompanyModal');
@@ -924,7 +934,26 @@ window.selectCompany = function () {
           const yearId = $('#financialYear').val();
           setCompanySession(companyId, yearId);
         }
+
+        addCloseButton();
       });
     }
   });
-}
+};
+
+window.addCloseButton = function () {
+  let currentPath = window.location.pathname; // gets current URL path
+
+  console.log(currentPath);
+
+  if (currentPath === '/select-company') {
+    $('#closeBtn').remove();
+    // Check if button already exists
+  } else {
+    if ($('#selectCompanyModalFooter').find('#closeBtn').length === 0) {
+      $('#selectCompanyModalFooter').append(
+        '<button type="button" class="btn btn-secondary btn-sm fw-bold fs-6" data-bs-dismiss="modal" id="closeBtn">Close</button>'
+      );
+    }
+  }
+};

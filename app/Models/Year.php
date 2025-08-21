@@ -16,6 +16,13 @@ class Year extends Model
         'is_active',
     ];
 
+    protected static function booted()
+    {
+        static::addGlobalScope('active', function ($builder) {
+            $builder->where('status', true);
+        });
+    }
+
     /**
      * Scope for active years.
      */

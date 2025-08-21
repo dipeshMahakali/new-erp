@@ -26,4 +26,9 @@ class Company extends Model
             $builder->where('status', true);
         });
     }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
 }

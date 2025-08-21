@@ -38,16 +38,10 @@ class CompanySelectorController extends Controller
         ]);
 
         // Check if the company and year exist in the database
-        $company = Company::where('id', $request->company_id)
-            ->where('is_active', 'active')
-            ->first();
+        $company = Company::where('id', $request->company_id)->active()->first();
 
-        $year = Year::where('id', $request->year_id)
-        ->where('is_active', true)
-        ->first();
+        $year = Year::where('id', $request->year_id)->active()->first();
 
-        // dd($year);
-            
         if (!$company && $year) {
             return AjaxResponse::error('Company not found.');
         }
@@ -75,7 +69,7 @@ class CompanySelectorController extends Controller
             ->where('is_active', true)->get();
 
         $companies = Company::select('id','name')
-            ->where('is_active', 'active')->get();
+            ->where('is_active', true)->get();
 
         $selectCompanyModal = view('pages.select-company.modal-select-company', compact('companies','years'))->render();
 

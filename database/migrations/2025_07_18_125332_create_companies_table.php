@@ -36,7 +36,7 @@ return new class extends Migration
                 'overseas',
             ])->nullable();
 
-            $table->enum('is_active', ['active', 'inactive'])->default('active');
+            $table->boolean('is_active')->default(true);
 
             $table->string('bank_acc_no')->nullable();
             $table->string('bank_ifsc_code')->nullable();

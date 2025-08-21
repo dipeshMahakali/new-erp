@@ -98,6 +98,7 @@
 				<!-- Include Scripts -->
 				<!-- $isFront is used to append the front layout scripts only on the front layout otherwise the variable will be blank -->
 				@include("layouts/sections/scripts" . $isFront)
+				<div id="selectCompanyModalSection"></div>
 		</body>
 
 </html>
