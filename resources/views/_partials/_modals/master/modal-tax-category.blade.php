@@ -127,25 +127,30 @@
                 },
                 success: function (response) {
                     $('#taxCategoryModal').modal('hide');
+            
+                    notyf.open({
+                        type: 'success',
+                        message: response.message ?? 'Saved successfully!'
+                    });
                 },
-                // error: function (xhr) {
-                //     if (xhr.status === 422) {
-                //         let errors = xhr.responseJSON.errors;
+                error: function (xhr) {
+                    if (xhr.status === 422) {
+                        let errors = xhr.responseJSON.errors;
 
-                //         // Clear old errors
-                //         $('.text-danger').remove();
+                        // Clear old errors
+                        $('.text-danger').remove();
 
-                //         // Loop through each error and show under field
-                //         $.each(errors, function (key, messages) {
-                //             let input = $(`#taxCategoryForm [name="${key}"]`);
-                //             if (input.length) {
-                //                 input.after(`<span class="text-danger">${messages[0]}</span>`);
-                //             }
-                //         });
-                //     } else {
-                //         console.error('Save failed:', xhr.responseText);
-                //     }
-                // },
+                        // Loop through each error and show under field
+                        $.each(errors, function (key, messages) {
+                            let input = $(`#taxCategoryForm [name="${key}"]`);
+                            if (input.length) {
+                                input.after(`<span class="text-danger">${messages[0]}</span>`);
+                            }
+                        });
+                    } else {
+                        console.error('Save failed:', xhr.responseText);
+                    }
+                },
                 complete: function () {
                     setLoading("#saveBtn", false, "Saving", "Save");
                 }

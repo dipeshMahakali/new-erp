@@ -150,6 +150,8 @@ document.addEventListener('DOMContentLoaded', function (e) {
     // Get selected position
     const positionYValue = document.querySelector('input[name="positiony"]:checked').value;
     const positionXValue = document.querySelector('input[name="positionx"]:checked').value;
+    console.log(positionXValue,positionYValue);
+    
     const position = { x: positionXValue, y: positionYValue };
 
     // Get selected notification type
