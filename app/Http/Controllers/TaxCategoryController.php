@@ -35,20 +35,20 @@ class TaxCategoryController extends Controller
     {
         if (!request()->ajax()) {
             return response()->json([
-                'message' => 'Invalid request type. Please use AJAX.',
+                'message' => __('messages.request.type'),
                 'status' => 'error'
             ], 400);
         }
 
         $accessories = [
-            "title" => "Add Tax Category",
+            "title" => __('titles.tax_category.add'),
             "unique_id" => Str::uuid(),
         ];
         
 
         $uniqueId = Str::uuid();
 
-        return AjaxResponse::success('Company selector modal loaded successfully.', [
+        return AjaxResponse::success(__('message.modal.load_success'), [
             'html' => view('_partials._modals.master.modal-tax-category', compact('accessories'))->render(),
         ]);
     }
@@ -63,14 +63,14 @@ class TaxCategoryController extends Controller
         try {
 
             // Check if the tax category already exists
-
+            $validated['uuid'] = $request->uuid;
             $taxCategory = $this->repository->store($validated);
 
-            return AjaxResponse::success('Tax Category created successfully',$taxCategory,201);
+            return AjaxResponse::success(__('messages.tax_category.created'),$taxCategory,201);
 
         } catch (Exception $e) {
 
-            return AjaxResponse::error('Something went wrong',$e->getMessage());
+            return AjaxResponse::error(__('messages.common.unexpected_error'),$e->getMessage());
         }
     }
 

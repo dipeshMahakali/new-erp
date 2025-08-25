@@ -1,5 +1,7 @@
 @extends('layouts/layoutMaster')
-@section('title', 'Tax')
+@section('title', __('titles.tax_category.page_title'))
+
+
 
 @section('vendor-style')
 @vite([
@@ -27,17 +29,17 @@
 <div class="container-fluid p-0 m-0 py-1">
   <div class="d-flex justify-content-between align-items-center">
     <div class="d-flex align-items-center">
-      <h5 class="mb-1 fw-bold p-1 rounded ">Tax Category List</h5>
+      <h5 class="mb-1 fw-bold p-1 rounded ">{{ __('titles.tax_category.list') }}</h5>
     </div>
     <div>
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-0">
           <li class="breadcrumb-item">
             <a href="#">
-              <i class="bi bi-people"></i> Home
+              <i class="bi bi-people"></i> {{ __('breadcrumbs.dashboard') }}
             </a>
           </li>
-          <li class="breadcrumb-item active" aria-current="page">Tax Category</li>
+          <li class="breadcrumb-item active" aria-current="page">{{ __('breadcrumbs.tax_category.index') }}</li>
         </ol>
       </nav>
     </div>
@@ -58,7 +60,7 @@
       <div class="col-auto ms-auto mt-2 mt-sm-0 text-sm-start text-md-start text-center">
         <button class="btn add-new btn-primary btn-sm open-master-modal" type="button" id="addTaxCategory"><span class="d-flex align-items-center gap-2"><i
                 class="icon-base ti tabler-plus icon-xs"></i> <span
-                class="d-none d-sm-inline-block fw-bold">Add</span></span></span>
+                class="d-none d-sm-inline-block fw-bold">{{ __('buttons.common.add') }}</span></span></span>
         </button>
       </div>
     </div>

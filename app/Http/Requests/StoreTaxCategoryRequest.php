@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreTaxCategoryRequest extends FormRequest
@@ -22,7 +23,14 @@ class StoreTaxCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('tax_categories')->where(function ($query) {
+                    return $query->where('company_id', session('company_id'));
+                })
+            ],
             'type' => 'required|string|in:goods,services',
             'igst' => 'nullable|numeric|min:0|max:100',
             'cgst' => 'nullable|numeric|min:0|max:100',

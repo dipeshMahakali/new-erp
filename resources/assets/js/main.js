@@ -957,3 +957,16 @@ window.addCloseButton = function () {
     }
   }
 };
+
+
+window.setLoading = function (button, loading = true, savingText = "Saving...", normalText = "Save") {
+  if (loading) {
+      $(button).prop("disabled", true);
+      $(button).find(".spinner-border").removeClass("d-none");
+      $(button).find(".btn-text").text(savingText);
+  } else {
+      $(button).prop("disabled", false);
+      $(button).find(".spinner-border").addClass("d-none");
+      $(button).find(".btn-text").text(normalText);
+  }
+}

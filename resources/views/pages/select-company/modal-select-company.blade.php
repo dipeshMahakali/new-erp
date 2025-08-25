@@ -5,11 +5,11 @@
       <div class="modal-content p-4 mt-1">
          <div class="modal-body p-0">
             <div class="text-center mb-3">
-               <h5 class="mb-1 bg-primary-subtle p-1 rounded-2 text-muted font-monospace fw-bold">Company List</h5>
+               <h5 class="mb-1 bg-primary-subtle p-1 rounded-2 text-muted font-monospace fw-bold">{{ __('titles.company_selection.list') }}</h5>
             </div>
             <div class="row align-items-center px-3 mb-3">
                <div class="col-md-4 text-start">
-                  <label for="financialYear" class="form-label fw-semibold mb-1">Financial Year</label>
+                  <label for="financialYear" class="form-label fw-semibold mb-1">{{ __('labels.company_selection.fy_year') }}</label>
                   <select name="financial_year" class="form-select select2" id="financialYear">
                      @foreach ($years as $year)
                      <option value="{{ $year->id }}">{{ $year->name }}</option>
@@ -53,7 +53,7 @@
                                  <td colspan="1" class="text-center">
                                     <div class="alert alert-warning mb-0 py-2 fw-bold" role="alert">
                                        <i class="fas fa-exclamation-triangle me-2"></i>
-                                       No companies found or you do not have access rights.
+                                       {{ __('messages.company_selection.no_company') }}
                                     </div>
 
                                  </td>
@@ -70,8 +70,7 @@
          </div>
          <div class="modal-footer" id="selectCompanyModalFooter">
             <a type="button" class="btn btn-primary btn-sm text-white fw-bold" href="{{ route('company.index') }}"> <i
-                  class="menu-icon icon-base ti tabler-building-plus"></i> Create
-               Company</a>
+                  class="menu-icon icon-base ti tabler-building-plus"></i> {{ __('buttons.common.create') }}</a>
          </div>
       </div>
    </div>
@@ -94,7 +93,7 @@
                }
             },
             error: function (xhr) {
-               alert('Session could not be set.');
+               console.log('Session could not be set.');
             }
          });
       }

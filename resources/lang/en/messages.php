@@ -13,5 +13,30 @@ return [
   ],
   'common' => [
     'unexpected_error' => 'Something went wrong. Please try again later.',
+    'not_found' => 'The requested resource was not found.',
+    
   ],
+  'request' => [
+    'invalid' => 'Invalid request. Please check your input and try again.',
+    'type' => 'Invalid request type. Please use AJAX.',
+  ],
+
+  //Master Module 
+  'tax_category' => [
+    'exists' => 'Tax Category already exists.',
+    'not_found' => 'Tax Category not found.',
+    'created' => 'Tax Category created successfully.',
+    'updated' => 'Tax Category updated successfully.',
+    'deleted' => 'Tax Category deleted successfully.',
+    'delete_error' => 'Cannot delete Tax Category as it is associated with other records.',
+  ],
+  'modal' => [
+    'load_error' => 'Failed to load modal. Please try again.',
+    'load_success' => 'Modal loaded successfully.',
+  ],
+  'company_selection' => [
+    'no_company' => 'No companies found or you do not have access rights'
+  ],
+
+
 ];
