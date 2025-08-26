@@ -783,7 +783,7 @@
     "isEntry": true
   },
   "resources/assets/js/main.js": {
-    "file": "assets/main-BCzEtxxN.js",
+    "file": "assets/main-CgRshSeD.js",
     "name": "main",
     "src": "resources/assets/js/main.js",
     "isEntry": true
@@ -975,7 +975,7 @@
     "isEntry": true
   },
   "resources/assets/js/ui-toasts.js": {
-    "file": "assets/ui-toasts-CPK3eT8F.js",
+    "file": "assets/ui-toasts-BK5uTdid.js",
     "name": "ui-toasts",
     "src": "resources/assets/js/ui-toasts.js",
     "isEntry": true
@@ -3244,7 +3244,7 @@
     "isEntry": true
   },
   "resources/assets/vendor/js/template-customizer.js": {
-    "file": "assets/template-customizer-DBKgDaSZ.js",
+    "file": "assets/template-customizer-CmGzsxkk.js",
     "name": "template-customizer",
     "src": "resources/assets/vendor/js/template-customizer.js",
     "isEntry": true,
@@ -3907,7 +3907,7 @@
     "isEntry": true
   },
   "resources/assets/vendor/scss/core.scss": {
-    "file": "assets/core-DQ17o4pu.css",
+    "file": "assets/core-C9mPdK-_.css",
     "src": "resources/assets/vendor/scss/core.scss",
     "isEntry": true
   },
@@ -4066,7 +4066,7 @@
     "isEntry": true
   },
   "resources/js/company.js": {
-    "file": "assets/company-BtPGuL9N.js",
+    "file": "assets/company-WgfdtcvO.js",
     "name": "company",
     "src": "resources/js/company.js",
     "isEntry": true
@@ -4077,10 +4077,10 @@
     "src": "resources/js/laravel-user-management.js",
     "isEntry": true
   },
-  "resources/js/select-company.js": {
-    "file": "assets/select-company-tKwT10te.js",
-    "name": "select-company",
-    "src": "resources/js/select-company.js",
+  "resources/js/master/tax-category.js": {
+    "file": "assets/tax-category-CXQv1Nuk.js",
+    "name": "tax-category",
+    "src": "resources/js/master/tax-category.js",
     "isEntry": true
   }
 }

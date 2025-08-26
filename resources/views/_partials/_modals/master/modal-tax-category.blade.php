@@ -157,6 +157,11 @@
             });
         });
 
+        $('#taxCategoryForm').on('submit', function (e) {
+            e.preventDefault();           
+            FormValidation1.validate();   
+        });
+
         setTimeout(() => {
             $('#name').focus();
         }, 400);

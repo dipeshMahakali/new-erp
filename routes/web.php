@@ -33,6 +33,8 @@ Route::middleware('auth')->group(
                Route::get('/', [TaxCategoryController::class, 'index'])->name('index');
                Route::get('/create', [TaxCategoryController::class, 'create'])->name('create');
                Route::post('/store', [TaxCategoryController::class, 'store'])->name('store');
+               Route::post('/edit', [TaxCategoryController::class, 'edit'])->name('edit');
+               Route::post('/destroy', [TaxCategoryController::class, 'destroy'])->name('destroy');
             });
          });
       });

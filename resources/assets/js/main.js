@@ -728,7 +728,7 @@ $('body').on('keydown', 'input, select', function (e) {
   }
 });
 
-$(document).on('focus', '.enter-input', function () {
+$(document).on('focus', 'input[type="text"], input[type="number"], input[type="email"]', function () {
   $(this).select();
 });
 
@@ -739,7 +739,7 @@ window.initializeSelect2 = function (selector) {
 
   $(selector).select2({
     closeOnSelect: true,
-    theme: 'bootstrap-5'
+    // theme: 'bootstrap-5'
   });
 
   $(selector).on('select2:open', function () {
@@ -958,61 +958,59 @@ window.addCloseButton = function () {
   }
 };
 
-
-window.setLoading = function (button, loading = true, savingText = "Saving...", normalText = "Save") {
+window.setLoading = function (button, loading = true, savingText = 'Saving...', normalText = 'Save') {
   if (loading) {
-      $(button).prop("disabled", true);
-      $(button).find(".spinner-border").removeClass("d-none");
-      $(button).find(".btn-text").text(savingText);
+    $(button).prop('disabled', true);
+    $(button).find('.spinner-border').removeClass('d-none');
+    $(button).find('.btn-text').text(savingText);
   } else {
-      $(button).prop("disabled", false);
-      $(button).find(".spinner-border").addClass("d-none");
-      $(button).find(".btn-text").text(normalText);
+    $(button).prop('disabled', false);
+    $(button).find('.spinner-border').addClass('d-none');
+    $(button).find('.btn-text').text(normalText);
   }
-}
+};
 
-  window.notyf = new Notyf({
-    duration: 3000,
-    ripple: true,
-    dismissible: false,
-    position: { x: 'right', y: 'top' },
-    types: [
-      {
-        type: 'info',
-        background: config.colors.info,
-        className: 'notyf__info',
-        icon: {
-          className: 'icon-base ti tabler-info-circle-filled icon-md text-white',
-          tagName: 'i'
-        }
-      },
-      {
-        type: 'warning',
-        background: config.colors.warning,
-        className: 'notyf__warning',
-        icon: {
-          className: 'icon-base ti tabler-alert-triangle-filled icon-md text-white',
-          tagName: 'i'
-        }
-      },
-      {
-        type: 'success',
-        background: config.colors.success,
-        className: 'notyf__success',
-        icon: {
-          className: 'icon-base ti tabler-circle-check-filled icon-md text-white',
-          tagName: 'i'
-        }
-      },
-      {
-        type: 'error',
-        background: config.colors.danger,
-        className: 'notyf__error',
-        icon: {
-          className: 'icon-base ti tabler-xbox-x-filled icon-md text-white',
-          tagName: 'i'
-        }
+window.notyf = new Notyf({
+  duration: 3000,
+  ripple: true,
+  dismissible: false,
+  position: { x: 'right', y: 'top' },
+  types: [
+    {
+      type: 'info',
+      background: config.colors.info,
+      className: 'notyf__info',
+      icon: {
+        className: 'icon-base ti tabler-info-circle-filled icon-md text-white',
+        tagName: 'i'
       }
-    ]
-  });
-  
+    },
+    {
+      type: 'warning',
+      background: config.colors.warning,
+      className: 'notyf__warning',
+      icon: {
+        className: 'icon-base ti tabler-alert-triangle-filled icon-md text-white',
+        tagName: 'i'
+      }
+    },
+    {
+      type: 'success',
+      background: config.colors.success,
+      className: 'notyf__success',
+      icon: {
+        className: 'icon-base ti tabler-circle-check-filled icon-md text-white',
+        tagName: 'i'
+      }
+    },
+    {
+      type: 'error',
+      background: config.colors.danger,
+      className: 'notyf__error',
+      icon: {
+        className: 'icon-base ti tabler-xbox-x-filled icon-md text-white',
+        tagName: 'i'
+      }
+    }
+  ]
+});

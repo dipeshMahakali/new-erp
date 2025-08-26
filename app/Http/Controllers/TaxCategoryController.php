@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\DataTables\TaxCategoryDataTable;
 use App\Helpers\AjaxResponse;
 use App\Http\Requests\StoreTaxCategoryRequest;
 use App\Models\TaxCategory;
@@ -23,9 +24,14 @@ class TaxCategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    // public function index()
+    // {
+    //     return view('pages.masters.tax.index');
+    // }
+
+    public function index(TaxCategoryDataTable $dataTable)
     {
-        return view('pages.masters.tax.index');
+        return $dataTable->render('pages.masters.tax.index');
     }
 
     /**
