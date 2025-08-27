@@ -3,13 +3,14 @@
 
 @section('vendor-style')
 @vite(['resources/assets/vendor/libs/select2/select2.scss',
+'resources/assets/vendor/libs/sweetalert2/sweetalert2.scss',
 'resources/assets/vendor/libs/datatables/datatable.min.css','resources/assets/vendor/libs/@form-validation/form-validation.scss'
 ])
 @endsection
 
 <!-- Vendor Script -->
 @section('vendor-script')
-@vite(['resources/assets/vendor/libs/select2/select2.js','resources/assets/vendor/libs/datatables/datatable.min.js','resources/assets/vendor/libs/@form-validation/popular.js','resources/assets/vendor/libs/@form-validation/bootstrap5.js','resources/assets/vendor/libs/@form-validation/auto-focus.js',
+@vite(['resources/assets/vendor/libs/select2/select2.js','resources/assets/vendor/libs/datatables/datatable.min.js','resources/assets/vendor/libs/@form-validation/popular.js','resources/assets/vendor/libs/@form-validation/bootstrap5.js','resources/assets/vendor/libs/@form-validation/auto-focus.js',"resources/assets/vendor/libs/sweetalert2/sweetalert2.js"
 ])
 @endsection
 
@@ -31,7 +32,7 @@
             $('#typeFilter').val(savedData.filter.type).trigger('change');
 
             // Apply filters to DataTable
-            table.column(7).search(savedData.filter.status);
+            table.column(4).search(savedData.filter.status);
             table.column(2).search(savedData.filter.type);
         }
 
@@ -39,7 +40,7 @@
 
         // --- On filter change ---
         $('#statusFilter').on('change', function () {
-            table.column(7).search(this.value).draw();
+            table.column(4).search(this.value).draw();
             saveState();
         });
 
@@ -166,8 +167,8 @@
    <div class="card-datatable table-responsive pt-0 p-3">
       <div class="mb-2" class="advance-search">
       </div>
-      {!! $dataTable->table(['id' => 'tax-categories-table', 'class' => 'table data-table table-bordered
-      table-striped'])
+      {!! $dataTable->table(['id' => 'tax-categories-table', 'class' => 'table data-table
+      '])
       !!}
    </div>
 

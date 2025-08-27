@@ -14,9 +14,15 @@ const companySelectSet = "{{ route('select-company.store') }}";
 </script>
 
 {{-- Tax Category --}}
+
 @if(Route::is('tax-category.*'))
 <script>
-    const taxCategoryCreate = "{{ route('tax-category.create') }}";    
-    const taxCategoryStore = "{{ route('tax-category.store') }}";    
-</script>       
+    const taxCategoryCreate  = "{{ route('tax-category.create') }}";   
+    const taxCategoryStore   = "{{ route('tax-category.store') }}";
+    const taxCategoryView    = (uuid) => "{{ route('tax-category.show', ':uuid') }}".replace(':uuid', uuid);    
+    const taxCategoryEdit    = (uuid) => "{{ route('tax-category.edit', ':uuid') }}".replace(':uuid', uuid); 
+    const taxCategoryUpdate  = (uuid) => "{{ route('tax-category.update', ':uuid') }}".replace(':uuid', uuid);
+    const taxCategoryDestroy = (uuid) => "{{ route('tax-category.destroy', ':uuid') }}".replace(':uuid', uuid);
+
+</script>
 @endif

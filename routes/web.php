@@ -28,15 +28,28 @@ Route::middleware('auth')->group(
          });
 
          //Master
+         // Route::prefix('masters')->group(function () {
+         //    Route::group(['prefix' => 'tax-category', 'as' => 'tax-category.'], function () {
+         //       Route::get('/', [TaxCategoryController::class, 'index'])->name('index');
+         //       Route::get('/create', [TaxCategoryController::class, 'create'])->name('create');
+         //       Route::post('/store', [TaxCategoryController::class, 'store'])->name('store');
+         //       Route::post('/edit', [TaxCategoryController::class, 'edit'])->name('edit');
+         //       Route::post('/destroy', [TaxCategoryController::class, 'destroy'])->name('destroy');
+         //    });
+         // });
          Route::prefix('masters')->group(function () {
-            Route::group(['prefix' => 'tax-category', 'as' => 'tax-category.'], function () {
-               Route::get('/', [TaxCategoryController::class, 'index'])->name('index');
-               Route::get('/create', [TaxCategoryController::class, 'create'])->name('create');
-               Route::post('/store', [TaxCategoryController::class, 'store'])->name('store');
-               Route::post('/edit', [TaxCategoryController::class, 'edit'])->name('edit');
-               Route::post('/destroy', [TaxCategoryController::class, 'destroy'])->name('destroy');
+            Route::prefix('tax-category')->as('tax-category.')->group(function () {
+               Route::get('/', [TaxCategoryController::class, 'index'])->name('index');       // DataTable
+               Route::get('/create', [TaxCategoryController::class, 'create'])->name('create'); // load create modal
+               Route::post('/', [TaxCategoryController::class, 'store'])->name('store');       // store new
+               Route::get('/{taxCategory}/edit', [TaxCategoryController::class, 'edit'])->name('edit'); // load edit modal
+               Route::put('/{taxCategory}', [TaxCategoryController::class, 'update'])->name('update');   // update
+               Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); // delete
+               Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); // load view modal
+
             });
          });
+
       });
 
 
