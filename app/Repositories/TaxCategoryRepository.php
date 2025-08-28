@@ -25,10 +25,9 @@ class TaxCategoryRepository
 
     public function getForSelect2(int $companyId, ?string $search = null)
     {
-        // Cache key per company
         $cacheKey = "tax_categories_list_{$companyId}";
 
-        $data = Cache::remember($cacheKey, 3600, function () use ($companyId) {
+        $allData = Cache::remember($cacheKey, now()->addHours(2), function () use ($companyId) {
             return TaxCategory::where('company_id', $companyId)
                 ->where('status', 1)
                 ->select('id', 'name as text')
@@ -36,12 +35,14 @@ class TaxCategoryRepository
                 ->get();
         });
 
-        // Filter in-memory if search term exists
+        // Filter in memory if search term exists
         if ($search) {
-            $data = $data->filter(fn($item) => str_contains(strtolower($item->text), strtolower($search)))
-                         ->values();
+            $allData = $allData->filter(
+                fn($item) =>
+                str_contains(strtolower($item->text), strtolower($search))
+            )->values();
         }
 
-        return $data;
+        return $allData;
     }
 }

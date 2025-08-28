@@ -121,13 +121,20 @@
            </select>
          </div> --}}
 
-                <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-                    <label for="statusFilter" class="form-label fw-semibold mb-1">Status</label>
+                <div class="col-12 col-sm-6 col-md-4 form-control-validation ">
+                    {{-- <label for="statusFilter" class="form-label fw-semibold mb-1">Status</label>
                     <select id="statusFilter" class="form-select form-select-sm ">
                         <option value="">All Status</option>
                         <option value="1">Active</option>
                         <option value="0">Inactive</option>
-                    </select>
+                    </select> --}}
+
+                    @include('components.select2.tax_category', [
+    'id' => 'taxCategoryFilter',
+    'name' => 'tax_category_id',
+    'placeholder' => 'Choose Tax Category'
+])
+
                 </div>
 
                 <!-- Type Filter -->

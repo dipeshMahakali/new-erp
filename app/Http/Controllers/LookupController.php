@@ -21,7 +21,6 @@ class LookupController extends Controller
     {
         $companyId = session('company_id');
         $search = $request->input('q');
-
         $data = $this->taxCategoryRepo->getForSelect2($companyId, $search);
 
         return response()->json($data);

@@ -1,60 +1,53 @@
 @props([
-    'id' => 'tax_category_id',      
-    'name' => 'tax_category_id',   
+    'id' => 'tax_category_id', // default HTML id
+    'name' => 'tax_category_id', // default name attribute
     'placeholder' => 'Select Tax Category',
     'ajaxUrl' => route('lookup.taxCategories'), // default AJAX URL
-    'value' => null                 // optional preselected value ['id'=>..., 'text'=>...]
+    'value' => null, // optional preselected value
 ])
 
 <div class="form-group">
-    <label for="{{ $id }}">{{ __('labels.tax_category.tax_category') }}</label>
-    <select id="{{ $id }}" name="{{ $name }}" class="form-control select2" data-ajax-url="{{ $ajaxUrl }}">
-        @if($value)
-            {{-- Preselected option --}}
+    <label for="{{ $id }}">Tax Category</label>
+    <select id="{{ $id }}" name="{{ $name }}" class="form-control select2"
+        data-ajax-url="{{ $ajaxUrl }}">
+        @if ($value)
+            {{-- Preselected option if value exists --}}
             <option value="{{ $value['id'] }}" selected>{{ $value['text'] }}</option>
         @endif
     </select>
 </div>
 
 @push('scripts')
-<script>
-    $(document).ready(function() {
-        let $select = $('#{{ $id }}');
-
-        if (!$select.hasClass('select2-initialized')) {
-            $select.select2({
-                placeholder: "{{ $placeholder }}",
-                ajax: {
-                    url: $select.data('ajax-url'),
-                    dataType: 'json',
-                    delay: 250,
-                    data: function(params) {
-                        return { q: params.term };
-                    },
-                    processResults: function(data) {
-                        return { results: data };
-                    },
-                    cache: true
-                },
-                minimumInputLength: 1
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            $(function() {
+                let $select = $('#{{ $id }}');
+                if (!$select.hasClass('select2-initialized')) {
+                    $select.select2({
+                        placeholder: "{{ $placeholder }}",
+                        ajax: {
+                            url: $select.data('ajax-url'),
+                            dataType: 'json',
+                            delay: 250,
+                            data: function(params) {
+                                return {
+                                    q: params.term
+                                };
+                            },
+                            processResults: function(data) {
+                                return {
+                                    results: data
+                                };
+                            },
+                            cache: true
+                        },
+                        minimumInputLength: 0
+                    });
+                    $select.addClass('select2-initialized');
+                }
             });
 
-            // If value passed but text is missing, fetch via AJAX
-            @if($value && empty($value['text']))
-$.ajax({
-    url: $select.data('ajax-url'),
-    data: { id: $select.val() }, // fetch by ID
-    success: function(data) {
-        if(data.length){
-            let selected = data[0]; // should return only the matching ID
-            let option = new Option(selected.text, selected.id, true, true);
-            $select.append(option).trigger('change');
-        }
-    }
-});
-@endif
-            $select.addClass('select2-initialized'); // prevent double init
-        }
-    });
-</script>
+        });
+    </script>
 @endpush
