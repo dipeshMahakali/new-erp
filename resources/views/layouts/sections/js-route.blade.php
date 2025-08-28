@@ -26,3 +26,17 @@ const companySelectSet = "{{ route('select-company.store') }}";
 
 </script>
 @endif
+
+{{-- Account Group --}}
+
+@if(Route::is('account-group.*'))
+<script>
+    const accountGroupCreate  = "{{ route('account-group.create') }}";   
+    const accountGroupStore   = "{{ route('account-group.store') }}";
+    const accountGroupView    = (uuid) => "{{ route('account-group.show', ':uuid') }}".replace(':uuid', uuid);    
+    const accountGroupEdit    = (uuid) => "{{ route('account-group.edit', ':uuid') }}".replace(':uuid', uuid); 
+    const accountGroupUpdate  = (uuid) => "{{ route('account-group.update', ':uuid') }}".replace(':uuid', uuid);
+    const accountGroupDestroy = (uuid) => "{{ route('account-group.destroy', ':uuid') }}".replace(':uuid', uuid);
+
+</script>
+@endif

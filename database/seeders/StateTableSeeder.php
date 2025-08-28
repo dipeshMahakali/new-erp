@@ -6,7 +6,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class StateSeeder extends Seeder
+class StateTableSeeder extends Seeder
 {
   public function run()
   {

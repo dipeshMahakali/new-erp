@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Traits\HasCompanyContext;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Cache;
 
 
 class TaxCategory extends Model
@@ -40,35 +41,11 @@ class TaxCategory extends Model
         return $this->belongsTo(User::class, 'deleted_by');
     }
 
-    protected static function boot()
+    protected static function booted()
     {
-        parent::boot();
-
-        static::creating(function ($model) {
-            if (empty($model->company_id) && session()->has('company_id')) {
-                $model->company_id = session('company_id');
-            }
-        });
-
-         static::creating(function ($model) {
-            if (auth()->check()) {
-                $model->created_by = auth()->id();
-            }
-        });
-
-        static::updating(function ($model) {
-            if (auth()->check()) {
-                $model->updated_by = auth()->id();
-            }
-        });
-
-        static::deleting(function ($model) {
-            if (auth()->check()) {
-                $model->deleted_by = auth()->id();
-                // prevent recursion: use saveQuietly()
-                $model->saveQuietly();
-            }
-        });
-
+        static::created(fn () => Cache::forget("tax_categories_list_" . session('company_id')));
+        static::updated(fn () => Cache::forget("tax_categories_list_" . session('company_id')));
+        static::deleted(fn () => Cache::forget("tax_categories_list_" . session('company_id')));
     }
+    
 }

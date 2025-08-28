@@ -32,4 +32,3 @@ class UpdateTaxCategoryRequest extends FormRequest
         ];
     }
 }
-

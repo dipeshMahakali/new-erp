@@ -14,7 +14,7 @@ trait HasCompanyContext
                 $model->company_id = $model->company_id ?? session('company_id');
             }
 
-            if (session()->has('year_id')) {
+            if (session()->has('year_id' && $model->year_id)) {
                 $model->year_id = $model->year_id ?? session('year_id');
             }
 

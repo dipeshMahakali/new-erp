@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AccountGroupController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanySelectorController;
 use Illuminate\Support\Facades\Route;
@@ -23,8 +25,9 @@ Route::middleware('auth')->group(
 
       Route::middleware(['check.company.year'])->group(function () {
          Route::get('/', [Analytics::class, 'index'])->name('dashboard');
+         
          Route::prefix('lookup')->group(function () {
-            Route::get('/states', [LookupController::class, 'states'])->name('lookup.states');
+            Route::get('/tax-categories', [LookupController::class, 'taxCategories'])->name('lookup.taxCategories');
          });
 
          //Master
@@ -46,6 +49,28 @@ Route::middleware('auth')->group(
                Route::put('/{taxCategory}', [TaxCategoryController::class, 'update'])->name('update');   // update
                Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); // delete
                Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); // load view modal
+
+            });
+
+            Route::prefix('account')->as('account.')->group(function () {
+               Route::get('/', [AccountController::class, 'index'])->name('index');
+               // Route::get('/create', [TaxCategoryController::class, 'create'])->name('create'); // load create modal
+               // Route::post('/', [TaxCategoryController::class, 'store'])->name('store');       // store new
+               // Route::get('/{taxCategory}/edit', [TaxCategoryController::class, 'edit'])->name('edit'); // load edit modal
+               // Route::put('/{taxCategory}', [TaxCategoryController::class, 'update'])->name('update');   // update
+               // Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); // delete
+               // Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); // load view modal
+
+            });
+
+            Route::prefix('account-group')->as('account-group.')->group(function () {
+               Route::get('/', [AccountGroupController::class, 'index'])->name('index');
+               Route::get('/create', [AccountGroupController::class, 'create'])->name('create'); // load create modal
+               Route::post('/', [AccountGroupController::class, 'store'])->name('store');       // store new
+               Route::get('/{accountGroup}/edit', [AccountGroupController::class, 'edit'])->name('edit'); // load edit modal
+               Route::put('/{accountGroup}', [AccountGroupController::class, 'update'])->name('update');   // update
+               Route::delete('/{accountGroup}', [AccountGroupController::class, 'destroy'])->name('destroy'); // delete
+               Route::get('/{accountGroup}/show', [AccountGroupController::class, 'show'])->name('show'); // load view modal
 
             });
          });

@@ -142,7 +142,7 @@
       "slug": "accounting",
       "submenu": [
         {
-          "url": "/accounting/chart-of-accounts",
+          "url": "masters/account-group",
           "name": "Chart of Accounts",
           "icon": "menu-icon icon-base ti tabler-list-tree",
           "slug": "accounting-coa"
@@ -215,7 +215,7 @@
           "slug": "masters-suppliers"
         },
         {
-          "url": "/masters/accounts",
+          "url": "/masters/account",
           "name": "Account Master",
           "icon": "menu-icon icon-base ti tabler-credit-card",
           "slug": "masters-accounts"

@@ -30,6 +30,22 @@ return [
     'deleted' => 'Tax Category deleted successfully.',
     'delete_error' => 'Cannot delete Tax Category as it is associated with other records.',
   ],
+  'account' => [
+    'exists' => 'Account already exists.',
+    'not_found' => 'Account not found.',
+    'created' => 'Account created successfully.',
+    'updated' => 'Account updated successfully.',
+    'deleted' => 'Account deleted successfully.',
+    'delete_error' => 'Cannot delete Account as it is associated with other records.',
+  ],
+  'account_group' => [
+    'exists' => 'Account Group already exists.',
+    'not_found' => 'Account Group not found.',
+    'created' => 'Account Group created successfully.',
+    'updated' => 'Account Group updated successfully.',
+    'deleted' => 'Account Group deleted successfully.',
+    'delete_error' => 'Cannot delete Account Group as it is associated with other records.',
+  ],
   'modal' => [
     'load_error' => 'Failed to load modal. Please try again.',
     'load_success' => 'Modal loaded successfully.',

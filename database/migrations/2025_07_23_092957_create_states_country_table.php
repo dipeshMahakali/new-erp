@@ -11,6 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::create('countries', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('code', 3)->unique(); 
+            $table->integer('gst_code')->nullable();
+            $table->boolean('status')->default(true);
+            $table->timestamps();
+        });
+
+        // Then you can create the states table with a foreign key
         Schema::create('states', function (Blueprint $table) {
             $table->id();
             $table->string('name');
@@ -20,6 +30,8 @@ return new class extends Migration
             $table->boolean('is_union_territory')->default(false);
             $table->boolean('status')->default(true);
             $table->timestamps();
+
+            $table->foreign('country_id')->references('id')->on('countries')->onDelete('cascade');
         });
     }
 
@@ -29,5 +41,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('states');
+        Schema::dropIfExists('countries');
     }
 };

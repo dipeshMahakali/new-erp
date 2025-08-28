@@ -1,21 +1,21 @@
 {{-- @php
-    $data = $accessories['data'] ?? null;
+    $data = $modalData['data'] ?? null;
 @endphp
 <div class="modal fade" id="taxCategoryModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header border border-1">
                 <h5 id="taxCategoryModalTitle" class="text-primary-emphasis fw-bold font-monospace">
-                    {{ isset($accessories['title']) && !empty($accessories['title']) ? $accessories['title'] : '' }}
+                    {{ isset($modalData['title']) && !empty($modalData['title']) ? $modalData['title'] : '' }}
                 </h5>
             </div>
             <div class="modal-body border border-1">
                 <form id="taxCategoryForm">
                     <div class="row g-3">
                         <input type="hidden" name="uuid"
-                            value="{{ isset($accessories['uuid']) && !empty($accessories['uuid']) ? $accessories['uuid'] : '' }}"
+                            value="{{ isset($modalData['uuid']) && !empty($modalData['uuid']) ? $modalData['uuid'] : '' }}"
                             id="uuid">
-                        <input type="hidden" id="formMode" value="{{ $accessories['form_mode'] ?? 'create' }}">
+                        <input type="hidden" id="formMode" value="{{ $modalData['form_mode'] ?? 'create' }}">
 
                         <!-- Name -->
                         <div class="col-12 col-sm-6 col-md-4 form-control-validation">
@@ -85,7 +85,7 @@
                 <button type="submit" form="taxCategoryForm" class="btn btn-primary" id="saveBtn">
                     <span class="spinner-border spinner-border-sm d-none me-1" role="status" aria-hidden="true"></span>
                     <span class="btn-text">
-                        {{ isset($accessories['form_mode']) && $accessories['form_mode'] == 'edit'
+                        {{ isset($modalData['form_mode']) && $modalData['form_mode'] == 'edit'
                             ? __('buttons.common.update')
                             : __('buttons.common.save') }}
                     </span>
@@ -100,22 +100,22 @@
 </div> --}}
 
 @php
-    $data = $accessories['data'] ?? null;
-    $formMode = $accessories['form_mode'] ?? 'create'; // create | edit | view
+    $data = $modalData['data'] ?? null;
+    $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 @endphp
 
 <div class="modal fade" id="taxCategoryModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header border border-1">
+            <div class="modal-header border border-1 bg-secondary-subtle">
                 <h5 id="taxCategoryModalTitle" class="text-primary-emphasis fw-bold font-monospace">
-                    {{ $accessories['title'] ?? '' }}
+                    {{ $modalData['title'] ?? '' }}
                 </h5>
             </div>
             <div class="modal-body border border-1">
                 <form id="taxCategoryForm">
                     <div class="row g-3">
-                        <input type="hidden" name="uuid" value="{{ $data->uuid ?? '' }}" id="uuid">
+                        <input type="hidden" name="uuid" value="{{$modalData['uuid'] ?? '' }}" id="uuid">
                         <input type="hidden" id="formMode" value="{{ $formMode }}">
 
                         <!-- Name -->
@@ -180,7 +180,7 @@
                     </div>
             </div>
 
-            <div class="modal-footer mt-2">
+            <div class="modal-footer mt-2 ">
                 @if($formMode !== 'view')
                     <button type="submit" form="taxCategoryForm" class="btn btn-primary" id="saveBtn">
                         <span class="spinner-border spinner-border-sm d-none me-1" role="status" aria-hidden="true"></span>

@@ -94,7 +94,7 @@ class TaxCategoryDataTable extends DataTable
                 'responsive' => true,
                 'autoWidth' => false,
                 'deferRender' => true,
-                'scrollY' => "450px",
+                'scrollY' => "400px",
                 'stateSave' => true,
                 'scrollX' => true,
                 'pagingType' => 'full_numbers',
@@ -116,19 +116,31 @@ class TaxCategoryDataTable extends DataTable
             ],
             'name' => [
                 'title' => 'Name',
-                'width' => '25%',
+                'width' => '35%',
                 'className' => 'text-wrap lh-base'
             ],
             'type' => [
                 'title' => 'Type',
                 'className' => 'text-center',
             ],
-            'is_system' => [
-                'title' => 'System',
+            // 'is_system' => [
+            //     'title' => 'System',
+            //     'className' => 'text-center',
+            // ],
+            // 'status' => [
+            //     'title' => 'Status',
+            //     'className' => 'text-center',
+            // ],
+            'igst' => [
+                'title' => 'IGST',
                 'className' => 'text-center',
             ],
-            'status' => [
-                'title' => 'Status',
+            'cgst' => [
+                'title' => 'CGST',
+                'className' => 'text-center',
+            ],
+            'sgst' => [
+                'title' => 'SGST',
                 'className' => 'text-center',
             ],
             'created_by' => [

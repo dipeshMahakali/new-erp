@@ -26,7 +26,7 @@ class TaxCategoryController extends Controller
     /** List (DataTable) */
     public function index(TaxCategoryDataTable $dataTable)
     {
-        return $dataTable->render('pages.masters.tax.index');
+        return $dataTable->render('pages.masters.tax-category.index');
     }
 
     /** Load Create Modal */
@@ -36,7 +36,7 @@ class TaxCategoryController extends Controller
             return AjaxResponse::error(__('messages.request.type'));
         }
 
-        $accessories = [
+        $modalData = [
             "title" => __('titles.tax_category.add'),
             "uuid" => Str::uuid(),
             "data" => null,
@@ -44,7 +44,7 @@ class TaxCategoryController extends Controller
         ];
 
         return AjaxResponse::success(__('message.modal.load_success'), [
-            'html' => view('_partials._modals.master.modal-tax-category', compact('accessories'))->render(),
+            'html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render(),
         ]);
     }
 
@@ -63,6 +63,26 @@ class TaxCategoryController extends Controller
         }
     }
 
+    /** Load View Modal */
+    public function show(Request $request, TaxCategory $taxCategory): JsonResponse
+    {
+        if (!$request->ajax()) {
+            return AjaxResponse::error(__('messages.request.type'));
+        }
+
+        $modalData = [
+            "title" => __('titles.tax_category.view'),
+            "uuid" => $taxCategory->uuid,
+            "data" => $taxCategory,
+            'form_mode' => 'view',
+
+        ];
+
+        return AjaxResponse::success(__('message.modal.load_success'), [
+            'html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render(),
+        ]);
+    }
+
     /** Load Edit Modal */
     public function edit(Request $request, TaxCategory $taxCategory): JsonResponse
     {
@@ -70,7 +90,7 @@ class TaxCategoryController extends Controller
             return AjaxResponse::error(__('messages.request.type'));
         }
 
-        $accessories = [
+        $modalData = [
             "title" => __('titles.tax_category.edit'),
             "uuid" => $taxCategory->uuid,
             "data" => $taxCategory,
@@ -79,7 +99,7 @@ class TaxCategoryController extends Controller
         ];
 
         return AjaxResponse::success(__('message.modal.load_success'), [
-            'html' => view('_partials._modals.master.modal-tax-category', compact('accessories'))->render(),
+            'html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render(),
         ]);
     }
 
@@ -117,26 +137,5 @@ class TaxCategoryController extends Controller
         } catch (Exception $e) {
             return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
         }
-    }
-
-
-    /** Load View Modal */
-    public function show(Request $request, TaxCategory $taxCategory): JsonResponse
-    {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
-        }
-
-        $accessories = [
-            "title" => __('titles.tax_category.view'),
-            "uuid" => $taxCategory->uuid,
-            "data" => $taxCategory,
-            'form_mode' => 'view',
-
-        ];
-
-        return AjaxResponse::success(__('message.modal.load_success'), [
-            'html' => view('_partials._modals.master.modal-tax-category', compact('accessories'))->render(),
-        ]);
     }
 }
