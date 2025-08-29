@@ -16,68 +16,7 @@
 
 @section('page-script')
 @vite(['resources/js/master/tax-category.js'])
-{!! $dataTable->scripts() !!}
-<script>
-   window.addEventListener("load", function () {
-    if (typeof LaravelDataTables !== "undefined" && LaravelDataTables["tax-categories-table"]) {
-        let table = window.taxCategoryTable = LaravelDataTables["tax-categories-table"];
-
-        // --- Load saved state ---
-        const savedData = JSON.parse(localStorage.getItem('Tax_Categories')) || {};
-        if (savedData.filter) {
-         // console.log("call this");
-         // console.log(savedData.filter.status);
-         
-            $('#statusFilter').val(savedData.filter.status).trigger('change');
-            $('#typeFilter').val(savedData.filter.type).trigger('change');
-
-            // Apply filters to DataTable
-            table.column(4).search(savedData.filter.status);
-            table.column(2).search(savedData.filter.type);
-        }
-
-        table.draw(); // apply searches
-
-        // --- On filter change ---
-        $('#statusFilter').on('change', function () {
-            table.column(4).search(this.value).draw();
-            saveState();
-        });
-
-        $('#typeFilter').on('change', function () {
-            table.column(2).search(this.value).draw();
-            saveState();
-        });
-
-        // --- Reset Filters ---
-        $('#resetFilters').on('click', function () {
-            $('#statusFilter').val('');
-            $('#typeFilter').val('');
-            localStorage.removeItem('Tax_Categories');
-            table.search('').columns().search('').draw();
-            location.reload();
-        });
-
-        // --- Save State Function ---
-        function saveState() {
-            const data = {
-                filter: {
-                    status: $('#statusFilter').val(),
-                    type: $('#typeFilter').val(),
-                }
-            };
-            localStorage.setItem('Tax_Categories', JSON.stringify(data));
-        }
-    } else {
-        console.error("LaravelDataTables not ready yet");
-    }
-});
-
-
-</script>
-
 @stack('scripts')
-{{-- Load your custom JS --}}
 
 @endsection
 
@@ -111,16 +50,19 @@
          <div class="col-md-9 d-flex flex-wrap align-items-end gap-3">
 
             <div class="col-12 col-sm-6 col-md-4 form-control-validation">
+               {{-- <x-select2 id="taxCategoryFilter" name="tax_category_id" label="Tax Category"
+                  placeholder="Select Tax Category" ajax-url="{{ route('lookup.taxCategories') }}" /> --}}
                @include('components.select2.tax_category', [
                   'id' => 'taxCategoryFilter',
-                  'placeholder' => 'Choose Tax Category'
-               ])
+                  'placeholder' => 'Choose Tax Category',
+                  'value' => '',
+              ])
             </div>
 
             <!-- Type Filter -->
             <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-               <label for="statusFilter" class="form-label fw-semibold mb-1">Status</label>
-               <select id="typeFilter" class="form-select form-select  ">
+               <label for="typeFilter" class="form-label fw-semibold mb-1">Status</label>
+               <select id="typeFilter" class="select2 w-auto">
                   <option value="">All Types</option>
                   <option value="goods">Goods</option>
                   <option value="services">Services</option>
@@ -128,11 +70,18 @@
             </div>
 
             <!-- Reset Button -->
-            <div class="form-group d-flex flex-column mb-0 align-items-start">
+            <div class="form-group d-flex gap-3 mb-0 align-items-start">
                <label class="form-label mb-1">&nbsp;</label>
-               <button id="resetFilters" class="btn btn-secondary btn-sm">
-                  <i class="icon-base ti tabler-refresh me-1"></i> Reset
+               <button id="showFilters" class="btn btn-primary btn-sm fw-bold">
+                  <i class="icon-base  ti tabler-filter icon-md me-1"></i>
+                  Apply
                </button>
+
+               <button id="resetFilters" class="btn btn-secondary btn-sm fw-bold">
+                  <i class="icon-base ti tabler-refresh icon-md me-1"></i> Reset
+               </button>
+
+
             </div>
 
          </div>
@@ -140,26 +89,19 @@
          <!-- Right side: Add button -->
          <div class="col-md-3 d-flex flex-column align-items-md-end align-items-start mt-2 mt-md-0">
             <label class="form-label fw-semibold mb-1">&nbsp;</label>
-            <button class="btn btn-primary btn-sm" type="button" id="addTaxCategory">
-               <i class="icon-base ti tabler-plus me-1"></i> Add
+            <button class="btn btn-primary btn-sm fw-bold" type="button" id="addTaxCategory">
+               <i class="icon-base ti tabler-plus icon-md me-1"></i> Add
             </button>
          </div>
 
       </div>
    </div>
 </div>
-
-
-
 <div class="card">
    <div class="card-datatable table-responsive pt-0 p-3">
-      <div class="mb-2" class="advance-search">
-      </div>
-      {!! $dataTable->table(['id' => 'tax-categories-table', 'class' => 'table data-table
-      '])
-      !!}
+      {{-- Data Table --}}
+      <table id="taxCategoryTable" class="table data-table"></table>
    </div>
-
 </div>
 <div id="taxCategoryModalSection"></div>
 @endsection

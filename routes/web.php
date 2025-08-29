@@ -49,6 +49,7 @@ Route::middleware('auth')->group(
                Route::put('/{taxCategory}', [TaxCategoryController::class, 'update'])->name('update');   // update
                Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); // delete
                Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); // load view modal
+               Route::get('/list', [TaxCategoryController::class, 'list'])->name('list');
 
             });
 

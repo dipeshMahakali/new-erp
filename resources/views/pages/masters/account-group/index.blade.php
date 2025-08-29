@@ -130,10 +130,10 @@
                     </select> --}}
 
                     @include('components.select2.tax_category', [
-    'id' => 'taxCategoryFilter',
-    'name' => 'tax_category_id',
-    'placeholder' => 'Choose Tax Category'
-])
+                    'id' => 'taxCategoryFilter',
+                    'name' => 'tax_category_id',
+                    'placeholder' => 'Choose Tax Category'
+                    ])
 
                 </div>
 
@@ -178,7 +178,7 @@
         {!! $dataTable->table(['id' => 'account-group-table', 'class' => 'table data-table
         '])
         !!}
-     </div>
+    </div>
 </div>
 <div id="accountGroupModalSection"></div>
 @endsection

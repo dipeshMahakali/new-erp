@@ -16,8 +16,11 @@ class AccountGroupDataTable extends DataTable
     {
         return (new EloquentDataTable($query))
             ->addIndexColumn()
+            ->addColumn('checkbox', function ($row) {
+                return '<input type="checkbox" class="row-checkbox" value="' . $row->id . '">';
+            })
             ->editColumn('type', function ($row) {
-                return ucfirst($row->type); 
+                return ucfirst($row->type);
             })
             ->editColumn('is_system', function ($row) {
                 return $row->is_system
@@ -35,35 +38,23 @@ class AccountGroupDataTable extends DataTable
             ->addColumn('updated_by', function ($row) {
                 return $row->updater?->name ?? '--';
             })
-            // ->addColumn('deleted_by', function ($row) {
-            //     return $row->deleter?->name ?? '--';
-            // })
             ->addColumn('action', function ($row) {
                 return '
-                <div class="d-flex align-items-center justify-content-center gap-2">
-
-                    <!-- Edit -->
-                    <span data-uuid="' . $row->uuid . '" 
-                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record">
-                        <i class="icon-base text-warning ti tabler-edit"></i>
-                    </span>
-
-                    <!-- View -->
-                    <span data-uuid="' . $row->uuid . '" 
-                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record">
-                        <i class="icon-base text-primary ti tabler-eye"></i>
-                    </span>
-
-                    <!-- Delete -->
-                    <span data-uuid="' . $row->uuid . '" 
-                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record">
-                        <i class="icon-base text-danger ti tabler-trash"></i>
-                    </span>
-
-                </div>';
+            <div class="d-flex align-items-center justify-content-center gap-2">
+                <span data-uuid="' . $row->uuid . '" class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record">
+                    <i class="icon-base text-warning ti tabler-edit"></i>
+                </span>
+                <span data-uuid="' . $row->uuid . '" class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record">
+                    <i class="icon-base text-primary ti tabler-eye"></i>
+                </span>
+                <span data-uuid="' . $row->uuid . '" class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record">
+                    <i class="icon-base text-danger ti tabler-trash"></i>
+                </span>
+            </div>';
             })
-            ->rawColumns(['is_system', 'status', 'action']);
+            ->rawColumns(['checkbox', 'is_system', 'status', 'action']);
     }
+
 
     /**
      * Get query source of dataTable.
@@ -72,8 +63,10 @@ class AccountGroupDataTable extends DataTable
     {
         // eager load creator, updater, deleter for performance
         return $model->newQuery()
-            ->with(['creator', 'updater'
-            // , 'deleter'
+            ->with([
+                'creator',
+                'updater'
+                // , 'deleter'
             ])
             ->where('company_id', session('company_id'))
             ->whereNull('deleted_at');
@@ -107,6 +100,15 @@ class AccountGroupDataTable extends DataTable
     protected function getColumns()
     {
         return [
+            'checkbox' => [
+                'title' => '<input type="checkbox" id="select-all">',
+                'className' => 'text-center',
+                'orderable' => false,
+                'searchable' => false,
+                'exportable' => false,
+                'printable' => false,
+                'width' => '5%',
+            ],
             'DT_RowIndex' => [
                 'title' => 'Sr. No',
                 'className' => 'text-center',
@@ -122,14 +124,6 @@ class AccountGroupDataTable extends DataTable
                 'title' => 'Type',
                 'className' => 'text-center',
             ],
-            // 'is_system' => [
-            //     'title' => 'System',
-            //     'className' => 'text-center',
-            // ],
-            // 'status' => [
-            //     'title' => 'Status',
-            //     'className' => 'text-center',
-            // ],
             'created_by' => [
                 'title' => 'Created By',
                 'className' => 'text-center',
@@ -138,10 +132,6 @@ class AccountGroupDataTable extends DataTable
                 'title' => 'Updated By',
                 'className' => 'text-center',
             ],
-            // 'deleted_by' => [
-            //     'title' => 'Deleted By',
-            //     'className' => 'text-center',
-            // ],
             'action' => [
                 'title' => 'Action',
                 'width' => '12%',
@@ -151,6 +141,7 @@ class AccountGroupDataTable extends DataTable
             ],
         ];
     }
+
 
     protected function filename(): string
     {

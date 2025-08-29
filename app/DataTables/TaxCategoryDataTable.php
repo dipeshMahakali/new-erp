@@ -3,18 +3,21 @@
 namespace App\DataTables;
 
 use App\Models\TaxCategory;
+use Illuminate\Http\Request;
 use Yajra\DataTables\EloquentDataTable;
+use Yajra\DataTables\Facades\DataTables;
 use Yajra\DataTables\Services\DataTable;
 
 class TaxCategoryDataTable extends DataTable
 {
 
-    
+    protected string $tableKey = 'tax_categories_table';
+
     /**
      * Build DataTable class.
      */
     public function dataTable($query): EloquentDataTable
-    {
+    {   
         return (new EloquentDataTable($query))
             ->addIndexColumn()
             ->editColumn('type', function ($row) {
@@ -62,6 +65,18 @@ class TaxCategoryDataTable extends DataTable
                     </span>
 
                 </div>';
+            })->filter(function ($query) {
+                // Tax Category filter
+                if (request()->filled('tax_category')) {
+                    session([$this->tableKey.'.tax_category' => request('tax_category')]);
+                    $query->where('id', request('tax_category'));
+                }
+
+                // Type filter
+                if (request()->filled('type')) {
+                    session([$this->tableKey.'.type' => request('type')]);
+                    $query->where('type', request('type'));
+                }
             })
             ->rawColumns(['is_system', 'status', 'action']);
     }
@@ -168,5 +183,34 @@ class TaxCategoryDataTable extends DataTable
     protected function filename(): string
     {
         return 'TaxCategories_' . date('YmdHis');
+    }
+
+    public function get(Request $request)
+    {
+        $query = TaxCategory::query()
+            ->where('company_id', session('company_id'));
+
+            return DataTables::of($query)
+    // ->filter(function ($query) use ($request) {
+    //     // Dropdown filter
+    //     if ($request->has('status') && $request->status !== '') {
+    //         $query->where('status', $request->status);
+    //     }
+
+    //     // Global search (DataTables search box)
+    //     if ($request->has('search') && $request->search['value'] != '') {
+
+    //         $search = $request->search['value'];
+    //         dd($search);
+    //         $query->where(function ($q) use ($search) {
+    //             $q->where('name', 'like', "%{$search}%")
+    //               ->orWhere('status', 'like', "%{$search}%");
+    //         });
+    //     }
+    // })
+    ->editColumn('created_at', fn($row) => $row->created_at?->format('d-m-Y'))
+    ->make(true);
+
+        
     }
 }

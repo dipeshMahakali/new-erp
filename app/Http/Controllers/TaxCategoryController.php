@@ -12,23 +12,77 @@ use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-
+use Yajra\DataTables\Facades\DataTables;
 
 class TaxCategoryController extends Controller
 {
     protected TaxCategoryRepository $repository;
+    protected TaxCategoryDataTable $dataTable;
 
-    public function __construct(TaxCategoryRepository $repository)
+    public function __construct(TaxCategoryRepository $repository,TaxCategoryDataTable $dataTable)
     {
         $this->repository = $repository;
     }
 
     /** List (DataTable) */
-    public function index(TaxCategoryDataTable $dataTable)
+    public function index()
     {
-        return $dataTable->render('pages.masters.tax-category.index');
+        return view('pages.masters.tax-category.index');
+        // return $dataTable->render('pages.masters.tax-category.index');
     }
 
+    public function list(Request $request)
+    {
+        $query = TaxCategory::query()
+            ->where('company_id', session('company_id'));
+    
+        return DataTables::of($query)
+            ->filter(function ($query) use ($request) {
+                // Status filter
+                if ($request->filled('status')) {
+                    $query->where('status', $request->status);
+                }
+    
+                // Tax Category filter
+                if ($request->filled('name')) {
+                    $query->where('id', $request->name);
+                }
+            })
+            ->editColumn('type', function ($row) {
+                return ucfirst($row->type); // goods -> Goods
+            })
+            ->editColumn('created_at', function ($row) {
+                return $row->created_at?->format('d-m-Y');
+            })
+            ->addColumn('action', function ($row) {
+                return '
+                 <div class="d-flex align-items-center justify-content-center gap-2">
+
+                    <!-- Edit -->
+                    <span data-uuid="' . $row->uuid . '" 
+                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record">
+                        <i class="icon-base text-warning ti tabler-edit"></i>
+                    </span>
+
+                    <!-- View -->
+                    <span data-uuid="' . $row->uuid . '" 
+                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record">
+                        <i class="icon-base text-primary ti tabler-eye"></i>
+                    </span>
+
+                    <!-- Delete -->
+                    <span data-uuid="' . $row->uuid . '" 
+                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record">
+                        <i class="icon-base text-danger ti tabler-trash"></i>
+                    </span>
+
+                </div>';
+            })
+            ->rawColumns(['action'])
+            ->addIndexColumn()
+            ->make(true);
+    }
+    
     /** Load Create Modal */
     public function create(Request $request): JsonResponse
     {
