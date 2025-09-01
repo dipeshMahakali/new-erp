@@ -1,3 +1,5 @@
+const STORAGE_KEY = 'TaxCategory_Filters';
+
 document.addEventListener('DOMContentLoaded', function () {
   const taxCategoryTable = $('#taxCategoryTable').DataTable({
     processing: true,
@@ -7,42 +9,33 @@ document.addEventListener('DOMContentLoaded', function () {
       url: taxCategoryList,
       data: function (d) {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        d.status = $('#statusFilter').val() || saved.status || '';
+        d.type = $('#typeFilter').val() || saved.type?.id || '';
         d.name = $('#taxCategoryFilter').val() || saved.name?.id || '';
       }
     },
     columns: [
-      { data: 'DT_RowIndex', name: 'DT_RowIndex', width: '8%', orderable: false, searchable: false , className:'text-center',  title: 'Sr No.'},
-      { data: 'name', name: 'name' ,title: 'Name',width: '35%',},
-      { data: 'type', name: 'type' ,title: 'Type', width: '15%', className:'text-center'},
-      { data: 'igst', name: 'name' ,title: 'IGST'},
-      { data: 'cgst', name: 'name' ,title: 'CGST'},
-      { data: 'sgst', name: 'name' ,title: 'SGST'},
-      { data: 'action', name: 'name'  ,width: '10%', title: 'Action', orderable: false, searchable: false, className:'text-center'},
+      { data: 'DT_RowIndex', name: 'DT_RowIndex', width: '8%', orderable: false, searchable: false, className:'text-center', title: 'Sr No.' },
+      { data: 'name', name: 'name', title: 'Name', width: '35%' },
+      { data: 'type', name: 'type', title: 'Type', width: '15%', className:'text-center' },
+      { data: 'igst', name: 'igst', title: 'IGST' },
+      { data: 'cgst', name: 'cgst', title: 'CGST' },
+      { data: 'sgst', name: 'sgst', title: 'SGST' },
+      { data: 'status', name: 'status', title: 'status' ,className:'text-center'},
+      { data: 'action', name: 'action', width: '10%', title: 'Action', orderable: false, searchable: false, className:'text-center' },
     ],
   });
   
   loadFilters();
 
-  const select2Fields = ['#typeFilter'];
-  select2Fields.forEach(initializeSelect2);
-
-
-  
   $(document).on('click', '#showFilters', function () {
     saveFilters();
     taxCategoryTable.draw();
   });
 
   $(document).on('click', '#resetFilters', function () {
-    
     localStorage.removeItem(STORAGE_KEY);
-  
-    
-    $('#statusFilter').val('').trigger('change'); 
+    $('#typeFilter').val('').trigger('change'); 
     $('#taxCategoryFilter').val(null).trigger('change'); 
-  
-    
     taxCategoryTable.draw();
   });
 
@@ -68,12 +61,38 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
+function saveFilters() {
+  const filters = {
+    type: {
+      id: $('#typeFilter').val(),
+      text: $('#typeFilter option:selected').text() || ''
+    },
+    name: {
+      id: $('#taxCategoryFilter').val(),
+      text: $('#taxCategoryFilter').find('option:selected').text() || ''
+    }
+  };
 
-const STORAGE_KEY = 'TaxCategory_Filters';
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(filters));
+}
+
+function loadFilters() {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+  // Restore typeFilter (AJAX Select2)
+  if (saved.type && saved.type.id) {
+    setSelect2Value($('#typeFilter'), saved.type.id, saved.type.text);
+  }
+
+  // Restore taxCategoryFilter (AJAX Select2)
+  if (saved.name && saved.name.id) {
+    setSelect2Value($('#taxCategoryFilter'), saved.name.id, saved.name.text);
+  }
+}
+
 
 function setSelect2Value($select, id, text) {
   if (!id) return;
-
   if ($select.find("option[value='" + id + "']").length) {
     $select.val(id).trigger('change');
   } else {
@@ -82,28 +101,6 @@ function setSelect2Value($select, id, text) {
   }
 }
 
-function saveFilters() {
-  const filters = {
-    status: $('#statusFilter').val(),
-    name: {
-      id: $('#taxCategoryFilter').val(),
-      text: $('#taxCategoryFilter').find('option:selected').text()
-    }
-  };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(filters));
-}
-
-function loadFilters() {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-
-  if (saved.status) {
-    $('#statusFilter').val(saved.status).trigger('change');
-  }
-
-  if (saved.name) {
-    setSelect2Value($('#taxCategoryFilter'), saved.name.id, saved.name.text);
-  }
-}
 
 
 function openCreateModal() {

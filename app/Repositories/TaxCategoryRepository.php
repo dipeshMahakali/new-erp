@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\TaxCategory;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
 class TaxCategoryRepository
@@ -23,26 +24,32 @@ class TaxCategoryRepository
         return $taxCategory->delete();
     }
 
-    public function getForSelect2(int $companyId, ?string $search = null)
+    public function getForSelect2(int $companyId, ?string $search = null, ?int $id = null):Collection
     {
-        $cacheKey = "tax_categories_list_{$companyId}";
+        if ($id) {
+            $item = TaxCategory::where('company_id', $companyId)->find($id);
 
-        $allData = Cache::remember($cacheKey, now()->addHours(2), function () use ($companyId) {
-            return TaxCategory::where('company_id', $companyId)
-                ->where('status', 1)
-                ->select('id', 'name as text')
-                ->orderBy('name')
-                ->get();
-        });
+            if ($item) {
+                return collect([[
+                    'id'   => $item->id,
+                    'text' => $item->name,
+                ]]);
+            }
 
-        // Filter in memory if search term exists
-        if ($search) {
-            $allData = $allData->filter(
-                fn($item) =>
-                str_contains(strtolower($item->text), strtolower($search))
-            )->values();
+            return collect(); 
         }
 
-        return $allData;
+        
+        $query = TaxCategory::where('company_id', $companyId)
+            ->where('status', 1)
+            ->select('id', 'name as text')
+            ->orderBy('name');
+
+        
+        if (!empty($search)) {
+            $query->where('name', 'LIKE', '%' . $search . '%');
+        }
+
+        return $query->get();
     }
 }

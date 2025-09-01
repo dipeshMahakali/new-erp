@@ -31,28 +31,36 @@
                       <!-- Group Type -->
                       <div class="col-12 col-sm-6 col-md-4 form-control-validation">
                           <label class="form-label" for="type">{{ __('labels.account_group.type') }}</label>
-                          <select name="type" class="form-select select2"
-                                  required {{ $formMode === 'view' ? 'disabled' : '' }}>
-                              <option value="" {{ empty($data->type) ? 'selected' : '' }}>Select type</option>
-                              <option value="asset" {{ ($data->type ?? '') === 'asset' ? 'selected' : '' }}>Asset</option>
-                              <option value="liability" {{ ($data->type ?? '') === 'liability' ? 'selected' : '' }}>Liability</option>
-                              <option value="income" {{ ($data->type ?? '') === 'income' ? 'selected' : '' }}>Income</option>
-                              <option value="expense" {{ ($data->type ?? '') === 'expense' ? 'selected' : '' }}>Expense</option>
-                          </select>
+                          @php
+                                $accountGroup = config('constants.account_group_types');
+                            @endphp
+
+                            <select id="accountGroupType"
+                                    name="type"
+                                    class="form-select select2"
+                                    {{ $formMode==='view' ? 'disabled' : '' }}
+                                    required>
+                                <option value="">Select Group</option>
+                                @foreach($accountGroup as $key => $label)
+                                    <option value="{{ $key }}" {{ ($data->type ?? '') === $key ? 'selected' : '' }}>
+                                        {{ $label }}
+                                    </option>
+                                @endforeach
+                            </select>
                       </div>
 
                       <!-- Parent Group -->
                       <div class="col-12 col-sm-6 col-md-8 form-control-validation">
                           <label class="form-label" for="parent_id">{{ __('labels.account_group.parent') }}</label>
-                          <select name="parent_id" id="parent_id" class="form-select select2"
+                          <select name="parent_id" id="accountParentGroup" class="form-select select2"
                                   {{ $formMode === 'view' ? 'disabled' : '' }}>
-                              <option value="">Primary Group</option>
-                              @foreach($modalData['parentGroups'] as $group)
-                                  <option value="{{ $group->id }}" {{ ($data->parent_id ?? '') == $group->id ? 'selected' : '' }}>
-                                      {{ $group->name }}
-                                  </option>
-                              @endforeach
-                          </select>
+                                  <option value="0" {{ ($data->parent_id ?? 0) == 0 ? 'selected' : '' }}>-- Primary Group --</option>
+                                @foreach($modalData['parentGroups'] as $group)
+                                    <option value="{{ $group->id }}" {{ ($data->parent_id ?? '') == $group->id ? 'selected' : '' }}>
+                                        {{ $group->name }}
+                                    </option>
+                                @endforeach
+                          </select> 
                       </div>
                   </div>
               </form>
@@ -150,7 +158,34 @@
                 });
             });
         });
-    
+        
+        $('#accountGroupModal').on('shown.bs.modal', function () {
+        initAjaxSelect2($('#accountGroupType'), {
+            placeholder: 'Group Type',
+            dropdownParent: $('#accountGroupModal'),
+            ajax: {
+                url: "{{ route('lookup.accountGroupType') }}",
+                dataType: 'json',
+                delay: 250,
+                data: params => ({ q: params.term || '' }),
+                processResults: data => ({ results: data.results || [] }),
+                cache: true
+            }
+        });
+        
+        initAjaxSelect2($('#accountParentGroup'), {
+            placeholder: 'Select Parent Group',
+            dropdownParent: $('#accountGroupModal'),
+            ajax: {
+                url: "{{ route('lookup.accountParentGroup') }}",
+                dataType: 'json',
+                delay: 250,
+                data: params => ({ q: params.term || '' }),
+                processResults: data => ({ results: data.results || [] }),
+                cache: true
+            }
+        });
+    });
         setTimeout(() => { $('#name').focus(); }, 400);
     });
     </script>

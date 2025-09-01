@@ -13,7 +13,7 @@ class TaxCategory extends Model
     use SoftDeletes,HasCompanyContext;
 
     protected $fillable = [
-        'uuid', 'company_id', 'name', 'type', 'cgst', 'sgst', 'igst', 'status','created_by', 'updated_by', 'deleted_by',
+        'code','uuid', 'company_id', 'name', 'type', 'cgst', 'sgst', 'igst', 'status','created_by', 'updated_by', 'deleted_by',
     ];
 
     public function getRouteKeyName(): string
@@ -48,4 +48,17 @@ class TaxCategory extends Model
         static::deleted(fn () => Cache::forget("tax_categories_list_" . session('company_id')));
     }
     
+    // Generate next sequential code
+    public static function nextCode(string $type): int
+    {
+        $prefix = $type === 'goods' ? 1000 : 2000;
+
+        $maxCode = self::where('type', $type)->max('code');
+
+        if (!$maxCode || $maxCode < $prefix) {
+            return $prefix + 1;
+        }
+
+        return $maxCode + 1;
+    }
 }

@@ -19,7 +19,7 @@ class TaxCategoryController extends Controller
     protected TaxCategoryRepository $repository;
     protected TaxCategoryDataTable $dataTable;
 
-    public function __construct(TaxCategoryRepository $repository,TaxCategoryDataTable $dataTable)
+    public function __construct(TaxCategoryRepository $repository, TaxCategoryDataTable $dataTable)
     {
         $this->repository = $repository;
     }
@@ -34,15 +34,15 @@ class TaxCategoryController extends Controller
     public function list(Request $request)
     {
         $query = TaxCategory::query()
-            ->where('company_id', session('company_id'));
-    
+            ->withTrashed()->where('company_id', session('company_id'));
+
         return DataTables::of($query)
             ->filter(function ($query) use ($request) {
-                // Status filter
-                if ($request->filled('status')) {
-                    $query->where('status', $request->status);
+                // Type filter
+                if ($request->filled('type')) {
+                    $query->where('type', $request->type);
                 }
-    
+
                 // Tax Category filter
                 if ($request->filled('name')) {
                     $query->where('id', $request->name);
@@ -54,35 +54,56 @@ class TaxCategoryController extends Controller
             ->editColumn('created_at', function ($row) {
                 return $row->created_at?->format('d-m-Y');
             })
-            ->addColumn('action', function ($row) {
-                return '
-                 <div class="d-flex align-items-center justify-content-center gap-2">
-
-                    <!-- Edit -->
-                    <span data-uuid="' . $row->uuid . '" 
-                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record">
-                        <i class="icon-base text-warning ti tabler-edit"></i>
-                    </span>
-
-                    <!-- View -->
-                    <span data-uuid="' . $row->uuid . '" 
-                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record">
-                        <i class="icon-base text-primary ti tabler-eye"></i>
-                    </span>
-
-                    <!-- Delete -->
-                    <span data-uuid="' . $row->uuid . '" 
-                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record">
-                        <i class="icon-base text-danger ti tabler-trash"></i>
-                    </span>
-
-                </div>';
+            ->addColumn('status', function ($row) {
+                return $row->deleted_at ?  '<span class="badge bg-label-danger">Deleted</span>'
+                    : '<span class="badge bg-label-success">Active</span>';
             })
-            ->rawColumns(['action'])
+            ->addColumn('action', function ($row) {
+                $buttons = '<div class="d-flex align-items-center justify-content-center gap-2">';
+
+                // Edit button (only if not deleted)
+                if (!$row->deleted_at) {
+                    $buttons .= '<span data-uuid="' . $row->uuid . '"
+                                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record"
+                                        title="Edit">
+                                    <i class="icon-base text-warning ti tabler-edit"></i>
+                                 </span>';
+                }
+
+                // View button (always available)
+                $buttons .= '<span data-uuid="' . $row->uuid . '" 
+                                    class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record"
+                                    title="View">
+                                <i class="icon-base text-primary ti tabler-eye"></i>
+                             </span>';
+
+                // Delete or Restore button
+                if ($row->deleted_at) {
+                    // Soft-deleted → show Restore button
+                    $buttons .= '<span data-uuid="' . $row->uuid . '" 
+                                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon restore-record"
+                                        title="Restore">
+                                    <i class="icon-base text-success ti tabler-refresh"></i>
+                                 </span>';
+                } else {
+                    // Active → show Delete button
+                    $buttons .= '<span data-uuid="' . $row->uuid . '" 
+                                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record"
+                                        title="Delete">
+                                    <i class="icon-base text-danger ti tabler-trash"></i>
+                                 </span>';
+                }
+
+                $buttons .= '</div>';
+
+                return $buttons;
+            })
+
+            ->rawColumns(['action', 'status'])
             ->addIndexColumn()
             ->make(true);
     }
-    
+
     /** Load Create Modal */
     public function create(Request $request): JsonResponse
     {
@@ -108,6 +129,7 @@ class TaxCategoryController extends Controller
         try {
             $validated = $request->validated();
             $validated['uuid'] = $request->uuid;
+            $validated['code'] = TaxCategory::nextCode($validated['type']);
 
             $taxCategory = $this->repository->store($validated);
 

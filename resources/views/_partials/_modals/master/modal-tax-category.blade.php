@@ -19,22 +19,31 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
                         <!-- Name -->
                         <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-                            <label class="form-label" for="name">{{ __('labels.tax_category.name') }}</label>
+                            <label class="form-label required" for="name">{{ __('labels.tax_category.name') }}</label>
                             <input type="text" id="name" name="name" class="form-control" placeholder="Enter name"
                                 value="{{ $data->name ?? '' }}" {{ $formMode==='view' ? 'readonly' : '' }} required>
                         </div>
 
                         <!-- Type -->
                         <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-                            <label class="form-label" for="type">{{ __('labels.tax_category.type') }}</label>
-                            <select name="type" class="form-select select2" required {{ $formMode==='view' ? 'disabled'
-                                : '' }}>
-                                <option value="" {{ empty($data->type) ? 'selected' : '' }}>Select type</option>
-                                <option value="goods" {{ ($data->type ?? '') === 'goods' ? 'selected' : '' }}>Goods
-                                </option>
-                                <option value="services" {{ ($data->type ?? '') === 'services' ? 'selected' : ''
-                                    }}>Service</option>
+                            <label class="form-label required" for="type">{{ __('labels.tax_category.type') }}</label>
+                            @php
+                                $taxTypes = config('constants.tax_category_types');
+                            @endphp
+
+                            <select id="taxCategoryType"
+                                    name="type"
+                                    class="form-select select2"
+                                    {{ $formMode==='view' ? 'disabled' : '' }}
+                                    required>
+                                <option value="">Select type</option>
+                                @foreach($taxTypes as $key => $label)
+                                    <option value="{{ $key }}" {{ ($data->type ?? '') === $key ? 'selected' : '' }}>
+                                        {{ $label }}
+                                    </option>
+                                @endforeach
                             </select>
+
                         </div>
 
                         <div class="col-12 col-md-4"></div>
@@ -173,6 +182,24 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             });
         });
     });
+    
+    $('#taxCategoryModal').on('shown.bs.modal', function () {
+        initAjaxSelect2($('#taxCategoryType'), {
+            placeholder: 'Select Type',
+            dropdownParent: $('#taxCategoryModal'),
+            ajax: {
+                url: "{{ route('lookup.taxCategoriesType') }}",
+                dataType: 'json',
+                delay: 250,
+                data: params => ({ q: params.term || '' }),
+                processResults: data => ({ results: data.results || [] }),
+                cache: true
+            }
+        });
+    });
+
+
+
 
     setTimeout(() => { $('#name').focus(); }, 400);
 });

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->enum('type', ['services', 'goods'])->default('goods');
-        
+            
             $table->decimal('cgst', 5, 2)->default(0);
             $table->decimal('sgst', 5, 2)->default(0);
             $table->decimal('igst', 5, 2)->default(0);

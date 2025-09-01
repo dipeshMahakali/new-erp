@@ -15,8 +15,8 @@ $(document).ready(function () {
     });
   
     // Init select2 fields
-    const select2Fields = ["#statusFilter", "#typeFilter"];
-    select2Fields.forEach(initializeSelect2);
+    // const select2Fields = ["#statusFilter", "#typeFilter"];
+    // select2Fields.forEach(initializeSelect2);
   
     // Edit (open modal)
     $(document).on("click", ".edit-record", function () {

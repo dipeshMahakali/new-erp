@@ -734,26 +734,26 @@ $(document).on('focus', 'input[type="text"], input[type="number"], input[type="e
 
 // main.js
 
-window.initializeSelect2 = function (selector) {
-  console.log('selector', selector);
+// window.initializeSelect2 = function (selector) {
+//   console.log('selector', selector);
 
-  $(selector).select2({
-    closeOnSelect: true,
-    // theme: 'bootstrap-5'
-  });
+//   $(selector).select2({
+//     closeOnSelect: true,
+//     // theme: 'bootstrap-5'
+//   });
 
-  $(selector).on('select2:open', function () {
-    var searchInput = $(this).data('select2').$dropdown.find('.select2-search__field');
+//   $(selector).on('select2:open', function () {
+//     var searchInput = $(this).data('select2').$dropdown.find('.select2-search__field');
 
-    searchInput.on('keydown', function (event) {
-      if (event.which === 13) {
-        let currentField = $(selector);
-        currentField.select2('close');
-        moveFocusToNextField(currentField);
-      }
-    });
-  });
-};
+//     searchInput.on('keydown', function (event) {
+//       if (event.which === 13) {
+//         let currentField = $(selector);
+//         currentField.select2('close');
+//         moveFocusToNextField(currentField);
+//       }
+//     });
+//   });
+// };
 
 window.moveFocusToNextField = function (currentField) {
   var inputs = $(':input:visible:not([readonly]):not([disabled]):not(:hidden)');
@@ -796,52 +796,52 @@ $(document).ready(function () {
     $(this).val(value.toFixed(2));
   });
 
-  // Init on modal shown
-  $(document).on('shown.bs.modal', '.modal', function () {
-    const $modal = $(this);
+  // // Init on modal shown
+  // $(document).on('shown.bs.modal', '.modal', function () {
+  //   const $modal = $(this);
 
-    $modal.find('.select2').each(function () {
-      const $select = $(this);
+  //   $modal.find('.select2').each(function () {
+  //     const $select = $(this);
 
-      if ($.fn.select2 === undefined) {
-        console.warn('Select2 library not loaded!');
-        return false;
-      }
+  //     if ($.fn.select2 === undefined) {
+  //       console.warn('Select2 library not loaded!');
+  //       return false;
+  //     }
 
-      $select.select2({
-        dropdownParent: $modal,
-        closeOnSelect: true,
-        theme: 'bootstrap-5'
-      });
+  //     $select.select2({
+  //       dropdownParent: $modal,
+  //       closeOnSelect: true,
+  //       theme: 'bootstrap-5'
+  //     });
 
-      // Enter key handling
-      $select.off('select2:open.moveNext').on('select2:open.moveNext', function () {
-        const selectElement = $(this);
-        const searchInput = selectElement.data('select2').$dropdown.find('.select2-search__field');
+  //     // Enter key handling
+  //     $select.off('select2:open.moveNext').on('select2:open.moveNext', function () {
+  //       const selectElement = $(this);
+  //       const searchInput = selectElement.data('select2').$dropdown.find('.select2-search__field');
 
-        searchInput.off('keydown.nextField').on('keydown.nextField', function (event) {
-          if (event.which === 13) {
-            event.preventDefault();
-            selectElement.select2('close');
-            moveFocusToNextField(selectElement);
-          }
-        });
-      });
-    });
-  });
+  //       searchInput.off('keydown.nextField').on('keydown.nextField', function (event) {
+  //         if (event.which === 13) {
+  //           event.preventDefault();
+  //           selectElement.select2('close');
+  //           moveFocusToNextField(selectElement);
+  //         }
+  //       });
+  //     });
+  //   });
+  // });
 
-  $(document).on('shown.bs.modal', '.modal', function () {
-    if ($.fn.select2 === undefined) {
-      console.warn('Select2 library not loaded!');
-      return false;
-    }
+  // $(document).on('shown.bs.modal', '.modal', function () {
+  //   if ($.fn.select2 === undefined) {
+  //     console.warn('Select2 library not loaded!');
+  //     return false;
+  //   }
 
-    $(this)
-      .find('.select2')
-      .select2({
-        dropdownParent: $(this)
-      });
-  });
+  //   $(this)
+  //     .find('.select2')
+  //     .select2({
+  //       dropdownParent: $(this)
+  //     });
+  // });
 });
 
 window.selectCompany = function () {
@@ -1014,3 +1014,44 @@ window.notyf = new Notyf({
     }
   ]
 });
+
+window.initAjaxSelect2 = function ($element, options = {}) {
+  if ($element.length === 0 || $element.hasClass('select2-initialized')) {
+      return;
+  }
+
+  $element.select2(Object.assign({
+      placeholder: 'Select option',
+      closeOnSelect: true,
+      width: '100%',
+      ajax: {
+          url: '',
+          dataType: 'json',
+          delay: 100,
+          data: params => ({ q: params.term || '' }),
+          processResults: data => ({ results: data.results || [] }),
+          cache: true
+      }
+  }, options));
+
+  $element.addClass('select2-initialized');
+
+  // Handle enter key navigation
+  $element.on("select2:open", function () {
+      let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+
+      searchInput.on("keydown", function (event) {
+          if (event.which === 13) {
+              $element.select2("close");
+              if (typeof moveFocusToNextField === 'function') {
+                  moveFocusToNextField($element);
+              }
+          }
+      });
+  });
+
+  // Ensure change event is triggered
+  $element.on('select2:select select2:unselect', function () {
+      $(this).trigger('change');
+  });
+};

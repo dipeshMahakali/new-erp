@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\AccountGroup;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -23,15 +24,25 @@ class UpdateAccountGroupRequest extends FormRequest
                 'max:255',
                 Rule::unique('account_groups', 'name')
                     ->where(fn ($query) => $query->where('company_id', session('company_id')))
-                    ->ignore($accountGroup->uuid, 'uuid'), // ignore current UUID
+                    ->ignore($accountGroup->uuid, 'uuid'), 
             ],
             'type' => [
                 'required',
                 'in:asset,liability,income,expense',
             ],
             'parent_id' => [
+                'required',
                 'nullable',
-                'exists:account_groups,id',
+                function ($attribute, $value, $fail) {
+                    
+                    if ($value === 0 || $value === '0') {
+                        return;
+                    }
+                    
+                    if (!AccountGroup::where('id', $value)->exists()) {
+                        $fail('The selected parent group is invalid.');
+                    }
+                },
             ],
         ];
     }

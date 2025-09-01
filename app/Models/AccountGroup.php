@@ -10,7 +10,7 @@ use App\Traits\HasCompanyContext;
 
 class AccountGroup extends Model
 {
-    use SoftDeletes,HasCompanyContext;
+    use SoftDeletes, HasCompanyContext;
 
     protected $fillable = [
         'uuid',
@@ -40,18 +40,48 @@ class AccountGroup extends Model
         return $this->hasMany(AccountGroup::class, 'parent_id');
     }
 
-    public function creator() : BelongsTo
+    public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function updater() : BelongsTo
+    public function updater(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by');
     }
 
-    public function deleter() :BelongsTo
+    public function deleter(): BelongsTo
     {
         return $this->belongsTo(User::class, 'deleted_by');
+    }
+
+
+    /**
+     * Generate the next account code for a company and type.
+     *
+     * @param int $companyId
+     * @param string $type
+     * @return string
+     */
+    public static function nextCode(int $companyId, string $type): int
+    {
+        $prefixes = [
+            'asset'     => 1000000,
+            'liability' => 2000000,
+            'income'    => 3000000,
+            'expense'   => 4000000,
+        ];
+
+        $start = $prefixes[$type] ?? 9000000;
+
+        $lastCode = self::where('company_id', $companyId)
+            ->where('type', $type)
+            ->max('code');
+
+        if ($lastCode !== null && $lastCode >= $start) {
+            return (int) ($lastCode + 1);
+        }
+
+        return (int) ($start + 1);
     }
 }

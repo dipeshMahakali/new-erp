@@ -25,10 +25,16 @@ Route::middleware('auth')->group(
 
       Route::middleware(['check.company.year'])->group(function () {
          Route::get('/', [Analytics::class, 'index'])->name('dashboard');
+
+
          
-         Route::prefix('lookup')->group(function () {
-            Route::get('/tax-categories', [LookupController::class, 'taxCategories'])->name('lookup.taxCategories');
+         Route::prefix('lookup')->as('lookup.')->group(function () {
+            Route::get('/tax-categories', [LookupController::class, 'taxCategories'])->name('taxCategories');
+            Route::get('/tax-categories-type', [LookupController::class, 'taxCategoriesType'])->name('taxCategoriesType');
+            Route::get('/account-group-type', [LookupController::class, 'accountGroupType'])->name('accountGroupType');
+            Route::get('/account-parent-group', [LookupController::class, 'accountParentGroup'])->name('accountParentGroup');
          });
+         
 
          //Master
          // Route::prefix('masters')->group(function () {
@@ -50,7 +56,6 @@ Route::middleware('auth')->group(
                Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); // delete
                Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); // load view modal
                Route::get('/list', [TaxCategoryController::class, 'list'])->name('list');
-
             });
 
             Route::prefix('account')->as('account.')->group(function () {
@@ -75,7 +80,6 @@ Route::middleware('auth')->group(
 
             });
          });
-
       });
 
 

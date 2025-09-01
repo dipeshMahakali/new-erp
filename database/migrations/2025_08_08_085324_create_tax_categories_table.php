@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -18,6 +19,7 @@ return new class extends Migration
         
             $table->string('name');
             $table->enum('type', ['services', 'goods'])->default('goods');
+            $table->unsignedBigInteger('code');
         
             $table->decimal('cgst', 5, 2)->default(0);
             $table->decimal('sgst', 5, 2)->default(0);
@@ -42,7 +44,12 @@ return new class extends Migration
             $table->foreign('deleted_by')->references('id')->on('users')->nullOnDelete();
 
             $table->unique(['company_id', 'name']);
+            $table->unique(['company_id', 'code']);
+
+            
         });
+        
+        DB::statement('CREATE UNIQUE INDEX tax_categories_company_name_unique ON tax_categories(company_id, name) WHERE deleted_at IS NULL;');
         
     }
 

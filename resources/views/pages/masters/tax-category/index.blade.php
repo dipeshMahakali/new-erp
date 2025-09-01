@@ -50,8 +50,6 @@
          <div class="col-md-9 d-flex flex-wrap align-items-end gap-3">
 
             <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-               {{-- <x-select2 id="taxCategoryFilter" name="tax_category_id" label="Tax Category"
-                  placeholder="Select Tax Category" ajax-url="{{ route('lookup.taxCategories') }}" /> --}}
                @include('components.select2.tax_category', [
                   'id' => 'taxCategoryFilter',
                   'placeholder' => 'Choose Tax Category',
@@ -61,12 +59,12 @@
 
             <!-- Type Filter -->
             <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-               <label for="typeFilter" class="form-label fw-semibold mb-1">Status</label>
-               <select id="typeFilter" class="select2 w-auto">
-                  <option value="">All Types</option>
-                  <option value="goods">Goods</option>
-                  <option value="services">Services</option>
-               </select>
+               @include('components.select2.tax_category_type', [
+                  'id' => 'typeFilter',
+                  'placeholder' => 'Choose Tax Category Type',
+                  'value' => '',
+              ])
+               
             </div>
 
             <!-- Reset Button -->
