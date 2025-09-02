@@ -182,21 +182,42 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             });
         });
     });
-    
-    $('#taxCategoryModal').on('shown.bs.modal', function () {
-        initAjaxSelect2($('#taxCategoryType'), {
-            placeholder: 'Select Type',
-            dropdownParent: $('#taxCategoryModal'),
-            ajax: {
-                url: "{{ route('lookup.taxCategoriesType') }}",
-                dataType: 'json',
-                delay: 250,
-                data: params => ({ q: params.term || '' }),
-                processResults: data => ({ results: data.results || [] }),
-                cache: true
+
+    // select2 
+    $('#taxCategoryType').select2({
+        dropdownParent: $('#taxCategoryModal')
+    });
+
+    $('#taxCategoryType').on("select2:open", function () {
+        let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+
+        searchInput.on("keydown", function (event) {
+            if (event.which === 13) {
+                $('#taxCategoryType').select2("close");
+                if (typeof moveFocusToNextField === 'function') {
+                    moveFocusToNextField($('#taxCategoryType'));
+                }
             }
         });
     });
+
+
+
+
+    // $('#taxCategoryModal').on('shown.bs.modal', function () {
+    //     initAjaxSelect2($('#taxCategoryType'), {
+    //         placeholder: 'Select Type',
+    //         dropdownParent: $('#taxCategoryModal'),
+    //         ajax: {
+    //             url: "{{ route('lookup.taxCategoriesType') }}",
+    //             dataType: 'json',
+    //             delay: 250,
+    //             data: params => ({ q: params.term || '' }),
+    //             processResults: data => ({ results: data.results || [] }),
+    //             cache: true
+    //         }
+    //     });
+    // });
 
 
 

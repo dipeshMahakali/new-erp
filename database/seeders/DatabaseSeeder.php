@@ -13,8 +13,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([UserTableSeeder::class]);
-        $this->call([CountriesTableSeeder::class]);
-        $this->call([StateTableSeeder::class]);
+        $this->call([
+            PermissionSeeder::class,
+            RoleSeeder::class,
+            UserTableSeeder::class,
+            CountriesTableSeeder::class,
+            StateTableSeeder::class,
+        ]);
     }
+    
 }

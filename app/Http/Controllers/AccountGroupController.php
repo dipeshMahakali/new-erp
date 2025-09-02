@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Routing\Controller;
 use App\DataTables\AccountGroupDataTable;
 use App\Helpers\AjaxResponse;
 use App\Http\Requests\StoreAccountGroupRequest;
@@ -21,8 +22,21 @@ class AccountGroupController extends Controller
 
     public function __construct(AccountGroupRepository $repository)
     {
+        
+        // Apply middleware for permissions
+        $this->middleware('permission:account_groups.list')->only('index');
+        $this->middleware('permission:account_groups.create')->only(['create', 'store']);
+        $this->middleware('permission:account_groups.update')->only(['edit', 'update']);
+        $this->middleware('permission:account_groups.delete')->only('destroy');
+
+        //repository
         $this->repository = $repository;
-        $this->companyId = session('company_id');
+
+        // Get company ID from session  
+        $this->middleware(function ($request, $next) {
+            $this->companyId = session('company_id');
+            return $next($request);
+        });
     }
 
     /** List (DataTable) */

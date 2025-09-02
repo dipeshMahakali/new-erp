@@ -17,19 +17,14 @@ class TaxCategoryDataTable extends DataTable
      * Build DataTable class.
      */
     public function dataTable($query): EloquentDataTable
-    {   
+    {
         return (new EloquentDataTable($query))
             ->addIndexColumn()
             ->editColumn('type', function ($row) {
                 return ucfirst($row->type); // goods -> Goods
             })
-            ->editColumn('is_system', function ($row) {
-                return $row->is_system
-                    ? '<span class="badge bg-label-info">System</span>'
-                    : '<span class="badge bg-label-secondary">Custom</span>';
-            })
             ->editColumn('status', function ($row) {
-                    return $row->deleted_at ?  '<span class="badge bg-label-danger">Deleted</span>'
+                return $row->deleted_at ?  '<span class="badge bg-label-danger">Deleted</span>'
                     : '<span class="badge bg-label-success">Active</span>';
             })
             ->addColumn('created_by', function ($row) {
@@ -42,33 +37,35 @@ class TaxCategoryDataTable extends DataTable
                 return $row->deleter?->name ?? '--';
             })
             ->addColumn('action', function ($row) {
-                $buttons = '<div class="d-flex align-items-center justify-content-center gap-2">';
-
-                // Edit button (only if not deleted)
-                if (!$row->deleted_at) {
+                $buttons = '<div class="d-flex align-items-center justify-content-center gap-1">';
+            
+                // Edit button (only if not deleted and user has permission)
+                if (!$row->deleted_at && auth()->user()->can('tax_categories.update')) {
                     $buttons .= '<span data-uuid="' . $row->uuid . '"
                                         class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record"
                                         title="Edit">
                                     <i class="icon-base text-warning ti tabler-edit"></i>
                                  </span>';
                 }
-
-                // View button (always available)
-                $buttons .= '<span data-uuid="' . $row->uuid . '" 
+            
+                // View button (optional permission)
+                if (!$row->deleted_at && auth()->user()->can('tax_categories.view')) {
+                    $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                     class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record"
                                     title="View">
-                                <i class="icon-base text-primary ti tabler-eye"></i>
-                             </span>';
-
+                                 <i class="icon-base text-primary ti tabler-eye"></i>
+                              </span>';
+                }
+            
                 // Delete or Restore button
-                if ($row->deleted_at) {
+                if ($row->deleted_at && auth()->user()->can('tax_categories.delete')) {
                     // Soft-deleted → show Restore button
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                         class="btn btn-text-secondary rounded-pill waves-effect btn-icon restore-record"
                                         title="Restore">
                                     <i class="icon-base text-success ti tabler-restore"></i>
                                  </span>';
-                } else {
+                } elseif (!$row->deleted_at && auth()->user()->can('tax_categories.delete')) {
                     // Active → show Delete button
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                         class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record"
@@ -76,11 +73,12 @@ class TaxCategoryDataTable extends DataTable
                                     <i class="icon-base text-danger ti tabler-trash"></i>
                                  </span>';
                 }
-
+            
                 $buttons .= '</div>';
-
+            
                 return $buttons;
             })
+            
 
             ->rawColumns(['is_system', 'status', 'action']);
     }
@@ -92,11 +90,13 @@ class TaxCategoryDataTable extends DataTable
     {
         // eager load creator, updater, deleter for performance
         return $model->newQuery()->withTrashed()
-            ->with(['creator', 'updater'
-            // , 'deleter'
+            ->with([
+                'creator',
+                'updater'
+                // , 'deleter'
             ])
             ->where('company_id', session('company_id'));
-            // ->whereNull('deleted_at');
+        // ->whereNull('deleted_at');
     }
 
     /**
@@ -135,14 +135,14 @@ class TaxCategoryDataTable extends DataTable
             ],
             'action' => [
                 'title' => 'Action',
-                'width' => '12%',
+                'width' => '5%',
                 'className' => 'text-center',
                 'orderable' => false,
                 'searchable' => false,
             ],
             'name' => [
                 'title' => 'Name',
-                'width' => '30%',
+                'width' => '25%',
                 'className' => 'text-wrap lh-base'
             ],
             'type' => [
@@ -181,12 +181,12 @@ class TaxCategoryDataTable extends DataTable
                 'title' => 'Updated By',
                 'className' => 'text-center',
             ],
-            
+
             'deleted_by' => [
                 'title' => 'Deleted By',
                 'className' => 'text-center',
             ],
-            
+
         ];
     }
 
@@ -194,5 +194,4 @@ class TaxCategoryDataTable extends DataTable
     {
         return 'TaxCategories_' . date('YmdHis');
     }
-
 }

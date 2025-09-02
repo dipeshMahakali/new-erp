@@ -49,13 +49,12 @@ Route::middleware('auth')->group(
          Route::prefix('masters')->group(function () {
             Route::prefix('tax-category')->as('tax-category.')->group(function () {
                Route::get('/', [TaxCategoryController::class, 'index'])->name('index');       // DataTable
-               Route::get('/create', [TaxCategoryController::class, 'create'])->name('create'); // load create modal
-               Route::post('/', [TaxCategoryController::class, 'store'])->name('store');       // store new
-               Route::get('/{taxCategory}/edit', [TaxCategoryController::class, 'edit'])->name('edit'); // load edit modal
-               Route::put('/{taxCategory}', [TaxCategoryController::class, 'update'])->name('update');   // update
-               Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); // delete
-               Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); // load view modal
-               Route::get('/list', [TaxCategoryController::class, 'list'])->name('list');
+               Route::get('/create', [TaxCategoryController::class, 'create'])->name('create'); 
+               Route::post('/', [TaxCategoryController::class, 'store'])->name('store');       
+               Route::get('/{taxCategory}/edit', [TaxCategoryController::class, 'edit'])->name('edit'); 
+               Route::put('/{taxCategory}', [TaxCategoryController::class, 'update'])->name('update');   
+               Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); 
                Route::post('/{taxCategory}/restore', [TaxCategoryController::class, 'restore'])->name('restore');
             });
 

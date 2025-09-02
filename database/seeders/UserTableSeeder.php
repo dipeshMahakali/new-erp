@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class UserTableSeeder extends Seeder
 {
@@ -13,13 +14,22 @@ class UserTableSeeder extends Seeder
    *
    * @return void
    */
-  public function run()
+  public function run(): void
   {
-    User::create([
-      'name' => 'System',
-      'email' => 'root@gmail.com',
-      'password' => Hash::make('root@123'),
-      'is_approved' => true,
-    ]);
+      // Ensure Root role exists
+      $rootRole = Role::firstOrCreate(['name' => 'Root', 'guard_name' => 'web']);
+
+      // Create or get the System user
+      $user = User::firstOrCreate(
+          ['email' => 'root@gmail.com'],
+          [
+              'name' => 'System',
+              'password' => Hash::make('root@123'),
+              'is_approved' => true,
+          ]
+      );
+
+      // Assign Root role to the user
+      $user->assignRole($rootRole);
   }
 }
