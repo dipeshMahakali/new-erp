@@ -28,6 +28,8 @@ return [
     'created' => 'Tax Category created successfully.',
     'updated' => 'Tax Category updated successfully.',
     'deleted' => 'Tax Category deleted successfully.',
+    'restored' => 'Tax Category restored successfully.',
+
     'delete_error' => 'Cannot delete Tax Category as it is associated with other records.',
   ],
   'account' => [

@@ -29,9 +29,8 @@ class TaxCategoryDataTable extends DataTable
                     : '<span class="badge bg-label-secondary">Custom</span>';
             })
             ->editColumn('status', function ($row) {
-                return $row->status
-                    ? '<span class="badge bg-label-success">Active</span>'
-                    : '<span class="badge bg-label-danger">Inactive</span>';
+                    return $row->deleted_at ?  '<span class="badge bg-label-danger">Deleted</span>'
+                    : '<span class="badge bg-label-success">Active</span>';
             })
             ->addColumn('created_by', function ($row) {
                 return $row->creator?->name ?? '--';
@@ -39,45 +38,50 @@ class TaxCategoryDataTable extends DataTable
             ->addColumn('updated_by', function ($row) {
                 return $row->updater?->name ?? '--';
             })
-            // ->addColumn('deleted_by', function ($row) {
-            //     return $row->deleter?->name ?? '--';
-            // })
-            ->addColumn('action', function ($row) {
-                return '
-                <div class="d-flex align-items-center justify-content-center gap-2">
-
-                    <!-- Edit -->
-                    <span data-uuid="' . $row->uuid . '" 
-                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record">
-                        <i class="icon-base text-warning ti tabler-edit"></i>
-                    </span>
-
-                    <!-- View -->
-                    <span data-uuid="' . $row->uuid . '" 
-                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record">
-                        <i class="icon-base text-primary ti tabler-eye"></i>
-                    </span>
-
-                    <!-- Delete -->
-                    <span data-uuid="' . $row->uuid . '" 
-                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record">
-                        <i class="icon-base text-danger ti tabler-trash"></i>
-                    </span>
-
-                </div>';
-            })->filter(function ($query) {
-                // Tax Category filter
-                if (request()->filled('tax_category')) {
-                    session([$this->tableKey.'.tax_category' => request('tax_category')]);
-                    $query->where('id', request('tax_category'));
-                }
-
-                // Type filter
-                if (request()->filled('type')) {
-                    session([$this->tableKey.'.type' => request('type')]);
-                    $query->where('type', request('type'));
-                }
+            ->addColumn('deleted_by', function ($row) {
+                return $row->deleter?->name ?? '--';
             })
+            ->addColumn('action', function ($row) {
+                $buttons = '<div class="d-flex align-items-center justify-content-center gap-2">';
+
+                // Edit button (only if not deleted)
+                if (!$row->deleted_at) {
+                    $buttons .= '<span data-uuid="' . $row->uuid . '"
+                                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record"
+                                        title="Edit">
+                                    <i class="icon-base text-warning ti tabler-edit"></i>
+                                 </span>';
+                }
+
+                // View button (always available)
+                $buttons .= '<span data-uuid="' . $row->uuid . '" 
+                                    class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record"
+                                    title="View">
+                                <i class="icon-base text-primary ti tabler-eye"></i>
+                             </span>';
+
+                // Delete or Restore button
+                if ($row->deleted_at) {
+                    // Soft-deleted → show Restore button
+                    $buttons .= '<span data-uuid="' . $row->uuid . '" 
+                                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon restore-record"
+                                        title="Restore">
+                                    <i class="icon-base text-success ti tabler-restore"></i>
+                                 </span>';
+                } else {
+                    // Active → show Delete button
+                    $buttons .= '<span data-uuid="' . $row->uuid . '" 
+                                        class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record"
+                                        title="Delete">
+                                    <i class="icon-base text-danger ti tabler-trash"></i>
+                                 </span>';
+                }
+
+                $buttons .= '</div>';
+
+                return $buttons;
+            })
+
             ->rawColumns(['is_system', 'status', 'action']);
     }
 
@@ -87,12 +91,12 @@ class TaxCategoryDataTable extends DataTable
     public function query(TaxCategory $model)
     {
         // eager load creator, updater, deleter for performance
-        return $model->newQuery()
+        return $model->newQuery()->withTrashed()
             ->with(['creator', 'updater'
             // , 'deleter'
             ])
-            ->where('company_id', session('company_id'))
-            ->whereNull('deleted_at');
+            ->where('company_id', session('company_id'));
+            // ->whereNull('deleted_at');
     }
 
     /**
@@ -129,9 +133,16 @@ class TaxCategoryDataTable extends DataTable
                 'orderable' => false,
                 'searchable' => false,
             ],
+            'action' => [
+                'title' => 'Action',
+                'width' => '12%',
+                'className' => 'text-center',
+                'orderable' => false,
+                'searchable' => false,
+            ],
             'name' => [
                 'title' => 'Name',
-                'width' => '35%',
+                'width' => '30%',
                 'className' => 'text-wrap lh-base'
             ],
             'type' => [
@@ -158,6 +169,10 @@ class TaxCategoryDataTable extends DataTable
                 'title' => 'SGST',
                 'className' => 'text-center',
             ],
+            'status' => [
+                'title' => 'Status',
+                'className' => 'text-center',
+            ],
             'created_by' => [
                 'title' => 'Created By',
                 'className' => 'text-center',
@@ -166,17 +181,12 @@ class TaxCategoryDataTable extends DataTable
                 'title' => 'Updated By',
                 'className' => 'text-center',
             ],
-            // 'deleted_by' => [
-            //     'title' => 'Deleted By',
-            //     'className' => 'text-center',
-            // ],
-            'action' => [
-                'title' => 'Action',
-                'width' => '12%',
+            
+            'deleted_by' => [
+                'title' => 'Deleted By',
                 'className' => 'text-center',
-                'orderable' => false,
-                'searchable' => false,
             ],
+            
         ];
     }
 
@@ -185,32 +195,4 @@ class TaxCategoryDataTable extends DataTable
         return 'TaxCategories_' . date('YmdHis');
     }
 
-    public function get(Request $request)
-    {
-        $query = TaxCategory::query()
-            ->where('company_id', session('company_id'));
-
-            return DataTables::of($query)
-    // ->filter(function ($query) use ($request) {
-    //     // Dropdown filter
-    //     if ($request->has('status') && $request->status !== '') {
-    //         $query->where('status', $request->status);
-    //     }
-
-    //     // Global search (DataTables search box)
-    //     if ($request->has('search') && $request->search['value'] != '') {
-
-    //         $search = $request->search['value'];
-    //         dd($search);
-    //         $query->where(function ($q) use ($search) {
-    //             $q->where('name', 'like', "%{$search}%")
-    //               ->orWhere('status', 'like', "%{$search}%");
-    //         });
-    //     }
-    // })
-    ->editColumn('created_at', fn($row) => $row->created_at?->format('d-m-Y'))
-    ->make(true);
-
-        
-    }
 }

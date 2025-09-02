@@ -158,8 +158,8 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                     $('#taxCategoryModal').modal('hide');
                     notyf.open({ type: 'success', message: response.message ?? (formMode === 'create' ? 'Saved successfully!' : 'Updated successfully!') });
 
-                    if ($.fn.DataTable.isDataTable('#taxCategoryTable')) {
-                            $('#taxCategoryTable').DataTable().ajax.reload(null, false); // false = keep current page
+                    if (typeof LaravelDataTables !== "undefined" && LaravelDataTables["tax-categories-table"]) {
+                            LaravelDataTables["tax-categories-table"].draw();
                         }
                 },
                 error: function(xhr) {

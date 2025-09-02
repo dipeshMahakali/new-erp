@@ -8,6 +8,14 @@ use Illuminate\Support\Facades\Cache;
 
 class TaxCategoryRepository
 {
+    protected $model;
+
+    public function __construct(TaxCategory $taxCategory)
+    {
+        $this->model = $taxCategory;
+    }
+
+    
     public function store(array $data): TaxCategory
     {
         return TaxCategory::create($data);
@@ -23,6 +31,17 @@ class TaxCategoryRepository
     {
         return $taxCategory->delete();
     }
+
+    public function withTrashed()
+    {
+        return $this->model->withTrashed();
+    }
+
+    public function findByUuid($uuid)
+    {
+        return $this->withTrashed()->where('uuid', $uuid)->first();
+    }
+
 
     public function getForSelect2(int $companyId, ?string $search = null, ?int $id = null):Collection
     {

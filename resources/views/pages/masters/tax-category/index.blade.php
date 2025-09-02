@@ -17,6 +17,7 @@
 @section('page-script')
 @vite(['resources/js/master/tax-category.js'])
 @stack('scripts')
+{!! $dataTable->scripts() !!}
 
 @endsection
 
@@ -49,7 +50,7 @@
          <!-- Left side: Filters -->
          <div class="col-md-9 d-flex flex-wrap align-items-end gap-3">
 
-            <div class="col-12 col-sm-6 col-md-4 form-control-validation">
+            {{-- <div class="col-12 col-sm-6 col-md-4 form-control-validation">
                @include('components.select2.tax_category', [
                   'id' => 'taxCategoryFilter',
                   'placeholder' => 'Choose Tax Category',
@@ -65,10 +66,10 @@
                   'value' => '',
               ])
                
-            </div>
+            </div> --}}
 
             <!-- Reset Button -->
-            <div class="form-group d-flex gap-3 mb-0 align-items-start">
+            {{-- <div class="form-group d-flex gap-3 mb-0 align-items-start">
                <label class="form-label mb-1">&nbsp;</label>
                <button id="showFilters" class="btn btn-primary btn-sm fw-bold">
                   <i class="icon-base  ti tabler-filter icon-md me-1"></i>
@@ -80,12 +81,12 @@
                </button>
 
 
-            </div>
+            </div> --}}
 
          </div>
 
          <!-- Right side: Add button -->
-         <div class="col-md-3 d-flex flex-column align-items-md-end align-items-start mt-2 mt-md-0">
+         <div class="col-md-3 d-flex flex-column align-items-md-end align-items-start  mt-md-0">
             <label class="form-label fw-semibold mb-1">&nbsp;</label>
             <button class="btn btn-primary btn-sm fw-bold" type="button" id="addTaxCategory">
                <i class="icon-base ti tabler-plus icon-md me-1"></i> Add
@@ -97,8 +98,13 @@
 </div>
 <div class="card">
    <div class="card-datatable table-responsive pt-0 p-3">
+       <div class="mb-2" class="advance-search">
+        </div>
       {{-- Data Table --}}
-      <table id="taxCategoryTable" class="table data-table"></table>
+      {{-- <table id="taxCategoryTable" class="table data-table"></table> --}}
+      {!! $dataTable->table(['id' => 'tax-categories-table', 'class' => 'table data-table
+        '])
+        !!}
    </div>
 </div>
 <div id="taxCategoryModalSection"></div>

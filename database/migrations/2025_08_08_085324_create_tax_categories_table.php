@@ -49,8 +49,6 @@ return new class extends Migration
             
         });
         
-        DB::statement('CREATE UNIQUE INDEX tax_categories_company_name_unique ON tax_categories(company_id, name) WHERE deleted_at IS NULL;');
-        
     }
 
     /**

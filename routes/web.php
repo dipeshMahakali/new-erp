@@ -56,6 +56,7 @@ Route::middleware('auth')->group(
                Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); // delete
                Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); // load view modal
                Route::get('/list', [TaxCategoryController::class, 'list'])->name('list');
+               Route::post('/{taxCategory}/restore', [TaxCategoryController::class, 'restore'])->name('restore');
             });
 
             Route::prefix('account')->as('account.')->group(function () {
