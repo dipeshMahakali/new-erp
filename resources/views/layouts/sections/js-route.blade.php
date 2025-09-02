@@ -15,28 +15,28 @@ const companySelectSet = "{{ route('select-company.store') }}";
 
 {{-- Tax Category --}}
 
-@if(Route::is('tax-category.*'))
+@if(Route::is('tax-categories.*'))
 <script>
-    const taxCategoryCreate  = "{{ route('tax-category.create') }}";   
-    const taxCategoryStore   = "{{ route('tax-category.store') }}";
-    const taxCategoryView    = (uuid) => "{{ route('tax-category.show', ':uuid') }}".replace(':uuid', uuid);    
-    const taxCategoryEdit    = (uuid) => "{{ route('tax-category.edit', ':uuid') }}".replace(':uuid', uuid); 
-    const taxCategoryUpdate  = (uuid) => "{{ route('tax-category.update', ':uuid') }}".replace(':uuid', uuid);
-    const taxCategoryDestroy = (uuid) => "{{ route('tax-category.destroy', ':uuid') }}".replace(':uuid', uuid);
-    const taxCategoryRestore = (uuid) => "{{ route('tax-category.restore', ':uuid') }}".replace(':uuid', uuid);
+    const taxCategoryCreate  = "{{ route('tax-categories.create') }}";   
+    const taxCategoryStore   = "{{ route('tax-categories.store') }}";
+    const taxCategoryView    = (uuid) => "{{ route('tax-categories.show', ':uuid') }}".replace(':uuid', uuid);    
+    const taxCategoryEdit    = (uuid) => "{{ route('tax-categories.edit', ':uuid') }}".replace(':uuid', uuid); 
+    const taxCategoryUpdate  = (uuid) => "{{ route('tax-categories.update', ':uuid') }}".replace(':uuid', uuid);
+    const taxCategoryDestroy = (uuid) => "{{ route('tax-categories.destroy', ':uuid') }}".replace(':uuid', uuid);
+    const taxCategoryRestore = (uuid) => "{{ route('tax-categories.restore', ':uuid') }}".replace(':uuid', uuid);
 </script>
 @endif
 
 {{-- Account Group --}}
 
-@if(Route::is('account-group.*'))
+@if(Route::is('account-groups.*'))
 <script>
-    const accountGroupCreate  = "{{ route('account-group.create') }}";   
-    const accountGroupStore   = "{{ route('account-group.store') }}";
-    const accountGroupView    = (uuid) => "{{ route('account-group.show', ':uuid') }}".replace(':uuid', uuid);    
-    const accountGroupEdit    = (uuid) => "{{ route('account-group.edit', ':uuid') }}".replace(':uuid', uuid); 
-    const accountGroupUpdate  = (uuid) => "{{ route('account-group.update', ':uuid') }}".replace(':uuid', uuid);
-    const accountGroupDestroy = (uuid) => "{{ route('account-group.destroy', ':uuid') }}".replace(':uuid', uuid);
+    const accountGroupCreate  = "{{ route('account-groups.create') }}";   
+    const accountGroupStore   = "{{ route('account-groups.store') }}";
+    const accountGroupView    = (uuid) => "{{ route('account-groups.show', ':uuid') }}".replace(':uuid', uuid);    
+    const accountGroupEdit    = (uuid) => "{{ route('account-groups.edit', ':uuid') }}".replace(':uuid', uuid); 
+    const accountGroupUpdate  = (uuid) => "{{ route('account-groups.update', ':uuid') }}".replace(':uuid', uuid);
+    const accountGroupDestroy = (uuid) => "{{ route('account-groups.destroy', ':uuid') }}".replace(':uuid', uuid);
 
 </script>
 @endif

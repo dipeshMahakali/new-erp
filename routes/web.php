@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\TaxCategoryController;
+use App\Http\Controllers\TaxCategoryExportController;
 
 Route::middleware('auth')->group(
    function () {
@@ -36,19 +37,9 @@ Route::middleware('auth')->group(
          });
          
 
-         //Master
-         // Route::prefix('masters')->group(function () {
-         //    Route::group(['prefix' => 'tax-category', 'as' => 'tax-category.'], function () {
-         //       Route::get('/', [TaxCategoryController::class, 'index'])->name('index');
-         //       Route::get('/create', [TaxCategoryController::class, 'create'])->name('create');
-         //       Route::post('/store', [TaxCategoryController::class, 'store'])->name('store');
-         //       Route::post('/edit', [TaxCategoryController::class, 'edit'])->name('edit');
-         //       Route::post('/destroy', [TaxCategoryController::class, 'destroy'])->name('destroy');
-         //    });
-         // });
          Route::prefix('masters')->group(function () {
-            Route::prefix('tax-category')->as('tax-category.')->group(function () {
-               Route::get('/', [TaxCategoryController::class, 'index'])->name('index');       // DataTable
+            Route::prefix('tax-categories')->as('tax-categories.')->group(function () {
+               Route::get('/', [TaxCategoryController::class, 'index'])->name('index');
                Route::get('/create', [TaxCategoryController::class, 'create'])->name('create'); 
                Route::post('/', [TaxCategoryController::class, 'store'])->name('store');       
                Route::get('/{taxCategory}/edit', [TaxCategoryController::class, 'edit'])->name('edit'); 
@@ -56,6 +47,8 @@ Route::middleware('auth')->group(
                Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); 
                Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); 
                Route::post('/{taxCategory}/restore', [TaxCategoryController::class, 'restore'])->name('restore');
+               Route::get('/print', [TaxCategoryExportController::class, 'print']);
+               Route::get('/export', [TaxCategoryExportController::class, 'export']);
             });
 
             Route::prefix('account')->as('account.')->group(function () {
@@ -69,14 +62,14 @@ Route::middleware('auth')->group(
 
             });
 
-            Route::prefix('account-group')->as('account-group.')->group(function () {
+            Route::prefix('account-groups')->as('account-groups.')->group(function () {
                Route::get('/', [AccountGroupController::class, 'index'])->name('index');
-               Route::get('/create', [AccountGroupController::class, 'create'])->name('create'); // load create modal
-               Route::post('/', [AccountGroupController::class, 'store'])->name('store');       // store new
-               Route::get('/{accountGroup}/edit', [AccountGroupController::class, 'edit'])->name('edit'); // load edit modal
-               Route::put('/{accountGroup}', [AccountGroupController::class, 'update'])->name('update');   // update
-               Route::delete('/{accountGroup}', [AccountGroupController::class, 'destroy'])->name('destroy'); // delete
-               Route::get('/{accountGroup}/show', [AccountGroupController::class, 'show'])->name('show'); // load view modal
+               Route::get('/create', [AccountGroupController::class, 'create'])->name('create'); 
+               Route::post('/', [AccountGroupController::class, 'store'])->name('store');       
+               Route::get('/{accountGroup}/edit', [AccountGroupController::class, 'edit'])->name('edit'); 
+               Route::put('/{accountGroup}', [AccountGroupController::class, 'update'])->name('update');   
+               Route::delete('/{accountGroup}', [AccountGroupController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{accountGroup}/show', [AccountGroupController::class, 'show'])->name('show'); 
 
             });
          });

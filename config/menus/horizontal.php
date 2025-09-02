@@ -250,17 +250,17 @@ return [
             'slug' => 'masters',
             'submenu' => [
                 [
-                    'url' => 'masters/tax-category',
+                    'url' => 'masters/tax-categories',
                     'name' => 'Tax Codes',
                     'icon' => 'menu-icon icon-base ti tabler-percentage',
-                    'slug' => 'tax-category.index',
+                    'slug' => 'tax-categories.index',
                     'permission' => 'tax_categories.list',
                 ],
                 [
-                    'url' => 'masters/account-group',
+                    'url' => 'masters/account-groups',
                     'name' => 'Chart of Accounts',
                     'icon' => 'menu-icon icon-base ti tabler-hierarchy',
-                    'slug' => 'account-group.index',
+                    'slug' => 'account-groups.index',
                     'permission' => 'account_groups.list',
                 ],
             ],
