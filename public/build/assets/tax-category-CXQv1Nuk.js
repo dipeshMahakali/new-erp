@@ -1,1 +1,0 @@
-document.addEventListener("DOMContentLoaded",function(){$(document).on("click","#addTaxCategory",function(){$.ajax({type:"GET",url:taxCategoryCreate,success:function(t){$("#taxCategoryModalSection").html(t.data.html),$("#taxCategoryModal").modal("show")}})})});const e=["#statusFilter","#typeFilter"];e.forEach(initializeSelect2);

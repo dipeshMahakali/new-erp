@@ -8,7 +8,8 @@
 //sweetalert2
 'resources/assets/vendor/libs/sweetalert2/sweetalert2.scss',
 //datatables
-'resources/assets/vendor/libs/datatables/datatable.min.css',
+'resources/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.scss',
+'resources/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.scss',
 //form validation
 'resources/assets/vendor/libs/@form-validation/form-validation.scss',
 ])
@@ -20,7 +21,7 @@
 //select2
 'resources/assets/vendor/libs/select2/select2.js',
 //datatables
-'resources/assets/vendor/libs/datatables/datatable.min.js',
+'resources/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js',
 //form validation
 'resources/assets/vendor/libs/@form-validation/popular.js',
 'resources/assets/vendor/libs/@form-validation/bootstrap5.js',
@@ -33,7 +34,41 @@
 @section('page-script')
 @vite(['resources/js/master/tax-category.js'])
 @stack('scripts')
+
+
+
 {!! $dataTable->scripts() !!}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (typeof LaravelDataTables !== "undefined" && LaravelDataTables["tax-categories-table"]) {
+
+        // Get the actual DataTable instance
+        let table = $('#tax-categories-table').DataTable(); 
+
+        // Add classes to header cells
+        $('#tax-categories-table thead th').eq(0).addClass('text-center no-wrap');
+        $('#tax-categories-table thead th').eq(1).addClass('text-center no-wrap');
+        $('#tax-categories-table thead th').eq(2).addClass('text-wrap lh-base');
+        $('#tax-categories-table thead th:gt(2)').addClass('text-center'); // All other columns
+
+        // Add classes to body cells whenever table is drawn
+        table.on('draw', function () {
+            $('#tax-categories-table tbody tr').each(function () {
+                $(this).find('td').eq(0).addClass('text-center no-wrap');
+                $(this).find('td').eq(1).addClass('text-center no-wrap');
+                $(this).find('td').eq(2).addClass('text-wrap lh-base');
+                $(this).find('td:gt(2)').addClass('text-center');
+            });
+        });
+
+        // Trigger initial draw to apply classes to already loaded rows
+        table.draw(false);
+    }
+});
+
+
+</script>
 
 @endsection
 
@@ -112,7 +147,7 @@
       {{-- <table id="taxCategoryTable" class="table data-table"></table> --}}
       {!! $dataTable->table([
       'id' => 'tax-categories-table',
-      'class' => 'table data-table
+      'class' => 'table data-table  
       ',
       ]) !!}
    </div>

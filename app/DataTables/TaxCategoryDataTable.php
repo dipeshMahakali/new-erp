@@ -108,7 +108,6 @@ class TaxCategoryDataTable extends DataTable
             ->setTableId('tax-categories-table')
             ->columns($this->getColumns())
             ->minifiedAjax()
-            ->dom('<"datatable-header d-flex justify-content-between align-items-center mb-3"lf>rt<"datatable-footer d-flex justify-content-between align-items-center mt-3"ipB>')
             ->parameters([
                 'responsive' => true,
                 'autoWidth' => false,
@@ -129,21 +128,21 @@ class TaxCategoryDataTable extends DataTable
         return [
             'DT_RowIndex' => [
                 'title' => 'Sr. No',
-                'className' => 'text-center',
+                'className' => 'text-center no-wrap',
                 'orderable' => false,
                 'searchable' => false,
             ],
             'action' => [
                 'title' => 'Action',
-                'width' => '5%',
-                'className' => 'text-center',
+                'width' => '15%',
+                // 'className' => 'text-center no-wrap',
                 'orderable' => false,
                 'searchable' => false,
             ],
             'name' => [
                 'title' => 'Name',
-                'width' => '25%',
-                'className' => 'text-wrap lh-base'
+                'width' => '28%',
+                // 'className' => 'text-wrap lh-base'
             ],
             'type' => [
                 'title' => 'Type',
@@ -159,32 +158,32 @@ class TaxCategoryDataTable extends DataTable
             // ],
             'igst' => [
                 'title' => 'IGST',
-                'className' => 'text-center',
+                // 'className' => 'text-center',
             ],
             'cgst' => [
                 'title' => 'CGST',
-                'className' => 'text-center',
+                // 'className' => 'text-center',
             ],
             'sgst' => [
                 'title' => 'SGST',
-                'className' => 'text-center',
+                // 'className' => 'text-center',
             ],
             'status' => [
                 'title' => 'Status',
-                'className' => 'text-center',
+                // 'className' => 'text-center',
             ],
             'created_by' => [
                 'title' => 'Created By',
-                'className' => 'text-center',
+                // 'className' => 'text-center',
             ],
             'updated_by' => [
                 'title' => 'Updated By',
-                'className' => 'text-center',
+                // 'className' => 'text-center',
             ],
 
             'deleted_by' => [
                 'title' => 'Deleted By',
-                'className' => 'text-center',
+                // 'className' => 'text-center',
             ],
 
         ];

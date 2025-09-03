@@ -783,7 +783,7 @@
     "isEntry": true
   },
   "resources/assets/js/main.js": {
-    "file": "assets/main-CgRshSeD.js",
+    "file": "assets/main-Dk98BdiQ.js",
     "name": "main",
     "src": "resources/assets/js/main.js",
     "isEntry": true
@@ -3446,6 +3446,29 @@
     "src": "resources/assets/vendor/libs/datatables-select-bs5/select.bootstrap5.scss",
     "isEntry": true
   },
+  "resources/assets/vendor/libs/datatables/buttons.datatable.css": {
+    "file": "assets/buttons-B-x0an1x.css",
+    "src": "resources/assets/vendor/libs/datatables/buttons.datatable.css",
+    "isEntry": true
+  },
+  "resources/assets/vendor/libs/datatables/buttons.datatable.js": {
+    "file": "assets/buttons.datatable-CRUIKcHC.js",
+    "name": "buttons.datatable",
+    "src": "resources/assets/vendor/libs/datatables/buttons.datatable.js",
+    "isEntry": true
+  },
+  "resources/assets/vendor/libs/datatables/buttons.print.min.js": {
+    "file": "assets/buttons.print.min-D56i0SN8.js",
+    "name": "buttons.print.min",
+    "src": "resources/assets/vendor/libs/datatables/buttons.print.min.js",
+    "isEntry": true
+  },
+  "resources/assets/vendor/libs/datatables/datatable.buttons.js": {
+    "file": "assets/datatable.buttons-D56i0SN8.js",
+    "name": "datatable.buttons",
+    "src": "resources/assets/vendor/libs/datatables/datatable.buttons.js",
+    "isEntry": true
+  },
   "resources/assets/vendor/libs/datatables/datatable.min.css": {
     "file": "assets/datatable-D2CZOEEc.css",
     "src": "resources/assets/vendor/libs/datatables/datatable.min.css",
@@ -3907,7 +3930,7 @@
     "isEntry": true
   },
   "resources/assets/vendor/scss/core.scss": {
-    "file": "assets/core-C9mPdK-_.css",
+    "file": "assets/core-cwRpE1dg.css",
     "src": "resources/assets/vendor/scss/core.scss",
     "isEntry": true
   },
@@ -4066,7 +4089,7 @@
     "isEntry": true
   },
   "resources/js/company.js": {
-    "file": "assets/company-WgfdtcvO.js",
+    "file": "assets/company-BtPGuL9N.js",
     "name": "company",
     "src": "resources/js/company.js",
     "isEntry": true
@@ -4077,8 +4100,14 @@
     "src": "resources/js/laravel-user-management.js",
     "isEntry": true
   },
+  "resources/js/master/account-group.js": {
+    "file": "assets/account-group-nkVdwbHP.js",
+    "name": "account-group",
+    "src": "resources/js/master/account-group.js",
+    "isEntry": true
+  },
   "resources/js/master/tax-category.js": {
-    "file": "assets/tax-category-CXQv1Nuk.js",
+    "file": "assets/tax-category-BFy4KCX4.js",
     "name": "tax-category",
     "src": "resources/js/master/tax-category.js",
     "isEntry": true
