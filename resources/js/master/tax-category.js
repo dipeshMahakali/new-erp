@@ -65,49 +65,111 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!uuid) return notyf.open({ type: 'warning', message: 'Oops! UUID missing' });
     restoreRecord(uuid);
   });
+  $(document).on('click', '#exportPrintBtn', function () {
+    const format = $(this).data('format');
+    printTaxCategory(format);
+  });
+  $(document).on('click', '#exportXlsxBtn', function () {
+    const format = $(this).data('format');
+    exportTaxCategory(format);
+  });
 });
 
-// function saveFilters() {
-//   const filters = {
-//     type: {
-//       id: $('#typeFilter').val(),
-//       text: $('#typeFilter option:selected').text() || ''
-//     },
-//     name: {
-//       id: $('#taxCategoryFilter').val(),
-//       text: $('#taxCategoryFilter').find('option:selected').text() || ''
-//     }
-//   };
 
-//   localStorage.setItem(STORAGE_KEY, JSON.stringify(filters));
-// }
+function printTaxCategory(format) {
+  $.ajax({
+      type: "POST",
+      url: taxCategoryPrint,
+      data: {
+          format: format, 
+      },
+      success: function (response) {
+          console.log(response);
 
-// function loadFilters() {
-//   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          if (response.success) {
+              let html = response.data.html;
+              let w = window.open("", "_blank");
+              w.document.write(html);
+              w.document.close();
+              w.print();
+          } else {
+              Swal.fire({
+                  icon: "error",
+                  title: "Failed",
+                  text: response.message || "Could not generate print preview."
+              });
+          }
+      },
+      error: function (xhr) {
+          if (xhr.responseJSON && xhr.responseJSON.errors) {
+              let errors = xhr.responseJSON.errors;
+              let msg = Object.values(errors).flat().join("\n");
+              Swal.fire({
+                  icon: "error",
+                  title: "Validation Error",
+                  text: msg
+              });
+          } else {
+              Swal.fire({
+                  icon: "error",
+                  title: "Error",
+                  text: "Something went wrong. Please try again."
+              });
+          }
+      }
+  });
+}
 
-//   // Restore typeFilter (AJAX Select2)
-//   if (saved.type && saved.type.id) {
-//     setSelect2Value($('#typeFilter'), saved.type.id, saved.type.text);
-//   }
+function exportTaxCategory(format) {
+  $.ajax({
+      type: "GET",
+      url: taxCategoryExportExcel,
+      data: {
+          format: format, 
+      },
+      success: function (response) {
+          console.log("response", response);
 
-//   // Restore taxCategoryFilter (AJAX Select2)
-//   if (saved.name && saved.name.id) {
-//     setSelect2Value($('#taxCategoryFilter'), saved.name.id, saved.name.text);
-//   }
-// }
+          if (response.success) {
+              let fileUrl = response.data.file_url;
+              let fileName = response.data.file_name;
+              const link = document.createElement("a");
+              link.href = fileUrl;
+              link.download = fileName;
+              link.click();
 
-
-// function setSelect2Value($select, id, text) {
-//   if (!id) return;
-//   if ($select.find("option[value='" + id + "']").length) {
-//     $select.val(id).trigger('change');
-//   } else {
-//     var newOption = new Option(text, id, true, true);
-//     $select.append(newOption).trigger('change');
-//   }
-// }
-
-
+              Swal.fire({
+                  icon: "success",
+                  title: "Export Successful",
+                  text: `File "${fileName}" has been downloaded.`
+              });
+          } else {
+              Swal.fire({
+                  icon: "error",
+                  title: "Failed",
+                  text: response.message || "Export failed. Please try again."
+              });
+          }
+      },
+      error: function (xhr) {
+          if (xhr.responseJSON && xhr.responseJSON.errors) {
+              let errors = xhr.responseJSON.errors;
+              let msg = Object.values(errors).flat().join("\n");
+              Swal.fire({
+                  icon: "error",
+                  title: "Validation Error",
+                  text: msg
+              });
+          } else {
+              Swal.fire({
+                  icon: "error",
+                  title: "Error",
+                  text: "Something went wrong. Please try again."
+              });
+          }
+      }
+  });
+}
 
 function openCreateModal() {
   $.ajax({
@@ -253,7 +315,6 @@ function restoreRecord(uuid) {
     }
   });
 }
-
 
 function openViewModal(uuid) {
   $.ajax({

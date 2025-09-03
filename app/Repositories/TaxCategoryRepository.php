@@ -42,6 +42,11 @@ class TaxCategoryRepository
         return $this->withTrashed()->where('uuid', $uuid)->first();
     }
 
+    public function all(int $companyId): Collection
+    {
+        return TaxCategory::where('company_id', $companyId)->get();
+    }
+
 
     public function getForSelect2(int $companyId, ?string $search = null, ?int $id = null):Collection
     {

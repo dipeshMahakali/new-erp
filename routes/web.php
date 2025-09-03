@@ -47,8 +47,8 @@ Route::middleware('auth')->group(
                Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); 
                Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); 
                Route::post('/{taxCategory}/restore', [TaxCategoryController::class, 'restore'])->name('restore');
-               Route::get('/print', [TaxCategoryExportController::class, 'print']);
-               Route::get('/export', [TaxCategoryExportController::class, 'export']);
+               Route::post('/print', [TaxCategoryExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('exportExcel');
             });
 
             Route::prefix('account')->as('account.')->group(function () {

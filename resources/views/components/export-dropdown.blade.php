@@ -17,7 +17,7 @@
         @foreach ($actions as $action)
             @can($action['permission'])
                 <li>
-                    <a class="dropdown-item" href="#" id="{{ $action['id'] }}">
+                    <a class="dropdown-item" href="#" id="{{ $action['id'] }}" data-format="{{ $action['format'] }}">
                         @if($action['label'] === 'Print')
                             <!-- Hardcoded Printer SVG -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"

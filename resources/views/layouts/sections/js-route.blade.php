@@ -24,6 +24,8 @@ const companySelectSet = "{{ route('select-company.store') }}";
     const taxCategoryUpdate  = (uuid) => "{{ route('tax-categories.update', ':uuid') }}".replace(':uuid', uuid);
     const taxCategoryDestroy = (uuid) => "{{ route('tax-categories.destroy', ':uuid') }}".replace(':uuid', uuid);
     const taxCategoryRestore = (uuid) => "{{ route('tax-categories.restore', ':uuid') }}".replace(':uuid', uuid);
+    const taxCategoryPrint   = "{{ route('tax-categories.print') }}";   
+    const taxCategoryExportExcel   = "{{ route('tax-categories.exportExcel') }}";   
 </script>
 @endif
 
