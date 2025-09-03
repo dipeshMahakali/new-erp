@@ -19,14 +19,22 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
                         <!-- Name -->
                         <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-                            <label class="form-label required" for="name">{{ __('labels.tax_category.name') }}</label>
-                            <input type="text" id="name" name="name" class="form-control" placeholder="Enter name"
-                                value="{{ $data->name ?? '' }}" {{ $formMode==='view' ? 'readonly' : '' }} required>
+                            <x-label for="igst"  :required="true"  :text="__('labels.tax_category.name')" />
+                            <x-input 
+                                type="text"
+                                name="name"
+                                id="name"
+                                placeholder="Tax Category Name"
+                                :data="$data"
+                                data-key="name"
+                                :form-mode="$formMode"
+                            />
                         </div>
 
                         <!-- Type -->
                         <div class="col-12 col-sm-6 col-md-4 form-control-validation">
                             <label class="form-label required" for="type">{{ __('labels.tax_category.type') }}</label>
+                            
                             @php
                                 $taxTypes = config('constants.tax_category_types');
                             @endphp
@@ -57,30 +65,52 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
                                 <div class="row g-3">
                                     <div class="col-12 col-sm-4">
-                                        <label for="igst"
-                                            class="form-label">{{ __('labels.tax_category.igst') }}</label>
-                                        <input type="number" class="form-control enter-input number" id="igst"
-                                            name="igst" placeholder="For Inter-State Transaction"
-                                            value="{{ $data->igst ?? '0.00' }}" min="0" step="0.01" {{
-                                            $formMode==='view' ? 'readonly' : '' }}>
+                                        <x-label for="igst" :text="__('labels.tax_category.igst')" />
+                                        <x-input 
+                                            type="number"
+                                            name="igst"
+                                            id="igst"
+                                            placeholder="For Inter-State Transaction"
+                                            :data="$data"
+                                            data-key="igst"
+                                            default-value="0.00"
+                                            min="0"
+                                            step="0.01"
+                                            :form-mode="$formMode"
+                                        />
+
                                     </div>
 
                                     <div class="col-12 col-sm-4">
-                                        <label for="cgst"
-                                            class="form-label">{{ __('labels.tax_category.cgst') }}</label>
-                                        <input type="number" class="form-control enter-input number" id="cgst"
-                                            name="cgst" placeholder="For Intra-State Transaction"
-                                            value="{{ $data->cgst ?? '0.00' }}" min="0" step="0.01" {{
-                                            $formMode==='view' ? 'readonly' : '' }}>
+                                        <x-label for="cgst" :text="__('labels.tax_category.cgst')" />
+                                        <x-input 
+                                            type="number"
+                                            name="cgst"
+                                            id="cgst"
+                                            placeholder="For Intra-State Transaction"
+                                            :data="$data"
+                                            data-key="cgst"
+                                            default-value="0.00"
+                                            min="0"
+                                            step="0.01"
+                                            :form-mode="$formMode"
+                                        />
                                     </div>
 
                                     <div class="col-12 col-sm-4">
-                                        <label for="sgst"
-                                            class="form-label">{{ __('labels.tax_category.sgst') }}</label>
-                                        <input type="number" class="form-control enter-input number" id="sgst"
-                                            name="sgst" placeholder="For Intra-State Transaction"
-                                            value="{{ $data->sgst ?? '0.00' }}" min="0" step="0.01" {{
-                                            $formMode==='view' ? 'readonly' : '' }}>
+                                        <x-label for="sgst" :text="__('labels.tax_category.sgst')" />
+                                        <x-input 
+                                            type="number"
+                                            name="sgst"
+                                            id="sgst"
+                                            placeholder="For Intra-State Transaction"
+                                            :data="$data"
+                                            data-key="sgst"
+                                            default-value="0.00"
+                                            min="0"
+                                            step="0.01"
+                                            :form-mode="$formMode"
+                                        />
                                     </div>
                                 </div>
                             </fieldset>
@@ -90,17 +120,23 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
             <div class="modal-footer mt-2 ">
                 @if($formMode !== 'view')
-                <button type="submit" form="taxCategoryForm" class="btn btn-primary" id="saveBtn">
-                    <span class="spinner-border spinner-border-sm d-none me-1" role="status" aria-hidden="true"></span>
-                    <span class="btn-text">
-                        {{ $formMode === 'edit' ? __('buttons.common.update') : __('buttons.common.save') }}
-                    </span>
-                </button>
+                <x-button 
+                    type="submit" 
+                    form="taxCategoryForm" 
+                    id="saveBtn" 
+                    :form-mode="$formMode"
+                    :save-label="__('buttons.common.save')"
+                    :edit-label="__('buttons.common.update')"
+                />
                 @endif
-
-                <button type="button" class="btn btn-label-danger waves-effect" data-bs-dismiss="modal">
-                    {{ __('buttons.common.cancel') }}
-                </button>
+               <x-button 
+                    :label="__('buttons.common.cancel')"
+                    type="button"
+                    class="btn btn-danger btn-label-danger waves-effect"
+                    icon="fas fa-trash"
+                    :spinner="false"
+                    data-bs-dismiss="modal"
+                />
             </div>
             </form>
         </div>

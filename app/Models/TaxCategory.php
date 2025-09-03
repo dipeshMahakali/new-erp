@@ -53,10 +53,10 @@ class TaxCategory extends Model
     {
         $prefix = $type === 'goods' ? 1000 : 2000;
 
-        $maxCode = self::withTrashed()->where('type', $type)->max('code');
+        $maxCode = self::withTrashed()->max('code');
 
         if (!$maxCode || $maxCode < $prefix) {
-            return $prefix + 1;
+            return $prefix + 1; 
         }
 
         return $maxCode + 1;
