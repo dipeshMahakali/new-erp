@@ -11,7 +11,7 @@
             font-family: 'Public Sans', sans-serif;
             margin: 0 !important;
             padding: 0 !important;
-            background: #f9f9f9;
+            /* background: #f9f9f9; */
             color: #333;
         }
 
@@ -50,7 +50,7 @@
             border-right: 0;
             border-top: 1px solid #444;
             border-bottom: 1px solid #444;
-            background-color: #f8f9fa;
+            /* background-color: #f8f9fa; */
             /* light gray like Bootstrap */
             
             padding: 6px;
