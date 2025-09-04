@@ -36,15 +36,20 @@ class AccountGroupRepository
      * @param int $companyId
      * @return \Illuminate\Support\Collection
      */
-    public function getParentGroups(int $companyId)
+    public function getParentGroups(int $companyId, ?int $excludeId = null)
     {
         return AccountGroup::where('company_id', $companyId)
             ->where('status', true)
+            ->when($excludeId, function ($query, $excludeId) {
+                return $query->where('id', '!=', $excludeId);
+            })
             ->orderBy('name')
             ->get();
     }
 
-    public function dataTableQuery(int $companyId){
+
+    public function dataTableQuery(int $companyId)
+    {
         return AccountGroup::withTrashed()->with('parent')
             ->where('company_id', $companyId);
     }
@@ -80,7 +85,7 @@ class AccountGroupRepository
         // Prepend Primary Group option at the top
         $primaryGroup = collect([[
             'id' => 0,        // special ID for Primary Group
-        'text' => 'Primary Group'
+            'text' => 'Primary Group'
         ]]);
 
         // Merge Primary Group at the beginning
@@ -127,4 +132,8 @@ class AccountGroupRepository
         }
     }
 
+    public function all(int $companyId): Collection
+    {
+        return AccountGroup::with('parent')->where('company_id', $companyId)->get();
+    }
 }

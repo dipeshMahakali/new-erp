@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AccountGroupController;
+use App\Http\Controllers\AccountGroupExportController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanySelectorController;
 use Illuminate\Support\Facades\Route;
@@ -75,6 +76,10 @@ Route::middleware('auth')->group(
                Route::get('/{accountGroup}/show', [AccountGroupController::class, 'show'])->name('show');
                Route::post('/{accountGroup}/restore', [AccountGroupController::class, 'restore'])->name('restore');
                Route::get('/list', [AccountGroupController::class, 'list'])->name('list'); 
+
+                // Print and Export
+               Route::get('/print', [AccountGroupExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [AccountGroupExportController::class, 'exportExcel'])->name('exportExcel');
                
             });
          });

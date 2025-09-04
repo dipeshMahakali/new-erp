@@ -43,7 +43,8 @@ const companySelectSet = "{{ route('select-company.store') }}";
     const accountGroupDestroy = (uuid) => "{{ route('account-groups.destroy', ':uuid') }}".replace(':uuid', uuid);
     const accountGroupRestore = (uuid) => "{{ route('account-groups.restore', ':uuid') }}".replace(':uuid', uuid);
     const accountGroupList   = "{{ route('account-groups.list') }}";   
-    
-
+    // Print and Export
+    const accountGroupPrint   = "{{ route('account-groups.print') }}";   
+    const accountGroupExportExcel   = "{{ route('account-groups.exportExcel') }}";  
 </script>
 @endif

@@ -124,10 +124,10 @@
                     success: function(response) {
                         $('#accountGroupModal').modal('hide');
                         notyf.open({ type: 'success', message: response.message ?? (formMode === 'create' ? 'Saved successfully!' : 'Updated successfully!') });
-    
-                        if (typeof LaravelDataTables !== "undefined" && LaravelDataTables["account-group-table"]) {
-                            LaravelDataTables["account-group-table"].draw();
-                        }
+                         if ($.fn.dataTable.isDataTable('#accountGroupTable')) {
+                                var table = $('#accountGroupTable').DataTable(); 
+                                table.draw(false); 
+                            }
                     },
                     error: function(xhr) {
                         $('.text-danger').remove();
@@ -149,34 +149,40 @@
                 });
             });
         });
-        
-        $('#accountGroupModal').on('shown.bs.modal', function () {
-        initAjaxSelect2($('#accountGroupType'), {
-            placeholder: 'Group Type',
-            dropdownParent: $('#accountGroupModal'),
-            ajax: {
-                url: "{{ route('lookup.accountGroupType') }}",
-                dataType: 'json',
-                delay: 250,
-                data: params => ({ q: params.term || '' }),
-                processResults: data => ({ results: data.results || [] }),
-                cache: true
-            }
-        });
-        
-        initAjaxSelect2($('#accountParentGroup'), {
-            placeholder: 'Select Parent Group',
-            dropdownParent: $('#accountGroupModal'),
-            ajax: {
-                url: "{{ route('lookup.accountParentGroup') }}",
-                dataType: 'json',
-                delay: 250,
-                data: params => ({ q: params.term || '' }),
-                processResults: data => ({ results: data.results || [] }),
-                cache: true
-            }
-        });
-    });
-        setTimeout(() => { $('#name').focus(); }, 400);
-    });
+
+        $('#accountGroupType').select2({
+                dropdownParent: $('#accountGroupModal')
+            });
+            
+            $('#accountGroupType').on("select2:open", function () {
+                let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+
+                searchInput.on("keydown", function (event) {
+                    if (event.which === 13) {
+                        $('#accountGroupType').select2("close");
+                        if (typeof moveFocusToNextField === 'function') {
+                            moveFocusToNextField($('#accountGroupType'));
+                        }
+                    }
+                });
+            });
+
+            $('#accountParentGroup').select2({
+                dropdownParent: $('#accountGroupModal')
+            });
+            
+            $('#accountParentGroup').on("select2:open", function () {
+                let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+
+                searchInput.on("keydown", function (event) {
+                    if (event.which === 13) {
+                        $('#accountParentGroup').select2("close");
+                        if (typeof moveFocusToNextField === 'function') {
+                            moveFocusToNextField($('#accountParentGroup'));
+                        }
+                    }
+                });
+            });
+            setTimeout(() => { $('#name').focus(); }, 400);
+});
 </script>

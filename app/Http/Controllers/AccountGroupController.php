@@ -123,8 +123,8 @@ class AccountGroupController extends Controller
         if (!$request->ajax()) {
             return AjaxResponse::error(__('messages.request.type'));
         }
-
-        $parentGroups = $this->repository->getParentGroups($this->companyId);
+        // dd($accountGroup->id);
+        $parentGroups = $this->repository->getParentGroups($this->companyId, $accountGroup->id);
 
         $modalData = [
             "title" => __('titles.account_group.edit'),
