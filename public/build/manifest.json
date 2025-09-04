@@ -4101,19 +4101,22 @@
     "isEntry": true
   },
   "resources/js/master/account-group.js": {
-    "file": "assets/account-group-nkVdwbHP.js",
+    "file": "assets/account-group-DKyk2HKv.js",
     "name": "account-group",
     "src": "resources/js/master/account-group.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "resources/js/master/common.js"
+    ]
   },
   "resources/js/master/common.js": {
-    "file": "assets/common--Tuj9hUe.js",
+    "file": "assets/common-B2_Dc8e9.js",
     "name": "common",
     "src": "resources/js/master/common.js",
     "isEntry": true
   },
   "resources/js/master/tax-category.js": {
-    "file": "assets/tax-category-Dh3VerJU.js",
+    "file": "assets/tax-category-TnbjW5jP.js",
     "name": "tax-category",
     "src": "resources/js/master/tax-category.js",
     "isEntry": true,
