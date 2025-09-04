@@ -81,4 +81,19 @@ class TaxCategoryRepository
 
         return $query->get();
     }
+
+    public function restoreByUuid(string $uuid)
+    {
+        $taxCategory = $this->withTrashed()->where('uuid', $uuid)->first();
+
+        if (!$taxCategory) {
+            throw new \Exception(__('messages.tax_category.not_found'));
+        }
+
+        // Optional: reset deleted_by before restore
+        $taxCategory->deleted_by = null;
+        $taxCategory->save();
+
+        $taxCategory->restore();
+    }
 }

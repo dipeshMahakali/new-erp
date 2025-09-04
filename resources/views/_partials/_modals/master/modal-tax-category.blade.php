@@ -26,22 +26,19 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
                         <!-- Type -->
                         <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-                            <label class="form-label required" for="type">{{ __('labels.tax_category.type') }}</label>
-
+                            <x-label for="type" :required="true" :text="__('labels.tax_category.type')" />
                             @php
                             $taxTypes = config('constants.tax_category_types');
                             @endphp
-
-                            <select id="taxCategoryType" name="type" class="form-select select2" {{ $formMode==='view'
-                                ? 'disabled' : '' }} required>
-                                <option value="">Select type</option>
-                                @foreach($taxTypes as $key => $label)
-                                <option value="{{ $key }}" {{ ($data->type ?? '') === $key ? 'selected' : '' }}>
-                                    {{ $label }}
-                                </option>
-                                @endforeach
-                            </select>
-
+                            <x-select
+                                id="taxCategoryType"
+                                name="type"
+                                :options="$taxTypes"
+                                :selected="$data->type ?? ''"
+                                :required="true"
+                                :disabled="$formMode === 'view'"
+                                class=""
+                            />
                         </div>
 
                         <div class="col-12 col-md-4"></div>

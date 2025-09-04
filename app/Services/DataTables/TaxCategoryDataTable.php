@@ -3,7 +3,6 @@
 namespace App\Services\DataTables;
 
 use Yajra\DataTables\Facades\DataTables;
-use App\Models\TaxCategory;
 use Illuminate\Http\JsonResponse;
 
 class TaxCategoryDataTable
@@ -69,7 +68,7 @@ class TaxCategoryDataTable
 
                 return $buttons;
             })
-            ->rawColumns(['action'])
+            ->rawColumns(['action','status'])
             ->addIndexColumn()
             ->make(true);
     }

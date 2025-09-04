@@ -61,7 +61,7 @@ class AccountGroup extends Model
      *
      * @param int $companyId
      * @param string $type
-     * @return string
+     * @return int
      */
     public static function nextCode(int $companyId, string $type): int
     {
@@ -72,16 +72,19 @@ class AccountGroup extends Model
             'expense'   => 4000000,
         ];
 
-        $start = $prefixes[$type] ?? 9000000;
+        $maxCode = self::withTrashed()->where('company_id', $companyId)->max('code');
+        
+        $prefix = $prefixes[$type] ?? 9000000;
 
-        $lastCode = self::where('company_id', $companyId)
-            ->where('type', $type)
+        $maxCode = self::where('company_id', $companyId)
             ->max('code');
 
-        if ($lastCode !== null && $lastCode >= $start) {
-            return (int) ($lastCode + 1);
+        if (!$maxCode || $maxCode < $prefix) {
+            return $prefix + 1; 
         }
+    
+        return $maxCode + 1;
 
-        return (int) ($start + 1);
     }
+    
 }

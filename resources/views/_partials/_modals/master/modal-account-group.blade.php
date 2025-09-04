@@ -19,66 +19,57 @@
 
                       <!-- Group Name -->
                       <div class="col-12 col-sm-6 col-md-12 form-control-validation">
-                          <label class="form-label" for="name">{{ __('labels.account_group.name') }}</label>
-                          <input type="text" id="name" name="name" class="form-control"
-                                 placeholder="Enter group name"
-                                 value="{{ $data->name ?? '' }}"
-                                 {{ $formMode === 'view' ? 'readonly' : '' }}
-                                 required>
+                        <x-label for="name" :required="true" :text="__('labels.account_group.name')" />
+                        <x-input type="text" name="name" id="name" placeholder="Enter Group Name" :data="$data"
+                                data-key="name" :form-mode="$formMode" />
                       </div>
 
 
                       <!-- Group Type -->
                       <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-                          <label class="form-label" for="type">{{ __('labels.account_group.type') }}</label>
-                          @php
+                        <x-label for="type" :required="true" :text="__('labels.account_group.type')" />
+                            @php
                                 $accountGroup = config('constants.account_group_types');
                             @endphp
-
-                            <select id="accountGroupType"
-                                    name="type"
-                                    class="form-select select2"
-                                    {{ $formMode==='view' ? 'disabled' : '' }}
-                                    required>
-                                <option value="">Select Group</option>
-                                @foreach($accountGroup as $key => $label)
-                                    <option value="{{ $key }}" {{ ($data->type ?? '') === $key ? 'selected' : '' }}>
-                                        {{ $label }}
-                                    </option>
-                                @endforeach
-                            </select>
+                            <x-select
+                                id="accountGroupType"
+                                name="type"
+                                :options="$accountGroup"
+                                :selected="$data->type ?? ''"
+                                :required="true"
+                                :disabled="$formMode === 'view'"
+                                class=""
+                            />
                       </div>
 
                       <!-- Parent Group -->
                       <div class="col-12 col-sm-6 col-md-8 form-control-validation">
-                          <label class="form-label" for="parent_id">{{ __('labels.account_group.parent') }}</label>
-                          <select name="parent_id" id="accountParentGroup" class="form-select select2"
-                                  {{ $formMode === 'view' ? 'disabled' : '' }}>
-                                  <option value="0" {{ ($data->parent_id ?? 0) == 0 ? 'selected' : '' }}>-- Primary Group --</option>
-                                @foreach($modalData['parentGroups'] as $group)
-                                    <option value="{{ $group->id }}" {{ ($data->parent_id ?? '') == $group->id ? 'selected' : '' }}>
-                                        {{ $group->name }}
-                                    </option>
-                                @endforeach
-                          </select> 
+                            <x-label for="parent_id" :text="__('labels.account_group.parent')" />
+                            <x-select
+                                name="parent_id"
+                                :options="collect([0 => '-- Primary Group --'])->union($modalData['parentGroups']->pluck('name', 'id'))"
+                                :selected="$data->parent_id ?? 0"
+                                :readonly="$formMode === 'view'"
+                                id="accountParentGroup"
+                            />
                       </div>
                   </div>
               </form>
           </div>
 
           <div class="modal-footer mt-2">
-              @if($formMode !== 'view')
-                  <button type="submit" form="accountGroupForm" class="btn btn-primary" id="saveBtn">
-                      <span class="spinner-border spinner-border-sm d-none me-1" role="status" aria-hidden="true"></span>
-                      <span class="btn-text">
-                          {{ $formMode === 'edit' ? __('buttons.common.update') : __('buttons.common.save') }}
-                      </span>
-                  </button>
-              @endif
+            @if($formMode !== 'view')
+                <x-button type="submit" form="accountGroupForm" id="saveBtn" class="btn btn-primary btn-sm"
+                    :icon="$formMode === 'edit' 
+                        ? 'icon-base ti tabler-edit icon-sm' 
+                        : 'icon-base ti tabler-device-floppy icon-sm'" :form-mode="$formMode" :save-label="__('buttons.common.save')"
+                    :edit-label="__('buttons.common.update')" />
 
-              <button type="button" class="btn btn-label-danger waves-effect" data-bs-dismiss="modal">
-                  {{ __('buttons.common.cancel') }}
-              </button>
+            @endif
+
+            <x-button :label="__('buttons.common.close')" type="button"
+                    class="btn btn-sm fw-bold btn-outline-secondary text-dark border-1 waves-effect"
+                    icon="icon-base ti tabler-x icon-sm" :spinner="false" data-bs-dismiss="modal" />
           </div>
       </div>
   </div>
@@ -188,4 +179,4 @@
     });
         setTimeout(() => { $('#name').focus(); }, 400);
     });
-    </script>
+</script>

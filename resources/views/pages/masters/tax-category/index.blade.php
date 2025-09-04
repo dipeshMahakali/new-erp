@@ -36,7 +36,7 @@
 @endsection
 
 @section('page-script')
-@vite(['resources/js/master/common.js','resources/js/master/tax-category.js'])
+@vite(['resources/js/master/tax-category.js'])
 @stack('scripts')
 @endsection
 
@@ -63,7 +63,7 @@
 
     </div>
 </div>
-@canany(['tax_categories.create', 'tax_categories.print', 'tax_categories.export', 'tax_categories.csv'])
+@canany(['tax_categories.create', 'tax_categories.print', 'tax_categories.export'])
 <div class="card mb-3 shadow-sm">
     <div class="card-body p-3">
         <div class="row align-items-center">
@@ -81,7 +81,7 @@
                 @endcan
                 @canany(['tax_categories.print', 'tax_categories.export', 'tax_categories.csv'])
                 <x-export-dropdown
-                    :permissions="['tax_categories.print', 'tax_categories.export', 'tax_categories.csv']"
+                    :permissions="['tax_categories.print', 'tax_categories.export']"
                     label="Export" :actions="[
                                   [
                                       'label' => 'Print',
@@ -95,22 +95,16 @@
                                       'id' => 'exportXlsxBtn',
                                       'format' => 'xlsx',
                                   ],
-                                  [
-                                      'label' => 'CSV',
-                                      'permission' => 'tax_categories.csv',
-                                      'id' => 'exportCsvBtn',
-                                      'format' => 'csv',
-                                  ],
                               ]" />
                 @endcanany
             </div>
         </div>
     </div>
 </div>
-@endcanany
+@endcanany  
+{{-- Data Table --}}
 <div class="card">
     <div class="card-datatable table-responsive pt-0">
-        {{-- Data Table --}}
         <table id="taxCategoryTable" class="table data-table">
             <thead>
                 <tr>
@@ -121,6 +115,7 @@
                     <th>IGST</th>
                     <th>CGST</th>
                     <th>SGST</th>
+                    <th>STATUS</th>
                     <th class="text-nowrap">Created By</th>
                     <th class="text-nowrap">Updated By</th>
                 </tr>
@@ -128,6 +123,8 @@
         </table>
     </div>
 </div>
+
+{{-- Modal Section --}}
 <div id="taxCategoryModalSection"></div>
 
 @endsection

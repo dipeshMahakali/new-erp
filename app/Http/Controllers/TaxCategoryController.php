@@ -21,11 +21,11 @@ class TaxCategoryController extends Controller
     protected TaxCategoryRepository $repository;
     protected int $companyId;
     protected $dataTable;
-    
+
     public function __construct(TaxCategoryRepository $repository, TaxCategoryDataTable $dataTable)
     {
         // Apply middleware for permissions
-        $this->middleware('permission:tax_categories.list')->only('index','list');
+        $this->middleware('permission:tax_categories.list')->only('index', 'list');
         $this->middleware('permission:tax_categories.create')->only(['create', 'store']);
         $this->middleware('permission:tax_categories.update')->only(['edit', 'update']);
         $this->middleware('permission:tax_categories.delete')->only('destroy');
@@ -164,16 +164,7 @@ class TaxCategoryController extends Controller
         }
 
         try {
-            $taxCategory = $this->repository->withTrashed()->where('uuid', $uuid)->first();
-
-            if (!$taxCategory) {
-                return AjaxResponse::error(__('messages.tax_category.not_found'));
-            }
-
-            $taxCategory->deleted_by = null; // optional
-            $taxCategory->save();
-
-            $taxCategory->restore();
+            $this->repository->restoreByUuid($uuid);
 
             return AjaxResponse::success(__('messages.tax_category.restored'));
         } catch (Exception $e) {
@@ -183,9 +174,8 @@ class TaxCategoryController extends Controller
 
     /** List (DataTable) */
     public function list(): JsonResponse
-    { 
+    {
         $query = $this->repository->dataTableQuery($this->companyId);
         return $this->dataTable->getData($query);
     }
-  
 }

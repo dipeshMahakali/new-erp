@@ -7,6 +7,13 @@ use Illuminate\Support\Collection;
 
 class AccountGroupRepository
 {
+    protected $model;
+
+    public function __construct(AccountGroup $accountGroup)
+    {
+        $this->model = $accountGroup;
+    }
+
     public function store(array $data): AccountGroup
     {
         return AccountGroup::create($data);
@@ -35,6 +42,11 @@ class AccountGroupRepository
             ->where('status', true)
             ->orderBy('name')
             ->get();
+    }
+
+    public function dataTableQuery(int $companyId){
+        return AccountGroup::withTrashed()->with('parent')
+            ->where('company_id', $companyId);
     }
 
     public function getForSelect2AccountParentGroup(int $companyId, ?string $search = null, ?int $id = null): Collection
@@ -76,4 +88,43 @@ class AccountGroupRepository
 
         return $items;
     }
+
+    public function hasChildren(AccountGroup $accountGroup): bool
+    {
+        return $accountGroup->children()->exists();
+    }
+
+    public function withTrashed()
+    {
+        return $this->model->withTrashed();
+    }
+
+    public function restoreByUuid(string $uuid)
+    {
+        $group = $this->withTrashed()->where('uuid', $uuid)->first();
+
+        if (!$group) {
+            throw new \Exception(__('messages.account_group.not_found'));
+        }
+
+        $this->restoreParentChain($group);
+
+        $group->deleted_by = null; // optional
+        $group->save();
+        $group->restore();
+    }
+
+    protected function restoreParentChain(AccountGroup $group)
+    {
+        if ($group->parent_id) {
+            $parent = $this->withTrashed()->find($group->parent_id);
+            if ($parent && $parent->trashed()) {
+                $parent->deleted_by = null;
+                $parent->save();
+                $parent->restore();
+                $this->restoreParentChain($parent);
+            }
+        }
+    }
+
 }

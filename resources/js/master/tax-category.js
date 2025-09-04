@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
       { data: 'igst', name: 'igst', className: 'text-end me-3' },
       { data: 'cgst', name: 'cgst', className: 'text-end me-3' },
       { data: 'sgst', name: 'sgst', className: 'text-end me-3' },
+      { data: 'status', name: 'status', className: 'text-end me-3' },
       {
         data: 'created_by',
         name: 'created_by',
@@ -48,8 +49,13 @@ document.addEventListener('DOMContentLoaded', function () {
     order: [[2, 'asc']]
   });
 
+  const section = '#taxCategoryModalSection';
+  const modal = '#taxCategoryModal';
+  const form = '#taxCategoryForm';
+
+  //Create Record
   $(document).on('click', '#addTaxCategory', function () {
-    let param = { route: taxCategoryCreate, section: '#taxCategoryModalSection', modal: '#taxCategoryModal' };
+    let param = { route: taxCategoryCreate, section: section, modal: modal };
     openCreateModal(param);
   });
 
@@ -58,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const uuid = $(this).data('uuid');
     if (!uuid) return notyf.open({ type: 'warning', message: 'Oops! UUID missing' });
 
-    let param = { route: taxCategoryEdit(uuid), section: '#taxCategoryModalSection', modal: '#taxCategoryModal' };
+    let param = { route: taxCategoryEdit(uuid), section: section, modal: modal };
 
     openEditModal(param);
   });
@@ -80,9 +86,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let param = {
       route: taxCategoryView(uuid),
-      section: '#taxCategoryModalSection',
-      modal: '#taxCategoryModal',
-      form: '#taxCategoryForm'
+      section: section,
+      modal: modal,
+      form: form
     };
 
     openViewModal(param);

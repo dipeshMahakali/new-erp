@@ -72,8 +72,10 @@ Route::middleware('auth')->group(
                Route::get('/{accountGroup}/edit', [AccountGroupController::class, 'edit'])->name('edit'); 
                Route::put('/{accountGroup}', [AccountGroupController::class, 'update'])->name('update');   
                Route::delete('/{accountGroup}', [AccountGroupController::class, 'destroy'])->name('destroy'); 
-               Route::get('/{accountGroup}/show', [AccountGroupController::class, 'show'])->name('show'); 
-
+               Route::get('/{accountGroup}/show', [AccountGroupController::class, 'show'])->name('show');
+               Route::post('/{accountGroup}/restore', [AccountGroupController::class, 'restore'])->name('restore');
+               Route::get('/list', [AccountGroupController::class, 'list'])->name('list'); 
+               
             });
          });
       });

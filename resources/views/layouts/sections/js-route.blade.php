@@ -41,6 +41,9 @@ const companySelectSet = "{{ route('select-company.store') }}";
     const accountGroupEdit    = (uuid) => "{{ route('account-groups.edit', ':uuid') }}".replace(':uuid', uuid); 
     const accountGroupUpdate  = (uuid) => "{{ route('account-groups.update', ':uuid') }}".replace(':uuid', uuid);
     const accountGroupDestroy = (uuid) => "{{ route('account-groups.destroy', ':uuid') }}".replace(':uuid', uuid);
+    const accountGroupRestore = (uuid) => "{{ route('account-groups.restore', ':uuid') }}".replace(':uuid', uuid);
+    const accountGroupList   = "{{ route('account-groups.list') }}";   
+    
 
 </script>
 @endif

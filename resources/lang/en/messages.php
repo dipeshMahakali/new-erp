@@ -47,6 +47,8 @@ return [
     'updated' => 'Account Group updated successfully.',
     'deleted' => 'Account Group deleted successfully.',
     'delete_error' => 'Cannot delete Account Group as it is associated with other records.',
+    'has_children' => 'Cannot delete this account group. It has child groups assigned.',
+    'restored' => 'Account Group restored successfully.',
   ],
   'modal' => [
     'load_error' => 'Failed to load modal. Please try again.',
