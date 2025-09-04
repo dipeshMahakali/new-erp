@@ -1,6 +1,6 @@
 @canany($permissions)
 <div class="dropdown">
-    <button class="btn btn-primary dropdown-toggle btn-sm" type="button" id="collectionBtn" data-bs-toggle="dropdown"
+    <button class="btn btn-primary dropdown-toggle btn-sm fw-bold" type="button" id="collectionBtn" data-bs-toggle="dropdown"
         aria-expanded="false">
         <!-- Hardcoded Upload SVG -->
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"

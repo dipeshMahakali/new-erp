@@ -47,6 +47,11 @@ class TaxCategoryRepository
         return TaxCategory::where('company_id', $companyId)->get();
     }
 
+    public function dataTableQuery(int $companyId)
+    {
+        return TaxCategory::withTrashed()
+            ->where('company_id', $companyId);
+    }
 
     public function getForSelect2(int $companyId, ?string $search = null, ?int $id = null):Collection
     {

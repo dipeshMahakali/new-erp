@@ -783,7 +783,7 @@
     "isEntry": true
   },
   "resources/assets/js/main.js": {
-    "file": "assets/main-Dk98BdiQ.js",
+    "file": "assets/main-C3wHdLMe.js",
     "name": "main",
     "src": "resources/assets/js/main.js",
     "isEntry": true
@@ -4106,10 +4106,19 @@
     "src": "resources/js/master/account-group.js",
     "isEntry": true
   },
+  "resources/js/master/common.js": {
+    "file": "assets/common--Tuj9hUe.js",
+    "name": "common",
+    "src": "resources/js/master/common.js",
+    "isEntry": true
+  },
   "resources/js/master/tax-category.js": {
-    "file": "assets/tax-category-Cqbv4r6w.js",
+    "file": "assets/tax-category-Dh3VerJU.js",
     "name": "tax-category",
     "src": "resources/js/master/tax-category.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "resources/js/master/common.js"
+    ]
   }
 }

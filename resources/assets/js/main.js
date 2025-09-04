@@ -1017,41 +1017,185 @@ window.notyf = new Notyf({
 
 window.initAjaxSelect2 = function ($element, options = {}) {
   if ($element.length === 0 || $element.hasClass('select2-initialized')) {
-      return;
+    return;
   }
 
-  $element.select2(Object.assign({
-      placeholder: 'Select option',
-      closeOnSelect: true,
-      width: '100%',
-      ajax: {
+  $element.select2(
+    Object.assign(
+      {
+        placeholder: 'Select option',
+        closeOnSelect: true,
+        width: '100%',
+        ajax: {
           url: '',
           dataType: 'json',
           delay: 100,
           data: params => ({ q: params.term || '' }),
           processResults: data => ({ results: data.results || [] }),
           cache: true
-      }
-  }, options));
+        }
+      },
+      options
+    )
+  );
 
   $element.addClass('select2-initialized');
 
   // Handle enter key navigation
-  $element.on("select2:open", function () {
-      let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+  $element.on('select2:open', function () {
+    let searchInput = $(this).data('select2').$dropdown.find('.select2-search__field');
 
-      searchInput.on("keydown", function (event) {
-          if (event.which === 13) {
-              $element.select2("close");
-              if (typeof moveFocusToNextField === 'function') {
-                  moveFocusToNextField($element);
-              }
-          }
-      });
+    searchInput.on('keydown', function (event) {
+      if (event.which === 13) {
+        $element.select2('close');
+        if (typeof moveFocusToNextField === 'function') {
+          moveFocusToNextField($element);
+        }
+      }
+    });
   });
 
   // Ensure change event is triggered
   $element.on('select2:select select2:unselect', function () {
-      $(this).trigger('change');
+    $(this).trigger('change');
   });
 };
+
+// // Block element (div or body)
+window.blockElement = function (selector, type = 'hourglass') {
+  // 'circle' or 'spinner' or 'hourglass' or 'dots'
+  Block[type](selector, {
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    svgSize: '40px',
+    svgColor: '#fff'
+  });
+}
+
+// Unblock element
+window.unblockElement = function (selector) {
+  Block.remove(selector);
+}
+
+
+function printReport(route, data = {}) {
+  $.ajax({
+    url: route,
+    type: 'GET',
+    data: data,
+    beforeSend: function () {
+      Swal.fire({
+        title: 'Please wait...',
+        text: 'Generating print preview...',
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        didOpen: () => {
+          Swal.showLoading();
+        }
+      });
+    },
+    success: function (response) {
+      Swal.close();
+
+      if (response.success) {
+        let html = response.data.html;
+        let w = window.open('', '_blank');
+        w.document.write(html);
+        w.document.close();
+        w.print();
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Failed',
+          text: response.message || 'Could not generate print preview.'
+        });
+      }
+    },
+    error: function (xhr) {
+      Swal.close();
+
+      if (xhr.responseJSON && xhr.responseJSON.errors) {
+        let errors = xhr.responseJSON.errors;
+        let msg = Object.values(errors).flat().join('\n');
+        Swal.fire({
+          icon: 'error',
+          title: 'Validation Error',
+          text: msg
+        });
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Something went wrong. Please try again.'
+        });
+      }
+    }
+  });
+}
+
+function XlsxReport(route, data = {}) {
+  $.ajax({
+    type: 'GET',
+    url: route,
+    data: data,
+    beforeSend: function () {
+      Swal.fire({
+        title: 'Please wait...',
+        text: 'Exporting to Excel...',
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        didOpen: () => {
+          Swal.showLoading();
+        }
+      });
+    },
+    success: function (response) {
+      Swal.close();
+
+      console.log('response', response);
+
+      if (response.success) {
+        let fileUrl = response.data.file_url;
+        let fileName = response.data.file_name;
+
+        const link = document.createElement('a');
+        link.href = fileUrl;
+        link.download = fileName;
+        link.click();
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Export Successful',
+          text: `File "${fileName}" has been downloaded.`
+        });
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Failed',
+          text: response.message || 'Export failed. Please try again.'
+        });
+      }
+    },
+    error: function (xhr) {
+      Swal.close();
+
+      if (xhr.responseJSON && xhr.responseJSON.errors) {
+        let errors = xhr.responseJSON.errors;
+        let msg = Object.values(errors).flat().join('\n');
+        Swal.fire({
+          icon: 'error',
+          title: 'Validation Error',
+          text: msg
+        });
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Something went wrong. Please try again.'
+        });
+      }
+    }
+  });
+}
+
+window.printReport = printReport;
+window.XlsxReport = XlsxReport;

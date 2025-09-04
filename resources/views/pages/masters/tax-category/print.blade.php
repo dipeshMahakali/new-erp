@@ -52,7 +52,7 @@
             border-bottom: 1px solid #444;
             /* background-color: #f8f9fa; */
             /* light gray like Bootstrap */
-            
+
             padding: 6px;
         }
 
@@ -95,15 +95,65 @@
             page-break-after: always;
         }
 
+        /* ============================
+             PRINT STYLES
+        ============================ */
+        @media print {
+            body {
+                color: #000;
+                /* Ensure black text */
+                background: #fff !important;
+                /* Remove background colors */
+            }
 
+            /* Keep font sizes the same */
+            .report-company,
+            .report-title,
+            .report-subtitle,
+            .report-table th,
+            .report-table td,
+            .report-footer {
+                -webkit-print-color-adjust: exact;
+                /* Chrome/Safari */
+                print-color-adjust: exact;
+                /* Firefox */
+            }
+
+            /* Avoid page breaks inside table rows */
+            .report-table tr {
+                page-break-inside: avoid;
+            }
+
+            /* Conditional page breaks */
+            .conditional-page-break {
+                page-break-after: always;
+            }
+
+            /* Optional: hide elements not needed in print */
+            .no-print,
+            header,
+            footer,
+            nav {
+                display: none !important;
+            }
+
+            /* Force tables to fit page */
+            .report-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+        }
+        @page {
+    margin: 10mm; /* Or any value */
+}
     </style>
 </head>
 @php
-    $reportTitle = "Tax Category Report";
-    $page = 1;
-    $rowCountOnPage = 0; 
-    $firstPageRows = 25;
-    $otherPageRows = 27;
+$reportTitle = "Tax Category Report";
+$page = 1;
+$rowCountOnPage = 0;
+$firstPageRows = 25;
+$otherPageRows = 27;
 @endphp
 
 <body>
@@ -123,65 +173,69 @@
             <thead>
                 <tr>
                     @foreach ($table['head'] as $heading)
-                        <th class="{{ $heading['class'] ?? '' }}">
-                            {{ $heading['label'] }}
-                        </th>
+                    <th class="{{ $heading['class'] ?? '' }}">
+                        {{ $heading['label'] }}
+                    </th>
                     @endforeach
                 </tr>
             </thead>
-          
+
             <tbody>
                 @forelse($table['body'] as $row)
-                    @php
-                        $rowCountOnPage++;
-                        $currentPageLimit = $page === 1 ? $firstPageRows : $otherPageRows;
-                    @endphp
-            
-                    <tr>
-                        @foreach ($row as $cell)
-                            <td class="{{ $cell['class'] ?? '' }}" style="{{ $cell['style'] ?? '' }}">
-                                {{ $cell['value'] }}
-                            </td>
-                        @endforeach
-                    </tr>
-            
-                    {{-- Page break --}}
-                    @if ($rowCountOnPage >= $currentPageLimit && !$loop->last)
-                        @php
-                            $page++;
-                            $rowCountOnPage = 0; // reset counter for new page
-                        @endphp
-            
-                        </tbody>
-                    </table>
-            
-                    <h6 class="p-0 m-0 text-end" style="font-size: 14px;">cont. on page {{ $page }}...</h6>
-                    <div class="conditional-page-break" style="page-break-after: always;"></div>
-            
-                    <div>
-                        <p class="p-0 m-0" style="font-size: 13px; font-family: 'Courier New', Courier, monospace">{{ strtoupper($company->name) }}</p>
-                        <p class="p-0 m-0" style="font-size: 13px; font-family: 'Courier New', Courier, monospace">Page {{ $page }}; <span style="letter-spacing: 2px">{{ $reportTitle }}</span></p>
-                    </div>
-            
-                    <table class="w-100 report-table">
-                        <thead>
-                            <tr>
-                                @foreach ($table['head'] as $heading)
-                                    <th class="{{ $heading['class'] ?? '' }}">
-                                        {{ $heading['label'] }}
-                                    </th>
-                                @endforeach
-                            </tr>
-                        </thead>
-                        <tbody>
-                    @endif
-            
+                @php
+                $rowCountOnPage++;
+                $currentPageLimit = $page === 1 ? $firstPageRows : $otherPageRows;
+                @endphp
+
+                <tr>
+                    @foreach ($row as $cell)
+                    <td class="{{ $cell['class'] ?? '' }}" style="{{ $cell['style'] ?? '' }}">
+                        {{ $cell['value'] }}
+                    </td>
+                    @endforeach
+                </tr>
+
+                {{-- Page break --}}
+                @if ($rowCountOnPage >= $currentPageLimit && !$loop->last)
+                @php
+                $page++;
+                $rowCountOnPage = 0; // reset counter for new page
+                @endphp
+
+            </tbody>
+        </table>
+
+        <h6 class="p-0 m-0 text-end" style="font-size: 14px;">cont. on page {{ $page }}...</h6>
+        <div class="conditional-page-break" style="page-break-after: always;"></div>
+
+        <div>
+            <p class="p-0 m-0" style="font-size: 13px; font-family: 'Courier New', Courier, monospace">
+                {{ strtoupper($company->name) }}
+            </p>
+            <p class="p-0 m-0" style="font-size: 13px; font-family: 'Courier New', Courier, monospace">Page {{ $page }};
+                <span style="letter-spacing: 2px">{{ $reportTitle }}</span>
+            </p>
+        </div>
+
+        <table class="w-100 report-table">
+            <thead>
+                <tr>
+                    @foreach ($table['head'] as $heading)
+                    <th class="{{ $heading['class'] ?? '' }}">
+                        {{ $heading['label'] }}
+                    </th>
+                    @endforeach
+                </tr>
+            </thead>
+            <tbody>
+                @endif
+
                 @empty
-                    <tr>
-                        <td colspan="{{ count($table['head']) }}" class="text-center">
-                            No records found
-                        </td>
-                    </tr>
+                <tr>
+                    <td colspan="{{ count($table['head']) }}" class="text-center">
+                        No records found
+                    </td>
+                </tr>
                 @endforelse
             </tbody>
         </table>
