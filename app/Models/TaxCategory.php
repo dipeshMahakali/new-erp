@@ -13,7 +13,7 @@ class TaxCategory extends Model
     use SoftDeletes,HasCompanyContext;
 
     protected $fillable = [
-        'code','uuid', 'company_id', 'name', 'type', 'cgst', 'sgst', 'igst', 'status','created_by', 'updated_by', 'deleted_by',
+        'code','uuid', 'company_id', 'name', 'type', 'cgst', 'sgst', 'igst','zero_tax_type', 'status','created_by', 'updated_by', 'deleted_by',
     ];
 
     public function getRouteKeyName(): string

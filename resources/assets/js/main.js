@@ -712,11 +712,12 @@ $('body').on('keydown', 'input, select', function (e) {
     // console.log(form);
 
     focusable = form
-      .find('input,a,select,button')
+      .find('input,a,select,button,textarea')
       .filter(':input:not([readonly])')
       .filter(':input:not([disabled])')
       .filter(':input:not([type=hidden])')
-      .filter(':not(.non-selectable)');
+      .filter(':not(.non-selectable)')
+      .filter(':visible');  
 
     next = focusable.eq(focusable.index(this) + 1);
     if (next.length) {

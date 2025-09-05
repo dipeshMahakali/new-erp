@@ -50,7 +50,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                                     {{ __('labels.tax_category.gst_rate_description') }}
                                 </legend>
 
-                                <div class="row g-3">
+                                <div class="row g-3 form-control-validation">
                                     <div class="col-12 col-sm-4">
                                         <x-label for="igst" :text="__('labels.tax_category.igst')" />
                                         <x-input type="number" name="igst" id="igst"
@@ -72,6 +72,26 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                                             placeholder="For Intra-State Transaction" :data="$data" data-key="sgst"
                                             default-value="0.00" min="0" step="0.01" :form-mode="$formMode" />
                                     </div>
+
+                                    <div class="col-12 col-sm-4" id="zeroTaxTypeSection"
+                                        style="display: {{ $formMode == 'add' 
+                                                            ? 'block' 
+                                                            : ((isset($data) && $data->igst == 0 && $data->cgst == 0 && $data->sgst == 0) 
+                                                                ? 'block' 
+                                                                : 'none') }};">
+                                        <x-label for="zero_tax_type" :text="__('labels.tax_category.zero_tax_type')" />
+                                        @php
+                                            $zeroTaxTypes = config('constants.zero_rate_tax_type');
+                                        @endphp
+                                        <x-select
+                                            id="zeroTaxType"
+                                            name="zero_tax_type"
+                                            :options="$zeroTaxTypes"
+                                            :selected="$data->zero_tax_type ?? ''"
+                                            :disabled="$formMode === 'view'"
+                                        />
+                                    </div>
+
                                 </div>
                             </fieldset>
                         </div>
@@ -106,8 +126,71 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
     const taxCategoryFormValidation = FormValidation.formValidation(taxCategoryForm, {
         fields: {
             name: { validators: { notEmpty: { message: 'Please enter Tax Category name' } } },
-            type: { validators: { notEmpty: { message: 'Please Select Tax Type' } } }
-        },
+            type: { validators: { notEmpty: { message: 'Please Select Tax Type' } } },
+            cgst: { 
+                validators: { 
+                    notEmpty: {
+                        message: 'Please enter CGST'
+                    },
+                    numeric: { 
+                        message: 'CGST must be a number'
+                    },
+                    greaterThan: {
+                        min: 0,
+                        inclusive: true,
+                         message: 'CGST must be 0 or greater'
+                    }
+                }
+            },
+             sgst: { 
+                validators: { 
+                    notEmpty: {
+                        message: 'Please enter SGST'
+                    },
+                    numeric: { 
+                        message: 'SGST must be a number'
+                    },
+                    greaterThan: {
+                        min: 0,
+                        inclusive: true,
+                         message: 'SGST must be 0 or greater'
+                    }
+                }
+            },
+             igst: { 
+                validators: { 
+                    notEmpty: {
+                        message: 'Please enter IGST'
+                    },
+                    numeric: { 
+                        message: 'IGST must be a number'
+                    },
+                    greaterThan: {
+                        min: 0,
+                        inclusive: true,
+                         message: 'IGST must be 0 or greater'
+                    }
+                }
+            },
+            zero_tax_type: {
+                validators: {
+                    callback: {
+                        message: 'Please select Zero Tax Type',
+                        callback: function(value, validator, $field) {
+                            const igst = parseFloat($('#igst').val()) || 0;
+                            const cgst = parseFloat($('#cgst').val()) || 0;
+                            const sgst = parseFloat($('#sgst').val()) || 0;
+
+                            // Only required if all GST fields are zero
+                            if (igst === 0 && cgst === 0 && sgst === 0) {
+                                return (value !== null && value !== '');
+                            }
+                            return true; // otherwise no validation error
+                        }
+                    }
+                }
+            },
+            },
         plugins: {
             trigger: new FormValidation.plugins.Trigger(),
             bootstrap5: new FormValidation.plugins.Bootstrap5({ eleValidClass: '', rowSelector: '.form-control-validation' }),
@@ -175,6 +258,10 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         });
     });
 
+     
+
+    toggleZeroTaxTypeSection();
+    $('#igst, #cgst, #sgst').on('input change', toggleZeroTaxTypeSection);
     // select2 
     $('#taxCategoryType').select2({
         dropdownParent: $('#taxCategoryModal')
@@ -193,6 +280,36 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         });
     });
 
+    $('#zeroTaxType').select2({
+        dropdownParent: $('#taxCategoryModal')
+    });
+
+    $('#zeroTaxType').on("select2:open", function () {
+        let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+
+        searchInput.on("keydown", function (event) {
+            if (event.which === 13) {
+                $('#zeroTaxType').select2("close");
+                if (typeof moveFocusToNextField === 'function') {
+                    moveFocusToNextField($('#zeroTaxType'));
+                }
+            }
+        });
+    });
+
     setTimeout(() => { $('#name').focus(); }, 400);
 });
+
+function toggleZeroTaxTypeSection() {
+        const igst = parseFloat($('#igst').val()) || 0;
+        const cgst = parseFloat($('#cgst').val()) || 0;
+        const sgst = parseFloat($('#sgst').val()) || 0;
+
+        if (igst === 0 && cgst === 0 && sgst === 0) {
+            $('#zeroTaxTypeSection').show();
+        } else {
+            $('#zeroTaxTypeSection').hide();
+            $('#zeroTaxType').val('').trigger('change');
+        }
+    }
 </script>

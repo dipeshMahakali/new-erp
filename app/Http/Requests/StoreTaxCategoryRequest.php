@@ -35,6 +35,7 @@ class StoreTaxCategoryRequest extends FormRequest
             'igst' => 'nullable|numeric|min:0|max:100',
             'cgst' => 'nullable|numeric|min:0|max:100',
             'sgst' => 'nullable|numeric|min:0|max:100',
+            'zero_tax_type' => 'nullable|in:exempt,zero_rate,non_gst,nil_rated',
         ];
     }
 }

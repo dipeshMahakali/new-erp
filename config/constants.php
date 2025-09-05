@@ -5,6 +5,12 @@ return [
         'goods' => 'Goods',
         'services' => 'Service',
     ],
+    'zero_rate_tax_type' => [
+        'exempt' => 'Exempt',
+        'zero_rate' => 'Zero Rate',
+        'non_gst' => 'Non-GST',
+        'nil_rated' => 'Nil Rated',
+    ],
     'account_group_types' => [
         'asset' => 'Asset',
         'liability' => 'Liability',

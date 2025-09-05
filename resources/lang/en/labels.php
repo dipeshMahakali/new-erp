@@ -8,7 +8,8 @@ return [
     'cgst' => 'CGST(%)',
     'sgst' => 'SGST(%)',
     //Filter Label
-    'tax_category' => 'Tax Category'
+    'tax_category' => 'Tax Category',
+    'zero_tax_type' => 'Zero Tax Type', 
   ],
   'account_group' => [
     'name'      => 'Group Name',

@@ -19,6 +19,7 @@ return new class extends Migration
         
             $table->string('name');
             $table->enum('type', ['services', 'goods'])->default('goods');
+            $table->enum('zero_tax_type', ['exempt', 'zero_rate', 'non_gst', 'nil_rated'])->nullable();
             $table->unsignedBigInteger('code');
         
             $table->decimal('cgst', 5, 2)->default(0);
