@@ -17,9 +17,10 @@ class AccountRepository
     /**
      * Get all accounts for a company.
      */
-    public function all(int $companyId): Collection
+    public function all(int $companyId, array $columns = ['*']): Collection
     {
         return $this->model->with('parent')
+            ->select($columns)
             ->where('company_id', $companyId)
             ->get();
     }

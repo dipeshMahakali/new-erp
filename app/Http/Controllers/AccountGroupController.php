@@ -73,13 +73,10 @@ class AccountGroupController extends Controller
     {
         try {
             $validated = $request->validated();
-            $code = AccountGroup::nextCode($this->companyId, $validated['type']);
-
-            $validated['code']      = $code;
-            $validated['uuid']      = $request->uuid;
+            $validated['uuid'] = $request->uuid;
             $validated['parent_id'] = $request->parent_id == 0 ? null : $request->parent_id;
 
-            $accountGroup = $this->repository->create($validated);
+            $accountGroup = $this->repository->createWithNextCode($validated, $this->companyId);
 
             return AjaxResponse::success(__('messages.account_group.created'), $accountGroup, 201);
         } catch (Exception $e) {

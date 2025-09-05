@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Repositories;
+
+class CommonRepository
+{
+    protected $accountGroupRepo;
+    protected $countryRepo;
+    protected $stateRepo;
+    protected $taxCategoryRepo;
+
+    public function __construct(
+        AccountGroupRepository $accountGroupRepo,
+        CountryRepository $countryRepo,
+        StateRepository $stateRepo,
+        TaxCategoryRepository $taxCategoryRepo
+    ) {
+        $this->accountGroupRepo  = $accountGroupRepo;
+        $this->countryRepo       = $countryRepo;
+        $this->stateRepo         = $stateRepo;
+        $this->taxCategoryRepo   = $taxCategoryRepo;
+    }
+
+    public function getAccountGroups(int $companyId, $columns = ['*'])
+    {
+        return $this->accountGroupRepo->all($companyId, $columns);
+    }
+
+    public function getCountries($columns = ['*'])
+    {
+        return $this->countryRepo->all($columns);
+    }
+
+    public function getStates($columns = ['*'])
+    {
+        return $this->stateRepo->all($columns);
+    }
+
+    public function getTaxCategories(int $companyId, $columns = ['*'])
+    {
+        return $this->taxCategoryRepo->all($companyId, $columns);
+    }
+}

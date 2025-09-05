@@ -17,9 +17,10 @@ class AccountGroupRepository
     /**
      * Get all account groups for a company.
      */
-    public function all(int $companyId): Collection
+    public function all(int $companyId, array $columns = ['*']): Collection
     {
         return $this->model->with('parent')
+            ->select($columns)
             ->where('company_id', $companyId)
             ->get();
     }
@@ -172,5 +173,14 @@ class AccountGroupRepository
                 $this->restoreParentChain($parent);
             }
         }
+    }
+
+    /**
+     * Create New Record With next Code
+     */
+    public function createWithNextCode(array $data, int $companyId): AccountGroup
+    {
+        $data['code'] = AccountGroup::nextCode($companyId, $data['type']);
+        return $this->model->create($data);
     }
 }

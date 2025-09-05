@@ -72,9 +72,8 @@ class TaxCategoryController extends Controller
             $validated = $request->validated();
             $validated['uuid'] = $request->uuid;
             $validated['company_id'] = $this->companyId;
-            $validated['code'] = TaxCategory::nextCode($validated['type']);
 
-            $taxCategory = $this->repository->create($validated);
+            $taxCategory = $this->repository->createWithNextCode($validated);
 
             return AjaxResponse::success(__('messages.tax_category.created'), $taxCategory, 201);
         } catch (Exception $e) {

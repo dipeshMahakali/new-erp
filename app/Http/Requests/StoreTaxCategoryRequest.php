@@ -12,7 +12,7 @@ class StoreTaxCategoryRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->can('tax_categories.create');
     }
 
     /**

@@ -96,5 +96,10 @@ export default defineConfig({
     commonjsOptions: {
       include: [/node_modules/] // Helps with importing CommonJS modules
     }
+  },
+  server: {
+    watch: {
+      ignored: ['**/storage/**', '**/vendor/**']
+    }
   }
 });

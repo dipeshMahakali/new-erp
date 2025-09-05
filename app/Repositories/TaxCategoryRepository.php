@@ -17,9 +17,9 @@ class TaxCategoryRepository
     /**
      * Get all tax categories for a company.
      */
-    public function all(int $companyId): Collection
+    public function all(int $companyId, array $columns = ['*']): Collection
     {
-        return $this->model->where('company_id', $companyId)->get();
+        return $this->model->select($columns)->where('company_id', $companyId)->get();
     }
 
     /**
@@ -130,4 +130,14 @@ class TaxCategoryRepository
     {
         return $this->model->withTrashed();
     }
+
+    /**
+     * Create New Record With next Code
+     */
+    public function createWithNextCode(array $data): TaxCategory
+    {
+        $data['code'] = TaxCategory::nextCode($data['type']);
+        return $this->model->create($data);
+    }
+
 }

@@ -10,7 +10,7 @@ class UpdateAccountGroupRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // You can add permission checks here
+        return $this->user()->can('account_groups.update');
     }
 
     public function rules(): array
