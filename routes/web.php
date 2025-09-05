@@ -55,15 +55,22 @@ Route::middleware('auth')->group(
                Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('exportExcel');
             });
 
-            Route::prefix('account')->as('account.')->group(function () {
+            
+            Route::prefix('accounts')->as('accounts.')->group(function () {
                Route::get('/', [AccountController::class, 'index'])->name('index');
-               // Route::get('/create', [TaxCategoryController::class, 'create'])->name('create'); // load create modal
-               // Route::post('/', [TaxCategoryController::class, 'store'])->name('store');       // store new
-               // Route::get('/{taxCategory}/edit', [TaxCategoryController::class, 'edit'])->name('edit'); // load edit modal
-               // Route::put('/{taxCategory}', [TaxCategoryController::class, 'update'])->name('update');   // update
-               // Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); // delete
-               // Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); // load view modal
+               Route::get('/create', [AccountController::class, 'create'])->name('create'); 
+               Route::post('/', [AccountController::class, 'store'])->name('store');       
+               Route::get('/{accountGroup}/edit', [AccountController::class, 'edit'])->name('edit'); 
+               Route::put('/{accountGroup}', [AccountController::class, 'update'])->name('update');   
+               Route::delete('/{accountGroup}', [AccountController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{accountGroup}/show', [AccountController::class, 'show'])->name('show');
+               Route::post('/{accountGroup}/restore', [AccountController::class, 'restore'])->name('restore');
+               Route::get('/list', [AccountController::class, 'list'])->name('list'); 
 
+                // Print and Export
+               // Route::get('/print', [AccountGroupExportController::class, 'print'])->name('print');
+               // Route::get('/export-excel', [AccountGroupExportController::class, 'exportExcel'])->name('exportExcel');
+               
             });
 
             Route::prefix('account-groups')->as('account-groups.')->group(function () {

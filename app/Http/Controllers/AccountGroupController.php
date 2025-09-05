@@ -17,33 +17,30 @@ use Illuminate\Support\Str;
 
 class AccountGroupController extends Controller
 {
-
     protected AccountGroupRepository $repository;
+    protected AccountGroupDataTable $dataTable;
     protected int $companyId;
-    protected $dataTable;
 
     public function __construct(AccountGroupRepository $repository, AccountGroupDataTable $dataTable)
     {
-
-        // Apply middleware for permissions
-        $this->middleware('permission:account_groups.list')->only('index, list');
+        // Permissions
+        $this->middleware('permission:account_groups.list')->only(['index', 'list']);
         $this->middleware('permission:account_groups.create')->only(['create', 'store']);
         $this->middleware('permission:account_groups.update')->only(['edit', 'update']);
-        $this->middleware('permission:account_groups.delete')->only('destroy');
-        $this->middleware('permission:account_groups.restore')->only('restore');
+        $this->middleware('permission:account_groups.delete')->only(['destroy']);
+        $this->middleware('permission:account_groups.restore')->only(['restore']);
 
-        //repository
         $this->repository = $repository;
-        $this->dataTable = $dataTable;
+        $this->dataTable  = $dataTable;
 
-        // Get company ID from session  
+        // Get company ID from session
         $this->middleware(function ($request, $next) {
             $this->companyId = session('company_id');
             return $next($request);
         });
     }
 
-    /** List (DataTable) */
+    /** Show index page */
     public function index(): View
     {
         return view('pages.masters.account-group.index');
@@ -59,32 +56,30 @@ class AccountGroupController extends Controller
         $parentGroups = $this->repository->getParentGroups($this->companyId);
 
         $modalData = [
-            "title"         => __('titles.account_group.add'),
-            "uuid"          => Str::uuid(),
-            "data"          => null,
-            "formMode"      => 'create',
-            "parentGroups"  => $parentGroups,
+            'title'        => __('titles.account_group.add'),
+            'uuid'         => Str::uuid(),
+            'data'         => null,
+            'form_mode'    => 'create',
+            'parentGroups' => $parentGroups,
         ];
 
-        return AjaxResponse::success(__('message.modal.load_success'), [
+        return AjaxResponse::success(__('messages.modal.load_success'), [
             'html' => view('_partials._modals.master.modal-account-group', compact('modalData'))->render(),
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    /** Store new record */
     public function store(StoreAccountGroupRequest $request): JsonResponse
     {
         try {
             $validated = $request->validated();
             $code = AccountGroup::nextCode($this->companyId, $validated['type']);
 
-            $validated['code'] = $code;
-            $validated['uuid'] = $request->uuid;
-            $validated['parent_id'] =  $request->parent_id == 0 ? Null : $request->parent_id;
+            $validated['code']      = $code;
+            $validated['uuid']      = $request->uuid;
+            $validated['parent_id'] = $request->parent_id == 0 ? null : $request->parent_id;
 
-            $accountGroup = $this->repository->store($validated);
+            $accountGroup = $this->repository->create($validated);
 
             return AjaxResponse::success(__('messages.account_group.created'), $accountGroup, 201);
         } catch (Exception $e) {
@@ -102,71 +97,56 @@ class AccountGroupController extends Controller
         $parentGroups = $this->repository->getParentGroups($this->companyId);
 
         $modalData = [
-            "title" => __('titles.account_group.view'),
-            "uuid" => $accountGroup->uuid,
-            "data" => $accountGroup,
-            'form_mode' => 'view',
-            "parentGroups"  => $parentGroups,
+            'title'        => __('titles.account_group.view'),
+            'uuid'         => $accountGroup->uuid,
+            'data'         => $accountGroup,
+            'form_mode'    => 'view',
+            'parentGroups' => $parentGroups,
         ];
 
-        return AjaxResponse::success(__('message.modal.load_success'), [
+        return AjaxResponse::success(__('messages.modal.load_success'), [
             'html' => view('_partials._modals.master.modal-account-group', compact('modalData'))->render(),
         ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     /** Load Edit Modal */
     public function edit(Request $request, AccountGroup $accountGroup): JsonResponse
     {
         if (!$request->ajax()) {
             return AjaxResponse::error(__('messages.request.type'));
         }
-        // dd($accountGroup->id);
+
         $parentGroups = $this->repository->getParentGroups($this->companyId, $accountGroup->id);
 
         $modalData = [
-            "title" => __('titles.account_group.edit'),
-            "uuid" => $accountGroup->uuid,
-            "data" => $accountGroup,
-            'form_mode' => 'edit',
-            "parentGroups"  => $parentGroups,
+            'title'        => __('titles.account_group.edit'),
+            'uuid'         => $accountGroup->uuid,
+            'data'         => $accountGroup,
+            'form_mode'    => 'edit',
+            'parentGroups' => $parentGroups,
         ];
 
-        return AjaxResponse::success(__('message.modal.load_success'), [
+        return AjaxResponse::success(__('messages.modal.load_success'), [
             'html' => view('_partials._modals.master.modal-account-group', compact('modalData'))->render(),
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateAccountGroupRequest $request, AccountGroup $accountGroup)
+    /** Update record */
+    public function update(UpdateAccountGroupRequest $request, AccountGroup $accountGroup): JsonResponse
     {
-        $validated = $request->validated();
-
         try {
+            $validated = $request->validated();
+            $validated['parent_id'] = $request->parent_id == 0 ? null : $request->parent_id;
 
-            $validated['parent_id'] =  $request->parent_id == 0 ? Null : $request->parent_id;
-            // Update using repository
             $updated = $this->repository->update($accountGroup, $validated);
 
-            return AjaxResponse::success(
-                __('messages.account_group.updated'),
-                $updated
-            );
+            return AjaxResponse::success(__('messages.account_group.updated'), $updated);
         } catch (Exception $e) {
-            return AjaxResponse::error(
-                __('messages.common.unexpected_error'),
-                $e->getMessage()
-            );
+            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    /** Delete record */
     public function destroy(Request $request, AccountGroup $accountGroup): JsonResponse
     {
         if (!$request->ajax()) {
@@ -186,7 +166,8 @@ class AccountGroupController extends Controller
         }
     }
 
-    public function restore(Request $request, $uuid): JsonResponse
+    /** Restore record */
+    public function restore(Request $request, string $uuid): JsonResponse
     {
         if (!$request->ajax()) {
             return AjaxResponse::error(__('messages.request.type'));

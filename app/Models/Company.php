@@ -16,7 +16,7 @@ class Company extends Model
         'cin',
         'it_pan',
         'email',
-        'gstin',
+        'gst_number',
         'type_of_dealer'
     ];
 

@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
       type: 'GET'
     },
     columns: [
-      { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+      { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false , className: 'text-center'},
       { data: 'action', name: 'action', orderable: false, searchable: false },
       { data: 'name', name: 'name' },
       { data: 'type', name: 'type', className: 'text-center' },
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
-    taxCategoryTable: ['80px', '120px', '300px', '120px', '180px', '100px', '100px', '100px', '110px', '120px', '120px']
+    taxCategoryTable: ['80px', '120px', '300px', '120px', '180px', '100px', '100px', '100px', '110px', '150px', '150px']
   };
 
   injectDataTableCSS(tableConfigs);

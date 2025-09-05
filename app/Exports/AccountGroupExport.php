@@ -23,20 +23,18 @@ class AccountGroupExport implements FromView, WithEvents
 
     public function view(): View
     {
-        $rows = $this->accountGroups->map(function ($taxCategory) {
+        $rows = $this->accountGroups->map(function ($accountGroup) {
             return [
-                $taxCategory->name,
-                ucfirst($taxCategory->type ?? '-'),
-                $taxCategory->cgst ?? '',
-                $taxCategory->sgst ?? '',
-                $taxCategory->igst ?? '',
+                $accountGroup->name,
+                $accountGroup->parent_id ? ($accountGroup->parent->name ?? 'Unknown') : 'Primary Account',
+                $accountGroup->type ? ucfirst($accountGroup->type) : '-' ?? '',
             ];
         });
         
-        return view('pages.masters.tax-category.export', [
+        return view('pages.masters.account-group.export', [
             'companyName' => $this->company->print_name,
-            'gstin'       => $this->company->gstin,
-            'reportTitle' => 'Tax Category Report',
+            'gstNumber'       => $this->company->gst_number,
+            'reportTitle' => 'Account Group Report',
             'headings'    => $this->headings,
             'rows'        => $rows,
         ]);
@@ -62,7 +60,9 @@ class AccountGroupExport implements FromView, WithEvents
                 ]);
                 $sheet->getRowDimension(1)->setRowHeight(25);
 
-                $sheet->getColumnDimension('A')->setWidth(35);
+                $sheet->getColumnDimension('A')->setWidth(45);
+                $sheet->getColumnDimension('B')->setWidth(45);
+                $sheet->getColumnDimension('C')->setWidth(25);
 
                 // ====== GSTIN Row (Row 2) ======
                 

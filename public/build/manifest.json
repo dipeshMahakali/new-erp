@@ -7,6 +7,10 @@
     "file": "assets/_commonjsHelpers-D6-XlEtG.js",
     "name": "_commonjsHelpers"
   },
+  "_data-table-DJZa9gLX.js": {
+    "file": "assets/data-table-DJZa9gLX.js",
+    "name": "data-table"
+  },
   "_index-eQWVPmsa.js": {
     "file": "assets/index-eQWVPmsa.js",
     "name": "index"
@@ -783,7 +787,7 @@
     "isEntry": true
   },
   "resources/assets/js/main.js": {
-    "file": "assets/main-C3wHdLMe.js",
+    "file": "assets/main-C0oX9Zcl.js",
     "name": "main",
     "src": "resources/assets/js/main.js",
     "isEntry": true
@@ -4101,12 +4105,13 @@
     "isEntry": true
   },
   "resources/js/master/account-group.js": {
-    "file": "assets/account-group-DKyk2HKv.js",
+    "file": "assets/account-group-jSgIRHKE.js",
     "name": "account-group",
     "src": "resources/js/master/account-group.js",
     "isEntry": true,
     "imports": [
-      "resources/js/master/common.js"
+      "resources/js/master/common.js",
+      "_data-table-DJZa9gLX.js"
     ]
   },
   "resources/js/master/common.js": {
@@ -4116,12 +4121,13 @@
     "isEntry": true
   },
   "resources/js/master/tax-category.js": {
-    "file": "assets/tax-category-TnbjW5jP.js",
+    "file": "assets/tax-category-Zqbd0b-W.js",
     "name": "tax-category",
     "src": "resources/js/master/tax-category.js",
     "isEntry": true,
     "imports": [
-      "resources/js/master/common.js"
+      "resources/js/master/common.js",
+      "_data-table-DJZa9gLX.js"
     ]
   }
 }

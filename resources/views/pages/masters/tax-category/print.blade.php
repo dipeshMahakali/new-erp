@@ -161,7 +161,7 @@ $otherPageRows = 27;
     <div class="mb-1">
         <h3 class="report-company p-0 m-0">{{ strtoupper($company->name) }}</h3>
         <h6 class="text-center p-0 m-0 report-subtitle">
-            GSTIN : {{ $company->gstin ?? "" }}
+            GSTIN : {{ $company->gst_number ?? "" }}
         </h6>
         <h5 class="report-title p-0 m-0" style="letter-spacing: 2px;">
             {{ $reportTitle }}

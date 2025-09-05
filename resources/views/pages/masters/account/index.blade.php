@@ -2,86 +2,38 @@
 @section('title', __('titles.account.page_title'))
 
 @section('vendor-style')
-@vite(['resources/assets/vendor/libs/select2/select2.scss',
+@vite([
+//select2
+'resources/assets/vendor/libs/select2/select2.scss',
+//sweetalert2
 'resources/assets/vendor/libs/sweetalert2/sweetalert2.scss',
-'resources/assets/vendor/libs/datatables/datatable.min.css','resources/assets/vendor/libs/@form-validation/form-validation.scss'
+//datatables
+'resources/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.scss',
+'resources/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.scss',
+//form validation
+'resources/assets/vendor/libs/@form-validation/form-validation.scss',
 ])
 @endsection
 
 <!-- Vendor Script -->
 @section('vendor-script')
-@vite(['resources/assets/vendor/libs/select2/select2.js','resources/assets/vendor/libs/datatables/datatable.min.js','resources/assets/vendor/libs/@form-validation/popular.js','resources/assets/vendor/libs/@form-validation/bootstrap5.js','resources/assets/vendor/libs/@form-validation/auto-focus.js',"resources/assets/vendor/libs/sweetalert2/sweetalert2.js"
+@vite([
+//select2
+'resources/assets/vendor/libs/select2/select2.js',
+//datatables
+'resources/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js',
+//form validation
+'resources/assets/vendor/libs/@form-validation/popular.js',
+'resources/assets/vendor/libs/@form-validation/bootstrap5.js',
+'resources/assets/vendor/libs/@form-validation/auto-focus.js',
+//sweetalert2
+'resources/assets/vendor/libs/sweetalert2/sweetalert2.js',
 ])
 @endsection
 
 @section('page-script')
-@vite(['resources/js/master/tax-category.js'])
-{{-- {!! $dataTable->scripts() !!} --}}
-<script>
-    window.addEventListener("load", function () {
-    if (typeof LaravelDataTables !== "undefined" && LaravelDataTables["tax-categories-table"]) {
-        let table = window.taxCategoryTable = LaravelDataTables["tax-categories-table"];
-
-        // --- Load saved state ---
-        const savedData = JSON.parse(localStorage.getItem('Tax_Categories')) || {};
-        if (savedData.filter) {
-         // console.log("call this");
-         // console.log(savedData.filter.status);
-         
-            $('#statusFilter').val(savedData.filter.status).trigger('change');
-            $('#typeFilter').val(savedData.filter.type).trigger('change');
-
-            // Apply filters to DataTable
-            table.column(4).search(savedData.filter.status);
-            table.column(2).search(savedData.filter.type);
-        }
-
-        table.draw(); // apply searches
-
-        // --- On filter change ---
-        $('#statusFilter').on('change', function () {
-            table.column(4).search(this.value).draw();
-            saveState();
-        });
-
-        $('#typeFilter').on('change', function () {
-            table.column(2).search(this.value).draw();
-            saveState();
-        });
-
-        // --- Reset Filters ---
-        $('#resetFilters').on('click', function () {
-            $('#statusFilter').val('');
-            $('#typeFilter').val('');
-            localStorage.removeItem('Tax_Categories');
-            table.search('').columns().search('').draw();
-            location.reload();
-        });
-
-        // --- Save State Function ---
-        function saveState() {
-            const data = {
-                filter: {
-                    status: $('#statusFilter').val(),
-                    type: $('#typeFilter').val(),
-                }
-            };
-            localStorage.setItem('Tax_Categories', JSON.stringify(data));
-        }
-    } else {
-        console.error("LaravelDataTables not ready yet");
-    }
-});
-
-
-</script>
-
-
-{{-- Load your custom JS --}}
-
+@vite(['resources/js/master/account.js'])
 @endsection
-
-
 @section('content')
 <div class="container-fluid p-0 m-0 py-1">
     <div class="d-flex justify-content-between align-items-center">
@@ -104,6 +56,7 @@
 
     </div>
 </div>
+@canany(['accounts.create', 'accounts.print', 'accounts.export'])
 <div class="card mb-3 shadow-sm">
     <div class="card-body p-3">
         <div class="row align-items-center">
@@ -111,61 +64,58 @@
             <!-- Left side: Filters -->
             <div class="col-md-9 d-flex flex-wrap align-items-end gap-3">
 
-                <!-- Status Filter -->
-                {{-- <div class="form-group d-flex flex-column mb-0">
-           <label for="statusFilter" class="form-label fw-semibold mb-1">Status</label>
-           <select id="statusFilter" class="form-select form-select-sm select2">
-             <option value="">All Status</option>
-             <option value="1">Active</option>
-             <option value="0">Inactive</option>
-           </select>
-         </div> --}}
-
-                <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-                    <label for="statusFilter" class="form-label fw-semibold mb-1">Status</label>
-                    <select id="statusFilter" class="form-select form-select-sm ">
-                        <option value="">All Status</option>
-                        <option value="1">Active</option>
-                        <option value="0">Inactive</option>
-                    </select>
-                </div>
-
-                <!-- Type Filter -->
-                <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-                    <label for="statusFilter" class="form-label fw-semibold mb-1">Status</label>
-                    <select id="typeFilter" class="form-select form-select  ">
-                        <option value="">All Types</option>
-                        <option value="goods">Goods</option>
-                        <option value="services">Services</option>
-                    </select>
-                </div>
-
-                <!-- Reset Button -->
-                <div class="form-group d-flex flex-column mb-0 align-items-start">
-                    <label class="form-label mb-1">&nbsp;</label>
-                    <button id="resetFilters" class="btn btn-secondary btn-sm">
-                        <i class="icon-base ti tabler-refresh me-1"></i> Reset
-                    </button>
-                </div>
-
             </div>
 
             <!-- Right side: Add button -->
-            <div class="col-md-3 d-flex flex-column align-items-md-end align-items-start mt-2 mt-md-0">
-                <label class="form-label fw-semibold mb-1">&nbsp;</label>
-                <button class="btn btn-primary btn-sm" type="button" id="addTaxCategory">
-                    <i class="icon-base ti tabler-plus me-1"></i> Add
-                </button>
+            <div class="col-md-3 d-flex justify-content-md-end gap-2 mt-md-0 mt-2">
+                @can('accounts.create')
+                <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="addAccount"
+                    class="btn btn-primary btn-sm fw-bold" />
+                @endcan
+                @canany(['accounts.print', 'accounts.export', 'accounts.csv'])
+                <x-export-dropdown :permissions="['accounts.print', 'accounts.export', 'accounts.csv']" label="Export"
+                    :actions="[
+                            [
+                                'label' => 'Print',
+                                'permission' => 'accounts.print',
+                                'id' => 'exportPrintBtn',
+                                'format' => 'print',
+                            ],
+                            [
+                                'label' => 'Excel',
+                                'permission' => 'accounts.export',
+                                'id' => 'exportXlsxBtn',
+                                'format' => 'xlsx',
+                            ],
+                        ]" />
+                @endcanany
             </div>
-
         </div>
     </div>
 </div>
+@endcanany
 
-
-
+{{-- Data Table --}}
 <div class="card">
-
+    <div class="card-datatable table-responsive pt-0">
+        <table id="accountTable" class="table data-table">
+            <thead>
+                <tr>
+                    <th class="text-nowrap">Sr No.</th>
+                    <th>Action</th>
+                    <th>Name</th>
+                    <th class="text-nowrap">Group Type</th>
+                    <th class="text-nowrap">Parent Group</th>
+                    <th>STATUS</th>
+                    <th class="text-nowrap">Created By</th>
+                    <th class="text-nowrap">Updated By</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
 </div>
-<div id="taxCategoryModalSection"></div>
+
+{{-- Modal Section --}}
+<div id="accountModalSection"></div>
+
 @endsection

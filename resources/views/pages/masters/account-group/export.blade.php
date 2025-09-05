@@ -7,7 +7,7 @@
         <td colspan="{{ count($headings) }}">{{ Str::upper($companyName) }}</td>
     </tr>
     <tr>
-        <td colspan="{{ count($headings) }}">GSTIN : {{ $gstin }}</td>
+        <td colspan="{{ count($headings) }}">GSTIN : {{ $gstNumber }}</td>
     </tr>
     <tr>
         <td colspan="{{ count($headings) }}">{{ $reportTitle }}</td>

@@ -24,7 +24,7 @@ class StoreCompanyRequest extends FormRequest
       'it_pan' => 'nullable|string|max:10',
       'phone_no' => 'nullable|string|max:15',
       'email' => 'nullable|email|max:255',
-      'gstin' => 'nullable|string|max:15',
+      'gst_number' => 'nullable|string|max:15',
       'owner_name' => 'nullable|string|max:255',
       'industry_type' => 'nullable|string|max:255',
       'currency' => 'nullable|string|max:5',

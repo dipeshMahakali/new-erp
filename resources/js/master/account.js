@@ -1,0 +1,143 @@
+import {
+    openCreateModal,
+    openEditModal,
+    deleteRecord,
+    openViewModal,
+    restoreRecord,
+  } from "./common";
+  
+  import { injectDataTableCSS } from '../utilities/data-table';
+  
+  document.addEventListener("DOMContentLoaded", function () {
+    //Data Table
+    const accountTable = $("#accountTable").DataTable({
+      processing: true,
+      serverSide: true,
+      scrollY: 400,
+      scrollX: true,
+      scrollCollapse: false,
+      autoWidth: false,
+      stateSave: true,
+      ajax: {
+        url: '',
+        type: "GET",
+      },
+      columns: [
+        {
+          data: "DT_RowIndex",
+          name: "DT_RowIndex",
+          orderable: false,
+          searchable: false,
+          className: "text-center",
+        },
+        {
+          data: "action",
+          name: "action",
+          orderable: false,
+          searchable: false,
+          className: "text-center",
+        },
+        { data: "name", name: "name",},
+        { data: "type", name: "type", className: "text-center"},
+        {
+          data: "parent_group",
+          name: "parent_group",
+          orderable: false,
+          searchable: false,
+        },
+        { data: "status", name: "status" },
+        {
+          data: "created_by",
+          name: "created_by",
+          className: "text-center no-wrap",
+        },
+        {
+          data: "updated_by",
+          name: "updated_by",
+          className: "text-center no-wrap",
+        },
+      ],
+      order: [[2, "asc"]],
+    });
+  
+    // ===============Start Append Data table css =========================
+    const tableConfigs = {
+      accountTable: ['80px', '120px', '300px', '150px', '300px','110px', '150px', '150px']
+    };
+  
+    injectDataTableCSS(tableConfigs);
+    //================End Append Data table css ============================
+  
+    const section = "#accountModalSection";
+    const modal = "#accountModal";
+    const form = "#accountForm";
+  
+    //Create Record
+    $(document).on("click", "#addAccount", function () {
+      let param = { route: accountCreate, section: section, modal: modal };
+      openCreateModal(param);
+    });
+  
+    // Edit Record
+    $(document).on("click", ".edit-record", function () {
+      const uuid = $(this).data("uuid");
+      if (!uuid)
+        return notyf.open({ type: "warning", message: "Oops! UUID missing" });
+  
+      let param = {
+        route: accountEdit(uuid),
+        section: section,
+        modal: modal,
+      };
+  
+      openEditModal(param);
+    });
+  
+    // Delete Record
+    $(document).on("click", ".delete-record", function (e) {
+      e.preventDefault();
+      const uuid = $(this).data("uuid");
+      if (!uuid)
+        return notyf.open({ type: "warning", message: "Oops! UUID missing" });
+  
+      let param = { route: accountDestroy(uuid), table: accountTable };
+      deleteRecord(param);
+    });
+  
+    // View Record
+    $(document).on("click", ".view-record", function () {
+      const uuid = $(this).data("uuid");
+      if (!uuid)
+        return notyf.open({ type: "warning", message: "Oops! UUID missing" });
+  
+      let param = {
+        route: accountView(uuid),
+        section: section,
+        modal: modal,
+        form: form,
+      };
+  
+      openViewModal(param);
+    });
+  
+    // Restore Record
+    $(document).on("click", ".restore-record", function () {
+      const uuid = $(this).data("uuid");
+      if (!uuid)
+        return notyf.open({ type: "warning", message: "Oops! UUID missing" });
+  
+      let param = { route: accountRestore(uuid), table: accountTable };
+  
+      restoreRecord(param);
+    });
+  
+    //Print & Export
+    $(document).on("click", "#exportPrintBtn", function () {
+      const format = $(this).data("format");
+      printReport(accountPrint, { format: format });
+    });
+    $(document).on("click", "#exportXlsxBtn", function () {
+      const format = $(this).data("format");
+      XlsxReport(accountExportExcel, { format: format });
+    });
+  });

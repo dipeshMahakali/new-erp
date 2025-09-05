@@ -35,7 +35,7 @@ class TaxCategoryExport implements FromView, WithEvents
         
         return view('pages.masters.tax-category.export', [
             'companyName' => $this->company->print_name,
-            'gstin'       => $this->company->gstin,
+            'gstNumber'       => $this->company->gst_number,
             'reportTitle' => 'Tax Category Report',
             'headings'    => $this->headings,
             'rows'        => $rows,

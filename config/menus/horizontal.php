@@ -251,19 +251,27 @@ return [
             'submenu' => [
                 [
                     'url' => 'masters/tax-categories',
-                    'name' => 'Tax Codes',
+                    'name' => 'Tax Categories',   
                     'icon' => 'menu-icon icon-base ti tabler-percentage',
                     'slug' => 'tax-categories.index',
                     'permission' => 'tax_categories.list',
                 ],
                 [
                     'url' => 'masters/account-groups',
-                    'name' => 'Chart of Accounts',
+                    'name' => 'Account Groups',   
                     'icon' => 'menu-icon icon-base ti tabler-hierarchy',
                     'slug' => 'account-groups.index',
                     'permission' => 'account_groups.list',
                 ],
+                [
+                    'url' => 'masters/accounts',
+                    'name' => 'Accounts',         
+                    'icon' => 'menu-icon icon-base ti tabler-credit-card',
+                    'slug' => 'accounts.index',
+                    'permission' => 'accounts.list',
+                ],
             ],
+
         ],
 
     ],

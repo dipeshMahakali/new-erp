@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Routing\Controller;
 use App\Helpers\AjaxResponse;
 use App\Http\Requests\StoreTaxCategoryRequest;
 use App\Http\Requests\UpdateTaxCategoryRequest;
@@ -13,19 +12,19 @@ use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
 use Illuminate\Support\Str;
-
 
 class TaxCategoryController extends Controller
 {
     protected TaxCategoryRepository $repository;
+    protected TaxCategoryDataTable $dataTable;
     protected int $companyId;
-    protected $dataTable;
 
     public function __construct(TaxCategoryRepository $repository, TaxCategoryDataTable $dataTable)
     {
         // Apply middleware for permissions
-        $this->middleware('permission:tax_categories.list')->only('index', 'list');
+        $this->middleware('permission:tax_categories.list')->only(['index', 'list']);
         $this->middleware('permission:tax_categories.create')->only(['create', 'store']);
         $this->middleware('permission:tax_categories.update')->only(['edit', 'update']);
         $this->middleware('permission:tax_categories.delete')->only('destroy');
@@ -34,13 +33,14 @@ class TaxCategoryController extends Controller
         $this->repository = $repository;
         $this->dataTable = $dataTable;
 
-        // Get company ID from session  
+        // Get company ID from session
         $this->middleware(function ($request, $next) {
-            $this->companyId = session('company_id');
+            $this->companyId = (int) session('company_id');
             return $next($request);
         });
     }
 
+    /** Index Page */
     public function index(): View
     {
         return view('pages.masters.tax-category.index');
@@ -54,9 +54,9 @@ class TaxCategoryController extends Controller
         }
 
         $modalData = [
-            "title" => __('titles.tax_category.add'),
-            "uuid" => Str::uuid(),
-            "data" => null,
+            'title'     => __('titles.tax_category.add'),
+            'uuid'      => Str::uuid(),
+            'data'      => null,
             'form_mode' => 'create',
         ];
 
@@ -71,8 +71,10 @@ class TaxCategoryController extends Controller
         try {
             $validated = $request->validated();
             $validated['uuid'] = $request->uuid;
+            $validated['company_id'] = $this->companyId;
             $validated['code'] = TaxCategory::nextCode($validated['type']);
-            $taxCategory = $this->repository->store($validated);
+
+            $taxCategory = $this->repository->create($validated);
 
             return AjaxResponse::success(__('messages.tax_category.created'), $taxCategory, 201);
         } catch (Exception $e) {
@@ -88,11 +90,10 @@ class TaxCategoryController extends Controller
         }
 
         $modalData = [
-            "title" => __('titles.tax_category.view'),
-            "uuid" => $taxCategory->uuid,
-            "data" => $taxCategory,
+            'title'     => __('titles.tax_category.view'),
+            'uuid'      => $taxCategory->uuid,
+            'data'      => $taxCategory,
             'form_mode' => 'view',
-
         ];
 
         return AjaxResponse::success(__('messages.modal.load_success'), [
@@ -108,11 +109,10 @@ class TaxCategoryController extends Controller
         }
 
         $modalData = [
-            "title" => __('titles.tax_category.edit'),
-            "uuid" => $taxCategory->uuid,
-            "data" => $taxCategory,
+            'title'     => __('titles.tax_category.edit'),
+            'uuid'      => $taxCategory->uuid,
+            'data'      => $taxCategory,
             'form_mode' => 'edit',
-
         ];
 
         return AjaxResponse::success(__('messages.modal.load_success'), [
@@ -123,21 +123,13 @@ class TaxCategoryController extends Controller
     /** Update */
     public function update(UpdateTaxCategoryRequest $request, TaxCategory $taxCategory): JsonResponse
     {
-        $validated = $request->validated();
-
         try {
-            // Update using repository
+            $validated = $request->validated();
             $updated = $this->repository->update($taxCategory, $validated);
 
-            return AjaxResponse::success(
-                __('messages.tax_category.updated'),
-                $updated
-            );
+            return AjaxResponse::success(__('messages.tax_category.updated'), $updated);
         } catch (Exception $e) {
-            return AjaxResponse::error(
-                __('messages.common.unexpected_error'),
-                $e->getMessage()
-            );
+            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
         }
     }
 
@@ -157,7 +149,7 @@ class TaxCategoryController extends Controller
     }
 
     /** Restore */
-    public function restore(Request $request, $uuid): JsonResponse
+    public function restore(Request $request, string $uuid): JsonResponse
     {
         if (!$request->ajax()) {
             return AjaxResponse::error(__('messages.request.type'));
@@ -165,7 +157,6 @@ class TaxCategoryController extends Controller
 
         try {
             $this->repository->restoreByUuid($uuid);
-
             return AjaxResponse::success(__('messages.tax_category.restored'));
         } catch (Exception $e) {
             return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
