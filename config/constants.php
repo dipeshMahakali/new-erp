@@ -7,7 +7,7 @@ return [
     ],
     'zero_rate_tax_type' => [
         'exempt' => 'Exempt',
-        'zero_rate' => 'Zero Rate',
+        'zero_rated' => 'Zero Rated',
         'non_gst' => 'Non-GST',
         'nil_rated' => 'Nil Rated',
     ],

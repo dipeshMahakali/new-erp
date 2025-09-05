@@ -20,6 +20,9 @@ class TaxCategoryDataTable
             ->addColumn('created_by', function ($row) {
                 return $row->creator?->name ?? '--';
             })
+            ->editColumn('zero_tax_type', function ($row) {
+                return $row->zero_tax_type ? ucwords(str_replace('_', ' ', $row->zero_tax_type)) : '--';
+            })
             ->addColumn('updated_by', function ($row) {
                 return $row->updater?->name ?? '--';
             })

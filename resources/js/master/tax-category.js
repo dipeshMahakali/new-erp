@@ -1,53 +1,55 @@
 import { openCreateModal, openEditModal, deleteRecord, openViewModal, restoreRecord } from './common';
-
+import { injectDataTableCSS } from '../utilities/data-table';
 
 document.addEventListener('DOMContentLoaded', function () {
   const taxCategoryTable = $('#taxCategoryTable').DataTable({
     processing: true,
     serverSide: true,
-    responsive: true,
     scrollY: 400,
+    scrollX: true,
+    scrollCollapse: false,
+    autoWidth: false,
     stateSave: true,
     ajax: {
       url: taxCategoryList,
       type: 'GET'
     },
     columns: [
-      {
-        data: 'DT_RowIndex',
-        name: 'DT_RowIndex',
-        orderable: false,
-        searchable: false,
-        className: 'text-center',
-        width: '8%'
-      },
-      {
-        data: 'action',
-        name: 'action',
-        orderable: false,
-        searchable: false,
-        className: 'text-center',
-        width: '10%'
-      },
-      { data: 'name', name: 'name', width: '35%' },
-      { data: 'type', name: 'type', className: 'text-center', width: '15%' },
-      { data: 'igst', name: 'igst', className: 'text-end me-3' },
-      { data: 'cgst', name: 'cgst', className: 'text-end me-3' },
-      { data: 'sgst', name: 'sgst', className: 'text-end me-3' },
-      { data: 'status', name: 'status', className: 'text-end me-3' },
-      {
-        data: 'created_by',
-        name: 'created_by',
-        className: 'text-center no-wrap'
-      },
-      {
-        data: 'updated_by',
-        name: 'updated_by',
-        className: 'text-center no-wrap'
-      }
+      { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+      { data: 'action', name: 'action', orderable: false, searchable: false },
+      { data: 'name', name: 'name' },
+      { data: 'type', name: 'type', className: 'text-center' },
+      { data: 'zero_tax_type', name: 'zero_tax_type', className: 'text-center' },
+      { data: 'igst', name: 'igst' },
+      { data: 'cgst', name: 'cgst' },
+      { data: 'sgst', name: 'sgst' },
+      { data: 'status', name: 'status' },
+      { data: 'created_by', name: 'created_by' },
+      { data: 'updated_by', name: 'updated_by' }
     ],
+    // columnDefs: [
+    //     { targets: 0, className: 'text-center', width: '80px', sWidth: '80px' },
+    //     { targets: 1, className: 'text-center', width: '120px', sWidth: '120px' },
+    //     { targets: 2, width: '300px', sWidth: '300px' },
+    //     { targets: 3, className: 'text-center', width: '120px', sWidth: '120px' },
+    //     { targets: 4, className: 'text-center', width: '160px', sWidth: '160px' },
+    //     { targets: 5, className: 'text-end me-3', width: '100px', sWidth: '100px' },
+    //     { targets: 6, className: 'text-end me-3', width: '100px', sWidth: '100px' },
+    //     { targets: 7, className: 'text-end me-3', width: '100px', sWidth: '100px' },
+    //     { targets: 8, className: 'text-center', width: '110px', sWidth: '110px' },
+    //     { targets: 9, className: 'text-center text-nowrap', width: '120px', sWidth: '120px' },
+    //     { targets: 10, className: 'text-center text-nowrap', width: '120px', sWidth: '120px' }
+    // ],
     order: [[2, 'asc']]
   });
+
+  // ===============Start Append Data table css =========================
+  const tableConfigs = {
+    taxCategoryTable: ['80px', '120px', '300px', '120px', '180px', '100px', '100px', '100px', '110px', '120px', '120px']
+  };
+
+  injectDataTableCSS(tableConfigs);
+  //================End Append Data table css ============================
 
   const section = '#taxCategoryModalSection';
   const modal = '#taxCategoryModal';

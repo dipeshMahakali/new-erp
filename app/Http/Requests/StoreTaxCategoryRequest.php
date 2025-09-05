@@ -35,7 +35,17 @@ class StoreTaxCategoryRequest extends FormRequest
             'igst' => 'nullable|numeric|min:0|max:100',
             'cgst' => 'nullable|numeric|min:0|max:100',
             'sgst' => 'nullable|numeric|min:0|max:100',
-            'zero_tax_type' => 'nullable|in:exempt,zero_rate,non_gst,nil_rated',
+            'zero_tax_type' => [
+                Rule::requiredIf(function () {
+                    return (
+                        ($this->input('cgst') == 0 || $this->input('cgst') === null) &&
+                        ($this->input('sgst') == 0 || $this->input('sgst') === null) &&
+                        ($this->input('igst') == 0 || $this->input('igst') === null)
+                    );
+                }),
+                'nullable',
+                Rule::in(['exempt', 'zero_rated', 'non_gst', 'nil_rated']),
+            ],
         ];
     }
 }

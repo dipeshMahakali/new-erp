@@ -6,13 +6,17 @@ import {
   restoreRecord,
 } from "./common";
 
+import { injectDataTableCSS } from '../utilities/data-table';
+
 document.addEventListener("DOMContentLoaded", function () {
   //Data Table
   const accountGroupTable = $("#accountGroupTable").DataTable({
     processing: true,
     serverSide: true,
-    responsive: true,
     scrollY: 400,
+    scrollX: true,
+    scrollCollapse: false,
+    autoWidth: false,
     stateSave: true,
     ajax: {
       url: accountGroupList,
@@ -25,7 +29,6 @@ document.addEventListener("DOMContentLoaded", function () {
         orderable: false,
         searchable: false,
         className: "text-center",
-        width: "8%",
       },
       {
         data: "action",
@@ -33,13 +36,11 @@ document.addEventListener("DOMContentLoaded", function () {
         orderable: false,
         searchable: false,
         className: "text-center",
-        width: "10%",
       },
-      { data: "name", name: "name", width: "20%" },
-      { data: "type", name: "type", className: "text-center", width: "10%" },
+      { data: "name", name: "name",},
+      { data: "type", name: "type", className: "text-center"},
       {
         data: "parent_group",
-        width: "20%",
         name: "parent_group",
         orderable: false,
         searchable: false,
@@ -58,6 +59,14 @@ document.addEventListener("DOMContentLoaded", function () {
     ],
     order: [[2, "asc"]],
   });
+
+  // ===============Start Append Data table css =========================
+  const tableConfigs = {
+    accountGroupTable: ['80px', '120px', '300px', '150px', '300px','110px', '150px', '150px']
+  };
+
+  injectDataTableCSS(tableConfigs);
+  //================End Append Data table css ============================
 
   const section = "#accountGroupModalSection";
   const modal = "#accountGroupModal";

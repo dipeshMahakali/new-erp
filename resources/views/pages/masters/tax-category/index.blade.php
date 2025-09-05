@@ -105,13 +105,14 @@
 {{-- Data Table --}}
 <div class="card">
     <div class="card-datatable table-responsive pt-0">
-        <table id="taxCategoryTable" class="table data-table">
+        <table id="taxCategoryTable" class="table data-table w-100">
             <thead>
                 <tr>
                     <th class="text-nowrap">Sr No.</th>
                     <th>Action</th>
                     <th>Name</th>
                     <th>Type</th>
+                    <th class="text-nowrap">Zero Rate Type</th>
                     <th>IGST</th>
                     <th>CGST</th>
                     <th>SGST</th>

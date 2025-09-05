@@ -30,15 +30,9 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                             @php
                             $taxTypes = config('constants.tax_category_types');
                             @endphp
-                            <x-select
-                                id="taxCategoryType"
-                                name="type"
-                                :options="$taxTypes"
-                                :selected="$data->type ?? ''"
-                                :required="true"
-                                :disabled="$formMode === 'view'"
-                                class=""
-                            />
+                            <x-select id="taxCategoryType" name="type" :options="$taxTypes"
+                                :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
+                                class="" />
                         </div>
 
                         <div class="col-12 col-md-4"></div>
@@ -73,23 +67,17 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                                             default-value="0.00" min="0" step="0.01" :form-mode="$formMode" />
                                     </div>
 
-                                    <div class="col-12 col-sm-4" id="zeroTaxTypeSection"
-                                        style="display: {{ $formMode == 'add' 
+                                    <div class="col-12 col-sm-4" id="zeroTaxTypeSection" style="display: {{ $formMode == 'add' 
                                                             ? 'block' 
                                                             : ((isset($data) && $data->igst == 0 && $data->cgst == 0 && $data->sgst == 0) 
                                                                 ? 'block' 
                                                                 : 'none') }};">
                                         <x-label for="zero_tax_type" :text="__('labels.tax_category.zero_tax_type')" />
                                         @php
-                                            $zeroTaxTypes = config('constants.zero_rate_tax_type');
+                                        $zeroTaxTypes = config('constants.zero_rate_tax_type');
                                         @endphp
-                                        <x-select
-                                            id="zeroTaxType"
-                                            name="zero_tax_type"
-                                            :options="$zeroTaxTypes"
-                                            :selected="$data->zero_tax_type ?? ''"
-                                            :disabled="$formMode === 'view'"
-                                        />
+                                        <x-select id="zeroTaxType" name="zero_tax_type" :options="$zeroTaxTypes"
+                                            :selected="$data->zero_tax_type ?? ''" :disabled="$formMode === 'view'" />
                                     </div>
 
                                 </div>
@@ -103,8 +91,8 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 <x-button type="submit" form="taxCategoryForm" id="saveBtn" class="btn btn-sm fw-bold btn-primary"
                     :icon="$formMode === 'edit' 
                         ? 'icon-base ti tabler-edit icon-sm' 
-                        : 'icon-base ti tabler-device-floppy icon-sm'" :form-mode="$formMode" :save-label="__('buttons.common.save')"
-                    :edit-label="__('buttons.common.update')" />
+                        : 'icon-base ti tabler-device-floppy icon-sm'" :form-mode="$formMode"
+                    :save-label="__('buttons.common.save')" :edit-label="__('buttons.common.update')" />
 
                 @endif
                 <x-button :label="__('buttons.common.close')" type="button"
@@ -176,20 +164,24 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 validators: {
                     callback: {
                         message: 'Please select Zero Tax Type',
-                        callback: function(value, validator, $field) {
+                        callback: function(input) {
+                            const value = input.value;
                             const igst = parseFloat($('#igst').val()) || 0;
                             const cgst = parseFloat($('#cgst').val()) || 0;
                             const sgst = parseFloat($('#sgst').val()) || 0;
 
-                            // Only required if all GST fields are zero
                             if (igst === 0 && cgst === 0 && sgst === 0) {
-                                return (value !== null && value !== '');
+                                return {
+                                    valid: value !== null && value !== ''
+                                };
                             }
-                            return true; // otherwise no validation error
+
+                            return { valid: true }; // otherwise always valid
                         }
                     }
                 }
-            },
+            }
+
             },
         plugins: {
             trigger: new FormValidation.plugins.Trigger(),
