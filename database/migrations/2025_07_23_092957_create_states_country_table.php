@@ -31,6 +31,10 @@ return new class extends Migration
             $table->boolean('status')->default(true);
             $table->timestamps();
 
+            $table->string('name_with_gst_code')
+            ->virtualAs("CONCAT(name, ' (code : ', gst_code, ')')");
+
+
             $table->foreign('country_id')->references('id')->on('countries')->onDelete('cascade');
         });
     }

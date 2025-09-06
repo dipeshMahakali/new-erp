@@ -73,9 +73,11 @@ export default defineConfig({
         'resources/js/auth/login.js',
         'resources/js/auth/register.js',
         'resources/js/company.js',
+        //>>>>>>>>>>>>>>>>>>Master Js Files>>>>>>>>>>>>>>>>>>>>>>
         'resources/js/master/common.js',
         'resources/js/master/tax-category.js',
         'resources/js/master/account-group.js',
+        'resources/js/master/account.js',
         
       ],
       refresh: true

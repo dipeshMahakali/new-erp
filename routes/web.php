@@ -37,7 +37,7 @@ Route::middleware('auth')->group(
             Route::get('/account-parent-group', [LookupController::class, 'accountParentGroup'])->name('accountParentGroup');
          });
          
-
+         //  Route::prefix('masters')->as('masters.')->group(function () {
          Route::prefix('masters')->group(function () {
             Route::prefix('tax-categories')->as('tax-categories.')->group(function () {
                Route::get('/', [TaxCategoryController::class, 'index'])->name('index');

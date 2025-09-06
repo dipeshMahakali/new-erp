@@ -3,111 +3,120 @@ $data = $modalData['data'] ?? null;
 $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 @endphp
 
-<div class="modal fade" id="taxCategoryModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header border border-1 bg-secondary-subtle">
-                <h5 id="taxCategoryModalTitle" class="text-primary-emphasis fw-bold font-monospace">
-                    {{ $modalData['title'] ?? '' }}
-                </h5>
-            </div>
-            <div class="modal-body border border-1">
-                <form id="taxCategoryForm">
-                    <div class="row g-3">
-                        <input type="hidden" name="uuid" value="{{$modalData['uuid'] ?? '' }}" id="uuid">
-                        <input type="hidden" id="formMode" value="{{ $formMode }}">
-
-                        <!-- Name -->
-                        <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-                            <x-label for="name" :required="true" :text="__('labels.tax_category.name')" />
-                            <x-input type="text" name="name" id="name" placeholder="Tax Category Name" :data="$data"
-                                data-key="name" :form-mode="$formMode" />
-                        </div>
-
-                        <!-- Type -->
-                        <div class="col-12 col-sm-6 col-md-4 form-control-validation">
-                            <x-label for="type" :required="true" :text="__('labels.tax_category.type')" />
-                            @php
-                            $taxTypes = config('constants.tax_category_types');
-                            @endphp
-                            <x-select id="taxCategoryType" name="type" :options="$taxTypes"
-                                :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
-                                class="" />
-                        </div>
-
-                        <div class="col-12 col-md-4"></div>
-
-                        <!-- Tax Details -->
-                        <div class="col-12">
-                            <fieldset class="border rounded p-3">
-                                <legend class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle">
-                                    {{ __('labels.tax_category.gst_rate_description') }}
-                                </legend>
-
-                                <div class="row g-3 form-control-validation">
-                                    <div class="col-12 col-sm-4">
-                                        <x-label for="igst" :text="__('labels.tax_category.igst')" />
-                                        <x-input type="number" name="igst" id="igst"
-                                            placeholder="For Inter-State Transaction" :data="$data" data-key="igst"
-                                            default-value="0.00" min="0" step="0.01" :form-mode="$formMode" />
-
-                                    </div>
-
-                                    <div class="col-12 col-sm-4">
-                                        <x-label for="cgst" :text="__('labels.tax_category.cgst')" />
-                                        <x-input type="number" name="cgst" id="cgst"
-                                            placeholder="For Intra-State Transaction" :data="$data" data-key="cgst"
-                                            default-value="0.00" min="0" step="0.01" :form-mode="$formMode" />
-                                    </div>
-
-                                    <div class="col-12 col-sm-4">
-                                        <x-label for="sgst" :text="__('labels.tax_category.sgst')" />
-                                        <x-input type="number" name="sgst" id="sgst"
-                                            placeholder="For Intra-State Transaction" :data="$data" data-key="sgst"
-                                            default-value="0.00" min="0" step="0.01" :form-mode="$formMode" />
-                                    </div>
-
-                                    <div class="col-12 col-sm-4" id="zeroTaxTypeSection" style="display: {{ $formMode == 'add' 
-                                                            ? 'block' 
-                                                            : ((isset($data) && $data->igst == 0 && $data->cgst == 0 && $data->sgst == 0) 
-                                                                ? 'block' 
-                                                                : 'none') }};">
-                                        <x-label for="zero_tax_type" :text="__('labels.tax_category.zero_tax_type')" />
-                                        @php
-                                        $zeroTaxTypes = config('constants.zero_rate_tax_type');
-                                        @endphp
-                                        <x-select id="zeroTaxType" name="zero_tax_type" :options="$zeroTaxTypes"
-                                            :selected="$data->zero_tax_type ?? ''" :disabled="$formMode === 'view'" />
-                                    </div>
-
-                                </div>
-                            </fieldset>
-                        </div>
-                    </div>
-            </div>
-
-            <div class="modal-footer mt-2 ">
-                @if($formMode !== 'view')
-                <x-button type="submit" form="taxCategoryForm" id="saveBtn" class="btn btn-sm fw-bold btn-primary"
-                    :icon="$formMode === 'edit' 
+<!-- Modal Start -->
+<x-modal 
+    id="tax_category_modal" 
+    :title="$modalData['title'] ?? ''" 
+    size="modal-lg"
+    :footer-buttons="[
+        [
+            'type' => 'submit',
+            'form' => 'tax_category_form',
+            'class' => 'btn btn-sm fw-bold btn-primary',
+            'icon' => $formMode === 'edit' 
                         ? 'icon-base ti tabler-edit icon-sm' 
-                        : 'icon-base ti tabler-device-floppy icon-sm'" :form-mode="$formMode"
-                    :save-label="__('buttons.common.save')" :edit-label="__('buttons.common.update')" />
+                        : 'icon-base ti tabler-device-floppy icon-sm',
+            'formMode' => $formMode,
+            'label' => $formMode === 'edit' ? __('buttons.common.update') : __('buttons.common.save')
+        ],
+        [
+            'label' => __('buttons.common.close'),
+            'type' => 'button',
+            'class' => 'btn btn-sm fw-bold btn-outline-secondary text-dark border-1 waves-effect',
+            'icon' => 'icon-base ti tabler-x icon-sm',
+            'spinner' => false,
+            'dismiss' => 'modal'
+        ]
+    ]"
+>
+    <x-form id="tax_category_form">
+        {{-- <div class="row g-3"> --}}
+            <!-- Hidden Inputs -->
+            <x-input type="hidden" name="uuid" id="uuid" :data="$data" value="{{ $modalData['uuid'] ?? '' }}" />
+            <x-input type="hidden" name="form_mode" id="form_mode" :data="$data" value="{{ $formMode }}" />
 
-                @endif
-                <x-button :label="__('buttons.common.close')" type="button"
-                    class="btn btn-sm fw-bold btn-outline-secondary text-dark border-1 waves-effect"
-                    icon="icon-base ti tabler-x icon-sm" :spinner="false" data-bs-dismiss="modal" />
-            </div>
-            </form>
-        </div>
-    </div>
-</div>
+            <!-- Category Details -->
+            <x-form-fieldset 
+                title="{{ __('labels.tax_category.category_details') }}"
+                fieldset-class="border rounded p-3 mb-3"
+                legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
+                row-class="">
+
+                <x-form-field-wrapper class="col-lg-6 col-sm-6 col-md-6"  :label="__('labels.tax_category.name')" :required="true">
+                    <x-input type="text" name="name" id="name"
+                        :placeholder="__('placeholders.tax_category.name')"
+                        :data="$data"
+                        data-key="name" :form-mode="$formMode" />
+                </x-form-field-wrapper>
+
+                <x-form-field-wrapper class="col-lg-6 col-sm-6 col-md-6"  :label="__('labels.tax_category.type')" :required="true">
+                    @php
+                    $taxTypes = config('constants.tax_category_types');
+                    @endphp
+                    <x-select id="tax_category_type" name="type" :options="$taxTypes" :placeHolder="__('placeholders.tax_category.type')"
+                        :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
+                        class="" />
+                </x-form-field-wrapper>
+
+            </x-form-fieldset>
+
+            <!-- Tax Details -->
+            <x-form-fieldset 
+                title="{{ __('labels.tax_category.gst_rate_details') }}"
+                fieldset-class="border rounded p-3 mb-3"
+                legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
+                row-class="">
+
+                <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.tax_category.igst')" :required="false">
+                    <x-input type="text" name="igst" id="igst"
+                        :placeholder="__('placeholders.tax_category.igst')"
+                        :data="$data"
+                        data-key="name" :form-mode="$formMode" />
+                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.tax_category.cgst')" :required="false">
+                    <x-input type="text" name="cgst" id="cgst"
+                        :placeholder="__('placeholders.tax_category.cgst')"
+                        :data="$data"
+                        data-key="cgst" :form-mode="$formMode" />
+                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.tax_category.cgst')" :required="false">
+                    <x-input type="text" name="cgst" id="cgst"
+                        :placeholder="__('placeholders.tax_category.cgst')"
+                        :data="$data"
+                        data-key="cgst" :form-mode="$formMode" />
+                </x-form-field-wrapper>
+
+                <x-form-field-wrapper 
+                    id="zero_tax_type_section"
+                    class="col-lg-4 col-sm-6 col-md-6"
+                    :label="__('labels.tax_category.zero_tax_type')" 
+                    :required="false"
+                    >
+
+                    @php
+                        $zero_tax_types = config('constants.zero_rate_tax_type');
+                    @endphp
+
+                    <x-select id="zero_tax_type" name="zero_tax_type" :placeHolder="__('placeholders.tax_category.zero_tax_type')" :options="$zero_tax_types" :selected="$data->zero_tax_type ?? ''" :disabled="$formMode === 'view'" />
+                </x-form-field-wrapper>
+
+            </x-form-fieldset>
+    </x-form>
+</x-modal>
+
+<!-- Modal End -->
+
+
 
 <script>
     $(document).ready(function() {
-    const taxCategoryForm = document.getElementById('taxCategoryForm');
-    const formMode = $('#formMode').val();
+    const taxCategoryForm = document.getElementById('tax_category_form');
+       if (!taxCategoryForm) {
+        console.error('Form not found: tax_category_form');
+        return;
+    }
+    
+    const formMode = $('#form_mode').val();
 
     if(formMode === 'view') return; // disable submit in view mode
 
@@ -117,9 +126,6 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             type: { validators: { notEmpty: { message: 'Please Select Tax Type' } } },
             cgst: { 
                 validators: { 
-                    notEmpty: {
-                        message: 'Please enter CGST'
-                    },
                     numeric: { 
                         message: 'CGST must be a number'
                     },
@@ -132,9 +138,6 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             },
              sgst: { 
                 validators: { 
-                    notEmpty: {
-                        message: 'Please enter SGST'
-                    },
                     numeric: { 
                         message: 'SGST must be a number'
                     },
@@ -147,9 +150,6 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             },
              igst: { 
                 validators: { 
-                    notEmpty: {
-                        message: 'Please enter IGST'
-                    },
                     numeric: { 
                         message: 'IGST must be a number'
                     },
@@ -198,7 +198,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         }
     });
 
-    $('#taxCategoryForm').on('submit', function(e) {
+    $('#tax_category_form').on('submit', function(e) {
         e.preventDefault();
         taxCategoryFormValidation.validate().then(function(status) {
             if (status !== 'Valid') return;
@@ -213,17 +213,17 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 type: method,
                 data: formData,
                 beforeSend: function() {
-                    setLoading("#saveBtn", true,
+                    setLoading("#save_btn", true,
                         formMode === 'create' ? "Saving.." : "Updating..",
                         formMode === 'create' ? "Save" : "Update"
                     );
                 },
                 success: function(response) {
-                    $('#taxCategoryModal').modal('hide');
+                    $('#tax_category_modal').modal('hide');
                     notyf.open({ type: 'success', message: response.message ?? (formMode === 'create' ? 'Saved successfully!' : 'Updated successfully!') });
 
-                    if ($.fn.dataTable.isDataTable('#taxCategoryTable')) {
-                        var table = $('#taxCategoryTable').DataTable(); 
+                    if ($.fn.dataTable.isDataTable('#tax_category_table')) {
+                        var table = $('#tax_category_table').DataTable(); 
                         table.draw(false); 
                     }
 
@@ -233,7 +233,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                     $('.text-danger').remove();
                     if(xhr.status === 422) {
                         $.each(xhr.responseJSON.errors, function(key, messages) {
-                            let input = $(`#taxCategoryForm [name="${key}"]`);
+                            let input = $(`#tax_category_form [name="${key}"]`);
                             if(input.length) input.after(`<span class="text-danger">${messages[0]}</span>`);
                         });
                     } else {
@@ -241,7 +241,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                     }
                 },
                 complete: function() {
-                    setLoading("#saveBtn", false,
+                    setLoading("#save_btn", false,
                         formMode === 'create' ? "Saving" : "Updating",
                         formMode === 'create' ? "Save" : "Update"
                     );
@@ -254,36 +254,36 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
     toggleZeroTaxTypeSection();
     $('#igst, #cgst, #sgst').on('input change', toggleZeroTaxTypeSection);
-    // select2 
-    $('#taxCategoryType').select2({
-        dropdownParent: $('#taxCategoryModal')
+//     // select2 
+    $('#tax_category_type').select2({
+        dropdownParent: $('#tax_category_modal')
     });
 
-    $('#taxCategoryType').on("select2:open", function () {
+    $('#tax_category_type').on("select2:open", function () {
         let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
         searchInput.on("keydown", function (event) {
             if (event.which === 13) {
-                $('#taxCategoryType').select2("close");
+                $('#tax_category_type').select2("close");
                 if (typeof moveFocusToNextField === 'function') {
-                    moveFocusToNextField($('#taxCategoryType'));
+                    moveFocusToNextField($('#tax_category_type'));
                 }
             }
         });
     });
 
-    $('#zeroTaxType').select2({
-        dropdownParent: $('#taxCategoryModal')
+    $('#zero_tax_type').select2({
+        dropdownParent: $('#tax_category_modal')
     });
 
-    $('#zeroTaxType').on("select2:open", function () {
+    $('#zero_tax_type').on("select2:open", function () {
         let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
         searchInput.on("keydown", function (event) {
             if (event.which === 13) {
-                $('#zeroTaxType').select2("close");
+                $('#zero_tax_type').select2("close");
                 if (typeof moveFocusToNextField === 'function') {
-                    moveFocusToNextField($('#zeroTaxType'));
+                    moveFocusToNextField($('#zero_tax_type'));
                 }
             }
         });
@@ -297,11 +297,16 @@ function toggleZeroTaxTypeSection() {
         const cgst = parseFloat($('#cgst').val()) || 0;
         const sgst = parseFloat($('#sgst').val()) || 0;
 
+        console.log(igst, cgst, sgst);
+        
+
         if (igst === 0 && cgst === 0 && sgst === 0) {
-            $('#zeroTaxTypeSection').show();
+            $('#zero_tax_type_section').show();
         } else {
-            $('#zeroTaxTypeSection').hide();
-            $('#zeroTaxType').val('').trigger('change');
+            console.log("calll hear");
+            
+            $('#zero_tax_type_section').hide();
+            $('#zero_tax_type').val('').trigger('change');
         }
     }
 </script>

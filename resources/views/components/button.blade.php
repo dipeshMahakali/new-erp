@@ -1,22 +1,35 @@
-@if($formMode !== 'view')
-<button 
-    @foreach($getButtonAttributes() as $key => $value)
-        {{ $key }}="{{ $value }}"
-    @endforeach
-    {{ $attributes->except(['class']) }}
->
-    @if($spinner)
-        <span class="spinner-border spinner-border-sm d-none me-1" role="status" aria-hidden="true"></span>
-    @endif
-    
-    @if($icon)
-        <i class="{{ $icon }} me-1"></i>
-    @endif
-    
-    <span class="btn-text">
-        {{ $getButtonLabel() }}
-    </span>
-</button>
+@if ($formMode !== 'view')
+    <button
+        @foreach ($getButtonAttributes() as $key => $value)
+            {{ $key }}="{{ $value }}"
+        @endforeach
+        {{ $attributes->except(['class']) }}>
+
+        {{-- Spinner --}}
+        @if ($spinner)
+            <span class="spinner-border spinner-border-sm d-none me-1" role="status" aria-hidden="true"></span>
+        @endif
+
+        {{-- Icon Slot (preferred way) --}}
+        @isset($iconSlot)
+            {{ $iconSlot }}
+        @else
+            {{-- Fallback: icon prop --}}
+            @if ($icon)
+                @php $iconString = (string) $icon; @endphp
+                @if (str_starts_with($iconString, '<svg'))
+                    {!! $iconString !!} {{-- raw svg --}}
+                @else
+                    <i class="{{ $iconString }} me-1"></i>
+                @endif
+            @endif
+        @endisset
+
+        {{-- Label --}}
+        <span class="btn-text">
+            {{ $getButtonLabel() }}
+        </span>
+    </button>
 @endif
 
 {{-- Basic usage (like your working example):

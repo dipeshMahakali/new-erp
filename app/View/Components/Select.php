@@ -13,6 +13,7 @@ class Select extends Component
     public $disabled;
     public $id;
     public $class;
+    public $placeHolder;
 
     public function __construct(
         $name,
@@ -21,7 +22,8 @@ class Select extends Component
         $required = false,
         $disabled = false,
         $id = null,
-        $class = ''
+        $class = '',
+        $placeHolder = ''
     ) {
         $this->name = $name;
         $this->options = $options;
@@ -30,6 +32,7 @@ class Select extends Component
         $this->disabled = $disabled;
         $this->id = $id ?? $name;
         $this->class = $class;
+        $this->placeHolder = $placeHolder;
     }
 
     public function render()

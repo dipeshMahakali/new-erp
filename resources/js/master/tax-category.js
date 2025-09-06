@@ -2,7 +2,7 @@ import { openCreateModal, openEditModal, deleteRecord, openViewModal, restoreRec
 import { injectDataTableCSS } from '../utilities/data-table';
 
 document.addEventListener('DOMContentLoaded', function () {
-  const taxCategoryTable = $('#taxCategoryTable').DataTable({
+  const taxCategoryTable = $('#tax_category_table').DataTable({
     processing: true,
     serverSide: true,
     scrollY: 400,
@@ -51,12 +51,12 @@ document.addEventListener('DOMContentLoaded', function () {
   injectDataTableCSS(tableConfigs);
   //================End Append Data table css ============================
 
-  const section = '#taxCategoryModalSection';
-  const modal = '#taxCategoryModal';
-  const form = '#taxCategoryForm';
+  const section = '#tax_category_modal_section';
+  const modal = '#tax_category_modal';
+  const form = '#tax_category_form';
 
   //Create Record
-  $(document).on('click', '#addTaxCategory', function () {
+  $(document).on('click', '#add_tax_category', function () {
     let param = { route: taxCategoryCreate, section: section, modal: modal };
     openCreateModal(param);
   });
@@ -106,11 +106,11 @@ document.addEventListener('DOMContentLoaded', function () {
     restoreRecord(param);
   });
 
-  $(document).on('click', '#exportPrintBtn', function () {
+  $(document).on('click', '#export_print_btn', function () {
     const format = $(this).data('format');
     printReport(taxCategoryPrint, { format: format });
   });
-  $(document).on('click', '#exportXlsxBtn', function () {
+  $(document).on('click', '#export_xlsx_btn', function () {
     const format = $(this).data('format');
     XlsxReport(taxCategoryExportExcel, { format: format });
   });

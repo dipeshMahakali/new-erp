@@ -145,9 +145,14 @@ class Input extends Component
     {
         $classes = $this->inputClass;
 
-        // Add type-specific classes
+        // Merge type-specific class
         if ($this->type === 'number') {
             $classes .= ' enter-input number';
+        }
+
+        // Merge any external class passed via Blade `class=""`
+        if (isset($this->attributes['class'])) {
+            $classes .= ' ' . $this->attributes['class'];
         }
 
         // Add error class if validation error exists
@@ -155,16 +160,17 @@ class Input extends Component
             $classes .= ' is-invalid';
         }
 
-        return $classes;
+        return trim($classes);
     }
+
 
     /**
      * Check if field has validation error
      */
     public function hasError()
     {
-        return $this->name && $errors = session('errors') ? 
-               $errors->getBag($this->errorBag)->has($this->name) : false;
+        return $this->name && $errors = session('errors') ?
+            $errors->getBag($this->errorBag)->has($this->name) : false;
     }
 
     /**

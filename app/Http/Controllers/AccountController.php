@@ -58,7 +58,7 @@ class AccountController extends Controller
 
         $accountGroups = $this->commonRepository->getAccountGroups($this->companyId,['name','id']);
         $countries = $this->commonRepository->getCountries(['name','id']);
-        $states = $this->commonRepository->getStates(['name','id','gst_code']);
+        $states = $this->commonRepository->getStates(['name_with_gst_code as name','id']);
         $taxCategories = $this->commonRepository->getTaxCategories($this->companyId,['name','id']);
 
         $modalData = [

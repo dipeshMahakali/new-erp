@@ -76,7 +76,7 @@
             <!-- Right side: Add button -->
             <div class="col-md-3 d-flex justify-content-md-end gap-2 mt-md-0 mt-2">
                 @can('tax_categories.create')
-                <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="addTaxCategory"
+                <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="add_tax_category"
                     class="btn btn-primary btn-sm fw-bold" />
                 @endcan
                 @canany(['tax_categories.print', 'tax_categories.export', 'tax_categories.csv'])
@@ -105,7 +105,7 @@
 {{-- Data Table --}}
 <div class="card">
     <div class="card-datatable table-responsive pt-0">
-        <table id="taxCategoryTable" class="table data-table w-100">
+        <table id="tax_category_table" class="table data-table w-100">
             <thead>
                 <tr>
                     <th class="text-nowrap">Sr No.</th>
@@ -126,6 +126,6 @@
 </div>
 
 {{-- Modal Section --}}
-<div id="taxCategoryModalSection"></div>
+<div id="tax_category_modal_section"></div>
 
 @endsection

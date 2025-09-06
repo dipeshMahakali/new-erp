@@ -13,5 +13,8 @@ return [
     'submit' => 'Submit',
     'reset' => 'Reset',
     'select' => 'Select',
+  ],
+  'account' => [
+    'validate_online_gst' => 'Validate',
   ]
 ];

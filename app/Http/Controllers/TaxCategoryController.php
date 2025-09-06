@@ -59,7 +59,7 @@ class TaxCategoryController extends Controller
             'data'      => null,
             'form_mode' => 'create',
         ];
-
+        // dd(view('_partials._modals.master.modal-tax-category', compact('modalData'))->render());
         return AjaxResponse::success(__('messages.modal.load_success'), [
             'html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render(),
         ]);
