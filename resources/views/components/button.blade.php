@@ -7,7 +7,7 @@
 
         {{-- Spinner --}}
         @if ($spinner)
-            <span class="spinner-border spinner-border-sm d-none me-1" role="status" aria-hidden="true"></span>
+            <span class="spinner-border spinner-border-sm d-none me-1 not-dismissable" role="status" aria-hidden="true"></span>
         @endif
 
         {{-- Icon Slot (preferred way) --}}

@@ -16,8 +16,10 @@ return [
     'name'      => 'Group Name',
     'code'      => 'Group Code',
     'type'      => 'Group Type',
-    'parent'    => 'Parent Group',
+    'parent'    => 'Under Group',
     'status'    => 'Status',
+    'group_details' => 'Group Details',
+    'primary_group_confirm' => 'Primary Group(Yes/No)',
   ],
 
   'company_selection' => [

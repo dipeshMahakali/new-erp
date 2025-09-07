@@ -1,4 +1,5 @@
-<div {{ $attributes->merge(['class' => ($colClass ?? '') . ' form-control-validation']) }}>
+<div id="{{ $id ?? '' }}" {{ $attributes->merge(['class' => ($colClass ?? '') . ' form-control-validation'])->except('id') }}>
+
     
     @if($label ?? false)
         <x-label :for="$id" :text="$label" :required="$required" />

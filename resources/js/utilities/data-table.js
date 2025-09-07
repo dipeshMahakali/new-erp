@@ -15,6 +15,7 @@ export function generateTableCSS(tableId, columnWidths) {
 
 // Modified to accept config as parameter
 export function injectDataTableCSS(tableConfigs = {}) {
+  
   let allCSS = `
     /* Common DataTable fixes */
     .dataTables_wrapper .dataTables_scrollHead table,

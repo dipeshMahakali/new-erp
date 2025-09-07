@@ -19,7 +19,7 @@ class Modal extends Component
         $title = '',
         $size = 'modal-lg',
         $backdrop = 'static',
-        $keyboard = true,
+        $keyboard = false,
         $footerButtons = [],
         $formId = null
     ) {

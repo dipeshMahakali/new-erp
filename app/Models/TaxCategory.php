@@ -16,6 +16,13 @@ class TaxCategory extends Model
         'code','uuid', 'company_id', 'name', 'type', 'cgst', 'sgst', 'igst','zero_tax_type', 'status','created_by', 'updated_by', 'deleted_by',
     ];
 
+    protected $casts = [
+        'cgst' => 'decimal:2',
+        'sgst' => 'decimal:2',
+        'igst' => 'decimal:2',
+    ];
+
+
     public function getRouteKeyName(): string
     {
         return 'uuid';

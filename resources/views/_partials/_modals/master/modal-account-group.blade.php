@@ -1,4 +1,93 @@
 @php
+$data = $modalData['data'] ?? null;
+$formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
+@endphp
+
+<!-- Modal Start -->
+<x-modal 
+    id="account_group_modal" 
+    :title="$modalData['title'] ?? ''" 
+    size="modal-lg"
+    :footer-buttons="[
+        [
+            'type' => 'submit',
+            'form' => 'account_group_form',
+            'id' => 'save_btn',
+            'class' => 'btn btn-sm fw-bold btn-primary',
+            'icon' => $formMode === 'edit' 
+                        ? 'icon-base ti tabler-edit icon-sm' 
+                        : 'icon-base ti tabler-device-floppy icon-sm',
+            'formMode' => $formMode,
+            'label' => $formMode === 'edit' ? __('buttons.common.update') : __('buttons.common.save')
+        ],
+        [
+            'label' => __('buttons.common.close'),
+            'type' => 'button',
+            'class' => 'btn btn-sm fw-bold btn-secondary border-1 waves-effect',
+            'icon' => 'icon-base ti tabler-x icon-sm',
+            'spinner' => false,
+            'dismiss' => 'modal'
+        ]
+    ]"
+>
+    <x-form id="account_group_form">
+        {{-- <div class="row g-3"> --}}
+            {{--  Hidden Inputs  --}}
+            <x-input type="hidden" name="uuid" id="uuid" :data="$data" value="{{ $modalData['uuid'] ?? '' }}" />
+            <x-input type="hidden" name="form_mode" id="form_mode" :data="$data" value="{{ $formMode }}" />
+
+            <!-- Group Details -->
+            <x-form-fieldset 
+                title="{{ __('labels.account_group.group_details') }}"
+                fieldset-class="border rounded p-3 mb-3"
+                legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
+                row-class="">
+
+                <x-form-field-wrapper class="col-lg-12 col-sm-6 col-md-6"  :label="__('labels.account_group.name')" :required="true">
+                    <x-input type="text" name="name" id="name"
+                        :placeholder="__('placeholders.account_group.name')"
+                        :data="$data"
+                        data-key="name" :form-mode="$formMode" />
+                </x-form-field-wrapper>
+
+                <x-form-field-wrapper class="col-lg-3 col-sm-6 col-md-6"  :label="__('labels.account_group.type')" :required="true">
+                    @php
+                    $taxTypes = config('constants.account_group_types');
+                    @endphp
+                    <x-select id="account_group_type" name="type" :options="$taxTypes" :placeHolder="__('placeholders.account_group.type')"
+                        :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
+                        class="" />
+                </x-form-field-wrapper>
+
+                <x-form-field-wrapper class="col-lg-3 col-sm-6 col-md-6"  :label="__('labels.account_group.primary_group_confirm')" :required="true">
+                    @php
+                    $confirmation = [
+                        "yes" => "Yes",
+                        "no" => "No"
+                    ];
+                    @endphp
+                    <x-select id="is_primary" name="is_primary" :options="$confirmation"
+                        :selected="$data->type ?? 'no'" :required="true" :disabled="$formMode === 'view'" :placeHolder="__('placeholders.account_group.confirmation_for_primary_group')"
+                        class="" />
+                </x-form-field-wrapper>
+
+                <x-form-field-wrapper class="col-lg-6 col-sm-6 col-md-6"  :label="__('labels.account_group.parent')" :required="true">
+                    <x-select id="parent_id" name="parent_id" :options="collect([0 => '-- Select Under Group --'])->union($modalData['parentGroups']->pluck('name', 'id'))"
+                        :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
+                        class="" />
+                </x-form-field-wrapper>
+
+
+            </x-form-fieldset>
+
+           
+    </x-form>
+</x-modal>
+
+<!-- Modal End -->
+
+
+{{-- @php
     $data = $modalData['data'] ?? null;
     $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 @endphp
@@ -73,11 +162,11 @@
           </div>
       </div>
   </div>
-</div>
+</div> --}}
 <script>
     $(document).ready(function() {
-        const accountGroupForm = document.getElementById('accountGroupForm');
-        const formMode = $('#formMode').val();
+        const accountGroupForm = document.getElementById('account_group_form');
+        const formMode = $('#form_mode').val();
     
         if(formMode === 'view') return; // disable submit in view mode
     
@@ -101,7 +190,7 @@
             }
         });
     
-        $('#accountGroupForm').on('submit', function(e) {
+        $('#account_group_form').on('submit', function(e) {
             e.preventDefault();
             accountGroupFormValidation.validate().then(function(status) {
                 if (status !== 'Valid') return;
@@ -150,35 +239,52 @@
             });
         });
 
-        $('#accountGroupType').select2({
-                dropdownParent: $('#accountGroupModal')
+        $('#account_group_type').select2({
+                dropdownParent: $('#account_group_modal')
             });
             
-            $('#accountGroupType').on("select2:open", function () {
+            $('#account_group_type').on("select2:open", function () {
                 let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
                 searchInput.on("keydown", function (event) {
                     if (event.which === 13) {
-                        $('#accountGroupType').select2("close");
+                        $('#account_group_type').select2("close");
                         if (typeof moveFocusToNextField === 'function') {
-                            moveFocusToNextField($('#accountGroupType'));
+                            moveFocusToNextField($('#account_group_type'));
                         }
                     }
                 });
             });
 
-            $('#accountParentGroup').select2({
-                dropdownParent: $('#accountGroupModal')
+             $('#is_primary').select2({
+                dropdownParent: $('#account_group_modal')
             });
             
-            $('#accountParentGroup').on("select2:open", function () {
+            $('#is_primary').on("select2:open", function () {
                 let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
                 searchInput.on("keydown", function (event) {
                     if (event.which === 13) {
-                        $('#accountParentGroup').select2("close");
+                        $('#is_primary').select2("close");
                         if (typeof moveFocusToNextField === 'function') {
-                            moveFocusToNextField($('#accountParentGroup'));
+                            moveFocusToNextField($('#is_primary'));
+                        }
+                    }
+                });
+            });
+
+            $('#parent_id').select2({
+                dropdownParent: $('#account_group_modal')
+            });
+            
+            $('#parent_id').on("select2:open", function () {
+                let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+
+                searchInput.on("keydown", function (event) {
+                    if (event.which === 13) {
+                        $('#parent_id').select2("close");
+                        if (typeof moveFocusToNextField === 'function') {
+                            moveFocusToNextField($('#parent_id'));
                         }
                     }
                 });

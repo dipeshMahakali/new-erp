@@ -26,9 +26,9 @@ class UpdateTaxCategoryRequest extends FormRequest
                     ->ignore($taxCategory->uuid, 'uuid'), // ignore current UUID
             ],
             'type' => 'required|string|in:goods,services',
-            'igst' => 'nullable|numeric|min:0|max:100',
-            'cgst' => 'nullable|numeric|min:0|max:100',
-            'sgst' => 'nullable|numeric|min:0|max:100',
+            'igst' => 'nullable|numeric|max:100',
+            'cgst' => 'nullable|numeric|max:100',
+            'sgst' => 'nullable|numeric|max:100',
             'zero_tax_type' => [
                 Rule::requiredIf(function () {
                     return (

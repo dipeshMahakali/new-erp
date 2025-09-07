@@ -146,9 +146,6 @@ class Input extends Component
         $classes = $this->inputClass;
 
         // Merge type-specific class
-        if ($this->type === 'number') {
-            $classes .= ' enter-input number';
-        }
 
         // Merge any external class passed via Blade `class=""`
         if (isset($this->attributes['class'])) {

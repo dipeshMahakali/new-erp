@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const taxCategoryTable = $('#tax_category_table').DataTable({
     processing: true,
     serverSide: true,
-    scrollY: 400,
+    scrollY: 470,
     scrollX: true,
     scrollCollapse: false,
     autoWidth: false,
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
-    taxCategoryTable: ['80px', '120px', '300px', '120px', '180px', '100px', '100px', '100px', '110px', '150px', '150px']
+    tax_category_table : ['80px', '120px', '400px', '120px', '180px', '100px', '100px', '100px', '110px', '150px', '150px']
   };
 
   injectDataTableCSS(tableConfigs);

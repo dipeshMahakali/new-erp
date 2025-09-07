@@ -7,7 +7,7 @@
                 <h5 class="text-primary-emphasis fw-bold font-monospace">
                     {{ $title }}
                 </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                {{-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> --}}
             </div>
 
             {{-- Body --}}
@@ -18,13 +18,14 @@
 
             {{-- Footer --}}
             @if(!empty($footerButtons))
-                <div class="modal-footer mt-2">
+                <div class="modal-footer bg-secondary-subtle p-3">
                     @foreach($footerButtons as $button)
                         <x-button 
                             :label="$button['label'] ?? null"
                             :type="$button['type'] ?? 'button'"
                             :form="$button['form'] ?? null"
                             :icon="$button['icon'] ?? null"
+                            :id="$button['id'] ?? null"
                             :class="$button['class'] ?? 'btn btn-sm btn-primary'"
                             :spinner="$button['spinner'] ?? true"
                             :form-mode="$button['formMode'] ?? null"

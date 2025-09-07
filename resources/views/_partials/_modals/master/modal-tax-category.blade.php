@@ -12,6 +12,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         [
             'type' => 'submit',
             'form' => 'tax_category_form',
+            'id' => 'save_btn',
             'class' => 'btn btn-sm fw-bold btn-primary',
             'icon' => $formMode === 'edit' 
                         ? 'icon-base ti tabler-edit icon-sm' 
@@ -22,7 +23,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         [
             'label' => __('buttons.common.close'),
             'type' => 'button',
-            'class' => 'btn btn-sm fw-bold btn-outline-secondary text-dark border-1 waves-effect',
+            'class' => 'btn btn-sm fw-bold btn-secondary border-1 waves-effect',
             'icon' => 'icon-base ti tabler-x icon-sm',
             'spinner' => false,
             'dismiss' => 'modal'
@@ -31,7 +32,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 >
     <x-form id="tax_category_form">
         {{-- <div class="row g-3"> --}}
-            <!-- Hidden Inputs -->
+            {{--  Hidden Inputs --}}
             <x-input type="hidden" name="uuid" id="uuid" :data="$data" value="{{ $modalData['uuid'] ?? '' }}" />
             <x-input type="hidden" name="form_mode" id="form_mode" :data="$data" value="{{ $formMode }}" />
 
@@ -68,22 +69,22 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 row-class="">
 
                 <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.tax_category.igst')" :required="false">
-                    <x-input type="text" name="igst" id="igst"
+                    <x-input type="number" name="igst" id="igst" class="decimal"
                         :placeholder="__('placeholders.tax_category.igst')"
                         :data="$data"
-                        data-key="name" :form-mode="$formMode" />
+                        data-key="igst" :form-mode="$formMode"/>
                 </x-form-field-wrapper>
                 <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.tax_category.cgst')" :required="false">
-                    <x-input type="text" name="cgst" id="cgst"
+                    <x-input type="number" name="cgst" id="cgst" class="decimal"
                         :placeholder="__('placeholders.tax_category.cgst')"
                         :data="$data"
                         data-key="cgst" :form-mode="$formMode" />
                 </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.tax_category.cgst')" :required="false">
-                    <x-input type="text" name="cgst" id="cgst"
-                        :placeholder="__('placeholders.tax_category.cgst')"
+                <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.tax_category.sgst')" :required="false">
+                    <x-input type="number" name="sgst" id="sgst" class="decimal"
+                        :placeholder="__('placeholders.tax_category.sgst')"
                         :data="$data"
-                        data-key="cgst" :form-mode="$formMode" />
+                        data-key="sgst" :form-mode="$formMode" />
                 </x-form-field-wrapper>
 
                 <x-form-field-wrapper 
@@ -203,7 +204,22 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         taxCategoryFormValidation.validate().then(function(status) {
             if (status !== 'Valid') return;
 
-            let formData = $(taxCategoryForm).serialize();
+            let formArray = $(taxCategoryForm).serializeArray();
+            let formDataObj = {};
+
+            
+            formArray.forEach(field => {
+                let value = field.value.trim();
+
+                if (['cgst', 'sgst', 'igst'].includes(field.name) && (value === '' || value === null)) {
+                    formDataObj[field.name] = 0;
+                } else {
+                    formDataObj[field.name] = value;
+                }
+            });
+
+            let formData = $.param(formDataObj);
+            
             let uuid = $('#uuid').val();
             let url = formMode === 'create' ? taxCategoryStore : taxCategoryUpdate(uuid);
             let method = formMode === 'create' ? 'POST' : 'PUT';
@@ -252,7 +268,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
      
 
-    toggleZeroTaxTypeSection();
+    // toggleZeroTaxTypeSection();
     $('#igst, #cgst, #sgst').on('input change', toggleZeroTaxTypeSection);
 //     // select2 
     $('#tax_category_type').select2({
@@ -292,7 +308,8 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
     setTimeout(() => { $('#name').focus(); }, 400);
 });
 
-function toggleZeroTaxTypeSection() {
+    toggleZeroTaxTypeSection();
+    function toggleZeroTaxTypeSection() {
         const igst = parseFloat($('#igst').val()) || 0;
         const cgst = parseFloat($('#cgst').val()) || 0;
         const sgst = parseFloat($('#sgst').val()) || 0;

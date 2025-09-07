@@ -717,7 +717,9 @@ $('body').on('keydown', 'input, select', function (e) {
       .filter(':input:not([disabled])')
       .filter(':input:not([type=hidden])')
       .filter(':not(.non-selectable)')
-      .filter(':visible');  
+      .filter(function () {
+          return $(this).is(':visible');
+      }); 
 
     next = focusable.eq(focusable.index(this) + 1);
     if (next.length) {
@@ -789,14 +791,13 @@ $(document).ready(function () {
     selectCompany();
   });
 
-  $(document).on('blur', '.number', function () {
-    let value = parseFloat($(this).val());
-    if (isNaN(value)) {
-      value = 0;
-    }
-    $(this).val(value.toFixed(2));
-  });
 
+   $(document).on('blur', '.decimal', function () {
+        let value = parseFloat($(this).val());
+        if (isNaN(value)) value = 0;
+        $(this).val(value.toFixed(2));
+    });
+    
   // // Init on modal shown
   // $(document).on('shown.bs.modal', '.modal', function () {
   //   const $modal = $(this);

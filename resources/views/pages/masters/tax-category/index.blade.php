@@ -86,13 +86,13 @@
                                   [
                                       'label' => 'Print',
                                       'permission' => 'tax_categories.print',
-                                      'id' => 'exportPrintBtn',
+                                      'id' => 'export_print_btn',
                                       'format' => 'print',
                                   ],
                                   [
                                       'label' => 'Excel',
                                       'permission' => 'tax_categories.export',
-                                      'id' => 'exportXlsxBtn',
+                                      'id' => 'export_xlsx_btn',
                                       'format' => 'xlsx',
                                   ],
                               ]" />
@@ -105,7 +105,7 @@
 {{-- Data Table --}}
 <div class="card">
     <div class="card-datatable table-responsive pt-0">
-        <table id="tax_category_table" class="table data-table w-100">
+        <table id="tax_category_table" class="table data-table">
             <thead>
                 <tr>
                     <th class="text-nowrap">Sr No.</th>
