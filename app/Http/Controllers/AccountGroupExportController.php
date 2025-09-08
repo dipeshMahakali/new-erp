@@ -70,7 +70,7 @@ class AccountGroupExportController extends Controller
                     "style" => "width: 40%;",
                 ],
                 [
-                    "value" => $group->parent_id ? ($group->parent->name ?? 'Unknown') : 'Primary Account',
+                    "value" => $group->parent_id ? ($group->parent->name ?? 'Unknown') : 'Primary Group',
                     "class" => "text-start ps-2",
                     "style" => "width: 40%;",
                 ],

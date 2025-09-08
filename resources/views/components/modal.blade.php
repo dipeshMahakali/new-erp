@@ -11,7 +11,7 @@
             </div>
 
             {{-- Body --}}
-            <div class="modal-body border border-1">
+            <div class="modal-body border border-1 bg-light-subtle">
                 {{-- Use slot for modal content --}}
                 {{ $slot }}
             </div>

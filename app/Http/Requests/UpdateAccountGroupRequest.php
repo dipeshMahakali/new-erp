@@ -31,18 +31,7 @@ class UpdateAccountGroupRequest extends FormRequest
                 'in:asset,liability,income,expense',
             ],
             'parent_id' => [
-                'required',
                 'nullable',
-                function ($attribute, $value, $fail) {
-                    
-                    if ($value === 0 || $value === '0') {
-                        return;
-                    }
-                    
-                    if (!AccountGroup::where('id', $value)->exists()) {
-                        $fail('The selected parent group is invalid.');
-                    }
-                },
             ],
         ];
     }

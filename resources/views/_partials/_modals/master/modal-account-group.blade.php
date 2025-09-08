@@ -61,22 +61,34 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
                 <x-form-field-wrapper class="col-lg-3 col-sm-6 col-md-6"  :label="__('labels.account_group.primary_group_confirm')" :required="true">
                     @php
-                    $confirmation = [
-                        "yes" => "Yes",
-                        "no" => "No"
-                    ];
+                        $confirmation = [
+                            "yes" => "Yes",
+                            "no" => "No"
+                        ];
+
+                        if (isset($data)) {
+                            // edit flow
+                            $selectedConfirmation = $data->parent_id ? 'no' : 'yes';
+                        } else {
+                            // create flow
+                            $selectedConfirmation = 'no';
+                        }
+                        
                     @endphp
+
                     <x-select id="is_primary" name="is_primary" :options="$confirmation"
-                        :selected="$data->type ?? 'no'" :required="true" :disabled="$formMode === 'view'" :placeHolder="__('placeholders.account_group.confirmation_for_primary_group')"
+                        :selected="$selectedConfirmation" :required="true" :disabled="$formMode === 'view'" :placeHolder="__('placeholders.account_group.confirmation_for_primary_group')"
                         class="" />
                 </x-form-field-wrapper>
 
-                <x-form-field-wrapper class="col-lg-6 col-sm-6 col-md-6"  :label="__('labels.account_group.parent')" :required="true">
-                    <x-select id="parent_id" name="parent_id" :options="collect([0 => '-- Select Under Group --'])->union($modalData['parentGroups']->pluck('name', 'id'))"
-                        :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
-                        class="" />
-                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-6 col-sm-6 col-md-6"  :label="__('labels.account_group.parent')" :required="true" id="parent_selection_section">
 
+                    <x-select id="parent_id" name="parent_id" :options="collect($modalData['parentGroups']->pluck('name', 'id'))"
+                        :placeHolder="__('placeholders.account_group.parent_group')"
+                        :selected="$data->parent_id ?? ''" :required="true" :disabled="$formMode === 'view'"
+                        class="" />
+
+                </x-form-field-wrapper>
 
             </x-form-fieldset>
 
@@ -173,7 +185,24 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         const accountGroupFormValidation = FormValidation.formValidation(accountGroupForm, {
             fields: {
                 name: { validators: { notEmpty: { message: 'Please enter Account Group name' } } },
-                type: { validators: { notEmpty: { message: 'Please Select Group Type' } } }
+                type: { validators: { notEmpty: { message: 'Please Select Group Type' } } },
+                parent_id: {
+                validators: {
+                    callback: {
+                        message: 'Please select Parent Group',
+                        callback: function(input) {
+                            const value = input.value;
+                            const isPrimary = $('#is_primary').val();
+                            if (isPrimary === 'no') {
+                                return {
+                                    valid: value !== null && value !== ''
+                                };
+                            }
+                            return { valid: true };
+                        }
+                    }
+                }
+            },
             },
             plugins: {
                 trigger: new FormValidation.plugins.Trigger(),
@@ -195,11 +224,12 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             accountGroupFormValidation.validate().then(function(status) {
                 if (status !== 'Valid') return;
     
-                let formData = $(accountGroupForm).serialize();
+                let formData = $(accountGroupForm).serializeArray();
+
                 let uuid = $('#uuid').val();
                 let url = formMode === 'create' ? accountGroupStore : accountGroupUpdate(uuid);
                 let method = formMode === 'create' ? 'POST' : 'PUT';
-    
+
                 $.ajax({
                     url: url,
                     type: method,
@@ -211,18 +241,21 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         );
                     },
                     success: function(response) {
-                        $('#accountGroupModal').modal('hide');
+
+                        $('#account_group_modal').modal('hide');
+
                         notyf.open({ type: 'success', message: response.message ?? (formMode === 'create' ? 'Saved successfully!' : 'Updated successfully!') });
-                         if ($.fn.dataTable.isDataTable('#accountGroupTable')) {
-                                var table = $('#accountGroupTable').DataTable(); 
-                                table.draw(false); 
-                            }
+
+                        if ($.fn.dataTable.isDataTable('#account_group_table')) {
+                            var table = $('#account_group_table').DataTable(); 
+                            table.draw(false); 
+                        }
                     },
                     error: function(xhr) {
                         $('.text-danger').remove();
                         if(xhr.status === 422) {
                             $.each(xhr.responseJSON.errors, function(key, messages) {
-                                let input = $(`#accountGroupForm [name="${key}"]`);
+                                let input = $(`#account_group_form [name="${key}"]`);
                                 if(input.length) input.after(`<span class="text-danger">${messages[0]}</span>`);
                             });
                         } else {
@@ -230,7 +263,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         }
                     },
                     complete: function() {
-                        setLoading("#saveBtn", false,
+                        setLoading("#save_btn", false,
                             formMode === 'create' ? "Saving" : "Updating",
                             formMode === 'create' ? "Save" : "Update"
                         );
@@ -240,55 +273,74 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         });
 
         $('#account_group_type').select2({
-                dropdownParent: $('#account_group_modal')
-            });
-            
-            $('#account_group_type').on("select2:open", function () {
-                let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+            dropdownParent: $('#account_group_modal')
+        });
+        
+        $('#account_group_type').on("select2:open", function () {
+            let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
-                searchInput.on("keydown", function (event) {
-                    if (event.which === 13) {
-                        $('#account_group_type').select2("close");
-                        if (typeof moveFocusToNextField === 'function') {
-                            moveFocusToNextField($('#account_group_type'));
-                        }
+            searchInput.on("keydown", function (event) {
+                if (event.which === 13) {
+                    $('#account_group_type').select2("close");
+                    if (typeof moveFocusToNextField === 'function') {
+                        moveFocusToNextField($('#account_group_type'));
                     }
-                });
+                }
             });
+        });
 
-             $('#is_primary').select2({
-                dropdownParent: $('#account_group_modal')
-            });
-            
-            $('#is_primary').on("select2:open", function () {
-                let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+            $('#is_primary').select2({
+            dropdownParent: $('#account_group_modal')
+        });
+        
+        $('#is_primary').on("select2:open", function () {
+            let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
-                searchInput.on("keydown", function (event) {
-                    if (event.which === 13) {
-                        $('#is_primary').select2("close");
-                        if (typeof moveFocusToNextField === 'function') {
-                            moveFocusToNextField($('#is_primary'));
-                        }
+            searchInput.on("keydown", function (event) {
+                if (event.which === 13) {
+                    $('#is_primary').select2("close");
+                    if (typeof moveFocusToNextField === 'function') {
+                        moveFocusToNextField($('#is_primary'));
                     }
-                });
+                }
             });
+        });
 
-            $('#parent_id').select2({
-                dropdownParent: $('#account_group_modal')
-            });
-            
-            $('#parent_id').on("select2:open", function () {
-                let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+        $('#parent_id').select2({
+            dropdownParent: $('#account_group_modal')
+        });
+        
+        $('#parent_id').on("select2:open", function () {
+            let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
-                searchInput.on("keydown", function (event) {
-                    if (event.which === 13) {
-                        $('#parent_id').select2("close");
-                        if (typeof moveFocusToNextField === 'function') {
-                            moveFocusToNextField($('#parent_id'));
-                        }
+            searchInput.on("keydown", function (event) {
+                if (event.which === 13) {
+                    $('#parent_id').select2("close");
+                    if (typeof moveFocusToNextField === 'function') {
+                        moveFocusToNextField($('#parent_id'));
                     }
-                });
+                }
             });
-            setTimeout(() => { $('#name').focus(); }, 400);
-});
+        });
+
+        $('#is_primary').on('change', toggleParentSelectionSection);
+        
+        setTimeout(() => { $('#name').focus(); }, 400);
+    });
+
+    toggleParentSelectionSection();
+
+    function toggleParentSelectionSection() {
+        const isPrimary = $('#is_primary').val();
+        const parentId = $('#parent_id').val();
+
+        console.log("isPrimary", isPrimary, "parentId", parentId);
+
+        if (isPrimary === 'no') {
+            $('#parent_selection_section').show();
+        } else {
+            $('#parent_selection_section').hide();
+            $('#parent_id').val(''); // clear parent selection if it's primary
+        }
+    }
 </script>

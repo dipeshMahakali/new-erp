@@ -60,7 +60,6 @@ export function openEditModal({route, section, modal}) {
         },
 
         success: function (response) {
-          console.log("response",response);
           
             if (response.success && response.data && response.data.html) {
                 $(section).html(response.data.html);

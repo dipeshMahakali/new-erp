@@ -38,7 +38,7 @@ class Label extends Component
         $optionalText = '(optional)',
         $requiredClass = 'text-danger',
         $optionalClass = 'text-muted',
-        $labelClass = 'form-label',
+        $labelClass = 'form-label text-primary-emphasis',
         $tooltip = null,
         $tooltipPosition = 'top',
         $icon = null,
