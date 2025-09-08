@@ -54,6 +54,7 @@ export function openEditModal({route, section, modal}) {
     $.ajax({
         type: "GET",
         url: route,
+        dataType: "json",
         beforeSend: function () {
             blockElement("body");
         },
@@ -225,6 +226,7 @@ export function openViewModal({route, section, modal, form}) {
     $.ajax({
         type: "GET",
         url: route,
+        dataType: "json",
         beforeSend: function () {
             if (typeof blockElement === "function") {
                 blockElement("body");
