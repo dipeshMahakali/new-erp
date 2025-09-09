@@ -3,7 +3,156 @@
     $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 @endphp
 
-<div class="modal fade" id="accountModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+<!-- Modal Start -->
+<x-modal 
+    id="account_modal" 
+    :title="$modalData['title'] ?? ''" 
+    size="modal-fullscreen"
+    :footer-buttons="[
+        [
+            'type' => 'submit',
+            'form' => 'account_form',
+            'id' => 'save_btn',
+            'class' => 'btn btn-sm fw-bold btn-primary',
+            'icon' => $formMode === 'edit' 
+                        ? 'icon-base ti tabler-edit icon-sm' 
+                        : 'icon-base ti tabler-device-floppy icon-sm',
+            'formMode' => $formMode,
+            'label' => $formMode === 'edit' ? __('buttons.common.update') : __('buttons.common.save')
+        ],
+        [
+            'label' => __('buttons.common.close'),
+            'type' => 'button',
+            'class' => 'btn btn-sm fw-bold btn-secondary border-1 waves-effect',
+            'icon' => 'icon-base ti tabler-x icon-sm',
+            'spinner' => false,
+            'dismiss' => 'modal'
+        ]
+    ]"
+>
+
+ <x-form id="tax_category_form">
+        {{-- <div class="row g-3"> --}}
+            {{--  Hidden Inputs --}}
+            <x-input type="hidden" name="uuid" id="uuid" :data="$data" value="{{ $modalData['uuid'] ?? '' }}" />
+            <x-input type="hidden" name="form_mode" id="form_mode" :data="$data" value="{{ $formMode }}" />
+
+
+            <div class="row">
+                <div class="col-lg-6 col-12">
+                    <x-form-fieldset 
+                        title="{{ __('labels.account.general_info') }}"
+                        fieldset-class="border rounded p-0 mb-3"
+                        legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
+                        row-class="">
+
+                        <div class="row">
+                            {{-- Account Name --}}
+                            <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.name')" :required="true">
+                                <x-input type="text" name="name" id="name"
+                                    :placeholder="__('placeholders.tax_category.name')"
+                                    :data="$data"
+                                    data-key="name" :form-mode="$formMode" />
+                            </x-form-field-wrapper>
+                             {{-- Print Name --}}
+                            <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.print_name')" :required="true">
+                                <x-input type="text" name="print_name" id="print_name"
+                                    :placeholder="__('placeholders.account.print_name')"
+                                    :data="$data"
+                                    data-key="print_name" :form-mode="$formMode" />
+                            </x-form-field-wrapper>
+                        </div>
+                        <div class="row">
+                            {{-- Account Group --}}
+                               <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.group')" :required="true">
+                                    <x-select id="account_group_id" name="account_group_id" :options="collect($modalData['accountGroups']->pluck('name', 'id'))" :placeHolder="__('placeholders.account.group')"
+                                    :selected="$data->account_group_id ?? ''" :required="true" :disabled="$formMode === 'view'" class="" />
+                                </x-form-field-wrapper> 
+                                {{-- Account Balance --}}
+                                <x-form-field-wrapper class="col-lg-6 col-12"  :required="true">
+                                    <div class="d-flex align-items-center gap-1">
+                                            <div class="col-9">
+                                                <x-label for="opening_balance"  :text="__('labels.account.opening_balance')" /> <span class="small text-muted">(Rs.)</span>
+                                            </div>
+                                            <div class="col-3">
+                                                <x-label for="balance_type"  text="Dr/Cr" />
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1">
+                                            <!-- Opening Balance: 90% width -->
+                                           <div class="col-9">
+                                                <x-input type="number" name="opening_balance" id="opening_balance" class="balance-input"
+                                                     :data="$data" :placeHolder="__('placeholders.account.opening_balance')"
+                                                    data-key="opening_balance" :form-mode="$formMode" :disabled="$formMode === 'view'" />
+                                            </div>
+
+                                            <!-- Balance Type: 10% width -->
+                                            <div class="col-3">
+                                                <x-input type="text" name="balance_type" id="balance_type" class="balance-type text-center"
+                                                    value="{{ $data->balance_type ?? 'D' }}" pattern="[DCdc]" maxlength="1"
+                                                    :form-mode="$formMode" :disabled="$formMode === 'view'" title="Only D or C allowed" />
+                                            </div>
+                                        </div>
+                                </x-form-field-wrapper> 
+
+                        </div>
+                        <div class="row">
+                             <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.address_one')">
+                                <x-input type="text" name="address_one" id="address_one"
+                                    :placeholder="__('placeholders.account.address_one')"
+                                    :data="$data"
+                                    data-key="address_one" :form-mode="$formMode" />
+                            </x-form-field-wrapper>
+                             <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.address_two')">
+                                <x-input type="text" name="address_two" id="address_two"
+                                    :placeholder="__('placeholders.account.address_two')"
+                                    :data="$data"
+                                    data-key="address_two" :form-mode="$formMode" />
+                            </x-form-field-wrapper>
+                        </div>
+                        <div class="row">
+                            <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.country')">
+                                 <x-select id="country" name="country" :options="$modalData['countries']->pluck('name', 'id')" :placeHolder="__('placeholders.account.country')"
+                                :selected="$data->country_id ?? 1"  :disabled="$formMode === 'view'"
+                                class="" />
+                            </x-form-field-wrapper>
+
+                             <x-form-field-wrapper class="col-lg-5 col-12"  :label="__('labels.account.state')">
+                                 <x-select id="state" name="state" :options="$modalData['states']->pluck('name', 'id')" :placeHolder="__('placeholders.account.state')"
+                                :selected="$data->state_id  ?? 13"  :disabled="$formMode === 'view'"
+                                class="" />
+                            </x-form-field-wrapper>
+
+                            <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.account.city')">
+                                <x-input type="text" name="city" id="city"
+                                    :placeholder="__('placeholders.account.city')"
+                                    :data="$data"
+                                    data-key="city" :form-mode="$formMode" />
+                            </x-form-field-wrapper>
+                        </div>
+                    </x-form-fieldset>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                </div>
+            </div>
+    </x-form>
+
+</x-modal>
+
+{{-- <x-form-field-wrapper class="col-lg-6 col-sm-6 col-md-6"  :label="__('labels.tax_category.type')" :required="true">
+                    @php
+                    $taxTypes = config('constants.tax_category_types');
+                    @endphp
+                    <x-select id="tax_category_type" name="type" :options="$taxTypes" :placeHolder="__('placeholders.tax_category.type')"
+                        :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
+                        class="" />
+                </x-form-field-wrapper> --}}
+
+
+
+                {{-- =====================8=8=8=8=8==8=8==8 --}}
+
+                <div class="modal fade" id="accountModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-fullscreen">
         <div class="modal-content">
             <div class="modal-header bg-secondary-subtle border-1">
@@ -300,48 +449,50 @@
     </div>
 </div>
 
+{{-- =8=8=8==8=8=8==8==8==8=8=8==8=88= --}}
+
 <script>
     $(document).ready(function() {
-        const accountForm = document.getElementById('accountForm');
-        const formMode = $('#formMode').val();
+        const accountForm = document.getElementById('account_form');
+        const formMode = $('#form_mode').val();
         if (formMode === 'view') return;
 
-        // Form Validation
-        const fv = FormValidation.formValidation(accountForm, {
-            fields: {
-                name: {
-                    validators: {
-                        notEmpty: {
-                            message: 'Please enter Account Name'
-                        }
-                    }
-                },
-                account_group_id: {
-                    validators: {
-                        notEmpty: {
-                            message: 'Select Account Group'
-                        }
-                    }
-                },
-                code: {
-                    validators: {
-                        notEmpty: {
-                            message: 'Code is required'
-                        }
-                    }
-                },
-            },
-            plugins: {
-                trigger: new FormValidation.plugins.Trigger(),
-                bootstrap5: new FormValidation.plugins.Bootstrap5({
-                    rowSelector: '.form-control-validation'
-                }),
-                autoFocus: new FormValidation.plugins.AutoFocus(),
-                submitButton: new FormValidation.plugins.SubmitButton()
-            }
-        });
+        // // Form Validation
+        // const fv = FormValidation.formValidation(accountForm, {
+        //     fields: {
+        //         name: {
+        //             validators: {
+        //                 notEmpty: {
+        //                     message: 'Please enter Account Name'
+        //                 }
+        //             }
+        //         },
+        //         account_group_id: {
+        //             validators: {
+        //                 notEmpty: {
+        //                     message: 'Select Account Group'
+        //                 }
+        //             }
+        //         },
+        //         code: {
+        //             validators: {
+        //                 notEmpty: {
+        //                     message: 'Code is required'
+        //                 }
+        //             }
+        //         },
+        //     },
+        //     plugins: {
+        //         trigger: new FormValidation.plugins.Trigger(),
+        //         bootstrap5: new FormValidation.plugins.Bootstrap5({
+        //             rowSelector: '.form-control-validation'
+        //         }),
+        //         autoFocus: new FormValidation.plugins.AutoFocus(),
+        //         submitButton: new FormValidation.plugins.SubmitButton()
+        //     }
+        // });
 
-        $('#accountForm').on('submit', function(e) {
+        $('#account_form').on('submit', function(e) {
             e.preventDefault();
             fv.validate().then(function(status) {
                 if (status !== 'Valid') return;
@@ -355,7 +506,7 @@
                     url,
                     type: method,
                     data: formData,
-                    beforeSend: () => setLoading('#saveBtn', true, formMode ===
+                    beforeSend: () => setLoading('#save_btn', true, formMode ===
                         'create' ? 'Saving..' : 'Updating..'),
                     success: function(res) {
                         $('#accountModal').modal('hide');
@@ -363,14 +514,14 @@
                             type: 'success',
                             message: res.message ?? 'Saved successfully!'
                         });
-                        if ($.fn.dataTable.isDataTable('#accountTable')) $(
-                            '#accountTable').DataTable().draw(false);
+                        if ($.fn.dataTable.isDataTable('#account_table')) $(
+                            '#account_table').DataTable().draw(false);
                     },
                     error: function(xhr) {
                         $('.text-danger').remove();
                         if (xhr.status === 422) {
                             $.each(xhr.responseJSON.errors, function(k, v) {
-                                let input = $(`#accountForm [name="${k}"]`);
+                                let input = $(`#account_form [name="${k}"]`);
                                 if (input.length) input.after(
                                     `<span class="text-danger">${v[0]}</span>`
                                     );
@@ -383,7 +534,7 @@
                             });
                         }
                     },
-                    complete: () => setLoading('#saveBtn', false, formMode ===
+                    complete: () => setLoading('#save_btn', false, formMode ===
                         'create' ? 'Save' : 'Update')
                 });
             });
@@ -412,24 +563,24 @@
 
 
         // Initialize select2 for dropdowns
-        $('#accountGroup').select2({
-            dropdownParent: $('#accountModal')
+        $('#account_group_id').select2({
+            dropdownParent: $('#account_modal')
         });
 
-        $('#accountGroup').on("select2:open", function() {
+        $('#account_group_id').on("select2:open", function() {
             let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
             searchInput.on("keydown", function(event) {
                 if (event.which === 13) {
-                    $('#accountGroup').select2("close");
+                    $('#account_group_id').select2("close");
                     if (typeof moveFocusToNextField === 'function') {
-                        moveFocusToNextField($('#accountGroup'));
+                        moveFocusToNextField($('#account_group_id'));
                     }
                 }
             });
         });
         $('#state').select2({
-            dropdownParent: $('#accountModal')
+            dropdownParent: $('#account_modal')
         });
 
         $('#state').on("select2:open", function() {
@@ -445,7 +596,7 @@
             });
         });
         $('#country').select2({
-            dropdownParent: $('#accountModal')
+            dropdownParent: $('#account_modal')
         });
 
         $('#country').on("select2:open", function() {
@@ -461,68 +612,68 @@
             });
         });
 
-         $('#typeOfDealer').select2({
-            dropdownParent: $('#accountModal')
+         $('#type_of_dealer').select2({
+            dropdownParent: $('#account_modal')
         });
 
-        $('#typeOfDealer').on("select2:open", function() {
+        $('#type_of_dealer').on("select2:open", function() {
             let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
             searchInput.on("keydown", function(event) {
                 if (event.which === 13) {
-                    $('#typeOfDealer').select2("close");
+                    $('#type_of_dealer').select2("close");
                     if (typeof moveFocusToNextField === 'function') {
-                        moveFocusToNextField($('#typeOfDealer'));
+                        moveFocusToNextField($('#type_of_dealer'));
                     }
                 }
             });
         });
 
-         $('#filingFrequency').select2({
+         $('#filing_frequency').select2({
             dropdownParent: $('#accountModal')
         });
 
-        $('#filingFrequency').on("select2:open", function() {
+        $('#filing_frequency').on("select2:open", function() {
             let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
             searchInput.on("keydown", function(event) {
                 if (event.which === 13) {
-                    $('#filingFrequency').select2("close");
+                    $('#filing_frequency').select2("close");
                     if (typeof moveFocusToNextField === 'function') {
-                        moveFocusToNextField($('#filingFrequency'));
+                        moveFocusToNextField($('#filing_frequency'));
                     }
                 }
             });
         });
 
-         $('#transportMode').select2({
-            dropdownParent: $('#accountModal')
+         $('#transport_mode').select2({
+            dropdownParent: $('#account_modal')
         });
 
-        $('#transportMode').on("select2:open", function() {
+        $('#transport_mode').on("select2:open", function() {
             let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
             searchInput.on("keydown", function(event) {
                 if (event.which === 13) {
-                    $('#transportMode').select2("close");
+                    $('#transport_mode').select2("close");
                     if (typeof moveFocusToNextField === 'function') {
-                        moveFocusToNextField($('#transportMode'));
+                        moveFocusToNextField($('#transport_mode'));
                     }
                 }
             });
         });
-         $('#isBillWise').select2({
-            dropdownParent: $('#accountModal')
+         $('#is_bill_wise').select2({
+            dropdownParent: $('#account_modal')
         });
 
-        $('#isBillWise').on("select2:open", function() {
+        $('#is_bill_wise').on("select2:open", function() {
             let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
             searchInput.on("keydown", function(event) {
                 if (event.which === 13) {
-                    $('#isBillWise').select2("close");
+                    $('#is_bill_wise').select2("close");
                     if (typeof moveFocusToNextField === 'function') {
-                        moveFocusToNextField($('#isBillWise'));
+                        moveFocusToNextField($('#is_bill_wise'));
                     }
                 }
             });

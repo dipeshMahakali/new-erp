@@ -16,5 +16,17 @@ return [
         'parent_group' => 'Select Parent Group',
         'confirmation_for_primary_group' => 'Select Yes/No',
     ],
+    'account' => [
+        'name' => 'Enter Account Name',
+        'print_name' => 'Enter Print Name',
+        'group' => 'Select Account Group',
+        'opening_balance' => 'Enter Opening Balance',
+        'address_one' => 'Enter Address Line 1',
+        'address_two' => 'Enter Address Line 2',
+        'state' => 'Select State',
+        'country' => 'Select Country',
+        'city' => 'Enter City',
+        
+    ],
   //===================End Master Module ===================//
 ];

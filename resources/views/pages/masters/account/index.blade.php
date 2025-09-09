@@ -69,7 +69,7 @@
             <!-- Right side: Add button -->
             <div class="col-md-3 d-flex justify-content-md-end gap-2 mt-md-0 mt-2">
                 @can('accounts.create')
-                <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="addAccount"
+                <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="add_account"
                     class="btn btn-primary btn-sm fw-bold" />
                 @endcan
                 @canany(['accounts.print', 'accounts.export', 'accounts.csv'])
@@ -78,13 +78,13 @@
                             [
                                 'label' => 'Print',
                                 'permission' => 'accounts.print',
-                                'id' => 'exportPrintBtn',
+                                'id' => 'export_print_btn',
                                 'format' => 'print',
                             ],
                             [
                                 'label' => 'Excel',
                                 'permission' => 'accounts.export',
-                                'id' => 'exportXlsxBtn',
+                                'id' => 'export_xlsx_btn',
                                 'format' => 'xlsx',
                             ],
                         ]" />
@@ -98,7 +98,7 @@
 {{-- Data Table --}}
 <div class="card">
     <div class="card-datatable table-responsive pt-0">
-        <table id="accountTable" class="table data-table">
+        <table id="account_table" class="table data-table">
             <thead>
                 <tr>
                     <th class="text-nowrap">Sr No.</th>
@@ -116,6 +116,6 @@
 </div>
 
 {{-- Modal Section --}}
-<div id="accountModalSection"></div>
+<div id="account_modal_section"></div>
 
 @endsection

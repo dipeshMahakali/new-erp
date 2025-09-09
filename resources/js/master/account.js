@@ -10,7 +10,7 @@ import {
   
   document.addEventListener("DOMContentLoaded", function () {
     //Data Table
-    const accountTable = $("#accountTable").DataTable({
+    const accountTable = $("#account_table").DataTable({
       processing: true,
       serverSide: true,
       scrollY: 400,
@@ -62,18 +62,18 @@ import {
   
     // ===============Start Append Data table css =========================
     const tableConfigs = {
-      accountTable: ['80px', '120px', '300px', '150px', '300px','110px', '150px', '150px']
+      account_table: ['80px', '120px', '300px', '150px', '300px','110px', '150px', '150px']
     };
   
     injectDataTableCSS(tableConfigs);
     //================End Append Data table css ============================
   
-    const section = "#accountModalSection";
-    const modal = "#accountModal";
-    const form = "#accountForm";
+    const section = "#account_modal_section";
+    const modal = "#account_modal";
+    const form = "#account_form";
   
     //Create Record
-    $(document).on("click", "#addAccount", function () {
+    $(document).on("click", "#add_account", function () {
       let param = { route: accountCreate, section: section, modal: modal };
       openCreateModal(param);
     });
@@ -132,11 +132,11 @@ import {
     });
   
     //Print & Export
-    $(document).on("click", "#exportPrintBtn", function () {
+    $(document).on("click", "#export_print_btn", function () {
       const format = $(this).data("format");
       printReport(accountPrint, { format: format });
     });
-    $(document).on("click", "#exportXlsxBtn", function () {
+    $(document).on("click", "#export_xlsx_btn", function () {
       const format = $(this).data("format");
       XlsxReport(accountExportExcel, { format: format });
     });
