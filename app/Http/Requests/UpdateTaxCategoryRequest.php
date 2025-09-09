@@ -9,7 +9,7 @@ class UpdateTaxCategoryRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('tax_categories.update');
+        return $this->user()->can('tax_category.update');
     }
 
     public function rules(): array

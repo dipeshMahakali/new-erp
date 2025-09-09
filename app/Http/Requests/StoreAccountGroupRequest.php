@@ -10,7 +10,7 @@ class StoreAccountGroupRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('account_groups.create');
+        return $this->user()->can('account_group.create');
     }
 
     public function rules(): array

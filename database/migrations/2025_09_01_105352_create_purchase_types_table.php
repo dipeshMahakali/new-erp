@@ -11,15 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('years', function (Blueprint $table) {
+        Schema::create('purchase_types', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique(); 
-            $table->date('start_date');       
-            $table->date('end_date');         
-            $table->boolean('is_active')->default(true); 
-            $table->boolean('status')->default(true);
+        
+        
+            // Fields
+            $table->enum('transport_mode', ['road','air','rail','ship'])->default('road');
+            $table->integer('distance')->default(0);
+        
             $table->timestamps();
         });
+        
     }
 
     /**
@@ -27,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('years');
+        Schema::dropIfExists('purchase_types');
     }
 };

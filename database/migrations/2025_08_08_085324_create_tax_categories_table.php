@@ -14,8 +14,13 @@ return new class extends Migration
     {
         Schema::create('tax_categories', function (Blueprint $table) {
             $table->id();
-            $table->uuid('uuid')->unique(); 
-            $table->unsignedBigInteger('company_id');
+            $table->uuid('uuid')->unique();
+        
+            
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
         
             $table->string('name');
             $table->enum('type', ['services', 'goods'])->default('goods');
@@ -26,29 +31,16 @@ return new class extends Migration
             $table->decimal('sgst', 5, 2)->default(0);
             $table->decimal('igst', 5, 2)->default(0);
             $table->boolean('is_system')->default(false)->comment('Indicates if the tax category is a system default');
-        
             $table->boolean('status')->default(true)->comment('Indicates if the tax category is active or inactive');
-
-            $table->unsignedBigInteger('created_by')->nullable();
-            $table->unsignedBigInteger('updated_by')->nullable();
-            $table->unsignedBigInteger('deleted_by')->nullable();
-            
-
+        
             $table->softDeletes();
             $table->timestamps();
         
-            $table->foreign('company_id')->references('id')->on('companies')->onDelete('cascade');
-
-
-            $table->foreign('created_by')->references('id')->on('users')->nullOnDelete();
-            $table->foreign('updated_by')->references('id')->on('users')->nullOnDelete();
-            $table->foreign('deleted_by')->references('id')->on('users')->nullOnDelete();
-
+            
             $table->unique(['company_id', 'name']);
             $table->unique(['company_id', 'code']);
-
-            
         });
+        
         
     }
 

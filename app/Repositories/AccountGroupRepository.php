@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\AccountGroup;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class AccountGroupRepository
 {
@@ -46,7 +47,18 @@ class AccountGroupRepository
      */
     public function create(array $data): AccountGroup
     {
-        return $this->model->create($data);
+        return DB::transaction(function () use ($data) {
+
+            $accountGroup = $this->model->create($data);
+    
+            // Example: also insert into logs table
+            $accountGroup->logs()->create([
+                'action' => 'created',
+                'user_id' => auth()->id(),
+            ]);
+    
+            return $accountGroup;
+        });
     }
 
     /**
@@ -54,8 +66,11 @@ class AccountGroupRepository
      */
     public function update(AccountGroup $accountGroup, array $data): AccountGroup
     {
-        $accountGroup->update($data);
-        return $accountGroup;
+        return DB::transaction(function () use ($accountGroup, $data) {
+            $accountGroup->update($data);
+            return $accountGroup->fresh(); 
+        });
+
     }
 
     /**

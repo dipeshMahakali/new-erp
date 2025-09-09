@@ -23,8 +23,8 @@ class AccountGroupExportController extends Controller
     public function __construct(AccountGroupRepository $repository, CompanyService $companyService)
     {
 
-        $this->middleware('permission:tax_categories.print')->only('print');
-        $this->middleware('permission:tax_categories.export')->only(['export']);
+        $this->middleware('permission:account_group.print')->only('print');
+        $this->middleware('permission:account_group.export')->only(['export']);
 
         $this->repository = $repository;
         $this->companyService = $companyService;

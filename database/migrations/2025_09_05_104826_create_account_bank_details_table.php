@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('account_bank_details', function (Blueprint $table) {
             $table->id();
+            $table->string('bank_beneficiary_name');
             $table->string('bank_name');
             $table->string('bank_branch_name')->nullable();
             $table->string('bank_account_number');
@@ -33,7 +34,6 @@ return new class extends Migration
                 'salary',        // Salary Account
                 'demat',         // Demat Account
             ])->nullable();
-            $table->string('beneficiary_name')->nullable();
             $table->timestamps();
             $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
         });

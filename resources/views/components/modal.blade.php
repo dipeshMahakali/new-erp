@@ -3,8 +3,8 @@
         <div class="modal-content">
 
             {{-- Header --}}
-            <div class="modal-header border border-1 bg-secondary-subtle">
-                <h5 class="text-primary-emphasis fw-bold font-monospace">
+            <div class="modal-header border border-1 bg-secondary-subtle p-2">
+                <h5 class="text-primary-emphasis fw-bold font-monospace mb-0 ps-3">
                     {{ $title }}
                 </h5>
                 {{-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> --}}
@@ -18,7 +18,7 @@
 
             {{-- Footer --}}
             @if(!empty($footerButtons))
-                <div class="modal-footer bg-secondary-subtle p-3">
+                <div class="modal-footer bg-secondary-subtle p-2">
                     @foreach($footerButtons as $button)
                         <x-button 
                             :label="$button['label'] ?? null"

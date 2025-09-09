@@ -23,8 +23,8 @@ class TaxCategoryExportController extends Controller
     public function __construct(TaxCategoryRepository $repository, CompanyService $companyService)
     {
 
-        $this->middleware('permission:tax_categories.print')->only('print');
-        $this->middleware('permission:tax_categories.export')->only(['export']);
+        $this->middleware('permission:tax_category.print')->only('print');
+        $this->middleware('permission:tax_category.export')->only(['export']);
 
         $this->repository = $repository;
         $this->companyService = $companyService;

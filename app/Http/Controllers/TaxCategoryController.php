@@ -24,11 +24,11 @@ class TaxCategoryController extends Controller
     public function __construct(TaxCategoryRepository $repository, TaxCategoryDataTable $dataTable)
     {
         // Apply middleware for permissions
-        $this->middleware('permission:tax_categories.list')->only(['index', 'list']);
-        $this->middleware('permission:tax_categories.create')->only(['create', 'store']);
-        $this->middleware('permission:tax_categories.update')->only(['edit', 'update']);
-        $this->middleware('permission:tax_categories.delete')->only('destroy');
-        $this->middleware('permission:tax_categories.restore')->only('restore');
+        $this->middleware('permission:tax_category.list')->only(['index', 'list']);
+        $this->middleware('permission:tax_category.create')->only(['create', 'store']);
+        $this->middleware('permission:tax_category.update')->only(['edit', 'update']);
+        $this->middleware('permission:tax_category.delete')->only('destroy');
+        $this->middleware('permission:tax_category.restore')->only('restore');
 
         $this->repository = $repository;
         $this->dataTable = $dataTable;

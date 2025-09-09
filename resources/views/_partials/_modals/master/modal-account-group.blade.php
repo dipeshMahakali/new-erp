@@ -42,57 +42,57 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 fieldset-class="border rounded p-3 mb-3"
                 legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
                 row-class="">
+                <div class="row">
+                    <x-form-field-wrapper class="col-12"  :label="__('labels.account_group.name')" :required="true">
+                        <x-input type="text" name="name" id="name"
+                            :placeholder="__('placeholders.account_group.name')"
+                            :data="$data"
+                            data-key="name" :form-mode="$formMode" />
+                    </x-form-field-wrapper>
+                </div>
+                <div class="row">
 
-                <x-form-field-wrapper class="col-lg-12 col-sm-6 col-md-6"  :label="__('labels.account_group.name')" :required="true">
-                    <x-input type="text" name="name" id="name"
-                        :placeholder="__('placeholders.account_group.name')"
-                        :data="$data"
-                        data-key="name" :form-mode="$formMode" />
-                </x-form-field-wrapper>
-
-                <x-form-field-wrapper class="col-lg-3 col-sm-6 col-md-6"  :label="__('labels.account_group.type')" :required="true">
-                    @php
-                    $taxTypes = config('constants.account_group_types');
-                    @endphp
-                    <x-select id="account_group_type" name="type" :options="$taxTypes" :placeHolder="__('placeholders.account_group.type')"
-                        :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
-                        class="" />
-                </x-form-field-wrapper>
-
-                <x-form-field-wrapper class="col-lg-3 col-sm-6 col-md-6"  :label="__('labels.account_group.primary_group_confirm')" :required="true">
-                    @php
-                        $confirmation = [
-                            "yes" => "Yes",
-                            "no" => "No"
-                        ];
-
-                        if (isset($data)) {
-                            // edit flow
-                            $selectedConfirmation = $data->parent_id ? 'no' : 'yes';
-                        } else {
-                            // create flow
-                            $selectedConfirmation = 'no';
-                        }
-                        
-                    @endphp
-
-                    <x-select id="is_primary" name="is_primary" :options="$confirmation"
-                        :selected="$selectedConfirmation" :required="true" :disabled="$formMode === 'view'" :placeHolder="__('placeholders.account_group.confirmation_for_primary_group')"
-                        class="" />
-                </x-form-field-wrapper>
-
-                <x-form-field-wrapper class="col-lg-6 col-sm-6 col-md-6"  :label="__('labels.account_group.parent')" :required="true" id="parent_selection_section">
-
-                    <x-select id="parent_id" name="parent_id" :options="collect($modalData['parentGroups']->pluck('name', 'id'))"
-                        :placeHolder="__('placeholders.account_group.parent_group')"
-                        :selected="$data->parent_id ?? ''" :required="true" :disabled="$formMode === 'view'"
-                        class="" />
-
-                </x-form-field-wrapper>
-
+                    <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account_group.type')" :required="true">
+                        @php
+                        $taxTypes = config('constants.account_group_types');
+                        @endphp
+                        <x-select id="account_group_type" name="type" :options="$taxTypes" :placeHolder="__('placeholders.account_group.type')"
+                            :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
+                            class="" />
+                    </x-form-field-wrapper>
+    
+                    <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account_group.primary_group_confirm')" :required="true">
+                        @php
+                            $confirmation = [
+                                "yes" => "Yes",
+                                "no" => "No"
+                            ];
+    
+                            if (isset($data)) {
+                                // edit flow
+                                $selectedConfirmation = $data->parent_id ? 'no' : 'yes';
+                            } else {
+                                // create flow
+                                $selectedConfirmation = 'no';
+                            }
+                            
+                        @endphp
+    
+                        <x-select id="is_primary" name="is_primary" :options="$confirmation"
+                            :selected="$selectedConfirmation" :required="true" :disabled="$formMode === 'view'" :placeHolder="__('placeholders.account_group.confirmation_for_primary_group')"
+                            class="" />
+                    </x-form-field-wrapper>
+    
+                    <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account_group.parent')" :required="true" id="parent_selection_section">
+    
+                        <x-select id="parent_id" name="parent_id" :options="collect($modalData['parentGroups']->pluck('name', 'id'))"
+                            :placeHolder="__('placeholders.account_group.parent_group')"
+                            :selected="$data->parent_id ?? ''" :required="true" :disabled="$formMode === 'view'"
+                            class="" />
+    
+                    </x-form-field-wrapper>
+                </div>
             </x-form-fieldset>
-
-           
     </x-form>
 </x-modal>
 

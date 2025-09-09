@@ -63,7 +63,7 @@
 
     </div>
 </div>
-@canany(['tax_categories.create', 'tax_categories.print', 'tax_categories.export'])
+@canany(['tax_category.create', 'tax_category.print', 'tax_category.export'])
 <div class="card mb-3 shadow-sm">
     <div class="card-body p-3">
         <div class="row align-items-center">
@@ -75,23 +75,23 @@
 
             <!-- Right side: Add button -->
             <div class="col-md-3 d-flex justify-content-md-end gap-2 mt-md-0 mt-2">
-                @can('tax_categories.create')
+                @can('tax_category.create')
                 <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="add_tax_category"
                     class="btn btn-primary btn-sm fw-bold" />
                 @endcan
-                @canany(['tax_categories.print', 'tax_categories.export', 'tax_categories.csv'])
+                @canany(['tax_category.print', 'tax_category.export', 'tax_category.csv'])
                 <x-export-dropdown
-                    :permissions="['tax_categories.print', 'tax_categories.export']"
+                    :permissions="['tax_category.print', 'tax_category.export']"
                     label="Export" :actions="[
                                   [
                                       'label' => 'Print',
-                                      'permission' => 'tax_categories.print',
+                                      'permission' => 'tax_category.print',
                                       'id' => 'export_print_btn',
                                       'format' => 'print',
                                   ],
                                   [
                                       'label' => 'Excel',
-                                      'permission' => 'tax_categories.export',
+                                      'permission' => 'tax_category.export',
                                       'id' => 'export_xlsx_btn',
                                       'format' => 'xlsx',
                                   ],

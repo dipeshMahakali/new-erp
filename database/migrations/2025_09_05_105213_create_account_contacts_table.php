@@ -13,20 +13,16 @@ return new class extends Migration
     {
         Schema::create('account_contacts', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('account_id');
-            $table->string('pin_code', 10)->nullable();
+            $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
+            $table->string('postal_code', 10)->nullable();
             $table->string('mobile_number', 15)->nullable();
             $table->string('whatsapp_number', 15)->nullable();
             $table->string('email')->nullable();
-            $table->text('address')->nullable();
-            $table->integer('distance')->default(0);
-        
-            $table->unsignedBigInteger('country_id');
-            $table->unsignedBigInteger('state_id');
+            $table->text('address_one')->nullable();
+            $table->text('address_two')->nullable();
+            
         
             $table->timestamps();
-        
-            $table->foreign('account_id')->references('id')->on('accounts')->onDelete('cascade');
         });
     }
 

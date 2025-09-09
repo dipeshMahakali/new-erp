@@ -33,7 +33,7 @@ class TaxCategoryDataTable
                 $buttons = '<div class="d-flex align-items-center justify-content-center gap-1">';
 
                 // Edit button (only if not deleted and user has permission)
-                if (!$row->deleted_at && auth()->user()->can('tax_categories.update')) {
+                if (!$row->deleted_at && auth()->user()->can('tax_category.update')) {
                     $buttons .= '<span data-uuid="' . $row->uuid . '"
                                     class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record"
                                     title="Edit">
@@ -42,7 +42,7 @@ class TaxCategoryDataTable
                 }
 
                 // View button (optional permission)
-                if (!$row->deleted_at && auth()->user()->can('tax_categories.view')) {
+                if (!$row->deleted_at && auth()->user()->can('tax_category.view')) {
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                 class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record"
                                 title="View">
@@ -51,14 +51,14 @@ class TaxCategoryDataTable
                 }
 
                 // Delete or Restore button
-                if ($row->deleted_at && auth()->user()->can('tax_categories.delete')) {
+                if ($row->deleted_at && auth()->user()->can('tax_category.delete')) {
                     // Soft-deleted → show Restore button
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                     class="btn btn-text-secondary rounded-pill waves-effect btn-icon restore-record"
                                     title="Restore">
                                 <i class="icon-base text-success ti tabler-restore"></i>
                              </span>';
-                } elseif (!$row->deleted_at && auth()->user()->can('tax_categories.delete')) {
+                } elseif (!$row->deleted_at && auth()->user()->can('tax_category.delete')) {
                     // Active → show Delete button
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                     class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record"

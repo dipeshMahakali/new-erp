@@ -8,7 +8,7 @@ class StoreCompanyRequest extends FormRequest
 {
   public function authorize(): bool
   {
-    return true;
+    return $this->user()->can('company.create');
   }
 
   public function rules(): array

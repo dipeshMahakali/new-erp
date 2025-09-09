@@ -14,32 +14,27 @@ return new class extends Migration
         Schema::create('units', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
-            $table->unsignedBigInteger('company_id')->comment('Reference to the company');
-
+        
+            // Foreign keys using modern method (auto creates column)
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
+        
             $table->string('name');
             $table->string('short_name', 10);
             $table->string('code', 10)->nullable();
             $table->boolean('is_system')->default(false)->comment('Indicates if the unit is a system default and not editable');
-            
             $table->boolean('status')->default(true)->comment('Indicates if the unit is active or inactive');
-
-            $table->unsignedBigInteger('created_by')->nullable();
-            $table->unsignedBigInteger('updated_by')->nullable();
-            $table->unsignedBigInteger('deleted_by')->nullable();
-            
+        
             $table->softDeletes();
             $table->timestamps();
-
-            // Foreign Keys
-            $table->foreign('company_id')->references('id')->on('companies')->onDelete('cascade');
-            $table->foreign('created_by')->references('id')->on('users')->nullOnDelete();
-            $table->foreign('updated_by')->references('id')->on('users')->nullOnDelete();
-            $table->foreign('deleted_by')->references('id')->on('users')->nullOnDelete();
-
-            // Unique constraint to avoid duplicate unit names within a company
+        
+            // Unique constraints
             $table->unique(['company_id', 'name']);
             $table->unique(['company_id', 'short_name']);
         });
+        
     }
 
     /**

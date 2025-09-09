@@ -25,11 +25,11 @@ class AccountController extends Controller
     public function __construct(AccountRepository $repository, AccountDataTable $dataTable, CommonRepository $commonRepository)
     {
         // Permissions
-        $this->middleware('permission:accounts.list')->only(['index', 'list']);
-        $this->middleware('permission:accounts.create')->only(['create', 'store']);
-        $this->middleware('permission:accounts.update')->only(['edit', 'update']);
-        $this->middleware('permission:accounts.delete')->only(['destroy']);
-        $this->middleware('permission:accounts.restore')->only(['restore']);
+        $this->middleware('permission:account.list')->only(['index', 'list']);
+        $this->middleware('permission:account.create')->only(['create', 'store']);
+        $this->middleware('permission:account.update')->only(['edit', 'update']);
+        $this->middleware('permission:account.delete')->only(['destroy']);
+        $this->middleware('permission:account.restore')->only(['restore']);
 
         $this->repository = $repository;
         $this->commonRepository = $commonRepository;
@@ -80,6 +80,7 @@ class AccountController extends Controller
     /** Store new account */
     public function store(StoreAccountRequest $request): JsonResponse
     {
+        dd($request->all());
         try {
             $validated = $request->validated();
             $validated['uuid'] = $request->uuid;

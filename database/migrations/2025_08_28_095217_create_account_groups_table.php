@@ -14,45 +14,31 @@ return new class extends Migration
         Schema::create('account_groups', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
-
+        
             $table->string('name');
             $table->string('code');
             $table->enum('type', ['asset', 'liability', 'income', 'expense']);
-
-            $table->unsignedBigInteger('company_id');
-            $table->unsignedBigInteger('parent_id')->nullable();
-
+        
+            // Foreign keys using modern method
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignId('parent_id')->nullable()->constrained('account_groups')->onDelete('cascade');
+        
             $table->boolean('is_system')->default(false);
             $table->boolean('status')->default(true);
-
-            $table->unsignedBigInteger('created_by')->nullable();
-            $table->unsignedBigInteger('updated_by')->nullable();
-            $table->unsignedBigInteger('deleted_by')->nullable();
-            
-
+        
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
+        
             $table->softDeletes();
-            
             $table->timestamps();
-
-            $table->foreign('created_by')->references('id')->on('users')->nullOnDelete();
-            $table->foreign('updated_by')->references('id')->on('users')->nullOnDelete();
-            $table->foreign('deleted_by')->references('id')->on('users')->nullOnDelete();
-
-            $table->foreign('parent_id')
-                ->references('id')
-                ->on('account_groups')
-                ->onDelete('cascade');
-
-            $table->foreign('company_id')
-                ->references('id')
-                ->on('companies')
-                ->onDelete('cascade');
-
-            
+        
+            // Unique & index
             $table->unique(['company_id', 'code']);
             $table->unique(['company_id', 'name']);
             $table->index(['company_id', 'parent_id']);
         });
+        
     }
 
 

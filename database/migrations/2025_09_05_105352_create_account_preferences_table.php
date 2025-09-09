@@ -13,16 +13,24 @@ return new class extends Migration
     {
         Schema::create('account_preferences', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('account_id');
+        
+            // Foreign keys
+            $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
+            $table->foreignId('sale_type_id')->nullable()->constrained('sale_types')->onDelete('set null');
+            $table->foreignId('purchase_type_id')->nullable()->constrained('purchase_types')->onDelete('set null');
+            
+        
+            // Fields
             $table->enum('transport_mode', ['road','air','rail','ship'])->default('road');
-            $table->unsignedBigInteger('sale_type_id')->nullable();
-            $table->unsignedBigInteger('purchase_type_id')->nullable();
-            $table->integer('distance')->nullable();
+            $table->enum('is_billwise', ['yes','no'])->nullable();
+            $table->integer('distance')->default(0);
+            $table->string('station')->nullable();
+            $table->string('contact_person')->nullable();
+            $table->string('transport')->nullable();
         
             $table->timestamps();
-        
-            $table->foreign('account_id')->references('id')->on('accounts')->onDelete('cascade');
         });
+        
     }
 
     /**

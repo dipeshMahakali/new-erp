@@ -1,0 +1,53 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('accounts', function (Blueprint $table) {
+            $table->id();
+            $table->uuid('uuid')->unique();
+        
+            // Core Info
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignId('account_group_id')->constrained('account_groups')->onDelete('restrict');
+        
+            $table->unsignedBigInteger('code');
+            $table->string('name');
+            $table->string('print_name')->nullable();
+            $table->string('city')->nullable();
+        
+            // Basic Flags
+            $table->boolean('is_system')->default(false);
+            $table->boolean('is_active')->default(true);
+        
+            // Audit
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
+        
+            $table->softDeletes();
+            $table->timestamps();
+        
+            // Unique constraints
+            $table->unique(['company_id', 'name']);
+            $table->unique(['company_id', 'code']);
+        });
+        
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('accounts');
+    }
+};

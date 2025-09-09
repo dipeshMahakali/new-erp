@@ -58,7 +58,7 @@
 
     </div>
 </div>
-@canany(['tax_categories.create', 'tax_categories.print', 'tax_categories.export'])
+@canany(['account_group.create', 'account_group.print', 'account_group.export'])
 <div class="card mb-3 shadow-sm">
     <div class="card-body p-3">
         <div class="row align-items-center">
@@ -70,23 +70,23 @@
 
             <!-- Right side: Add button -->
             <div class="col-md-3 d-flex justify-content-md-end gap-2 mt-md-0 mt-2">
-                @can('account_groups.create')
+                @can('account_group.create')
                 <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="add_account_group"
                     class="btn btn-primary btn-sm fw-bold" />
                 @endcan
-                @canany(['account_groups.print', 'account_groups.export', 'account_groups.csv'])
+                @canany(['account_group.print', 'account_group.export', 'account_group.csv'])
                 <x-export-dropdown
-                    :permissions="['account_groups.print', 'account_groups.export', 'account_groups.csv']"
+                    :permissions="['account_group.print', 'account_group.export', 'account_group.csv']"
                     label="Export" :actions="[
                             [
                                 'label' => 'Print',
-                                'permission' => 'account_groups.print',
+                                'permission' => 'account_group.print',
                                 'id' => 'export_print_btn',
                                 'format' => 'print',
                             ],
                             [
                                 'label' => 'Excel',
-                                'permission' => 'account_groups.export',
+                                'permission' => 'account_group.export',
                                 'id' => 'export_xlsx_btn',
                                 'format' => 'xlsx',
                             ],

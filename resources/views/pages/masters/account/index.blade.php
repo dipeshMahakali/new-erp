@@ -56,7 +56,7 @@
 
     </div>
 </div>
-@canany(['accounts.create', 'accounts.print', 'accounts.export'])
+@canany(['account.create', 'account.print', 'account.export'])
 <div class="card mb-3 shadow-sm">
     <div class="card-body p-3">
         <div class="row align-items-center">
@@ -68,22 +68,22 @@
 
             <!-- Right side: Add button -->
             <div class="col-md-3 d-flex justify-content-md-end gap-2 mt-md-0 mt-2">
-                @can('accounts.create')
+                @can('account.create')
                 <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="add_account"
                     class="btn btn-primary btn-sm fw-bold" />
                 @endcan
-                @canany(['accounts.print', 'accounts.export', 'accounts.csv'])
-                <x-export-dropdown :permissions="['accounts.print', 'accounts.export', 'accounts.csv']" label="Export"
+                @canany(['account.print', 'account.export', 'account.csv'])
+                <x-export-dropdown :permissions="['account.print', 'account.export', 'account.csv']" label="Export"
                     :actions="[
                             [
                                 'label' => 'Print',
-                                'permission' => 'accounts.print',
+                                'permission' => 'account.print',
                                 'id' => 'export_print_btn',
                                 'format' => 'print',
                             ],
                             [
                                 'label' => 'Excel',
-                                'permission' => 'accounts.export',
+                                'permission' => 'account.export',
                                 'id' => 'export_xlsx_btn',
                                 'format' => 'xlsx',
                             ],

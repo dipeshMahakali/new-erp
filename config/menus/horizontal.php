@@ -23,7 +23,7 @@ return [
                     'name' => 'Analytics',
                     'icon' => 'menu-icon icon-base ti tabler-chart-line',
                     'slug' => 'dashboard-analytics',
-                    'permission' => 'tax_categories.list',
+                    'permission' => 'tax_category.list',
                 ],
                 [
                     'url' => '/dashboard/reports',
@@ -254,21 +254,21 @@ return [
                     'name' => 'Tax Categories',   
                     'icon' => 'menu-icon icon-base ti tabler-percentage',
                     'slug' => 'tax-categories.index',
-                    'permission' => 'tax_categories.list',
+                    'permission' => 'tax_category.list',
                 ],
                 [
                     'url' => 'masters/account-groups',
                     'name' => 'Account Groups',   
                     'icon' => 'menu-icon icon-base ti tabler-hierarchy',
                     'slug' => 'account-groups.index',
-                    'permission' => 'account_groups.list',
+                    'permission' => 'account_group.list',
                 ],
                 [
                     'url' => 'masters/accounts',
                     'name' => 'Accounts',         
                     'icon' => 'menu-icon icon-base ti tabler-credit-card',
                     'slug' => 'accounts.index',
-                    'permission' => 'accounts.list',
+                    'permission' => 'account.list',
                 ],
             ],
 

@@ -23,7 +23,7 @@ return [
         'composition' => 'Composition',
         'uni_holder' => 'UIN Holder',
     ],
-    'filing_frequencies' => [
+    'filing_frequency' => [
         'not_known' => 'Not Known',
         'monthly' => 'Monthly',
         'quarterly' => 'Quarterly',
@@ -33,6 +33,10 @@ return [
         'air' => 'Air',
         'rail' => 'Rail',
         'ship' => 'Ship',
+    ],
+    'is_bill_wise' => [
+        'yes' => 'Yes',
+        'no' => 'No',
     ],
     'bank_account_types' => [
         'saving' => 'Saving',
@@ -50,4 +54,15 @@ return [
         'salary' => 'Salary',
         'demat' => 'Demat',
     ],
+    'itc_eligibility' => [
+        'input_goods' => 'Input Goods',
+        'input_service' => 'Input Service',
+        'capital_goods' => 'Capital Goods',
+    ],
+    'rcm_nature' => [
+        'based_on_daily_limit' => 'Based on Daily Limit',
+        'compulsory' => 'Compulsory(Reg. Dealer)',
+        'service_import' => 'Service Import',
+    ],
+    
 ];

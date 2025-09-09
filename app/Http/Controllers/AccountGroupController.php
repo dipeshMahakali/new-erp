@@ -24,11 +24,11 @@ class AccountGroupController extends Controller
     public function __construct(AccountGroupRepository $repository, AccountGroupDataTable $dataTable)
     {
         // Permissions
-        $this->middleware('permission:account_groups.list')->only(['index', 'list']);
-        $this->middleware('permission:account_groups.create')->only(['create', 'store']);
-        $this->middleware('permission:account_groups.update')->only(['edit', 'update']);
-        $this->middleware('permission:account_groups.delete')->only(['destroy']);
-        $this->middleware('permission:account_groups.restore')->only(['restore']);
+        $this->middleware('permission:account_group.list')->only(['index', 'list']);
+        $this->middleware('permission:account_group.create')->only(['create', 'store']);
+        $this->middleware('permission:account_group.update')->only(['edit', 'update']);
+        $this->middleware('permission:account_group.delete')->only(['destroy']);
+        $this->middleware('permission:account_group.restore')->only(['restore']);
 
         $this->repository = $repository;
         $this->dataTable  = $dataTable;

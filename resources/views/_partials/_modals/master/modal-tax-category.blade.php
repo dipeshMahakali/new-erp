@@ -42,22 +42,23 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 fieldset-class="border rounded p-3 mb-3"
                 legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
                 row-class="">
-
-                <x-form-field-wrapper class="col-lg-6 col-sm-6 col-md-6"  :label="__('labels.tax_category.name')" :required="true">
-                    <x-input type="text" name="name" id="name"
-                        :placeholder="__('placeholders.tax_category.name')"
-                        :data="$data"
-                        data-key="name" :form-mode="$formMode" />
-                </x-form-field-wrapper>
-
-                <x-form-field-wrapper class="col-lg-6 col-sm-6 col-md-6"  :label="__('labels.tax_category.type')" :required="true">
-                    @php
-                    $taxTypes = config('constants.tax_category_types');
-                    @endphp
-                    <x-select id="tax_category_type" name="type" :options="$taxTypes" :placeHolder="__('placeholders.tax_category.type')"
-                        :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
-                        class="" />
-                </x-form-field-wrapper>
+                <div class="row">
+                    <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.tax_category.name')" :required="true">
+                        <x-input type="text" name="name" id="name"
+                            :placeholder="__('placeholders.tax_category.name')"
+                            :data="$data"
+                            data-key="name" :form-mode="$formMode" />
+                    </x-form-field-wrapper>
+    
+                    <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.tax_category.type')" :required="true">
+                        @php
+                        $taxTypes = config('constants.tax_category_types');
+                        @endphp
+                        <x-select id="tax_category_type" name="type" :options="$taxTypes" :placeHolder="__('placeholders.tax_category.type')"
+                            :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
+                            class="" />
+                    </x-form-field-wrapper>
+                </div>
 
             </x-form-fieldset>
 
@@ -67,29 +68,29 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 fieldset-class="border rounded p-3 mb-3"
                 legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
                 row-class="">
-
-                <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.tax_category.igst')" :required="false">
-                    <x-input type="number" name="igst" id="igst" class="decimal"
-                        :placeholder="__('placeholders.tax_category.igst')"
-                        :data="$data"
-                        data-key="igst" :form-mode="$formMode"/>
-                </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.tax_category.cgst')" :required="false">
-                    <x-input type="number" name="cgst" id="cgst" class="decimal"
-                        :placeholder="__('placeholders.tax_category.cgst')"
-                        :data="$data"
-                        data-key="cgst" :form-mode="$formMode" />
-                </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6"  :label="__('labels.tax_category.sgst')" :required="false">
-                    <x-input type="number" name="sgst" id="sgst" class="decimal"
-                        :placeholder="__('placeholders.tax_category.sgst')"
-                        :data="$data"
-                        data-key="sgst" :form-mode="$formMode" />
-                </x-form-field-wrapper>
-
+                <div class="row">
+                    <x-form-field-wrapper class="col-lg-4 col-12 "  :label="__('labels.tax_category.igst')" :required="false">
+                        <x-input type="number" name="igst" id="igst" class="decimal"
+                            :placeholder="__('placeholders.tax_category.igst')"
+                            :data="$data"
+                            data-key="igst" :form-mode="$formMode"/>
+                    </x-form-field-wrapper>
+                    <x-form-field-wrapper class="col-lg-4 col-12 "  :label="__('labels.tax_category.cgst')" :required="false">
+                        <x-input type="number" name="cgst" id="cgst" class="decimal"
+                            :placeholder="__('placeholders.tax_category.cgst')"
+                            :data="$data"
+                            data-key="cgst" :form-mode="$formMode" />
+                    </x-form-field-wrapper>
+                    <x-form-field-wrapper class="col-lg-4 col-12 "  :label="__('labels.tax_category.sgst')" :required="false">
+                        <x-input type="number" name="sgst" id="sgst" class="decimal"
+                            :placeholder="__('placeholders.tax_category.sgst')"
+                            :data="$data"
+                            data-key="sgst" :form-mode="$formMode" />
+                    </x-form-field-wrapper>
+                </div>
                 <x-form-field-wrapper 
                     id="zero_tax_type_section"
-                    class="col-lg-4 col-sm-6 col-md-6"
+                    class="col-lg-4 "
                     :label="__('labels.tax_category.zero_tax_type')" 
                     :required="false"
                     >

@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Helpers\AjaxResponse;
 use App\Models\Company;
-use App\Models\Year;
+use App\Models\FinancialYear;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
@@ -40,7 +40,7 @@ class CompanySelectorController extends Controller
         // Check if the company and year exist in the database
         $company = Company::where('id', $request->company_id)->active()->first();
 
-        $year = Year::where('id', $request->year_id)->active()->first();
+        $year = FinancialYear::where('id', $request->year_id)->active()->first();
 
         if (!$company && $year) {
             return AjaxResponse::error('Company not found.');
@@ -65,7 +65,7 @@ class CompanySelectorController extends Controller
      */
     public function show(): JsonResponse
     {
-        $years = Year::select('id','name')
+        $years = FinancialYear::select('id','name')
             ->where('is_active', true)->get();
 
         $companies = Company::select('id','name')

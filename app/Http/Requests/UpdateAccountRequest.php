@@ -9,7 +9,7 @@ class UpdateAccountRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('accounts.update');
+        return $this->user()->can('account.update');
     }
 
     public function rules(): array
@@ -58,7 +58,7 @@ class UpdateAccountRequest extends FormRequest
             'tax_detail.rcm_nature'       => ['nullable', Rule::in(['compulsory','service_import','based_on_daily_limit','not_applicable'])],
 
             // Contact
-            'contact.pin_code'        => ['nullable', 'string', 'max:10'],
+            'contact.postal_code'        => ['nullable', 'string', 'max:10'],
             'contact.mobile_number'   => ['nullable', 'string', 'max:15'],
             'contact.whatsapp_number' => ['nullable', 'string', 'max:15'],
             'contact.email'           => ['nullable', 'email', 'max:255'],

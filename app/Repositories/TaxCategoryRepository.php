@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\TaxCategory;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class TaxCategoryRepository
 {
@@ -43,7 +44,18 @@ class TaxCategoryRepository
      */
     public function create(array $data): TaxCategory
     {
-        return $this->model->create($data);
+        return DB::transaction(function () use ($data) {
+
+            $taxCategory = $this->model->create($data);
+    
+            // Example: also insert into logs table
+            $taxCategory->logs()->create([
+                'action' => 'created',
+                'user_id' => auth()->id(),
+            ]);
+    
+            return $taxCategory;
+        });
     }
 
     /**
@@ -51,8 +63,10 @@ class TaxCategoryRepository
      */
     public function update(TaxCategory $taxCategory, array $data): TaxCategory
     {
-        $taxCategory->update($data);
-        return $taxCategory;
+         return DB::transaction(function () use ($taxCategory, $data) {
+            $taxCategory->update($data);
+            return $taxCategory->fresh(); 
+        });
     }
 
     /**
