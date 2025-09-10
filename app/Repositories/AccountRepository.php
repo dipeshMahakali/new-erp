@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\Account;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class AccountRepository
 {
@@ -46,7 +47,23 @@ class AccountRepository
      */
     public function create(array $data): Account
     {
-        return $this->model->create($data);
+
+          return DB::transaction(function () use ($data) {
+             $account = $this->model->create([
+                'uuid'             => $data['uuid'],
+                'account_group_id' => $data['account_group_id'],
+                'name'             => $data['name'],
+                'print_name'       => $data['print_name'] ?? null,
+                'code'           => 45667,      
+                // 'address_one'      => $data['address_one'] ?? null,
+                // 'address_two'      => $data['address_two'] ?? null,
+                // 'city'             => $data['city'] ?? null,
+                // 'postal_code'      => $data['postal_code'] ?? null,
+                // 'mobile_number'    => $data['mobile_number'] ?? null,
+                // 'email'            => $data['email'] ?? null,
+            ]);
+            return $account;
+          });
     }
 
     /**

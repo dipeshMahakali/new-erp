@@ -22,7 +22,6 @@ return new class extends Migration
         
             // Fields
             $table->enum('transport_mode', ['road','air','rail','ship'])->default('road');
-            $table->enum('is_billwise', ['yes','no'])->nullable();
             $table->integer('distance')->default(0);
             $table->string('station')->nullable();
             $table->string('contact_person')->nullable();

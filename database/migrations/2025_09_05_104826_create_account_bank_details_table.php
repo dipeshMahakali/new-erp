@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('bank_branch_name')->nullable();
             $table->string('bank_account_number');
             $table->string('bank_ifsc');
+            $table->boolean('is_default_bank')->default(false);
+            $table->integer('rtgs_form_id')->nullable();
             $table->enum('bank_account_type', [
                 'saving',        // Savings Account
                 'current',       // Current Account

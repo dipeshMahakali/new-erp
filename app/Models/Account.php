@@ -11,8 +11,8 @@ class Account extends Model
     use SoftDeletes ,HasCompanyContext;
 
     protected $fillable = [
-        'uuid', 'company_id', 'account_group_id', 'code', 'name', 'alias', 'print_name',
-        'is_billwise', 'is_system', 'is_active', 'created_by', 'updated_by', 'deleted_by'
+        'uuid', 'company_id', 'account_group_id', 'code', 'name', 'print_name', 'city','postal_code',
+        'address_one', 'address_two', 'mobile_number','whatsapp_number','email','is_billwise','state_id','country_id','is_active', 'created_by', 'updated_by', 'deleted_by'
     ];
 
     // Relations
@@ -59,5 +59,15 @@ class Account extends Model
     public function deletedBy()
     {
         return $this->belongsTo(User::class, 'deleted_by');
+    }
+    
+      public function country()
+    {
+        return $this->belongsTo(Country::class, 'country_id');
+    }
+
+    public function state()
+    {
+        return $this->belongsTo(State::class, 'state_id');
     }
 }

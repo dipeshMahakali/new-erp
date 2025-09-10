@@ -80,12 +80,12 @@ class AccountController extends Controller
     /** Store new account */
     public function store(StoreAccountRequest $request): JsonResponse
     {
-        dd($request->all());
+        // dd($request->all());
         try {
             $validated = $request->validated();
             $validated['uuid'] = $request->uuid;
 
-            $account = $this->repository->createAccount($validated, $this->companyId);
+            $account = $this->repository->create($validated, $this->companyId);
 
             return AjaxResponse::success(__('messages.account.created'), $account, 201);
         } catch (Exception $e) {

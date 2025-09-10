@@ -19,13 +19,6 @@ return new class extends Migration
             $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
             $table->foreignId('financial_year_id')->constrained('financial_years')->onDelete('cascade');
     
-            // Contact / address details (optional)
-            $table->string('mobile_number', 15)->nullable();
-            $table->string('whatsapp_number', 15)->nullable();
-            $table->string('email')->nullable();
-            $table->text('address_one')->nullable();
-            $table->text('address_two')->nullable();
-            $table->integer('distance')->default(0);
     
             // Opening & closing balances
             $table->decimal('opening_balance', 15, 2)->default(0);

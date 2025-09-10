@@ -16,8 +16,7 @@ return new class extends Migration
         
             // Foreign keys using modern method
             $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
-            $table->foreignId('state_id')->nullable()->constrained('states')->onDelete('cascade');
-            $table->foreignId('country_id')->nullable()->constrained('countries')->onDelete('cascade');
+           
             $table->foreignId('tax_category_id')->nullable()->constrained('tax_categories')->nullOnDelete();
         
             // Tax details

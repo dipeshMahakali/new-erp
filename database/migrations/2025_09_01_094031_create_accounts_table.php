@@ -23,7 +23,16 @@ return new class extends Migration
             $table->string('name');
             $table->string('print_name')->nullable();
             $table->string('city')->nullable();
-        
+            $table->string('postal_code')->nullable();  
+            $table->text('address_one')->nullable();
+            $table->text('address_two')->nullable();
+            $table->string('mobile_number', 15)->nullable();
+            $table->string('whatsapp_number', 15)->nullable();
+            $table->string('email')->nullable();
+            $table->enum('is_billwise', ['yes','no'])->nullable();
+            $table->foreignId('state_id')->nullable()->constrained('states')->onDelete('cascade');
+            $table->foreignId('country_id')->nullable()->constrained('countries')->onDelete('cascade');
+
             // Basic Flags
             $table->boolean('is_system')->default(false);
             $table->boolean('is_active')->default(true);

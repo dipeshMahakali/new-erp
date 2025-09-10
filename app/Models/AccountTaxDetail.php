@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class AccountTaxDetail extends Model
 {
     protected $fillable = [
-        'account_id', 'type_of_dealer', 'filing_frequency', 'gst_number', 'tin_number',
-        'pan_number', 'gst_type', 'tax_category', 'hsn_sac_code', 'itc_eligibility', 'rcm_nature'
+        'account_id', 'type_of_dealer', 'filing_frequency', 'gst_number',
+        'tax_category_id', 'hsn_sac_code', 'itc_eligibility', 'rcm_nature','country','state','pan','tin'
     ];
 
     public function account()
@@ -20,4 +20,6 @@ class AccountTaxDetail extends Model
     {
         return $this->belongsTo(TaxCategory::class, 'tax_category');
     }
+
+   
 }
