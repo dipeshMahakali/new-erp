@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\HasCompanyContext;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class AccountYearBalance extends Model
 {
+    use SoftDeletes ,HasCompanyContext;
+
     protected $fillable = [
         'company_id', 'account_id', 'financial_year_id', 'opening_balance',
         'opening_type', 'closing_balance', 'closing_type'

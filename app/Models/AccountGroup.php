@@ -55,6 +55,14 @@ class AccountGroup extends Model
         return $this->belongsTo(User::class, 'deleted_by');
     }
 
+    public function accountCodeSequence()
+    {
+        return $this->hasOne(AccountCodeSequence::class, 'account_group_id');
+    }
+
+    public function accounts(){
+        return $this->hasMany(Account::class, 'account_group_id');
+    }
 
     /**
      * Generate the next account code for a company and type.
@@ -66,25 +74,39 @@ class AccountGroup extends Model
     public static function nextCode(int $companyId, string $type): int
     {
         $prefixes = [
-            'asset'     => 1000000,
-            'liability' => 2000000,
-            'income'    => 3000000,
-            'expense'   => 4000000,
+            'asset'     => 1000,
+            'liability' => 2000,
+            'income'    => 3000,
+            'expense'   => 4000,
         ];
 
-        $maxCode = self::withTrashed()->where('company_id', $companyId)->max('code');
-        
-        $prefix = $prefixes[$type] ?? 9000000;
+        $maxLimits = [
+            'asset'     => 1999,
+            'liability' => 2999,
+            'income'    => 3999,
+            'expense'   => 4999,
+        ];
 
-        $maxCode = self::where('company_id', $companyId)
+        $prefix = $prefixes[$type] ?? 9000;
+        $maxLimit = $maxLimits[$type] ?? 9999;
+
+        
+        $maxCode = self::withTrashed()
+            ->where('company_id', $companyId)
+            ->where('code', '>=', $prefix)
+            ->where('code', '<=', $maxLimit)
             ->max('code');
 
         if (!$maxCode || $maxCode < $prefix) {
-            return $prefix + 1; 
+            return $prefix + 1;
         }
-    
-        return $maxCode + 1;
 
+        if ($maxCode >= $maxLimit) {
+            throw new \Exception("Maximum code limit reached for type: $type");
+        }
+
+        return $maxCode + 1;
     }
+
     
 }

@@ -10,7 +10,7 @@
             <div class="row align-items-center px-3 mb-3">
                <div class="col-md-4 text-start">
                   <label for="financialYear" class="form-label fw-semibold mb-1">{{ __('labels.company_selection.fy_year') }}</label>
-                  <select name="financial_year" class="form-select select2" id="financialYear">
+                  <select name="financial_year" class="form-select select2" id="financial_year_id">
                      @foreach ($years as $year)
                      <option value="{{ $year->id }}">{{ $year->name }}</option>
                      @endforeach
@@ -85,9 +85,11 @@
             url: companySelectSet,
             data: {
                company_id: companyId,
-               year_id: yearId
+               financial_year_id: yearId
             },
             success: function (response) {
+               console.log(response);
+               
                if (response.success === true) {
                   window.location.href = response.data.url;
                }

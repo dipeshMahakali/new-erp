@@ -104,8 +104,6 @@
                     <th class="text-nowrap">Sr No.</th>
                     <th>Action</th>
                     <th>Name</th>
-                    <th class="text-nowrap">Group Type</th>
-                    <th class="text-nowrap">Parent Group</th>
                     <th>STATUS</th>
                     <th class="text-nowrap">Created By</th>
                     <th class="text-nowrap">Updated By</th>

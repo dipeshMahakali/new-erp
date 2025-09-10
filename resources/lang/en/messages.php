@@ -14,6 +14,7 @@ return [
   'common' => [
     'unexpected_error' => 'Something went wrong. Please try again later.',
     'not_found' => 'The requested resource was not found.',
+    'uuid' => 'This entry has already been processed. Please refresh the page to create a new one.'
     
   ],
   'request' => [
@@ -31,6 +32,7 @@ return [
     'restored' => 'Tax Category restored successfully.',
 
     'delete_error' => 'Cannot delete Tax Category as it is associated with other records.',
+    'has_accounts' => 'Cannot delete Tax Category as it is associated with Account Master.',
   ],
   'account' => [
     'exists' => 'Account already exists.',
@@ -49,6 +51,7 @@ return [
     'delete_error' => 'Cannot delete Account Group as it is associated with other records.',
     'has_children' => 'Cannot delete this account group. It has child groups assigned.',
     'restored' => 'Account Group restored successfully.',
+    'has_accounts' => 'Cannot delete this account group. It has Accounts assigned in Account Master',
   ],
   'modal' => [
     'load_error' => 'Failed to load modal. Please try again.',

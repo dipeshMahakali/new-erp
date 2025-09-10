@@ -26,7 +26,8 @@ return new class extends Migration
             $table->string('station')->nullable();
             $table->string('contact_person')->nullable();
             $table->string('transport')->nullable();
-        
+            
+            $table->softDeletes();
             $table->timestamps();
         });
         

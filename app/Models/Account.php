@@ -15,6 +15,11 @@ class Account extends Model
         'address_one', 'address_two', 'mobile_number','whatsapp_number','email','is_billwise','state_id','country_id','is_active', 'created_by', 'updated_by', 'deleted_by'
     ];
 
+    public function getRouteKeyName(): string
+    {
+        return 'uuid';
+    }
+
     // Relations
     public function bankDetail()
     {
@@ -26,10 +31,6 @@ class Account extends Model
         return $this->hasOne(AccountTaxDetail::class);
     }
 
-    public function contact()
-    {
-        return $this->hasOne(AccountContact::class);
-    }
 
     public function preference()
     {
@@ -69,5 +70,24 @@ class Account extends Model
     public function state()
     {
         return $this->belongsTo(State::class, 'state_id');
+    }
+
+    public function taxCategory(){
+        return $this->belongsTo(TaxCategory::class, 'tax_category_id');
+    }
+
+    public function yearBalances()
+    {
+        return $this->hasMany(AccountYearBalance::class, 'account_id');
+    }
+
+    public function yearBalance($yearId)
+    {
+        return $this->yearBalances()->where('financial_year_id', $yearId)->first();
+    }
+
+    public function group()
+    {
+        return $this->belongsTo(AccountGroup::class, 'account_group_id');
     }
 }

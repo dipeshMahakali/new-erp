@@ -34,13 +34,15 @@ class CompanySelectorController extends Controller
     {
         $request->validate([
             'company_id' => 'required|integer',
-            'year_id' => 'required|integer',
+            'financial_year_id' => 'required|integer',
         ]);
 
         // Check if the company and year exist in the database
         $company = Company::where('id', $request->company_id)->active()->first();
 
-        $year = FinancialYear::where('id', $request->year_id)->active()->first();
+        $year = FinancialYear::where('id', $request->financial_year_id)->active()->first();
+
+        // dd($year);
 
         if (!$company && $year) {
             return AjaxResponse::error('Company not found.');
@@ -48,14 +50,15 @@ class CompanySelectorController extends Controller
 
         // store in session
         session([
-            'company_id' => $request->company_id,
-            'year_id'    => $request->year_id,
+            'company_id' => $company->id,
+            'financial_year_id'    => $year->id,
             'company_name' => $company->name.' [ '. $year->name .' ]',
         ]);
 
+
         return AjaxResponse::success('Company and year selected successfully.', [
-            'company_id' => $request->company_id,
-            'year_id'    => $request->year_id,
+            'company_id' => $company->id,
+            'financial_year_id'    => $year->id,
             'url' => route('dashboard')
         ]);
     }

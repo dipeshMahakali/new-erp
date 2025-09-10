@@ -115,14 +115,14 @@
                     row-class="">
 
                     <div class="row">
-                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.country')">
-                                <x-select id="country" name="country" :options="$modalData['countries']->pluck('name', 'id')" :placeHolder="__('placeholders.account.country')"
+                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.country_id')">
+                                <x-select id="country_id" name="country_id" :options="$modalData['countries']->pluck('name', 'id')" :placeHolder="__('placeholders.account.country_id')"
                             :selected="$data->country_id ?? 1"  :disabled="$formMode === 'view'"
                             class="" />
                         </x-form-field-wrapper>
 
-                            <x-form-field-wrapper class="col-lg-5 col-12"  :label="__('labels.account.state')">
-                                <x-select id="state" name="state" :options="$modalData['states']->pluck('name', 'id')" :placeHolder="__('placeholders.account.state')"
+                            <x-form-field-wrapper class="col-lg-5 col-12"  :label="__('labels.account.state_id')">
+                                <x-select id="state_id" name="state_id" :options="$modalData['states']->pluck('name', 'id')" :placeHolder="__('placeholders.account.state_id')"
                             :selected="$data->state_id  ?? 13"  :disabled="$formMode === 'view'"
                             class="" />
                         </x-form-field-wrapper>
@@ -161,7 +161,7 @@
                                 <div class="col-9">
                                     <x-input type="text" name="gst_number" id="gst_number"
                                         :placeholder="__('placeholders.account.gst_number')"
-                                        :data="$data"
+                                        :data="$data?->taxDetail"
                                         data-key="gst_number"
                                         :form-mode="$formMode" />
                                 </div>
@@ -188,15 +188,14 @@
                     <div class="row">
                         <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.tax_category_id')">
                                 <x-select id="tax_category_id" name="tax_category_id" :options="$modalData['taxCategories']->pluck('name', 'id')" 
-                            :selected="$data->tax_category_id ?? ''"  :disabled="$formMode === 'view'" :placeHolder="__('placeholders.account.tax_category')"
+                            :selected="$data?->taxDetail->tax_category_id ?? ''"  :disabled="$formMode === 'view'" :placeHolder="__('placeholders.account.tax_category')"
                             class="" />
                         </x-form-field-wrapper>
-
                         <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.hsn_sac_code')">
                             <x-input type="text" name="hsn_sac_code" id="hsn_sac_code"
                             :placeholder="__('placeholders.account.hsn_sac_code')"
-                            :data="$data"
-                            data-key="city" :form-mode="$formMode" />
+                            :data="$data?->taxDetail"
+                            data-key="hsn_sac_code" :form-mode="$formMode" />
                         </x-form-field-wrapper>
 
                         <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.itc_eligibility')">
@@ -204,7 +203,7 @@
                                 $itcEligibility = config('constants.itc_eligibility');
                             @endphp
                             <x-select id="itc_eligibility" name="itc_eligibility" :options="$itcEligibility" :placeHolder="__('placeholders.account.itc_eligibility')"
-                                :selected="$data->itc_eligibility ?? ''"  :disabled="$formMode === 'view'" 
+                                :selected="$data?->taxDetail->itc_eligibility ?? ''"  :disabled="$formMode === 'view'" 
                                 class="" />
                         </x-form-field-wrapper>
 
@@ -213,7 +212,7 @@
                                 $rcmNature = config('constants.rcm_nature');
                             @endphp
                             <x-select id="rcm_nature" name="rcm_nature" :options="$rcmNature" :placeHolder="__('placeholders.account.rcm_nature')"
-                                :selected="$data->rcm_nature ?? ''"  :disabled="$formMode === 'view'" 
+                                :selected="$data?->taxDetail->rcm_nature ?? ''"  :disabled="$formMode === 'view'" 
                                 class="" />
                         </x-form-field-wrapper>
                     </div>
@@ -238,7 +237,7 @@
                         <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.pan')">
                             <x-input type="text" name="pan" id="pan"
                                 :placeholder="__('placeholders.account.pan')"
-                                :data="$data"
+                                :data="$data?->taxDetail"
                                 data-key="pan" :form-mode="$formMode" />
                         </x-form-field-wrapper>
 
@@ -246,7 +245,7 @@
                         <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.tin')">
                             <x-input type="text" name="tin" id="tin"
                                 :placeholder="__('placeholders.account.tin')"
-                                :data="$data"
+                                :data="$data?->taxDetail"
                                 data-key="tin" :form-mode="$formMode" />
                         </x-form-field-wrapper>
                     </div>
@@ -284,7 +283,7 @@
                         <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.station')">
                             <x-input type="text" name="station" id="station"
                                 :placeholder="__('placeholders.account.station')"
-                                :data="$data"
+                                :data="$data?->preference"
                                 data-key="station" :form-mode="$formMode" />
                         </x-form-field-wrapper>
 
@@ -300,7 +299,7 @@
                         <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.distance')">
                             <x-input type="text" name="distance" id="distance"
                                 :placeholder="__('placeholders.account.distance')"
-                                :data="$data"
+                                :data="$data?->preference"
                                 data-key="distance" :form-mode="$formMode" />
                         </x-form-field-wrapper>
                     </div>
@@ -309,7 +308,7 @@
                         <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.contact_person')">
                             <x-input type="text" name="contact_person" id="contact_person"
                                 :placeholder="__('placeholders.account.contact_person')"
-                                :data="$data"
+                                :data="$data?->preference"
                                 data-key="contact_person" :form-mode="$formMode" />
                         </x-form-field-wrapper>
 
@@ -317,7 +316,7 @@
                         <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.transport')">
                             <x-input type="text" name="transport" id="transport"
                                 :placeholder="__('placeholders.account.transport')"
-                                :data="$data"
+                                :data="$data?->preference"
                                 data-key="transport" :form-mode="$formMode" />
                         </x-form-field-wrapper>
 
@@ -327,7 +326,7 @@
                                 $transportMode = config('constants.transport_modes');
                             @endphp
                             <x-select id="transport_mode" name="transport_mode" :options="$transportMode" :placeHolder="__('placeholders.account.transport_modes')"
-                            :selected="$data->transport_modes ?? 'road' "  :disabled="$formMode === 'view'"
+                            :selected="$data?->preference->transport_modes ?? 'road' "  :disabled="$formMode === 'view'"
                             class="" />
                         </x-form-field-wrapper>
                     </div>
@@ -343,7 +342,7 @@
                         <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.bank_beneficiary_name')">
                             <x-input type="text" name="bank_beneficiary_name" id="bank_beneficiary_name"
                                 :placeholder="__('placeholders.account.bank_beneficiary_name')"
-                                :data="$data"
+                                :data="$data?->bankDetail"
                                 data-key="bank_beneficiary_name" :form-mode="$formMode" />
                         </x-form-field-wrapper>
 
@@ -351,7 +350,7 @@
                         <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.bank_name')">
                             <x-input type="text" name="bank_name" id="bank_name"
                                 :placeholder="__('placeholders.account.bank_name')"
-                                :data="$data"
+                                :data="$data?->bankDetail"
                                 data-key="bank_name" :form-mode="$formMode" />
                         </x-form-field-wrapper>
                     </div>
@@ -360,7 +359,7 @@
                         <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.bank_branch_name')">
                             <x-input type="text" name="bank_branch_name" id="bank_branch_name"
                                 :placeholder="__('placeholders.account.bank_branch_name')"
-                                :data="$data"
+                                :data="$data?->bankDetail"
                                 data-key="bank_branch_name" :form-mode="$formMode" />
                         </x-form-field-wrapper>
 
@@ -368,15 +367,15 @@
                         <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.bank_account_number')">
                             <x-input type="number" name="bank_account_number" id="bank_account_number"
                                 :placeholder="__('placeholders.account.bank_account_number')"
-                                :data="$data"
+                                :data="$data?->bankDetail"
                                 data-key="bank_account_number" :form-mode="$formMode" />
                         </x-form-field-wrapper>
 
                         {{-- Bank IFSC --}}
                         <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.bank_ifsc')">
-                            <x-input type="number" name="bank_ifsc" id="bank_ifsc"
+                            <x-input type="text" name="bank_ifsc" id="bank_ifsc"
                                 :placeholder="__('placeholders.account.bank_ifsc')"
-                                :data="$data"
+                                :data="$data?->bankDetail"
                                 data-key="bank_ifsc" :form-mode="$formMode" />
                         </x-form-field-wrapper>
 
@@ -543,7 +542,7 @@
 
         // Initialize select2 for dropdowns
 
-        const select2Ids = ['purchase_type_id','sale_type_id','tax_category_id','itc_eligibility','is_billwise','transport_mode','filing_frequency','type_of_dealer','country','state','account_group_id','rcm_nature']
+        const select2Ids = ['purchase_type_id','sale_type_id','tax_category_id','itc_eligibility','is_billwise','transport_mode','filing_frequency','type_of_dealer','country_id','state_id','account_group_id','rcm_nature']
 
         select2Ids.forEach(element => {
             let id = `#${element}`;

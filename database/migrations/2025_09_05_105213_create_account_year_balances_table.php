@@ -25,7 +25,12 @@ return new class extends Migration
             $table->enum('opening_type', ['D', 'C'])->default('D');
             $table->decimal('closing_balance', 15, 2)->default(0);
             $table->enum('closing_type', ['D', 'C'])->default('D');
+
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
     
+            $table->softDeletes();
             $table->timestamps();
     
             

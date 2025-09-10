@@ -48,6 +48,11 @@ class TaxCategory extends Model
         return $this->belongsTo(User::class, 'deleted_by');
     }
 
+    public function accounts()
+    {
+        return $this->hasMany(AccountTaxDetail::class, 'tax_category_id');
+    }
+
     protected static function booted()
     {
         static::created(fn () => Cache::forget("tax_categories_list_" . session('company_id')));
@@ -55,17 +60,31 @@ class TaxCategory extends Model
         static::deleted(fn () => Cache::forget("tax_categories_list_" . session('company_id')));
     }
     
-    // Generate next sequential code
+    
     public static function nextCode(string $type): int
     {
-        $prefix = $type === 'goods' ? 1000 : 2000;
-
-        $maxCode = self::withTrashed()->max('code');
-
+        if ($type === 'goods') {
+            $prefix = 1000;
+            $maxLimit = 3999;
+        } else {
+            $prefix = 4000;
+            $maxLimit = 7999; 
+        }
+        
+        $maxCode = self::withTrashed()
+            ->where('code', '>=', $prefix)
+            ->where('code', '<=', $maxLimit)
+            ->max('code');
+        
         if (!$maxCode || $maxCode < $prefix) {
-            return $prefix + 1; 
+            return $prefix;
+        }
+        
+        if ($maxCode >= $maxLimit) {
+            throw new \Exception("Maximum code limit reached for type: $type");
         }
 
         return $maxCode + 1;
     }
+
 }

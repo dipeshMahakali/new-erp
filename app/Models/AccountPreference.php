@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class AccountPreference extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'account_id', 'transport_mode', 'sale_type_id', 'purchase_type_id','distance',
         'station','contact_person','transport'

@@ -33,7 +33,7 @@
 <div class="d-flex align-items-center px-3 py-2 rounded bg-primary bg-opacity-10 cursor-pointer select-company"
 	data-bs-toggle="tooltip" data-bs-placement="right" title="Change Org. [CTRL + M]" >
 	<span class="fw-semibold text-primary-emphasis me-2">
-		@if(session()->has('company_name') && session()->has('year_id'))
+		@if(session()->has('company_name') && session()->has('financial_year_id'))
 			{{ session('company_name') }}
 		@endif
 	</span>

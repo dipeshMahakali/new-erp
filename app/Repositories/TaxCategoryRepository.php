@@ -77,6 +77,12 @@ class TaxCategoryRepository
         return $taxCategory->delete();
     }
 
+    
+    public function hasAccounts(TaxCategory $taxCategory):bool
+    {
+        return $taxCategory->accounts()->exists();
+    }
+
     /**
      * Force delete.
      */

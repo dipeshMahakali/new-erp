@@ -12,7 +12,7 @@ class CheckCompanyYear
      */
     public function handle(Request $request, Closure $next)
     {
-        if (!session()->has('company_id') || !session()->has('year_id')) {
+        if (!session()->has('company_id') || !session()->has('financial_year_id')) {
             // redirect if not set
             return redirect()->route('select-company.index')
                              ->with('error', 'Please select a company and year first.');

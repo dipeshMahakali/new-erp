@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('account_bank_details', function (Blueprint $table) {
             $table->id();
-            $table->string('bank_beneficiary_name');
-            $table->string('bank_name');
+            $table->string('bank_beneficiary_name')->nullable();
+            $table->string('bank_name')->nullable();
             $table->string('bank_branch_name')->nullable();
-            $table->string('bank_account_number');
-            $table->string('bank_ifsc');
+            $table->string('bank_account_number')->nullable();
+            $table->string('bank_ifsc')->nullable();
             $table->boolean('is_default_bank')->default(false);
             $table->integer('rtgs_form_id')->nullable();
             $table->enum('bank_account_type', [
@@ -36,6 +36,8 @@ return new class extends Migration
                 'salary',        // Salary Account
                 'demat',         // Demat Account
             ])->nullable();
+            
+            $table->softDeletes();
             $table->timestamps();
             $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
         });

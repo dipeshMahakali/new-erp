@@ -2,7 +2,9 @@
 
 namespace App\Repositories;
 
+use App\Models\AccountCodeSequence;
 use App\Models\AccountGroup;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -45,18 +47,18 @@ class AccountGroupRepository
     /**
      * Create a new account group.
      */
-    public function create(array $data): AccountGroup
+    public function create(array $data, $companyId): AccountGroup
     {
-        return DB::transaction(function () use ($data) {
+        return DB::transaction(function () use ($data, $companyId) {
 
+            $data['code'] = AccountGroup::nextCode($companyId, $data['type']);
             $accountGroup = $this->model->create($data);
-    
-            // Example: also insert into logs table
-            $accountGroup->logs()->create([
-                'action' => 'created',
-                'user_id' => auth()->id(),
+
+            $accountGroup->accountCodeSequence()->create([
+                'last_code' => $accountGroup->code * 100,
+                'company_id' => $companyId,
             ]);
-    
+
             return $accountGroup;
         });
     }
@@ -78,6 +80,8 @@ class AccountGroupRepository
      */
     public function delete(AccountGroup $accountGroup): bool
     {
+        $accountGroup->accountCodeSequence()->delete();
+
         return $accountGroup->delete();
     }
 
@@ -102,6 +106,11 @@ class AccountGroupRepository
 
         $this->restoreParentChain($group);
 
+        
+        AccountCodeSequence::withTrashed()
+        ->where('account_group_id', $group->id)
+        ->restore();
+
         $group->deleted_by = null; 
         $group->save();
         $group->restore();
@@ -113,6 +122,12 @@ class AccountGroupRepository
     public function hasChildren(AccountGroup $accountGroup): bool
     {
         return $accountGroup->children()->exists();
+    }
+
+
+    public function hasAccounts(AccountGroup $accountGroup): bool
+    {
+        return $accountGroup->accounts()->exists();
     }
 
     /**
@@ -181,21 +196,19 @@ class AccountGroupRepository
     {
         if ($group->parent_id) {
             $parent = $this->withTrashed()->find($group->parent_id);
+            
             if ($parent && $parent->trashed()) {
                 $parent->deleted_by = null;
                 $parent->save();
                 $parent->restore();
+
+                AccountCodeSequence::withTrashed()
+                ->where('account_group_id', $group->parent_id)
+                ->restore();
+                
                 $this->restoreParentChain($parent);
             }
         }
     }
 
-    /**
-     * Create New Record With next Code
-     */
-    public function createWithNextCode(array $data, int $companyId): AccountGroup
-    {
-        $data['code'] = AccountGroup::nextCode($companyId, $data['type']);
-        return $this->model->create($data);
-    }
 }

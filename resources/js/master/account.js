@@ -19,7 +19,7 @@ import {
       autoWidth: false,
       stateSave: true,
       ajax: {
-        url: '',
+        url: accountList,
         type: "GET",
       },
       columns: [
@@ -38,14 +38,8 @@ import {
           className: "text-center",
         },
         { data: "name", name: "name",},
-        { data: "type", name: "type", className: "text-center"},
-        {
-          data: "parent_group",
-          name: "parent_group",
-          orderable: false,
-          searchable: false,
-        },
-        { data: "status", name: "status" },
+        { data: "status", name: "status", className: "text-center"},
+
         {
           data: "created_by",
           name: "created_by",
@@ -62,7 +56,7 @@ import {
   
     // ===============Start Append Data table css =========================
     const tableConfigs = {
-      account_table: ['80px', '120px', '300px', '150px', '300px','110px', '150px', '150px']
+      account_table: ['80px', '120px', '300px','110px', '150px', '150px']
     };
   
     injectDataTableCSS(tableConfigs);
@@ -107,6 +101,7 @@ import {
     // View Record
     $(document).on("click", ".view-record", function () {
       const uuid = $(this).data("uuid");
+      
       if (!uuid)
         return notyf.open({ type: "warning", message: "Oops! UUID missing" });
   

@@ -60,11 +60,11 @@ Route::middleware('auth')->group(
                Route::get('/', [AccountController::class, 'index'])->name('index');
                Route::get('/create', [AccountController::class, 'create'])->name('create'); 
                Route::post('/', [AccountController::class, 'store'])->name('store');       
-               Route::get('/{accountGroup}/edit', [AccountController::class, 'edit'])->name('edit'); 
-               Route::put('/{accountGroup}', [AccountController::class, 'update'])->name('update');   
-               Route::delete('/{accountGroup}', [AccountController::class, 'destroy'])->name('destroy'); 
-               Route::get('/{accountGroup}/show', [AccountController::class, 'show'])->name('show');
-               Route::post('/{accountGroup}/restore', [AccountController::class, 'restore'])->name('restore');
+               Route::get('/{account}/edit', [AccountController::class, 'edit'])->name('edit'); 
+               Route::put('/{account}', [AccountController::class, 'update'])->name('update');   
+               Route::delete('/{account}', [AccountController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{account}/show', [AccountController::class, 'show'])->name('show');
+               Route::post('/{account}/restore', [AccountController::class, 'restore'])->name('restore');
                Route::get('/list', [AccountController::class, 'list'])->name('list'); 
 
                 // Print and Export

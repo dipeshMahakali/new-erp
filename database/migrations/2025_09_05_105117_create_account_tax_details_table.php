@@ -26,9 +26,10 @@ return new class extends Migration
             $table->string('tin', 15)->nullable();
             $table->string('pan', 10)->nullable();
             $table->string('hsn_sac_code')->nullable();
-            $table->enum('itc_eligibility', ['input_goods','input_service','capital_goods','none'])->default('none');
-            $table->enum('rcm_nature', ['compulsory','service_import','based_on_daily_limit','not_applicable'])->default('not_applicable');
-        
+            $table->enum('itc_eligibility', ['input_goods','input_service','capital_goods','none'])->nullable();
+            $table->enum('rcm_nature', ['compulsory','service_import','based_on_daily_limit','not_applicable'])->nullable();;
+            
+            $table->softDeletes();
             $table->timestamps();
         });
         

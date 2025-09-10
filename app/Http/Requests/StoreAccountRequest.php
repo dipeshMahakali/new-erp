@@ -77,13 +77,10 @@ class StoreAccountRequest extends FormRequest
         ];
     }
 
-    // public function messages(): array
-    // {
-    //     return [
-    //         'company_id.required' => 'Company is required.',
-    //         'company_id.exists'   => 'Selected company does not exist.',
-    //         'account_group_id.required' => 'Account group is required.',
-    //         'account_group_id.exists'   => 'Selected account group does not exist.',
-    //     ];
-    // }
+    public function messages(): array
+    {
+        return [
+            'uuid' => 'This entry has already been processed. Please refresh the page to create a new one',
+        ];
+    }
 }

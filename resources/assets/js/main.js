@@ -933,7 +933,7 @@ window.selectCompany = function () {
           $row.addClass('border border-2 border-primary rounded');
 
           const companyId = $row.data('company-id');
-          const yearId = $('#financialYear').val();
+          const yearId = $('#financial_year_id').val();
           setCompanySession(companyId, yearId);
         }
 

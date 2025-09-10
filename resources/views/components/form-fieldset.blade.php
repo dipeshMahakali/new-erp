@@ -1,5 +1,5 @@
-<fieldset class="border rounded p-3 bg-white {{ $fieldsetClass }}">
-    <legend class="float-none w-auto px-2 fw-bold fs-6 bg-primary text-primary-emphasis  rounded-1 {{ $legendClass }}">
+<fieldset class="border rounded p-3 bg-white border-1 border-primary-subtle {{ $fieldsetClass }}">
+    <legend class="float-none w-auto px-2 fw-bold fs-6 bg-primary text-primary-emphasis {{ $legendClass }}">
         {{ $title }}
     </legend>
     <div class="{{ $rowClass }}">

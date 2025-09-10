@@ -3,6 +3,8 @@
 namespace App\Repositories;
 
 use App\Models\Account;
+use App\Models\AccountCodeSequence;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -42,28 +44,42 @@ class AccountRepository
         return $this->model->where('uuid', $uuid)->first();
     }
 
+    public function existsByUuid(string $uuid): bool
+    {
+        return $this->model->where('uuid', $uuid)->exists();
+    }
+
     /**
      * Create a new account.
      */
-    public function create(array $data): Account
+    public function create(array $data, $companyId, $financialYearId): Account
     {
 
-          return DB::transaction(function () use ($data) {
-             $account = $this->model->create([
-                'uuid'             => $data['uuid'],
-                'account_group_id' => $data['account_group_id'],
-                'name'             => $data['name'],
-                'print_name'       => $data['print_name'] ?? null,
-                'code'           => 45667,      
-                // 'address_one'      => $data['address_one'] ?? null,
-                // 'address_two'      => $data['address_two'] ?? null,
-                // 'city'             => $data['city'] ?? null,
-                // 'postal_code'      => $data['postal_code'] ?? null,
-                // 'mobile_number'    => $data['mobile_number'] ?? null,
-                // 'email'            => $data['email'] ?? null,
+        return DB::transaction(function () use ($data, $companyId, $financialYearId) {
+
+            //Get Code 
+            $sequenceCode = AccountCodeSequence::where('account_group_id', $data['account_group_id'])->first();
+            
+            if (!$sequenceCode) {
+                throw new \Exception("Account code sequence not found for company [$companyId] and group [{$data['account_group_id']}]");
+            }
+
+            $account = $this->model->create(array_merge($data, [
+                'code' => $sequenceCode->last_code,
+            ]));
+        
+            $account->preference()->create(Arr::only($data, ['transport_mode', 'sale_type_id', 'station','purchase_type_id', 'distance','contact_person','transport']));
+            $account->bankDetail()->create(Arr::only($data, ['bank_name', 'bank_ifsc','bank_beneficiary_name','bank_branch_name','bank_account_number','rtgs_form_id']));
+            $account->taxDetail()->create(Arr::only($data, ['gst_number', 'pan', 'tin', 'hsn_sac_code','type_of_dealer','filing_frequency','tax_category_id','hsn_sac_code','itc_eligibility','rcm_nature','pan','tin']));
+            $account->yearBalances()->create([
+                ...Arr::only($data, ['opening_balance', 'balance_type']),
+                'financial_year_id' => $financialYearId,
             ]);
+
+            $sequenceCode->increment('last_code');
+            
             return $account;
-          });
+        });
     }
 
     /**
@@ -135,7 +151,6 @@ class AccountRepository
     public function dataTableQuery(int $companyId)
     {
         return $this->model->withTrashed()
-            ->with('parent')
             ->where('company_id', $companyId);
     }
 

@@ -139,6 +139,10 @@ class TaxCategoryController extends Controller
             return AjaxResponse::error(__('messages.request.type'));
         }
 
+        if ($this->repository->hasAccounts($taxCategory)) {
+            return AjaxResponse::error(__('messages.tax_category.has_accounts'));
+        }
+
         try {
             $this->repository->delete($taxCategory);
             return AjaxResponse::success(__('messages.tax_category.deleted'));

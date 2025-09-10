@@ -10,12 +10,6 @@ class AccountDataTable
     public function getData($query): JsonResponse
     {
         return DataTables::of($query)
-            ->editColumn('type', function ($row) {
-                return ucfirst($row->type);
-            })
-            ->editColumn('parent_group', function ($row) {
-                return $row->parent->name ?? '-- Primary Group --';
-            })
             ->editColumn('status', function ($row) {
                 return $row->deleted_at ?  '<span class="badge bg-label-danger">Deleted</span>'
                     : '<span class="badge bg-label-success">Active</span>';
@@ -71,7 +65,7 @@ class AccountDataTable
 
                 return $buttons;
             })
-            ->rawColumns(['action','status','parent_group'])
+            ->rawColumns(['action','status'])
             ->addIndexColumn()
             ->make(true);
     }

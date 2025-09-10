@@ -76,7 +76,7 @@ class AccountGroupController extends Controller
             $validated['uuid'] = $request->uuid;
             $validated['parent_id'] = $request->parent_id == 0 ? null : $request->parent_id;
 
-            $accountGroup = $this->repository->createWithNextCode($validated, $this->companyId);
+            $accountGroup = $this->repository->create($validated, $this->companyId);
 
             return AjaxResponse::success(__('messages.account_group.created'), $accountGroup, 201);
         } catch (Exception $e) {
@@ -151,6 +151,11 @@ class AccountGroupController extends Controller
         }
 
         try {
+
+            if ($this->repository->hasAccounts($accountGroup)) {
+                return AjaxResponse::error(__('messages.account_group.has_accounts'));
+            }
+
             if ($this->repository->hasChildren($accountGroup)) {
                 return AjaxResponse::error(__('messages.account_group.has_children'));
             }
