@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('code');
             $table->enum('type', ['asset', 'liability', 'income', 'expense']);
+            $table->string('field_type')->comment('Field Validation');
         
             // Foreign keys using modern method
             $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');

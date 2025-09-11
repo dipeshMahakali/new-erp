@@ -53,6 +53,7 @@ class CompanySelectorController extends Controller
             'company_id' => $company->id,
             'financial_year_id'    => $year->id,
             'company_name' => $company->name.' [ '. $year->name .' ]',
+            'company_state_id' => $company->state_id,
         ]);
 
 

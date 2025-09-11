@@ -40,4 +40,8 @@ class CommonRepository
     {
         return $this->taxCategoryRepo->all($companyId, $columns);
     }
+
+    public function accountGroupsForFieldValidation(int $companyId){
+        return $this->accountGroupRepo->accountGroupsForFieldValidation($companyId);
+    }
 }

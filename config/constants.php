@@ -64,5 +64,16 @@ return [
         'compulsory' => 'Compulsory(Reg. Dealer)',
         'service_import' => 'Service Import',
     ],
+
+    'gst_type' => [
+        'gst_applicable' => 'GST Applicable',
+        'gst_not_applicable' => 'GST Not Applicable',
+        'non_gst' => 'Non GST',
+    ],
+
+    'tax_type' => [
+        'tds_on_salary' => 'TDS(On Salary)',
+        'tds_on_non_salary' => 'TDS(On Non Salary)',
+    ],
     
 ];

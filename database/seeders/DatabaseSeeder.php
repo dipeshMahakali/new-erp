@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             UserTableSeeder::class,
             CountriesTableSeeder::class,
             StateTableSeeder::class,
+            // DefaultAccountGroupsSeeder::class
         ]);
     }
     

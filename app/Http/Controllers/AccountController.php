@@ -53,7 +53,6 @@ class AccountController extends Controller
     /** Load Create Modal */
     public function create(Request $request): JsonResponse
     {
-        
         if (!$request->ajax()) {
             return AjaxResponse::error(__('messages.request.type'));
         }
@@ -63,12 +62,17 @@ class AccountController extends Controller
         $states = $this->commonRepository->getStates(['name_with_gst_code as name','id']);
         $taxCategories = $this->commonRepository->getTaxCategories($this->companyId,['name','id']);
 
+        $accountGroupsForFieldFV = $this->commonRepository->accountGroupsForFieldValidation($this->companyId,['name','id']);
+
+        // dd($accountGroupsForFieldFV);
+
         $modalData = [
             'title'         => __('titles.account.add'),
             'uuid'          => Str::uuid(),
             'data'          => null,
             'form_mode'     => 'create',
             'accountGroups' => $accountGroups,
+            'accountGroupsFV' => $accountGroupsForFieldFV,
             'countries' => $countries,
             'states' => $states,
             'taxCategories' => $taxCategories,
@@ -117,12 +121,13 @@ class AccountController extends Controller
             $account->opening_balance = $account->currentYearBalance->opening_balance;
             $account->balance_type = $account->currentYearBalance->opening_type;
         }
-       
 
         $accountGroups = $this->commonRepository->getAccountGroups($this->companyId,['name','id']);
         $countries = $this->commonRepository->getCountries(['name','id']);
         $states = $this->commonRepository->getStates(['name_with_gst_code as name','id']);
         $taxCategories = $this->commonRepository->getTaxCategories($this->companyId,['name','id']);
+        $accountGroupsForFieldFV = $this->commonRepository->accountGroupsForFieldValidation($this->companyId,['name','id']);
+    
 
         $modalData = [
             'title'         => __('titles.account.view'),
@@ -166,6 +171,8 @@ class AccountController extends Controller
        
 
         $accountGroups = $this->commonRepository->getAccountGroups($this->companyId,['name','id']);
+        $accountGroupsForField = $this->commonRepository->accountGroupsForFieldValidation($this->companyId,['name','id']);
+        
         $countries = $this->commonRepository->getCountries(['name','id']);
         $states = $this->commonRepository->getStates(['name_with_gst_code as name','id']);
         $taxCategories = $this->commonRepository->getTaxCategories($this->companyId,['name','id']);

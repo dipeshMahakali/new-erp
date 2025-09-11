@@ -51,6 +51,9 @@ return [
         'hsn_sac_code' => 'Enter SAC/HSN Code',
         'itc_eligibility' => 'Select Itc Eligibility',
         'rcm_nature' => 'Select Reverse Charge',
+        'gst_type' => 'Select GST Type',
+        'tax_type' => 'Select Tax Type',
+        'filing_frequency' => 'Select Filing Frequency'
     ],
   //===================End Master Module ===================//
 ];

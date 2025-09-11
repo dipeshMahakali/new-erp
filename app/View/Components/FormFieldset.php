@@ -12,6 +12,7 @@ class FormFieldset extends Component
     public string $fieldsetClass;
     public string $legendClass;
     public string $rowClass;
+    public string $id;
 
     /**
      * Create a new component instance.
@@ -25,12 +26,14 @@ class FormFieldset extends Component
         string $title,
         string $fieldsetClass = '',
         string $legendClass = '',
-        string $rowClass = ''
+        string $rowClass = '',
+        string $id = ''
     ) {
         $this->title = $title;
         $this->fieldsetClass = $fieldsetClass;
         $this->legendClass = $legendClass;
         $this->rowClass = $rowClass;
+        $this->id = $id;
     }
 
     /**

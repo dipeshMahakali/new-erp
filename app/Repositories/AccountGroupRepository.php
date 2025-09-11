@@ -211,4 +211,8 @@ class AccountGroupRepository
         }
     }
 
+    public function accountGroupsForFieldValidation(int $companyId):Collection
+    {
+        return $this->model->where('company_id', $companyId)->pluck('f_v','id');
+    }
 }

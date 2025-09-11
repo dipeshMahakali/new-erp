@@ -113,21 +113,30 @@
                     fieldset-class="border rounded p-0 mb-3"
                     legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
                     row-class="">
-
                     <div class="row">
-                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.country_id')">
+                        <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.tax_type')" id="tax_type_section">
+                            @php
+                                $gstType = config('constants.tax_type');
+                            @endphp
+                            <x-select id="tax_type" name="tax_type" :options="$gstType" :placeHolder="__('placeholders.account.tax_type')"
+                                :selected="$data?->taxDetail->tax_type ?? ''"  :disabled="$formMode === 'view'" 
+                                class="" />
+                        </x-form-field-wrapper>
+                    </div>
+                    <div class="row">
+                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.country_id')" id="country_id_section">
                                 <x-select id="country_id" name="country_id" :options="$modalData['countries']->pluck('name', 'id')" :placeHolder="__('placeholders.account.country_id')"
                             :selected="$data->country_id ?? 1"  :disabled="$formMode === 'view'"
                             class="" />
                         </x-form-field-wrapper>
 
-                            <x-form-field-wrapper class="col-lg-5 col-12"  :label="__('labels.account.state_id')">
+                            <x-form-field-wrapper class="col-lg-5 col-12"  :label="__('labels.account.state_id')" id="state_id_section">
                                 <x-select id="state_id" name="state_id" :options="$modalData['states']->pluck('name', 'id')" :placeHolder="__('placeholders.account.state_id')"
-                            :selected="$data->state_id  ?? 13"  :disabled="$formMode === 'view'"
+                            :selected="$data->state_id  ?? session('company_state_id')"  :disabled="$formMode === 'view'"
                             class="" />
                         </x-form-field-wrapper>
 
-                        <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.city')">
+                        <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.city')" id="city_section">
                             <x-input type="text" name="city" id="city"
                                 :placeholder="__('placeholders.account.city')"
                                 :data="$data"
@@ -136,27 +145,27 @@
                     </div>
                     <div class="row">
                         {{-- Dealer Type --}}
-                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.type_of_dealer')">
+                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.type_of_dealer')" id="type_of_dealer_section">
                             @php
                                 $typeOfDealer = config('constants.type_of_dealer');
                             @endphp
                             <x-select id="type_of_dealer" name="type_of_dealer" :options="$typeOfDealer" :placeHolder="__('placeholders.account.type_of_dealer')"
-                            :selected="$data->type_of_dealer ?? 'unregistered' "  :disabled="$formMode === 'view'"
+                            :selected="$data->type_of_dealer ?? '' "  :disabled="$formMode === 'view'"
                             class="" />
                         </x-form-field-wrapper>
 
                         {{-- Filing Frequency --}}
-                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.filing_frequency')">
+                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.filing_frequency')" id="filing_frequency_section">
                             @php
                                 $filingFrequency = config('constants.filing_frequency');
                             @endphp
-                            <x-select id="filing_frequency" name="filing_frequency" :options="$filingFrequency" :placeHolder="__('placeholders.account.type_of_dealer')"
+                            <x-select id="filing_frequency" name="filing_frequency" :options="$filingFrequency" :placeHolder="__('placeholders.account.filing_frequency')"
                             :selected="$data->filing_frequency ?? 'not_known' "  :disabled="$formMode === 'view'"
                             class="" />
                         </x-form-field-wrapper>
 
                         {{-- GST Number --}}
-                        <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.account.gst_number')">
+                        <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.account.gst_number')" id="gst_number_section">
                             <div class="row">
                                 <div class="col-9">
                                     <x-input type="text" name="gst_number" id="gst_number"
@@ -177,9 +186,50 @@
                                 </div>
                             </div>
                         </x-form-field-wrapper>
-                    </div>  
+                    </div> 
+                    <div class="row">
+                        <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.gst_type')" id="gst_type_section">
+                            @php
+                                $gstType = config('constants.gst_type');
+                            @endphp
+                            <x-select id="gst_type" name="gst_type" :options="$gstType" :placeHolder="__('placeholders.account.gst_type')"
+                                :selected="$data?->taxDetail->gst_type ?? 'gst_not_applicable'"  :disabled="$formMode === 'view'" 
+                                class="" />
+                        </x-form-field-wrapper>
+                    </div>
+                    <div class="row">
+                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.tax_category_id')" id="tax_category_id_section">
+                                <x-select id="tax_category_id" name="tax_category_id" :options="$modalData['taxCategories']->pluck('name', 'id')" 
+                            :selected="$data?->taxDetail->tax_category_id ?? ''"  :disabled="$formMode === 'view'" :placeHolder="__('placeholders.account.tax_category')"
+                            class="" />
+                        </x-form-field-wrapper>
+                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.hsn_sac_code')" id="hsn_sac_code_section">
+                            <x-input type="text" name="hsn_sac_code" id="hsn_sac_code"
+                            :placeholder="__('placeholders.account.hsn_sac_code')"
+                            :data="$data?->taxDetail"
+                            data-key="hsn_sac_code" :form-mode="$formMode" />
+                        </x-form-field-wrapper>
+
+                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.itc_eligibility')" id="itc_eligibility_section">
+                            @php
+                                $itcEligibility = config('constants.itc_eligibility');
+                            @endphp
+                            <x-select id="itc_eligibility" name="itc_eligibility" :options="$itcEligibility" :placeHolder="__('placeholders.account.itc_eligibility')"
+                                :selected="$data?->taxDetail->itc_eligibility ?? ''"  :disabled="$formMode === 'view'" 
+                                class="" />
+                        </x-form-field-wrapper>
+
+                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.rcm_nature')" id="rcm_nature_section">
+                            @php
+                                $rcmNature = config('constants.rcm_nature');
+                            @endphp
+                            <x-select id="rcm_nature" name="rcm_nature" :options="$rcmNature" :placeHolder="__('placeholders.account.rcm_nature')"
+                                :selected="$data?->taxDetail->rcm_nature ?? ''"  :disabled="$formMode === 'view'" 
+                                class="" />
+                        </x-form-field-wrapper>
+                    </div> 
                 </x-form-fieldset>
-                <x-form-fieldset 
+                {{-- <x-form-fieldset 
                     title="{{ __('labels.account.gst_info') }}"
                     fieldset-class="border rounded p-0 mb-3"
                     legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
@@ -217,7 +267,7 @@
                         </x-form-field-wrapper>
                     </div>
                   
-                </x-form-fieldset>
+                </x-form-fieldset> --}}
                 <x-form-fieldset 
                     title="{{ __('labels.account.communication') }}"
                     fieldset-class="border rounded p-0 mb-3"
@@ -339,12 +389,12 @@
 
                     <div class="row">
                         {{-- Bank Beneficiary Name --}}
-                        <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.bank_beneficiary_name')">
+                        {{-- <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.bank_beneficiary_name')" id="bank_beneficiary_name_section">
                             <x-input type="text" name="bank_beneficiary_name" id="bank_beneficiary_name"
                                 :placeholder="__('placeholders.account.bank_beneficiary_name')"
                                 :data="$data?->bankDetail"
                                 data-key="bank_beneficiary_name" :form-mode="$formMode" />
-                        </x-form-field-wrapper>
+                        </x-form-field-wrapper> --}}
 
                         {{-- Bank Name --}}
                         <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.bank_name')">
@@ -385,7 +435,7 @@
                     title="{{ __('labels.account.voucher_info') }}"
                     fieldset-class="border rounded p-0 mb-3"
                     legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
-                    row-class="">
+                    row-class="" id="voucher_info">
 
                     <div class="row">
                         {{-- Is Bill Wise --}}
@@ -422,12 +472,17 @@
             </div>
             {{-- Right Side End --}}
         </div>
+        
     </x-form>
-
+    @php
+        $accountGroupsFV = $modalData['accountGroupsFV'];
+    @endphp
 </x-modal>
 
 <script>
+    
     $(document).ready(function() {
+        const accountGroupFV = @json($accountGroupsFV);
         const accountForm = document.getElementById('account_form');
         const formMode = $('#form_mode').val();
         if (formMode === 'view') return;
@@ -438,7 +493,55 @@
                 name: { validators: { notEmpty: { message: 'Please enter Account Group name' } } },
                 account_group_id: { validators: { notEmpty: { message: 'Please Select Group Type' } } },
                 balance_type: { validators: { notEmpty: { message: 'Enter Type' } } },
-                
+                mobile_number: {
+                    validators: {
+                            regexp: {
+                                regexp: /^[6-9]\d{9}$/,
+                                message: 'Enter a valid 10-digit mobile number'
+                            },
+                            stringLength: {
+                                min: 10,
+                                max: 10,
+                                message: 'Mobile number must be exactly 10 digits'
+                            }
+                    }
+                },
+                email: {
+                    validators: {
+                        emailAddress: {
+                            message: 'Enter a valid email address'
+                        },
+                        regexp: {
+                            regexp: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                            message: 'Email format is not valid'
+                        }
+                    }
+                },
+                gst_number: {
+                    validators: {
+                        callback: {
+                            message: 'GST Number is required for Registered, Composition and UIN Holder dealers',
+                            callback: function(input) {
+                                const gstNumber = input.value;
+
+                                const value = document.getElementById('type_of_dealer').value; 
+                                
+                                if (value === 'registered' || value === 'composition' || value === 'uni_holder') {
+                                    
+                                    if (!gstNumber || gstNumber.trim() === '') {
+                                        return {
+                                            valid: false, 
+                                            message: 'Please enter GST Number for selected dealer type'
+                                        };
+                                    }
+                                }
+
+                                return { valid: true }; 
+                            }
+                        }
+                    }
+                }
+
             },
             plugins: {
                 trigger: new FormValidation.plugins.Trigger(),
@@ -452,6 +555,44 @@
                         e.element.parentElement.insertAdjacentElement('afterend', e.messageElement);
                     }
                 });
+            }
+        });
+
+        let interToggleIds = [
+            'tax_type_section', 'gst_type_section', 'tax_category_id_section',
+            'hsn_sac_code_section', 'itc_eligibility_section',
+            'rcm_nature_section', 'voucher_info','country_id_section', 'state_id_section', 'city_section', 'type_of_dealer_section', 'filing_frequency_section','gst_number_section'
+        ]
+        
+        let selectedFV = '';
+
+        $(document).on('change', '#account_group_id', function () {
+            let accountGroupId = $(this).val();
+            selectedFV = accountGroupFV[accountGroupId]; 
+
+            switch (selectedFV) {
+                case 'f_v_1':
+                    toggleSections(
+                        ['tax_type_section','gst_number_section'],interToggleIds // show
+                    );
+                    break;
+
+                case 'f_v_2':
+                    toggleSections(
+                        ['country_id_section', 'state_id_section', 'city_section', 'type_of_dealer_section', 'filing_frequency_section', 'voucher_info','gst_number_section','bank_beneficiary_name_section'],interToggleIds
+                    );
+                    break;
+                case 'f_v_3':
+                    toggleSections(
+                        ['gst_type_section', 'tax_category_id_section','hsn_sac_code_section','itc_eligibility_section','rcm_nature_section'],interToggleIds
+                    );
+                    break;
+                default:
+                    toggleSections(
+                        ['country_id_section', 'state_id_section', 'city_section', 'type_of_dealer_section', 'filing_frequency_section'],
+                        ['tax_type_section', 'gst_type_section', 'tax_category_id_section', 'hsn_sac_code_section', 'itc_eligibility_section', 'rcm_nature_section', 'voucher_info']
+                    );
+                    break;
             }
         });
 
@@ -518,7 +659,7 @@
             });
         });
 
-        $(document).on('input', '.balance-input', function() {
+        $(document).on('input', '#opening_balance', function() {
             let value = $(this).val();
 
             // Remove negative sign
@@ -527,8 +668,33 @@
             }
         });
 
+
+        $(document).on('input', '#gst_number', function() {
+            let gstNumber = $(this).val();
+            var pan = gstNumber.substring(2, gstNumber.length - 3);
+            $("#pan").val(pan);
+        });
+
+        $(document).on('change', '#type_of_dealer', function() {
+            let value = $(this).val();
+            if(value == 'unregistered'){
+                $('#gst_number').val('');
+                $('#gst_number').attr('readonly',true);
+            }else{
+                $('#gst_number').attr('readonly',false);
+            }
+        });
+
+        const gstFields = $('#tax_category_id, #hsn_sac_code, #itc_eligibility, #rcm_nature');
+
+        gstFields.prop('disabled', true);
+
+        $(document).on('change', '#gst_type', function () {
+            gstFields.prop('disabled', $(this).val() !== 'gst_applicable');
+        })
+
         $(document).on('input', '.balance-type', function() {
-                let value = $(this).val().toUpperCase(); // convert to uppercase
+                let value = $(this).val().toUpperCase(); 
             if (value !== 'D' && value !== 'C') {
                 value = '';
                  notyf.open({
@@ -537,12 +703,40 @@
                 });
             }
             $(this).val(value);
+            $(this).select();
         });
 
+        $(document).on('input', '#email', function () {
+            let value = $(this).val();
+
+            if (value) {
+                value = value.toLowerCase();
+                $(this).val(value);
+            }
+        });
+
+        $(document).on('input', '#mobile_number', function () {
+            let value = $(this).val();
+            let whatsappNumber = $('#whatsapp_number'); 
+
+            if (value) {
+                whatsappNumber.val(`91${value}`); 
+            } else {
+                whatsappNumber.val('');
+            }
+        });
+
+        $(document).on('input', '#name', function () {
+            let value = $(this).val();
+            if(value){
+                $('#print_name').val(value);
+                $('#bank_beneficiary_name').val(value);
+            }
+        });
 
         // Initialize select2 for dropdowns
 
-        const select2Ids = ['purchase_type_id','sale_type_id','tax_category_id','itc_eligibility','is_billwise','transport_mode','filing_frequency','type_of_dealer','country_id','state_id','account_group_id','rcm_nature']
+        const select2Ids = ['purchase_type_id','gst_type','sale_type_id','tax_type','tax_category_id','itc_eligibility','is_billwise','transport_mode','filing_frequency','type_of_dealer','country_id','state_id','account_group_id','rcm_nature']
 
         select2Ids.forEach(element => {
             let id = `#${element}`;
@@ -563,6 +757,38 @@
                 });
             });
         });
-
+        
+        setTimeout(() => { $('#name').focus(); }, 400);
     });
+
+    function toggleSections(show = [], hide = []) {
+        // interToggleIds.forEach(id => $(`#${id}`).hide());
+        hide.forEach(id => {
+            const section = $(`#${id}`);
+            section.hide();
+
+            
+            section.find('input, select, textarea').each(function () {
+                const $field = $(this);
+                
+                if ($field.is(':checkbox') || $field.is(':radio')) {
+                    $field.prop('checked', false);
+                } else {
+                    $field.val('');
+                }
+
+                
+                if ($field.hasClass('select2-hidden-accessible')) {
+                    $field.val(null).trigger('change');
+                }
+            });
+        });
+        show.forEach(id => $(`#${id}`).show());
+    }
+
+    toggleSections([], [
+        'tax_type_section', 'gst_type_section', 'tax_category_id_section',
+        'hsn_sac_code_section', 'itc_eligibility_section',
+        'rcm_nature_section', 'voucher_info'
+    ]);
 </script>
