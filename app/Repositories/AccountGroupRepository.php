@@ -50,8 +50,12 @@ class AccountGroupRepository
     public function create(array $data, $companyId): AccountGroup
     {
         return DB::transaction(function () use ($data, $companyId) {
+            $fv = $data['parent_id'] ?? null  ? $this->model->where('id', $data['parent_id'])->value('f_v') : null;
+        
+            $data['f_v'] = $fv ?? 'f_v_1';
 
             $data['code'] = AccountGroup::nextCode($companyId, $data['type']);
+
             $accountGroup = $this->model->create($data);
 
             $accountGroup->accountCodeSequence()->create([

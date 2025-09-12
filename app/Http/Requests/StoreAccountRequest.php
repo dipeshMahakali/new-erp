@@ -19,7 +19,7 @@ class StoreAccountRequest extends FormRequest
             'uuid'              => ['required', 'uuid', 'unique:accounts,uuid'],
             'account_group_id'  => ['required', 'exists:account_groups,id'],
             'name'              => ['required', 'string', 'max:255'],
-            'print_name'        => ['nullable', 'string', 'max:255'],
+            'print_name'        => ['required','nullable', 'string', 'max:255'],
             'city'              => ['nullable', 'string', 'max:255'],
             'address_one'       => ['nullable', 'string', 'max:255'],
             'address_two'       => ['nullable', 'string', 'max:255'],
@@ -34,7 +34,7 @@ class StoreAccountRequest extends FormRequest
 
             // Opening Balance (child Table) => account_opening_balances table
             'opening_balance'   => ['min:0','numeric'],
-            'balance_type'      => ['nullable', Rule::in(['D', 'C'])],
+            'opening_type'      => ['nullable', Rule::in(['D', 'C'])],
 
             // Tax Detail (child table) => account_tax_details table
             'type_of_dealer'    => ['nullable', Rule::in(['registered', 'unregistered', 'composition', 'uni_holder'])],
@@ -47,6 +47,7 @@ class StoreAccountRequest extends FormRequest
             'pan'               => ['nullable', 'string', 'regex:/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/'],
             'tin'               => ['nullable', 'string', 'max:20'],
             'gst_status'        => ['nullable', Rule::in(['active', 'inactive', 'cancelled', 'pending'])],
+            'tax_type'          => ['nullable', Rule::in(['igst', 'cgst', 'sgst', 'professional_tax'])],
 
 
             // Transport Detail => account_transport_details table

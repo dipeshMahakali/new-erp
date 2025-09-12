@@ -14,6 +14,30 @@ class AccountDataTable
                 return $row->deleted_at ?  '<span class="badge bg-label-danger">Deleted</span>'
                     : '<span class="badge bg-label-success">Active</span>';
             })
+            ->addColumn('under_group', function ($row) {
+                return $row->accountGroup?->name ?? '--';
+            })
+            ->addColumn('created_by', function ($row) {
+                return $row->creator?->name ?? '--';
+            })
+            ->addColumn('type_of_dealer', function ($row) {
+                $type = $row?->taxDetail?->type_of_dealer;
+                return $type ? ucfirst(strtolower($type)) : '--';
+            })            
+            ->addColumn('balance_in_dr', function ($row) {
+                $balance = ' ';
+                if($row?->currentYearBalance?->opening_type == 'D'){
+                    $balance = $row?->currentYearBalance?->opening_balance ?? ' ';
+                }
+                return $balance == 0 ? '' : $balance;
+            })
+            ->addColumn('balance_in_cr', function ($row) {
+                $balance = '';
+                if($row?->currentYearBalance?->opening_type == 'C'){
+                    $balance = $row?->currentYearBalance?->opening_balance ?? '';
+                }
+                return $balance == 0 ? '' : $balance;
+            })
             ->addColumn('created_by', function ($row) {
                 return $row->creator?->name ?? '--';
             })

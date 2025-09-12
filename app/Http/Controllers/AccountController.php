@@ -64,8 +64,6 @@ class AccountController extends Controller
 
         $accountGroupsForFieldFV = $this->commonRepository->accountGroupsForFieldValidation($this->companyId,['name','id']);
 
-        // dd($accountGroupsForFieldFV);
-
         $modalData = [
             'title'         => __('titles.account.add'),
             'uuid'          => Str::uuid(),
@@ -109,25 +107,13 @@ class AccountController extends Controller
             return AjaxResponse::error(__('messages.request.type'));
         }
 
-        $account->load(['bankDetail','taxDetail','preference']);
-
-        $account->currentYearBalance = $account->yearBalance($this->financialYearId);
-        
-        $account->opening_balance = 0;
-        $account->balance_type = 'D';
-        
-        // dd($account);
-        if ($account->currentYearBalance) {
-            $account->opening_balance = $account->currentYearBalance->opening_balance;
-            $account->balance_type = $account->currentYearBalance->opening_type;
-        }
+        $account->load(['bankDetail','taxDetail','preference','currentYearBalance']);
 
         $accountGroups = $this->commonRepository->getAccountGroups($this->companyId,['name','id']);
         $countries = $this->commonRepository->getCountries(['name','id']);
         $states = $this->commonRepository->getStates(['name_with_gst_code as name','id']);
         $taxCategories = $this->commonRepository->getTaxCategories($this->companyId,['name','id']);
         $accountGroupsForFieldFV = $this->commonRepository->accountGroupsForFieldValidation($this->companyId,['name','id']);
-    
 
         $modalData = [
             'title'         => __('titles.account.view'),
@@ -135,11 +121,13 @@ class AccountController extends Controller
             'data'          => $account,
             'form_mode'     => 'view',
             'accountGroups' => $accountGroups,
+            'accountGroupsFV' => $accountGroupsForFieldFV,
             'countries' => $countries,
             'states' => $states,
             'taxCategories' => $taxCategories,
         ];
 
+        // dd($modalData);
         return AjaxResponse::success(__('messages.modal.load_success'), [
             'html' => view('_partials._modals.master.modal-account', compact('modalData'))->render(),
         ]);
@@ -151,42 +139,28 @@ class AccountController extends Controller
         if (!$request->ajax()) {
             return AjaxResponse::error(__('messages.request.type'));
         }
+        $account->load(['bankDetail','taxDetail','preference','currentYearBalance']);
 
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
-        }
-
-        $account->load(['bankDetail','taxDetail','preference']);
-
-        $account->currentYearBalance = $account->yearBalance($this->financialYearId);
         
-        $account->opening_balance = 0;
-        $account->balance_type = 'D';
-        
-        // dd($account);
-        if ($account->currentYearBalance) {
-            $account->opening_balance = $account->currentYearBalance->opening_balance;
-            $account->balance_type = $account->currentYearBalance->opening_type;
-        }
-       
 
         $accountGroups = $this->commonRepository->getAccountGroups($this->companyId,['name','id']);
-        $accountGroupsForField = $this->commonRepository->accountGroupsForFieldValidation($this->companyId,['name','id']);
-        
         $countries = $this->commonRepository->getCountries(['name','id']);
         $states = $this->commonRepository->getStates(['name_with_gst_code as name','id']);
         $taxCategories = $this->commonRepository->getTaxCategories($this->companyId,['name','id']);
+        $accountGroupsForFieldFV = $this->commonRepository->accountGroupsForFieldValidation($this->companyId,['name','id']);
 
         $modalData = [
-            'title'         => __('titles.account.edit'),
-            'uuid'          => null,
+            'title'         => __('titles.account.view'),
+            'uuid'         => $account->uuid,
             'data'          => $account,
             'form_mode'     => 'edit',
             'accountGroups' => $accountGroups,
+            'accountGroupsFV' => $accountGroupsForFieldFV,
             'countries' => $countries,
             'states' => $states,
             'taxCategories' => $taxCategories,
         ];
+
 
         return AjaxResponse::success(__('messages.modal.load_success'), [
             'html' => view('_partials._modals.master.modal-account', compact('modalData'))->render(),
@@ -199,7 +173,7 @@ class AccountController extends Controller
         try {
             $validated = $request->validated();
 
-            $updated = $this->repository->updateAccount($account, $validated);
+            $updated = $this->repository->update($account, $validated, $this->financialYearId);
 
             return AjaxResponse::success(__('messages.account.updated'), $updated);
         } catch (Exception $e) {
@@ -215,11 +189,11 @@ class AccountController extends Controller
         }
 
         try {
-            if ($this->repository->hasTransactions($account)) {
-                return AjaxResponse::error(__('messages.account.has_transactions'));
-            }
+            // if ($this->repository->hasTransactions($account)) {
+            //     return AjaxResponse::error(__('messages.account.has_transactions'));
+            // }
 
-            $this->repository->deleteAccount($account);
+            $this->repository->delete($account, $this->financialYearId);
 
             return AjaxResponse::success(__('messages.account.deleted'));
         } catch (Exception $e) {
@@ -235,7 +209,7 @@ class AccountController extends Controller
         }
 
         try {
-            $this->repository->restoreByUuid($uuid);
+            $this->repository->restoreByUuid($uuid, $this->financialYearId);
 
             return AjaxResponse::success(__('messages.account.restored'));
         } catch (Exception $e) {

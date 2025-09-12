@@ -72,8 +72,16 @@ return [
     ],
 
     'tax_type' => [
-        'tds_on_salary' => 'TDS(On Salary)',
-        'tds_on_non_salary' => 'TDS(On Non Salary)',
+        'igst' => 'IGST',
+        'cgst' => 'CGST',
+        'sgst' => 'SGST',
+        'professional_tax' => 'Professional Tax',
+    ],
+
+    'account_type' => [
+        'account' => 'Account',
+        'supplier' => 'Supplier',
+        'customer' => 'Customer',
     ],
     
 ];

@@ -70,7 +70,7 @@ return [
     'is_billwise'           => 'Bill By Bill',
     'opening_balance'       => 'Op. Bal.',
     'previous_year_balance' => 'Prev. Year Bal.',
-    'balance_type'          => 'Dr/Cr',
+    'opening_type'          => 'Dr/Cr',
     'distance'              => 'Distance (in Km)',
     'city'                  => 'City',
     'station'               => 'Station',

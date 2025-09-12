@@ -70,9 +70,9 @@ class AccountRepository
         
             $account->preference()->create(Arr::only($data, ['transport_mode', 'sale_type_id', 'station','purchase_type_id', 'distance','contact_person','transport']));
             $account->bankDetail()->create(Arr::only($data, ['bank_name', 'bank_ifsc','bank_beneficiary_name','bank_branch_name','bank_account_number','rtgs_form_id']));
-            $account->taxDetail()->create(Arr::only($data, ['gst_number', 'pan', 'tin', 'hsn_sac_code','type_of_dealer','filing_frequency','tax_category_id','hsn_sac_code','itc_eligibility','rcm_nature','pan','tin']));
+            $account->taxDetail()->create(Arr::only($data, ['gst_number', 'pan', 'tin', 'hsn_sac_code','type_of_dealer','filing_frequency','tax_category_id','hsn_sac_code','itc_eligibility','rcm_nature','pan','tin','tax_type','gst_type']));
             $account->yearBalances()->create([
-                ...Arr::only($data, ['opening_balance', 'balance_type']),
+                ...Arr::only($data, ['opening_balance', 'opening_type']),
                 'financial_year_id' => $financialYearId,
             ]);
 
@@ -85,18 +85,79 @@ class AccountRepository
     /**
      * Update an existing account.
      */
-    public function update(Account $account, array $data): Account
+    public function update(Account $account, array $data, $financialYearId): Account
     {
-        $account->update($data);
-        return $account;
+        return DB::transaction(function () use ($account, $data, $financialYearId) {
+    
+            
+            $account->update($data);
+    
+            
+            if ($account->preference) {
+                $account->preference->update(
+                    Arr::only($data, [
+                        'transport_mode', 'sale_type_id', 'station',
+                        'purchase_type_id', 'distance', 'contact_person', 'transport'
+                    ])
+                );
+            }
+    
+            if ($account->bankDetail) {
+                $account->bankDetail->update(
+                    Arr::only($data, [
+                        'bank_name', 'bank_ifsc', 'bank_beneficiary_name',
+                        'bank_branch_name', 'bank_account_number', 'rtgs_form_id'
+                    ])
+                );
+            }
+    
+            if ($account->taxDetail) {
+                $account->taxDetail->update(
+                    Arr::only($data, [
+                        'gst_number', 'pan', 'tin', 'hsn_sac_code',
+                        'type_of_dealer', 'filing_frequency', 'tax_category_id',
+                        'itc_eligibility', 'rcm_nature', 'tax_type', 'gst_type'
+                    ])
+                );
+            }
+    
+            $yearBalance = $account->yearBalances()->where('financial_year_id', $financialYearId)->first();
+            if ($yearBalance) {
+                $yearBalance->update(
+                    Arr::only($data, ['opening_balance', 'opening_type'])
+                );
+            }
+    
+            return $account;
+        });
     }
+    
 
     /**
      * Soft delete.
      */
-    public function delete(Account $account): bool
+    public function delete(Account $account, $financialYearId): bool
     {
-        return $account->delete();
+        return DB::transaction(function () use ($account, $financialYearId) {
+            // Delete related models if exist
+            if ($account->preference) {
+                $account->preference->delete();
+            }
+    
+            if ($account->bankDetail) {
+                $account->bankDetail->delete();
+            }
+    
+            if ($account->taxDetail) {
+                $account->taxDetail->delete();
+            }
+    
+            // Delete all year balances (if multiple years exist)
+            $account->yearBalances()->where('financial_year_id',$financialYearId)->delete();
+    
+            // Finally delete the main account
+            return $account->delete();
+        });
     }
 
     /**
@@ -110,19 +171,36 @@ class AccountRepository
     /**
      * Restore soft-deleted by UUID (and its parent chain if needed).
      */
-    public function restoreByUuid(string $uuid): void
+    public function restoreByUuid(string $uuid, $financialYearId): void
     {
-        $group = $this->withTrashed()->where('uuid', $uuid)->first();
-
-        if (!$group) {
+        $account = $this->withTrashed()->where('uuid', $uuid)->first();
+    
+        if (!$account) {
             throw new \Exception(__('messages.account_group.not_found'));
         }
-
-        $this->restoreParentChain($group);
-
-        $group->deleted_by = null; 
-        $group->save();
-        $group->restore();
+    
+        DB::transaction(function () use ($account, $financialYearId) {
+            // Restore main account
+            $account->deleted_by = null;
+            $account->save();
+            $account->restore();
+    
+            // Restore related models manually
+            if ($account->preference()->withTrashed()->exists()) {
+                $account->preference()->withTrashed()->restore();
+            }
+    
+            if ($account->bankDetail()->withTrashed()->exists()) {
+                $account->bankDetail()->withTrashed()->restore();
+            }
+    
+            if ($account->taxDetail()->withTrashed()->exists()) {
+                $account->taxDetail()->withTrashed()->restore();
+            }
+    
+            // Restore all year balances
+            $account->yearBalances()->withTrashed()->where('financial_year_id',$financialYearId)->restore();
+        });
     }
 
     /**
@@ -151,7 +229,14 @@ class AccountRepository
     public function dataTableQuery(int $companyId)
     {
         return $this->model->withTrashed()
-            ->where('company_id', $companyId);
+            ->where('company_id', $companyId)
+            ->with([
+                'preference' => fn($q) => $q->withTrashed(),
+                'bankDetail' => fn($q) => $q->withTrashed(),
+                'taxDetail' => fn($q) => $q->withTrashed(),
+                'currentYearBalance' => fn($q) => $q->withTrashed(),
+                'accountGroup'
+            ]);
     }
 
     /**

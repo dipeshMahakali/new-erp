@@ -1,8 +1,70 @@
 @php
     $data = $modalData['data'] ?? null;
+    $accountGroupsFV = isset($modalData['accountGroupsFV']) && !empty($modalData['accountGroupsFV']) ? $modalData['accountGroupsFV']->toArray() : null;    
     $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
-@endphp
+    $accountGroupId = !empty($data) ? $data->account_group_id : null;
+    $sectionValues = [];
 
+    $sections = [
+        'tax_type_section',
+        'gst_type_section',
+        'tax_category_id_section',
+        'hsn_sac_code_section',
+        'itc_eligibility_section',
+        'rcm_nature_section',
+        'voucher_info',
+        'country_id_section',
+        'state_id_section',
+        'city_section',
+        'type_of_dealer_section',
+        'filing_frequency_section',
+        'gst_number_section',
+        'bank_beneficiary_name_section',
+    ];
+    
+  
+    if (!empty($accountGroupsFV) && $accountGroupId && in_array($formMode, ['edit', 'view'])) {
+
+        foreach ($sections as $section) {
+            $$section = false;
+        }
+        $fv = $accountGroupsFV[$accountGroupId] ?? null;
+          
+        foreach ($sections as $section) {
+            $$section = false;
+        }
+
+        // Define which sections should be true for each case
+        $map = [
+            'f_v_1' => ['tax_type_section', 'gst_number_section'],
+            'f_v_2' => [
+                'country_id_section', 'state_id_section', 'city_section',
+                'type_of_dealer_section', 'filing_frequency_section',
+                'voucher_info', 'gst_number_section', 'bank_beneficiary_name_section'
+            ],
+            'f_v_3' => [
+                'gst_type_section', 'tax_category_id_section',
+                'hsn_sac_code_section', 'itc_eligibility_section', 'rcm_nature_section'
+            ],
+            'default' => [
+                'country_id_section', 'state_id_section', 'city_section',
+                'type_of_dealer_section', 'filing_frequency_section', 'gst_number_section'
+            ]
+        ];
+
+        $selectedSections = $map[$fv] ?? $map['default'];
+
+        foreach ($selectedSections as $section) {
+            $$section = true;
+        }
+
+        
+        foreach ($sections as $section) {
+            $sectionValues[$section] = $$section;
+        }
+    }
+@endphp
+    
 <!-- Modal Start -->
 <x-modal 
     id="account_modal" 
@@ -73,21 +135,23 @@
                                         <x-label for="opening_balance"  :text="__('labels.account.opening_balance')" /> <span class="small text-muted">(Rs.)</span>
                                     </div>
                                     <div class="col-3">
-                                        <x-label for="balance_type"  text="Dr/Cr" />
+                                        <x-label for="opening_type"  text="Dr/Cr" />
                                     </div>
                                 </div>
                                 <div class="d-flex align-items-center gap-1">
                                     <!-- Opening Balance: 90% width -->
                                     <div class="col-9">
                                         <x-input type="number" name="opening_balance" id="opening_balance" class="balance-input"
-                                                :data="$data" :placeHolder="__('placeholders.account.opening_balance')" class="decimal"
+                                                value="{{ $data?->currentYearBalance?->opening_balance ?? '0.00' }}"
+                                                 :placeHolder="__('placeholders.account.opening_balance')" class="decimal"
                                             data-key="opening_balance" :form-mode="$formMode" :disabled="$formMode === 'view'" />
                                     </div>
 
                                     <!-- Balance Type: 10% width -->
                                     <div class="col-3"> 
-                                        <x-input type="text" name="balance_type" id="balance_type" class="balance-type text-center"
-                                            value="{{ $data->balance_type ?? 'D' }}" pattern="[DCdc]" maxlength="1"
+                                        <x-input type="text" name="opening_type" id="opening_type" class="balance-type text-center"
+                                             pattern="[DCdc]" maxlength="1" value="{{ $data?->currentYearBalance?->opening_type ?? 'D' }}"
+                                             
                                             :form-mode="$formMode" :disabled="$formMode === 'view'" title="Only D or C allowed" />
                                     </div>
                                 </div>
@@ -150,7 +214,7 @@
                                 $typeOfDealer = config('constants.type_of_dealer');
                             @endphp
                             <x-select id="type_of_dealer" name="type_of_dealer" :options="$typeOfDealer" :placeHolder="__('placeholders.account.type_of_dealer')"
-                            :selected="$data->type_of_dealer ?? '' "  :disabled="$formMode === 'view'"
+                            :selected="$data?->taxDetail->type_of_dealer ?? '' "  :disabled="$formMode === 'view'"
                             class="" />
                         </x-form-field-wrapper>
 
@@ -349,7 +413,7 @@
                         <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.distance')">
                             <x-input type="text" name="distance" id="distance"
                                 :placeholder="__('placeholders.account.distance')"
-                                :data="$data?->preference"
+                                value="{{ $data?->preference?->distance ?? '0' }}"
                                 data-key="distance" :form-mode="$formMode" />
                         </x-form-field-wrapper>
                     </div>
@@ -376,7 +440,7 @@
                                 $transportMode = config('constants.transport_modes');
                             @endphp
                             <x-select id="transport_mode" name="transport_mode" :options="$transportMode" :placeHolder="__('placeholders.account.transport_modes')"
-                            :selected="$data?->preference->transport_modes ?? 'road' "  :disabled="$formMode === 'view'"
+                            :selected="$data?->preference->transport_mode ?? 'road' "  :disabled="$formMode === 'view'"
                             class="" />
                         </x-form-field-wrapper>
                     </div>
@@ -474,25 +538,35 @@
         </div>
         
     </x-form>
-    @php
-        $accountGroupsFV = $modalData['accountGroupsFV'];
-    @endphp
 </x-modal>
 
 <script>
     
+    
     $(document).ready(function() {
-        const accountGroupFV = @json($accountGroupsFV);
-        const accountForm = document.getElementById('account_form');
+
         const formMode = $('#form_mode').val();
+
+        const accountGroupFV = @json($accountGroupsFV);
+        const accountGroupId = @json($accountGroupId);
+        const sections = @json($sectionValues);
+
+        if (Object.keys(sections).length > 0) {
+            const trueKeys = Object.keys(sections).filter(key => sections[key] === false);
+            toggleSections([],trueKeys)
+        }
+
+        const accountForm = document.getElementById('account_form');
+        
         if (formMode === 'view') return;
 
         // // Form Validation
         const accountFormValidation = FormValidation.formValidation(accountForm, {
             fields: {
                 name: { validators: { notEmpty: { message: 'Please enter Account Group name' } } },
+                print_name: { validators: { notEmpty: { message: 'Please enter Account Group name' } } },
                 account_group_id: { validators: { notEmpty: { message: 'Please Select Group Type' } } },
-                balance_type: { validators: { notEmpty: { message: 'Enter Type' } } },
+                opening_type: { validators: { notEmpty: { message: 'Enter Type' } } },
                 mobile_number: {
                     validators: {
                             regexp: {
@@ -589,7 +663,7 @@
                     break;
                 default:
                     toggleSections(
-                        ['country_id_section', 'state_id_section', 'city_section', 'type_of_dealer_section', 'filing_frequency_section'],
+                        ['country_id_section', 'state_id_section', 'city_section', 'type_of_dealer_section', 'filing_frequency_section','gst_number_section'],
                         ['tax_type_section', 'gst_type_section', 'tax_category_id_section', 'hsn_sac_code_section', 'itc_eligibility_section', 'rcm_nature_section', 'voucher_info']
                     );
                     break;
@@ -601,24 +675,10 @@
             accountFormValidation.validate().then(function(status) {
                 if (status !== 'Valid') return;
 
-                let formArray = $(accountForm).serializeArray();
-                let formDataObj = {};
-
-                formArray.forEach(field => {
-                    let value = field.value.trim();
-
-                    if (['opening_balance','distance'].includes(field.name) && (value === '' || value === null)) {
-                        formDataObj[field.name] = 0;
-                    } else {
-                        formDataObj[field.name] = value;
-                    }
-                });
-
-                let formData = $.param(formDataObj);
-                
+                let formData = $(accountForm).serializeArray();
 
                 let uuid = $('input[name="uuid"]').val();
-                let url = formMode === 'create' ? accountStore : accountUpdateUrl(uuid);
+                let url = formMode === 'create' ? accountStore : accountUpdate(uuid);
                 let method = formMode === 'create' ? 'POST' : 'PUT';
 
                 $.ajax({
@@ -757,6 +817,14 @@
                 });
             });
         });
+
+        if(formMode == 'create'){
+            toggleSections([], [
+                'tax_type_section', 'gst_type_section', 'tax_category_id_section',
+                'hsn_sac_code_section', 'itc_eligibility_section',
+                'rcm_nature_section', 'voucher_info'
+            ]);
+        }
         
         setTimeout(() => { $('#name').focus(); }, 400);
     });
@@ -786,9 +854,6 @@
         show.forEach(id => $(`#${id}`).show());
     }
 
-    toggleSections([], [
-        'tax_type_section', 'gst_type_section', 'tax_category_id_section',
-        'hsn_sac_code_section', 'itc_eligibility_section',
-        'rcm_nature_section', 'voucher_info'
-    ]);
+    
+
 </script>

@@ -47,17 +47,17 @@ class Account extends Model
         return $this->belongsTo(AccountGroup::class);
     }
 
-    public function createdBy()
+    public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function updatedBy()
+    public function updater()
     {
         return $this->belongsTo(User::class, 'updated_by');
     }
 
-    public function deletedBy()
+    public function deleter()
     {
         return $this->belongsTo(User::class, 'deleted_by');
     }
@@ -81,10 +81,16 @@ class Account extends Model
         return $this->hasMany(AccountYearBalance::class, 'account_id');
     }
 
-    public function yearBalance($yearId)
+    public function currentYearBalance()
     {
-        return $this->yearBalances()->where('financial_year_id', $yearId)->first();
+        return $this->hasOne(AccountYearBalance::class, 'account_id')
+                    ->where('financial_year_id', session('financial_year_id'));
     }
+
+    // public function yearBalance($yearId)
+    // {
+    //     return $this->yearBalances()->where('financial_year_id', $yearId)->first();
+    // }
 
     public function group()
     {

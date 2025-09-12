@@ -11,7 +11,7 @@ class AccountTaxDetail extends Model
 
     protected $fillable = [
         'account_id', 'type_of_dealer', 'filing_frequency', 'gst_number',
-        'tax_category_id', 'hsn_sac_code', 'itc_eligibility', 'rcm_nature','pan','tin'
+        'tax_category_id', 'hsn_sac_code', 'itc_eligibility', 'rcm_nature','pan','tin','tax_type','gst_type'
     ];
 
     public function account()

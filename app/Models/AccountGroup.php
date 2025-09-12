@@ -18,6 +18,7 @@ class AccountGroup extends Model
         'code',
         'type',
         'parent_id',
+        'f_v'
     ];
 
     public function getRouteKeyName(): string
@@ -71,41 +72,17 @@ class AccountGroup extends Model
      * @param string $type
      * @return int
      */
-    public static function nextCode(int $companyId, string $type): int
+    public static function nextCode(int $companyId): int
     {
-        $prefixes = [
-            'asset'     => 1000,
-            'liability' => 2000,
-            'income'    => 3000,
-            'expense'   => 4000,
-        ];
-
-        $maxLimits = [
-            'asset'     => 1999,
-            'liability' => 2999,
-            'income'    => 3999,
-            'expense'   => 4999,
-        ];
-
-        $prefix = $prefixes[$type] ?? 9000;
-        $maxLimit = $maxLimits[$type] ?? 9999;
-
-        
         $maxCode = self::withTrashed()
             ->where('company_id', $companyId)
-            ->where('code', '>=', $prefix)
-            ->where('code', '<=', $maxLimit)
             ->max('code');
 
-        if (!$maxCode || $maxCode < $prefix) {
-            return $prefix + 1;
+        if (!$maxCode) {
+            return $maxCode + 10;
         }
 
-        if ($maxCode >= $maxLimit) {
-            throw new \Exception("Maximum code limit reached for type: $type");
-        }
-
-        return $maxCode + 1;
+        return $maxCode + 10;
     }
 
     
