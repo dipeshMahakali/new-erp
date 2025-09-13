@@ -542,7 +542,6 @@
 
 <script>
     
-    
     $(document).ready(function() {
 
         const formMode = $('#form_mode').val();
@@ -550,10 +549,30 @@
         const accountGroupFV = @json($accountGroupsFV);
         const accountGroupId = @json($accountGroupId);
         const sections = @json($sectionValues);
+            
+        console.log("section", sections);
+        
+
+        const gstFields = $('#tax_category_id, #hsn_sac_code, #itc_eligibility, #rcm_nature');
+
+        gstFields.prop('disabled', true);
+
+        $(document).on('change', '#gst_type', function () {
+            gstFields.prop('disabled', $(this).val() !== 'gst_applicable');
+        })
 
         if (Object.keys(sections).length > 0) {
-            const trueKeys = Object.keys(sections).filter(key => sections[key] === false);
-            toggleSections([],trueKeys)
+            const hideKeys = Object.keys(sections).filter(key => sections[key] === false);
+            const showKeys = Object.keys(sections).filter(key => sections[key] === true);
+            
+            toggleSections([],hideKeys)
+            
+            console.log("showKeys", showKeys);
+            
+       
+            if (showKeys.includes('gst_type_section')) {
+                $('#gst_type').trigger('change');
+            }
         }
 
         const accountForm = document.getElementById('account_form');
@@ -638,11 +657,9 @@
             'rcm_nature_section', 'voucher_info','country_id_section', 'state_id_section', 'city_section', 'type_of_dealer_section', 'filing_frequency_section','gst_number_section'
         ]
         
-        let selectedFV = '';
-
         $(document).on('change', '#account_group_id', function () {
             let accountGroupId = $(this).val();
-            selectedFV = accountGroupFV[accountGroupId]; 
+            let selectedFV = accountGroupFV[accountGroupId]; 
 
             switch (selectedFV) {
                 case 'f_v_1':
@@ -728,7 +745,6 @@
             }
         });
 
-
         $(document).on('input', '#gst_number', function() {
             let gstNumber = $(this).val();
             var pan = gstNumber.substring(2, gstNumber.length - 3);
@@ -744,14 +760,6 @@
                 $('#gst_number').attr('readonly',false);
             }
         });
-
-        const gstFields = $('#tax_category_id, #hsn_sac_code, #itc_eligibility, #rcm_nature');
-
-        gstFields.prop('disabled', true);
-
-        $(document).on('change', '#gst_type', function () {
-            gstFields.prop('disabled', $(this).val() !== 'gst_applicable');
-        })
 
         $(document).on('input', '.balance-type', function() {
                 let value = $(this).val().toUpperCase(); 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AccountExportController;
 use App\Http\Controllers\AccountGroupController;
 use App\Http\Controllers\AccountGroupExportController;
 use App\Http\Controllers\CompanyController;
@@ -52,7 +53,7 @@ Route::middleware('auth')->group(
 
                // Print and Export
                Route::get('/print', [TaxCategoryExportController::class, 'print'])->name('print');
-               Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('exportExcel');
+               Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('export.excel');
             });
 
             
@@ -67,9 +68,9 @@ Route::middleware('auth')->group(
                Route::post('/{account}/restore', [AccountController::class, 'restore'])->name('restore');
                Route::get('/list', [AccountController::class, 'list'])->name('list'); 
 
-                // Print and Export
-               // Route::get('/print', [AccountGroupExportController::class, 'print'])->name('print');
-               // Route::get('/export-excel', [AccountGroupExportController::class, 'exportExcel'])->name('exportExcel');
+               //  Print and Export
+               Route::get('/print', [AccountExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [AccountExportController::class, 'exportExcel'])->name('export.excel');
                
             });
 
@@ -86,7 +87,7 @@ Route::middleware('auth')->group(
 
                 // Print and Export
                Route::get('/print', [AccountGroupExportController::class, 'print'])->name('print');
-               Route::get('/export-excel', [AccountGroupExportController::class, 'exportExcel'])->name('exportExcel');
+               Route::get('/export-excel', [AccountGroupExportController::class, 'exportExcel'])->name('export.excel');
                
             });
          });

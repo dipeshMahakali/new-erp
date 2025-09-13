@@ -152,8 +152,8 @@
 $reportTitle = "Account Group Report";
 $page = 1;
 $rowCountOnPage = 0;
-$firstPageRows = 25;
-$otherPageRows = 27;
+$firstPageRows = 35;
+$otherPageRows = 38;
 @endphp
 
 <body>

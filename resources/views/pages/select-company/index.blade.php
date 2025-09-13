@@ -7,7 +7,10 @@ $customizerHidden = "customizer-hide";
 @section("title", "Select Company")
 
 @section("vendor-style")
-
+@vite([
+//sweetalert2
+'resources/assets/vendor/libs/sweetalert2/sweetalert2.scss',
+])
 @endsection
 
 @section("page-style")
@@ -15,6 +18,10 @@ $customizerHidden = "customizer-hide";
 @endsection
 
 @section("vendor-script")
+@vite([
+//sweetalert2
+'resources/assets/vendor/libs/sweetalert2/sweetalert2.js',
+])
 @endsection
 
 @section("page-script")

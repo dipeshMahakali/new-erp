@@ -20,13 +20,18 @@ class AccountRepository
     /**
      * Get all accounts for a company.
      */
-    public function all(int $companyId, array $columns = ['*']): Collection
+    public function all(int $companyId, array $columns = ['*'], array $with = []): Collection
     {
-        return $this->model->with('parent')
+        return $this->model
+            ->when(!empty($with), function ($query) use ($with) {
+                $query->with($with);
+            })
             ->select($columns)
             ->where('company_id', $companyId)
+            ->orderBy('name')
             ->get();
     }
+
 
     /**
      * Find by ID.

@@ -22,6 +22,8 @@ return new class extends Migration
             // Tax details
             $table->enum('type_of_dealer', ['registered','unregistered','composition','uni_holder'])->nullable();
             $table->enum('filing_frequency', ['not_known','monthly','quarterly'])->nullable();
+            $table->enum('tax_type', ['igst','cgst','sgst','professional_tax'])->nullable();
+            $table->enum('gst_type', ['gst_applicable','gst_not_applicable','non_gst'])->nullable();
             $table->string('gst_number', 15)->nullable();
             $table->string('tin', 15)->nullable();
             $table->string('pan', 10)->nullable();

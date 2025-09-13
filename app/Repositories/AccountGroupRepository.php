@@ -24,6 +24,7 @@ class AccountGroupRepository
     {
         return $this->model->with('parent')
             ->select($columns)
+            ->orderBy('name')
             ->where('company_id', $companyId)
             ->get();
     }

@@ -104,10 +104,11 @@
                     <th class="text-nowrap">Sr No.</th>
                     <th>Action</th>
                     <th>Name</th>
-                    <th>Parent Group</th>
-                    <th>Opening Bal.(Dr)</th>
-                    <th>Opening Bal.(Cr)</th>
-                    <th>Type Of Dealer</th>
+                    <th>City</th>
+                    <th class="text-nowrap">Parent Group</th>
+                    <th class="text-nowrap">Opening Bal.(Dr)</th>
+                    <th class="text-nowrap">Opening Bal.(Cr)</th>
+                    <th class="text-nowrap">Type Of Dealer</th>
                     <th>STATUS</th>
                     <th class="text-nowrap">Created By</th>
                     <th class="text-nowrap">Updated By</th>

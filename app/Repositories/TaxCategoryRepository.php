@@ -20,7 +20,7 @@ class TaxCategoryRepository
      */
     public function all(int $companyId, array $columns = ['*']): Collection
     {
-        return $this->model->select($columns)->where('company_id', $companyId)->get();
+        return $this->model->select($columns)->where('company_id', $companyId)->orderBy('name')->get();
     }
 
     /**

@@ -27,7 +27,7 @@ const companySelectSet = "{{ route('select-company.store') }}";
     const taxCategoryList   = "{{ route('tax-categories.list') }}";   
     // Print and Export
     const taxCategoryPrint   = "{{ route('tax-categories.print') }}";   
-    const taxCategoryExportExcel   = "{{ route('tax-categories.exportExcel') }}";   
+    const taxCategoryExportExcel   = "{{ route('tax-categories.export.excel') }}";   
 </script>
 @endif
 
@@ -45,7 +45,7 @@ const companySelectSet = "{{ route('select-company.store') }}";
     const accountGroupList   = "{{ route('account-groups.list') }}";   
     // Print and Export
     const accountGroupPrint   = "{{ route('account-groups.print') }}";   
-    const accountGroupExportExcel   = "{{ route('account-groups.exportExcel') }}";  
+    const accountGroupExportExcel   = "{{ route('account-groups.export.excel') }}";  
 </script>
 @endif
 
@@ -62,5 +62,7 @@ const companySelectSet = "{{ route('select-company.store') }}";
     const accountRestore = (uuid) => "{{ route('accounts.restore', ':uuid') }}".replace(':uuid', uuid);
     const accountList   = "{{ route('accounts.list') }}";   
     // Print and Export
+     const accountPrint   = "{{ route('accounts.print') }}";   
+    const accountExportExcel   = "{{ route('accounts.export.excel') }}"; 
 </script>
 @endif
