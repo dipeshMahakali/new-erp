@@ -60,6 +60,16 @@ return [
   'company_selection' => [
     'no_company' => 'No companies found or you do not have access rights'
   ],
+  'unit' => [
+    'exists' => 'Unit already exists.',
+    'not_found' => 'Unit not found.',
+    'created' => 'Unit created successfully.',
+    'updated' => 'Unit updated successfully.',
+    'deleted' => 'Unit deleted successfully.',
+    'restored' => 'Unit restored successfully.',
 
+    'delete_error' => 'Cannot delete Unit as it is associated with other records.',
+    'has_accounts' => 'Cannot delete Unit as it is associated with Product Master.',
+  ],
 
 ];

@@ -10,4 +10,7 @@ return [
     'account_group' => [
         'index'  => 'Account Group List',
     ],
+     'unit' => [
+        'index'  => 'Account Group List',
+    ],
 ];

@@ -798,7 +798,9 @@
             let value = $(this).val();
             if(value){
                 $('#print_name').val(value);
-                $('#bank_beneficiary_name').val(value);
+            }
+            else{
+                $('#print_name').val('');
             }
         });
 

@@ -35,7 +35,7 @@ return new class extends Migration
 
             // Basic Flags
             $table->boolean('is_system')->default(false);
-            $table->boolean('is_active')->default(true);
+            $table->boolean('status')->default(true);
         
             // Audit
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();

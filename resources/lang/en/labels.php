@@ -91,5 +91,11 @@ return [
     'gst_type'       =>'GST Type',
     'tax_type'       =>'Tax Type'
   ],
-
+  'unit' => [
+    'name' => 'Name',
+    'print_name' => 'Print Name',
+    'uqc' => 'UQC (for GST e-Return)',
+    'unit_details' => 'Unit Detail',
+  ],
+  
 ];

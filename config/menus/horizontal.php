@@ -270,6 +270,13 @@ return [
                     'slug' => 'accounts.index',
                     'permission' => 'account.list',
                 ],
+                [
+                    'url' => 'masters/units',
+                    'name' => 'Units',         
+                    'icon' => 'menu-icon icon-base ti tabler-ruler',
+                    'slug' => 'units.index',
+                    'permission' => 'unit.list',
+                ],
             ],
 
         ],

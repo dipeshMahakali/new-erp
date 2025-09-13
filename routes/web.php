@@ -11,6 +11,8 @@ use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\TaxCategoryController;
 use App\Http\Controllers\TaxCategoryExportController;
+use App\Http\Controllers\UnitController;
+use App\Http\Controllers\UnitExportController;
 
 Route::middleware('auth')->group(
    function () {
@@ -55,7 +57,6 @@ Route::middleware('auth')->group(
                Route::get('/print', [TaxCategoryExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('export.excel');
             });
-
             
             Route::prefix('accounts')->as('accounts.')->group(function () {
                Route::get('/', [AccountController::class, 'index'])->name('index');
@@ -89,6 +90,22 @@ Route::middleware('auth')->group(
                Route::get('/print', [AccountGroupExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [AccountGroupExportController::class, 'exportExcel'])->name('export.excel');
                
+            });
+
+             Route::prefix('units')->as('units.')->group(function () {
+               Route::get('/', [UnitController::class, 'index'])->name('index');
+               Route::get('/create', [UnitController::class, 'create'])->name('create'); 
+               Route::post('/', [UnitController::class, 'store'])->name('store');       
+               Route::get('/{unit}/edit', [UnitController::class, 'edit'])->name('edit'); 
+               Route::put('/{unit}', [UnitController::class, 'update'])->name('update');   
+               Route::delete('/{unit}', [UnitController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{unit}/show', [UnitController::class, 'show'])->name('show');
+               Route::post('/{unit}/restore', [UnitController::class, 'restore'])->name('restore');
+               Route::get('/list', [UnitController::class, 'list'])->name('list'); 
+
+                // Print and Export
+               Route::get('/print', [UnitExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [UnitExportController::class, 'exportExcel'])->name('export.excel');
             });
          });
       });

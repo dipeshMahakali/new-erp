@@ -20,6 +20,7 @@ class PermissionSeeder extends Seeder
             'tax_category' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
             'account_group' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
             'account' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'unit' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
         ];
 
         $allPermissions = [];

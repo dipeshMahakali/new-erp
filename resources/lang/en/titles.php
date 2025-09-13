@@ -24,5 +24,11 @@ return [
   'company_selection' => [
     'list' => 'Company List',
   ],
-  
+  'unit' => [
+    'list' => 'Unit List',
+    'add' => 'Add Unit',
+    'edit' => 'Edit Unit',
+    'view' => 'View Unit',
+    'page_title' => 'Unit | Master',
+  ],  
 ];

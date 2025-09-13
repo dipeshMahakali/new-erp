@@ -28,7 +28,7 @@ class TaxCategory extends Model
         return 'uuid';
     }
 
-     public function company()
+    public function company()
     {
         return $this->belongsTo(Company::class);
     }
@@ -53,13 +53,6 @@ class TaxCategory extends Model
         return $this->hasMany(AccountTaxDetail::class, 'tax_category_id');
     }
 
-    protected static function booted()
-    {
-        static::created(fn () => Cache::forget("tax_categories_list_" . session('company_id')));
-        static::updated(fn () => Cache::forget("tax_categories_list_" . session('company_id')));
-        static::deleted(fn () => Cache::forget("tax_categories_list_" . session('company_id')));
-    }
-    
     
     public static function nextCode(string $type): int
     {

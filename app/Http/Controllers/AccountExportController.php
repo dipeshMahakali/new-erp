@@ -180,7 +180,7 @@ class AccountExportController extends Controller
 
 
         $companyNameSlug = Str::slug($company->print_name, '_');
-        $fileName = "{$companyNameSlug}_account_groups_" . now()->format('d_m_Y_His') . ".{$format}";
+        $fileName = "{$companyNameSlug}_accounts_" . now()->format('d_m_Y_His') . ".{$format}";
 
         try {
             Excel::store(
@@ -192,7 +192,7 @@ class AccountExportController extends Controller
 
 
             return AjaxResponse::success(
-                message: 'Account Group Exported successfully ({$format})',
+                message: 'Accounts  Exported successfully ({$format})',
                 data: [
                     'file_url' => asset("storage/{$directory}/{$fileName}"),
                     'file_name' => $fileName,

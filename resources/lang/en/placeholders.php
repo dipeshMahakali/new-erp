@@ -55,5 +55,11 @@ return [
         'tax_type' => 'Select Tax Type',
         'filing_frequency' => 'Select Filing Frequency'
     ],
+
+    'unit' => [
+    'name' => 'Enter Unit Name',
+    'print_name' => 'Enter Unit Print Name',
+    'uqc' => 'Enter UQC Code',
+    ],
   //===================End Master Module ===================//
 ];
