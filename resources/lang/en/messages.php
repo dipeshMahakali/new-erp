@@ -15,7 +15,7 @@ return [
     'unexpected_error' => 'Something went wrong. Please try again later.',
     'not_found' => 'The requested resource was not found.',
     'uuid' => 'This entry has already been processed. Please refresh the page to create a new one.'
-    
+
   ],
   'request' => [
     'invalid' => 'Invalid request. Please check your input and try again.',
@@ -69,7 +69,18 @@ return [
     'restored' => 'Unit restored successfully.',
 
     'delete_error' => 'Cannot delete Unit as it is associated with other records.',
-    'has_accounts' => 'Cannot delete Unit as it is associated with Product Master.',
+    'has_unit_conversion' => 'Cannot delete Unit as it is associated with Unit Conversion Master.',
   ],
 
+  'unit_conversion' => [
+    'exists' => 'Unit Conversion already exists.',
+    'not_found' => 'Unit Conversion not found.',
+    'created' => 'Unit Conversion created successfully.',
+    'updated' => 'Unit Conversion updated successfully.',
+    'deleted' => 'Unit Conversion deleted successfully.',
+    'restored' => 'Unit Conversion restored successfully.',
+
+    'delete_error' => 'Cannot delete Unit Conversion as it is associated with other records.',
+    'has_accounts' => 'Cannot delete Unit Conversion as it is associated with Product Master.',
+  ],
 ];

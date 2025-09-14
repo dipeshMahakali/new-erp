@@ -72,9 +72,14 @@ class UnitRepository
     }
 
     
-    public function hasAccounts(Unit $unit):bool
+    public function hasMainUnitConversion(Unit $unit):bool
     {
-        return $unit->accounts()->exists();
+        return $unit->mainUnitConversion()->exists();
+    }
+
+     public function hasSubUnitConversion(Unit $unit):bool
+    {
+        return $unit->subUnitConversion()->exists();
     }
 
     /**

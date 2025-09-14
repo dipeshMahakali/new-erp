@@ -8,17 +8,23 @@ class CommonRepository
     protected $countryRepo;
     protected $stateRepo;
     protected $taxCategoryRepo;
+    protected $unitRepo;
+
 
     public function __construct(
         AccountGroupRepository $accountGroupRepo,
         CountryRepository $countryRepo,
         StateRepository $stateRepo,
-        TaxCategoryRepository $taxCategoryRepo
+        TaxCategoryRepository $taxCategoryRepo,
+        UnitRepository $unitRepo
+
     ) {
         $this->accountGroupRepo  = $accountGroupRepo;
         $this->countryRepo       = $countryRepo;
         $this->stateRepo         = $stateRepo;
         $this->taxCategoryRepo   = $taxCategoryRepo;
+        $this->unitRepo   = $unitRepo;
+
     }
 
     public function getAccountGroups(int $companyId, $columns = ['*'])
@@ -43,5 +49,10 @@ class CommonRepository
 
     public function accountGroupsForFieldValidation(int $companyId){
         return $this->accountGroupRepo->accountGroupsForFieldValidation($companyId);
+    }
+
+    public function getUnits(int $companyId, $columns = ['*'])
+    {
+        return $this->unitRepo->all($companyId, $columns);
     }
 }

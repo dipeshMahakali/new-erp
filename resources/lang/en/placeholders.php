@@ -57,9 +57,15 @@ return [
     ],
 
     'unit' => [
-    'name' => 'Enter Unit Name',
-    'print_name' => 'Enter Unit Print Name',
-    'uqc' => 'Enter UQC Code',
+        'name' => 'Enter Unit Name',
+        'print_name' => 'Enter Unit Print Name',
+        'uqc' => 'Enter UQC Code',
     ],
-  //===================End Master Module ===================//
+
+    'unit_conversion' => [
+        'main_unit_id' => 'Select Main Unit',
+        'sub_unit_id' => 'Select Sub Unit',
+        'conversion_factor' => 'Enter Con. Factor',
+    ],
+    //===================End Master Module ===================//
 ];

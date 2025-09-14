@@ -1,5 +1,5 @@
 <script>
-   const unitCreate  = "{{ route('units.create') }}";   
+    const unitCreate  = "{{ route('units.create') }}";   
     const unitStore   = "{{ route('units.store') }}";
     const unitView    = (uuid) => "{{ route('units.show', ':uuid') }}".replace(':uuid', uuid);    
     const unitEdit    = (uuid) => "{{ route('units.edit', ':uuid') }}".replace(':uuid', uuid); 

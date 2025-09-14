@@ -88,8 +88,8 @@ return [
     'communication' => 'Communication',
     'transport' => 'Transport',
     'tax_category_id' => 'Tax Category',
-    'gst_type'       =>'GST Type',
-    'tax_type'       =>'Tax Type'
+    'gst_type'       => 'GST Type',
+    'tax_type'       => 'Tax Type'
   ],
   'unit' => [
     'name' => 'Name',
@@ -97,5 +97,12 @@ return [
     'uqc' => 'UQC (for GST e-Return)',
     'unit_details' => 'Unit Detail',
   ],
-  
+
+  'unit_conversion' => [
+    'main_unit_id' => 'Main Unit(From)',
+    'sub_unit_id' => 'Sub Unit(To)',
+    'conversion_factor' => 'Conversion Factor',
+    'unit_conversion_details' => 'Unit Conversion Detail',
+  ],
+
 ];

@@ -140,9 +140,13 @@ class UnitController extends Controller
             return AjaxResponse::error(__('messages.request.type'));
         }
 
-        // if ($this->repository->hasAccounts($unit)) {
-        //     return AjaxResponse::error(__('messages.tax_category.has_accounts'));
-        // }
+        if ($this->repository->hasMainUnitConversion($unit)) {
+            return AjaxResponse::error(__('messages.unit.has_unit_conversion'));
+        }
+
+        if ($this->repository->hasSubUnitConversion($unit)) {
+            return AjaxResponse::error(__('messages.unit.has_unit_conversion'));
+        }
 
         try {
             $this->repository->delete($unit);

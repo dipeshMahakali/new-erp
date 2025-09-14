@@ -39,6 +39,16 @@ class Unit extends Model
         return $this->belongsTo(User::class, 'deleted_by');
     }
 
+    public function mainUnitConversion()
+    {
+        return $this->hasMany(UnitConversion::class, 'main_unit_id');
+    }
+
+    public function subUnitConversion()
+    {
+        return $this->hasMany(UnitConversion::class, 'sub_unit_id');
+    }
+
     public static function nextCode(): int
     {
         $maxCode = self::withTrashed()

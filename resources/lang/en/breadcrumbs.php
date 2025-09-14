@@ -10,7 +10,10 @@ return [
     'account_group' => [
         'index'  => 'Account Group List',
     ],
-     'unit' => [
+    'unit' => [
         'index'  => 'Account Group List',
+    ],
+    'unit_conversion' => [
+        'index'  => 'Unit Conversion List',
     ],
 ];

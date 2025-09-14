@@ -31,4 +31,11 @@ return [
     'view' => 'View Unit',
     'page_title' => 'Unit | Master',
   ],  
+  'unit_conversion' => [
+    'list' => 'Unit Conversion List',
+    'add' => 'Add Unit Conversion',
+    'edit' => 'Edit Unit Conversion',
+    'view' => 'View Unit Conversion',
+    'page_title' => 'Unit Conversion | Master',
+  ],  
 ];

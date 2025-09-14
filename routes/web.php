@@ -12,6 +12,7 @@ use App\Http\Controllers\LookupController;
 use App\Http\Controllers\TaxCategoryController;
 use App\Http\Controllers\TaxCategoryExportController;
 use App\Http\Controllers\UnitController;
+use App\Http\Controllers\UnitConversionController;
 use App\Http\Controllers\UnitExportController;
 
 Route::middleware('auth')->group(
@@ -92,7 +93,7 @@ Route::middleware('auth')->group(
                
             });
 
-             Route::prefix('units')->as('units.')->group(function () {
+            Route::prefix('units')->as('units.')->group(function () {
                Route::get('/', [UnitController::class, 'index'])->name('index');
                Route::get('/create', [UnitController::class, 'create'])->name('create'); 
                Route::post('/', [UnitController::class, 'store'])->name('store');       
@@ -103,7 +104,23 @@ Route::middleware('auth')->group(
                Route::post('/{unit}/restore', [UnitController::class, 'restore'])->name('restore');
                Route::get('/list', [UnitController::class, 'list'])->name('list'); 
 
-                // Print and Export
+                  // Print and Export
+               Route::get('/print', [UnitExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [UnitExportController::class, 'exportExcel'])->name('export.excel');
+            });
+
+            Route::prefix('unit-conversions')->as('unit-conversions.')->group(function () {
+               Route::get('/', [UnitConversionController::class, 'index'])->name('index');
+               Route::get('/create', [UnitConversionController::class, 'create'])->name('create'); 
+               Route::post('/', [UnitConversionController::class, 'store'])->name('store');       
+               Route::get('/{unitConversion}/edit', [UnitConversionController::class, 'edit'])->name('edit'); 
+               Route::put('/{unitConversion}', [UnitConversionController::class, 'update'])->name('update');   
+               Route::delete('/{unitConversion}', [UnitConversionController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{unitConversion}/show', [UnitConversionController::class, 'show'])->name('show');
+               Route::post('/{unitConversion}/restore', [UnitConversionController::class, 'restore'])->name('restore');
+               Route::get('/list', [UnitConversionController::class, 'list'])->name('list'); 
+
+                  // Print and Export
                Route::get('/print', [UnitExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [UnitExportController::class, 'exportExcel'])->name('export.excel');
             });
