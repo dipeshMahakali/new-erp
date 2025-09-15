@@ -122,8 +122,8 @@ Route::middleware('auth')->group(
                Route::get('/list', [UnitConversionController::class, 'list'])->name('list'); 
 
                   // Print and Export
-               // Route::get('/print', [UnitExportController::class, 'print'])->name('print');
-               // Route::get('/export-excel', [UnitExportController::class, 'exportExcel'])->name('export.excel');
+               Route::get('/print', [UnitExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [UnitExportController::class, 'exportExcel'])->name('export.excel');
             });
 
             Route::prefix('items')->as('items.')->group(function () {

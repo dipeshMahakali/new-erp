@@ -40,7 +40,7 @@ class Item extends Model
 
         static::creating(function ($item) {
             $lastSku = Item::where('company_id', $item->company_id)
-                ->max('sku');
+                        ->withTrashed()->max('sku');
 
             // Remove prefix if you add one
             $nextNumber = $lastSku ? intval(preg_replace('/[^0-9]/', '', $lastSku)) + 1 : 1;

@@ -8,6 +8,6 @@
     const unitConversionRestore = (uuid) => "{{ route('unit-conversions.restore', ':uuid') }}".replace(':uuid', uuid);
     const unitList    = "{{ route('unit-conversions.list') }}";   
     // Print and Export
-    //  const unitPrint   = "{{ route('unit-conversions.print') }}";   
-    // const unitExportExcel   = "{{ route('unit-conversions.export.excel') }}"; 
+     const unitPrint   = "{{ route('unit-conversions.print') }}";   
+    const unitExportExcel   = "{{ route('unit-conversions.export.excel') }}"; 
 </script>
