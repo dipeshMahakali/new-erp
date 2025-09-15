@@ -105,4 +105,18 @@ return [
     'unit_conversion_details' => 'Unit Conversion Detail',
   ],
 
+  'item' => [
+    'group_details' => 'General Info',
+    'name' => 'Name',
+    'print_name' => 'Print Name',
+    'item_group_id' => 'Group',
+    'unit_id' => 'Unit',
+    'opening_qty' => 'Op. Stock(Qty.)',
+    'opening_value' => 'Op. Value(Rs.)',
+    'tax_info' => 'Tax Info',
+    'tax_category_id' => 'Tax Category',
+    'hsn_sac_code'    => 'HSN/SAC Code',
+    'is_maintain_stock_balance'    => 'Maintain Stock Bal.',
+  ],
+
 ];

@@ -38,4 +38,11 @@ return [
     'view' => 'View Unit Conversion',
     'page_title' => 'Unit Conversion | Master',
   ],  
+  'item' => [
+    'list' => 'Item List',
+    'add' => 'Add Item',
+    'edit' => 'Edit Item',
+    'view' => 'View Item',
+    'page_title' => 'Item | Master',
+  ],  
 ];

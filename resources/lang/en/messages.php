@@ -83,4 +83,16 @@ return [
     'delete_error' => 'Cannot delete Unit Conversion as it is associated with other records.',
     'has_accounts' => 'Cannot delete Unit Conversion as it is associated with Product Master.',
   ],
+
+  'item' => [
+    'exists' => 'Item already exists.',
+    'not_found' => 'Item not found.',
+    'created' => 'Item created successfully.',
+    'updated' => 'Item updated successfully.',
+    'deleted' => 'Item deleted successfully.',
+    'restored' => 'Item restored successfully.',
+
+    'delete_error' => 'Cannot delete Item as it is associated with other records.',
+    'has_accounts' => 'Cannot delete Item as it is associated with Account Master.',
+  ],
 ];

@@ -38,3 +38,8 @@ const companySelectSet = "{{ route('select-company.store') }}";
 @if(Route::is('unit-conversions.*'))
 @include('_partials.routes.unit-conversions')
 @endif
+
+{{-- Item --}}
+@if(Route::is('items.*'))
+@include('_partials.routes.items')
+@endif

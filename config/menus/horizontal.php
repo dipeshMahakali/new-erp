@@ -277,12 +277,19 @@ return [
                     'slug' => 'units.index',
                     'permission' => 'unit.list',
                 ],
-                 [
+                [
                     'url' => 'masters/unit-conversions',
                     'name' => 'Unit Conversions',         
                     'icon' => 'menu-icon icon-base ti tabler-exchange',
                     'slug' => 'unit-conversions.index',
                     'permission' => 'unit_conversion.list',
+                ],
+                [
+                    'url' => 'masters/items',
+                    'name' => 'Item',         
+                    'icon' => 'menu-icon icon-base ti tabler-package',
+                    'slug' => 'items.index',
+                    'permission' => 'item.list',
                 ],
             ],
 

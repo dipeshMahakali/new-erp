@@ -67,5 +67,17 @@ return [
         'sub_unit_id' => 'Select Sub Unit',
         'conversion_factor' => 'Enter Con. Factor',
     ],
+    'item' => [
+        'name' => 'Enter Item Name',
+        'print_name' => 'Enter Print Item Name',
+        'item_group_id' => 'Select Item Group',
+        'unit_id' => 'Select Unit',
+        'opening_qty' => 'Enter Opening Stock',
+        'opening_value' => 'Enter Opening Value',
+        'tax_category_id' => 'Select Tax Category',
+        'hsn_sac_code' => 'Enter SAC/HSN Code',
+        'is_maintain_stock_balance'    => 'Select Yes/No',
+    ],
+
     //===================End Master Module ===================//
 ];

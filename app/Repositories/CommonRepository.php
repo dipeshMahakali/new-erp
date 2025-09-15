@@ -9,6 +9,7 @@ class CommonRepository
     protected $stateRepo;
     protected $taxCategoryRepo;
     protected $unitRepo;
+    protected $accountRepo;
 
 
     public function __construct(
@@ -16,7 +17,8 @@ class CommonRepository
         CountryRepository $countryRepo,
         StateRepository $stateRepo,
         TaxCategoryRepository $taxCategoryRepo,
-        UnitRepository $unitRepo
+        UnitRepository $unitRepo,
+        AccountRepository $accountRepo
 
     ) {
         $this->accountGroupRepo  = $accountGroupRepo;
@@ -24,6 +26,7 @@ class CommonRepository
         $this->stateRepo         = $stateRepo;
         $this->taxCategoryRepo   = $taxCategoryRepo;
         $this->unitRepo   = $unitRepo;
+        $this->accountRepo   = $accountRepo;
 
     }
 
@@ -54,5 +57,10 @@ class CommonRepository
     public function getUnits(int $companyId, $columns = ['*'])
     {
         return $this->unitRepo->all($companyId, $columns);
+    }
+
+    public function getAccounts(int $companyId, $columns = ['*'])
+    {
+        return $this->accountRepo->all($companyId, $columns);
     }
 }

@@ -16,4 +16,7 @@ return [
     'unit_conversion' => [
         'index'  => 'Unit Conversion List',
     ],
+    'item' => [
+        'index'  => 'Item List',
+    ],
 ];

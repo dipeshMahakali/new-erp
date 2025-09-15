@@ -83,5 +83,9 @@ return [
         'supplier' => 'Supplier',
         'customer' => 'Customer',
     ],
+    'is_maintain_stock_balance' => [
+        'yes' => 'Yes',
+        'no' => 'No',
+    ],
     
 ];
