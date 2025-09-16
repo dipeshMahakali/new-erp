@@ -19,9 +19,13 @@ class ItemRepository
     /**
      * Get all tax categories for a company.
      */
-    public function all(int $companyId, array $columns = ['*']): Collection
+    public function all(int $companyId, array $columns = ['*'], array $with = []): Collection
     {
-        return $this->model->select($columns)->where('company_id', $companyId)->orderBy('name')->get();
+        return $this->model->select($columns)->where('company_id', $companyId)
+        ->when(!empty($with), function ($query) use ($with) {
+            $query->with($with);
+        })
+        ->orderBy('name')->get();
     }
 
     /**

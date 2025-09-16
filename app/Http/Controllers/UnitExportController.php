@@ -86,7 +86,7 @@ class UnitExportController extends Controller
 
         $data = [
             'company' => $company,
-            'units' => $unit,
+            'units' => $units,
             'table' => $table,
         ];
 

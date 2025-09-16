@@ -291,6 +291,13 @@ return [
                     'slug' => 'items.index',
                     'permission' => 'item.list',
                 ],
+                [
+                    'url' => 'masters/bill-sundries',
+                    'name' => 'Bill Sundry',         
+                    'icon' => 'menu-icon icon-base ti tabler-receipt-2',
+                    'slug' => 'bill-sundries.index',
+                    'permission' => 'bill_sundry.list',
+                ],
             ],
 
         ],

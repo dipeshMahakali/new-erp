@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Tax Categories — Print</title>
+    <title>Units — Print</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @vite(['resources/assets/vendor/scss/core.scss','resources/assets/vendor/js/bootstrap.js'])
     <style>
@@ -149,7 +149,7 @@
     </style>
 </head>
 @php
-$reportTitle = "Tax Category Report";
+$reportTitle = "Unit Report";
 $page = 1;
 $rowCountOnPage = 0;
 $firstPageRows = 35;

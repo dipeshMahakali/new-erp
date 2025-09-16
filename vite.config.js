@@ -78,6 +78,10 @@ export default defineConfig({
         'resources/js/master/tax-category.js',
         'resources/js/master/account-group.js',
         'resources/js/master/account.js',
+        'resources/js/master/unit.js',
+        'resources/js/master/unit-conversion.js',
+        'resources/js/master/item.js',
+        'resources/js/master/bill-sundry.js',
         
       ],
       refresh: true

@@ -4,11 +4,13 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AccountExportController;
 use App\Http\Controllers\AccountGroupController;
 use App\Http\Controllers\AccountGroupExportController;
+use App\Http\Controllers\BillSundryController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanySelectorController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\ItemExportController;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\TaxCategoryController;
 use App\Http\Controllers\TaxCategoryExportController;
@@ -138,8 +140,24 @@ Route::middleware('auth')->group(
                Route::get('/list', [ItemController::class, 'list'])->name('list'); 
 
                   // Print and Export
-               // Route::get('/print', [UnitExportController::class, 'print'])->name('print');
-               // Route::get('/export-excel', [UnitExportController::class, 'exportExcel'])->name('export.excel');
+               Route::get('/print', [ItemExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [ItemExportController::class, 'exportExcel'])->name('export.excel');
+            });
+
+            Route::prefix('bill-sundries')->as('bill-sundries.')->group(function () {
+               Route::get('/', [BillSundryController::class, 'index'])->name('index');
+               Route::get('/create', [BillSundryController::class, 'create'])->name('create'); 
+               Route::post('/', [BillSundryController::class, 'store'])->name('store');       
+               Route::get('/{item}/edit', [BillSundryController::class, 'edit'])->name('edit'); 
+               Route::put('/{item}', [BillSundryController::class, 'update'])->name('update');   
+               Route::delete('/{item}', [BillSundryController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{item}/show', [BillSundryController::class, 'show'])->name('show');
+               Route::post('/{item}/restore', [BillSundryController::class, 'restore'])->name('restore');
+               Route::get('/list', [BillSundryController::class, 'list'])->name('list'); 
+
+                  // Print and Export
+               // Route::get('/print', [ItemExportController::class, 'print'])->name('print');
+               // Route::get('/export-excel', [ItemExportController::class, 'exportExcel'])->name('export.excel');
             });
          });
       });

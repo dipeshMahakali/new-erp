@@ -7,5 +7,9 @@
     const itemDestroy = (uuid) => "{{ route('items.destroy', ':uuid') }}".replace(':uuid', uuid);
     const itemRestore = (uuid) => "{{ route('items.restore', ':uuid') }}".replace(':uuid', uuid);
     const itemList   = "{{ route('items.list') }}";   
+
+    // Print and Export
+    const itemPrint   = "{{ route('items.print') }}";   
+    const itemExportExcel   = "{{ route('items.export.excel') }}"; 
     
 </script>

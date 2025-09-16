@@ -19,6 +19,21 @@ class Item extends Model
         return 'uuid';
     }
 
+    public function itemGroup()
+    {
+        return $this->belongsTo(ItemGroup::class, 'item_group_id');
+    }
+
+    public function taxCategory()
+    {
+        return $this->belongsTo(TaxCategory::class, 'tax_category_id');
+    }
+
+    public function unit()
+    {
+        return $this->belongsTo(Unit::class, 'unit_id');
+    }
+
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');

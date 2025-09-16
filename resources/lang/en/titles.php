@@ -45,4 +45,11 @@ return [
     'view' => 'View Item',
     'page_title' => 'Item | Master',
   ],  
+  'bill_sundry' => [
+    'list' => 'Bill Sundry List',
+    'add' => 'Add Bill Sundry',
+    'edit' => 'Edit Bill Sundry',
+    'view' => 'View Bill Sundry',
+    'page_title' => 'Bill Sundry | Master',
+  ],  
 ];
