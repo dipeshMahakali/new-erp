@@ -78,6 +78,16 @@ return [
         'hsn_sac_code' => 'Enter SAC/HSN Code',
         'is_maintain_stock_balance'    => 'Select Yes/No',
     ],
+    'bill_sundry' => [
+        'name' => 'Enter Bill Sundry Name',
+        'print_name' => 'Enter Bill Sundry Print Name',
+        'bill_sundry_type' => 'Select Type',
+        'nature' => 'Select nature',
+        'default_value' => 'Enter Default Value',
+        'specify_account_purchase' => 'Select Account',
+        'specify_account_sale' => 'Select Account'
+    ],
+    
 
     //===================End Master Module ===================//
 ];

@@ -19,4 +19,7 @@ return [
     'item' => [
         'index'  => 'Item List',
     ],
+    'bill_sundry' => [
+        'index'  => 'Bill Sundry List',
+    ],
 ];

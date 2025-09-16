@@ -119,4 +119,26 @@ return [
     'is_maintain_stock_balance'    => 'Maintain Stock Bal.',
   ],
 
+  'bill_sundry' => [
+    'general_details' => 'General Info',
+    'sale_voucher' => 'In Sale',
+    'bill_sundry_type' => 'Bill Sundry Type',
+    'purchase_voucher' => 'In Purchase',
+    'name' => 'Name',
+    'print_name' => 'Print Name',
+    'specify_account_sale' => 'Specify Sale Account',
+    'specify_account_purchase' =>'Specify Purchase Account', 
+    'default_value' =>'Default Value', 
+    'round_of_amount' =>'Round Off ',
+    // 'print_name' => 'Print Name',
+    // 'item_group_id' => 'Group',
+    // 'unit_id' => 'Unit',
+    // 'opening_qty' => 'Op. Stock(Qty.)',
+    // 'opening_value' => 'Op. Value(Rs.)',
+    // 'tax_info' => 'Tax Info',
+    // 'tax_category_id' => 'Tax Category',
+    // 'hsn_sac_code'    => 'HSN/SAC Code',
+    // 'is_maintain_stock_balance'    => 'Maintain Stock Bal.',
+  ],
+
 ];

@@ -87,5 +87,16 @@ return [
         'yes' => 'Yes',
         'no' => 'No',
     ],
+    'bill_sundry_nature' => [
+        'other' => 'Other',
+        'sgst' => 'SGST',
+        'cgst' => 'CGST',
+        'igst' => 'IGST',
+        'round_off' => 'Round Off',
+    ],
+    'bill_sundry_type' => [
+        'additive' => 'Additive',
+        'subtractive' => 'Subtractive',
+    ],
     
 ];

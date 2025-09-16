@@ -38,7 +38,7 @@
 <div class="container-fluid p-0 m-0 py-1">
     <div class="d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center">
-            <h5 class="mb-1 fw-bold p-1 rounded ">{{ __('titles.bill-sundry.list') }}</h5>
+            <h5 class="mb-1 fw-bold p-1 rounded ">{{ __('titles.bill_sundry.list') }}</h5>
         </div>
         <div>
             <nav aria-label="breadcrumb">
@@ -48,7 +48,7 @@
                             <i class="bi bi-people"></i> {{ __('breadcrumbs.dashboard') }}
                         </a>
                     </li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ __('breadcrumbs.bill-sundry.index') }}
+                    <li class="breadcrumb-item active" aria-current="page">{{ __('breadcrumbs.bill_sundry.index') }}
                     </li>
                 </ol>
             </nav>
