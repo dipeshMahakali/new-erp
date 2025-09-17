@@ -4,11 +4,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 @endphp
 
 <!-- Modal Start -->
-<x-modal 
-    id="bill_sundry_modal" 
-    :title="$modalData['title'] ?? ''" 
-    size="modal-xl"
-    :footer-buttons="[
+<x-modal id="bill_sundry_modal" :title="$modalData['title'] ?? ''" size="modal-xl" :footer-buttons="[
         [
             'type' => 'submit',
             'form' => 'bill_sundry_form',
@@ -28,63 +24,163 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             'spinner' => false,
             'dismiss' => 'modal'
         ]
-    ]"
->
+    ]">
     <x-form id="bill_sundry_form">
         {{-- <div class="row g-3"> --}}
-            {{--  Hidden Inputs --}}
-            <x-input type="hidden" name="uuid" id="uuid" :data="$data" value="{{ $modalData['uuid'] ?? '' }}" />
-            <x-input type="hidden" name="form_mode" id="form_mode" :data="$data" value="{{ $formMode }}" />
+        {{-- Hidden Inputs --}}
+        <x-input type="hidden" name="uuid" id="uuid" :data="$data" value="{{ $modalData['uuid'] ?? '' }}" />
+        <x-input type="hidden" name="form_mode" id="form_mode" :data="$data" value="{{ $formMode }}" />
 
-            <!-- Category Details -->
-            <x-form-fieldset 
-                title="{{ __('labels.bill_sundry.general_details') }}"
-                fieldset-class="border rounded p-3 mb-3"
-                legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
-                row-class="">
-                <div class="row">
-                    <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.bill_sundry.name')" :required="true">
-                        <x-input type="text" name="name" id="name"
-                            :placeholder="__('placeholders.bill_sundry.name')"
-                            :data="$data"
-                            data-key="name" :form-mode="$formMode" />
-                    </x-form-field-wrapper>
-                    <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.bill_sundry.print_name')" :required="true">
-                        <x-input type="text" name="print_name" id="print_name"
-                            :placeholder="__('placeholders.bill_sundry.print_name')"
-                            :data="$data"
-                            data-key="print_name" :form-mode="$formMode" />
-                    </x-form-field-wrapper>
-                    <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.bill_sundry.bill_sundry_type')" :required="true">
-                        @php
-                                $gstType = config('constants.bill_sundry_type');
+        <!-- Category Details -->
+        <x-form-fieldset title="{{ __('labels.bill_sundry.general_details') }}" fieldset-class="border rounded p-3 mb-3"
+            legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
+            <div class="row">
+                <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.bill_sundry.name')" :required="true">
+                    <x-input type="text" name="name" id="name" :placeholder="__('placeholders.bill_sundry.name')"
+                        :data="$data" data-key="name" :form-mode="$formMode" />
+                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.bill_sundry.print_name')"
+                    :required="true">
+                    <x-input type="text" name="print_name" id="print_name"
+                        :placeholder="__('placeholders.bill_sundry.print_name')" :data="$data" data-key="print_name"
+                        :form-mode="$formMode" />
+                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.bill_sundry.bill_sundry_type')"
+                    :required="true">
+                    @php
+                    $gstType = config('constants.bill_sundry_type');
+                    @endphp
+                    <x-select id="bill_sundry_type" name="bill_sundry_type" :options="$gstType"
+                        :placeHolder="__('placeholders.bill_sundry.bill_sundry_type')"
+                        :selected="$data?->bill_sundry_type ?? 'additive'" :disabled="$formMode === 'view'" class="" />
+                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.bill_sundry.default_value')"
+                    :required="true">
+                    <x-input type="text" name="default_value" id="default_value"
+                        :placeholder="__('placeholders.bill_sundry.default_value')" :data="$data"
+                        data-key="default_value" :form-mode="$formMode" />
+                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-2    col-12"
+                    :label="__('labels.bill_sundry.bill_sundry_amount_round_off')" :required="true">
+                    @php
+                    $gstType = config('constants.bill_sundry_amount_round_off');
+                    @endphp
+                    <x-select id="bill_sundry_amount_round_off" name="bill_sundry_amount_round_off" :options="$gstType"
+                        :placeHolder="__('placeholders.bill_sundry.bill_sundry_amount_round_off')"
+                        :selected="$data?->bill_sundry_amount_round_off ?? 'yes'" :disabled="$formMode === 'view'"
+                        class="" />
+                </x-form-field-wrapper>
+            </div>
+        </x-form-fieldset>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <x-form-fieldset title="{{ __('labels.bill_sundry.purchase_voucher') }}"
+                    fieldset-class="border rounded p-3 mb-3"
+                    legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
+                    <div class="row">
+                        <x-form-field-wrapper class="col-lg-5 col-12"
+                            :label="__('labels.bill_sundry.adjust_in_purchase_amount')" :required="true">
+                            @php
+                            $adjustInPurchase = config('constants.adjust_in_purchase_amount');
                             @endphp
-                            <x-select id="bill_sundry_type" name="bill_sundry_type" :options="$gstType" :placeHolder="__('placeholders.bill_sundry.bill_sundry_type')"
-                                :selected="$data?->bill_sundry_type ?? 'additive'"  :disabled="$formMode === 'view'" 
+                            <x-select id="adjust_in_purchase_amount" name="adjust_in_purchase_amount"
+                                :options="$adjustInPurchase"
+                                :placeHolder="__('placeholders.bill_sundry.adjust_in_purchase_amount')"
+                                :selected="$data?->adjust_in_purchase_amount ?? 'yes'" :disabled="$formMode === 'view'"
                                 class="" />
-                    </x-form-field-wrapper>
-                </div>
-                <div class="row">
-                    <x-form-field-wrapper class="col-lg-2 col-12"  :label="__('labels.bill_sundry.default_value')" :required="true">
-                        <x-input type="text" name="default_value" id="default_value"
-                            :placeholder="__('placeholders.bill_sundry.default_value')"
-                            :data="$data"
-                            data-key="default_value" :form-mode="$formMode" />
-                    </x-form-field-wrapper>
+                        </x-form-field-wrapper>
 
-                    <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.bill_sundry.specify_account_purchase')">
-                        <x-select id="specify_account_purchase" name="specify_account_purchase" :options="collect($modalData['accounts']->pluck('name', 'id'))" :placeHolder="__('placeholders.bill_sundry.specify_account_purchase')"
-                        :selected="$data->specify_account_purchase ?? ''"  :disabled="$formMode === 'view'" class="" />
-                    </x-form-field-wrapper>
+                        <x-form-field-wrapper class="col-lg-7 col-12"
+                            :label="__('labels.bill_sundry.specify_purchase_account_id')" :required="true"
+                            id="specify_purchase_account_id_section">
+                            <x-select id="specify_purchase_account_id" name="specify_purchase_account_id"
+                                :options="$modalData['accounts']->pluck('name', 'id')"
+                                :placeHolder="__('placeholders.bill_sundry.specify_purchase_account_id')"
+                                :selected="$data?->specify_purchase_account_id ?? ''" :disabled="$formMode === 'view'"
+                                class="" />
+                        </x-form-field-wrapper>
+                    </div>
+                    <div class="row mt-3">
+                        <x-form-field-wrapper class="col-lg-5 col-12"
+                            :label="__('labels.bill_sundry.adjust_in_purchase_party_amount')" :required="true">
+                            @php
+                            $adjustInPurchase = config('constants.adjust_in_purchase_party_amount');
+                            @endphp
+                            <x-select id="adjust_in_purchase_party_amount" name="adjust_in_purchase_party_amount"
+                                :options="$adjustInPurchase"
+                                :placeHolder="__('placeholders.bill_sundry.adjust_in_purchase_party_amount')"
+                                :selected="$data?->adjust_in_purchase_party_amount ?? 'yes'"
+                                :disabled="$formMode === 'view'" class="" />
+                        </x-form-field-wrapper>
 
-                    <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.bill_sundry.specify_account_sale')">
-                        <x-select id="specify_account_sale" name="specify_account_sale" :options="collect($modalData['accounts']->pluck('name', 'id'))" :placeHolder="__('placeholders.bill_sundry.specify_account_sale')"
-                        :selected="$data->specify_account_sale ?? ''"  :disabled="$formMode === 'view'" class="" />
-                    </x-form-field-wrapper>
-                </div>
-            </x-form-fieldset>
+                        <x-form-field-wrapper class="col-lg-7 col-12"
+                            :label="__('labels.bill_sundry.specify_purchase_party_account_id')" :required="true"
+                            id="specify_purchase_party_account_id_section">
+                            <x-select id="specify_purchase_party_account_id" name="specify_purchase_party_account_id"
+                                :options="$modalData['accounts']->pluck('name', 'id')"
+                                :placeHolder="__('placeholders.bill_sundry.specify_purchase_party_account_id')"
+                                :selected="$data?->specify_purchase_party_account_id ?? ''"
+                                :disabled="$formMode === 'view'" class="" />
+                        </x-form-field-wrapper>
+                    </div>
+                </x-form-fieldset>
+            </div>
+            <div class="col-lg-6">
+                <x-form-fieldset title="{{ __('labels.bill_sundry.sale_voucher') }}"
+                    fieldset-class="border rounded p-3 mb-3"
+                    legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
+                    <div class="row">
+                        <x-form-field-wrapper class="col-lg-5 col-12"
+                            :label="__('labels.bill_sundry.adjust_in_sale_amount')" :required="true">
+                            @php
+                            $adjustInPurchase = config('constants.adjust_in_sale_amount');
+                            @endphp
+                            <x-select id="adjust_in_sale_amount" name="adjust_in_sale_amount"
+                                :options="$adjustInPurchase"
+                                :placeHolder="__('placeholders.bill_sundry.adjust_in_sale_amount')"
+                                :selected="$data?->adjust_in_sale_amount ?? 'yes'" :disabled="$formMode === 'view'"
+                                class="" />
+                        </x-form-field-wrapper>
 
-           
+                        <x-form-field-wrapper class="col-lg-7 col-12"
+                            :label="__('labels.bill_sundry.specify_sale_account_id')" :required="true"
+                            id="specify_sale_account_id_section">
+                            <x-select id="specify_sale_account_id" name="specify_sale_account_id"
+                                :options="$modalData['accounts']->pluck('name', 'id')"
+                                :placeHolder="__('placeholders.bill_sundry.specify_sale_account_id')"
+                                :selected="$data?->specify_sale_account_id ?? ''" :disabled="$formMode === 'view'"
+                                class="" />
+                        </x-form-field-wrapper>
+                    </div>
+                    <div class="row mt-3">
+                        <x-form-field-wrapper class="col-lg-5 col-12"
+                            :label="__('labels.bill_sundry.adjust_in_sale_party_amount')" :required="true">
+                            @php
+                            $adjustInPurchase = config('constants.adjust_in_sale_party_amount');
+                            @endphp
+                            <x-select id="adjust_in_sale_party_amount" name="adjust_in_sale_party_amount"
+                                :options="$adjustInPurchase"
+                                :placeHolder="__('placeholders.bill_sundry.adjust_in_sale_party_amount')"
+                                :selected="$data?->adjust_in_sale_party_amount ?? 'yes'"
+                                :disabled="$formMode === 'view'" class="" />
+                        </x-form-field-wrapper>
+
+                        <x-form-field-wrapper class="col-lg-7 col-12"
+                            :label="__('labels.bill_sundry.specify_sale_party_account_id')" :required="true"
+                            id="specify_sale_party_account_id_section">
+                            <x-select id="specify_sale_party_account_id" name="specify_sale_party_account_id"
+                                :options="$modalData['accounts']->pluck('name', 'id')"
+                                :placeHolder="__('placeholders.bill_sundry.specify_sale_party_account_id')"
+                                :selected="$data?->specify_sale_party_account_id ?? ''" :disabled="$formMode === 'view'"
+                                class="" />
+                        </x-form-field-wrapper>
+                    </div>
+                </x-form-fieldset>
+            </div>
+
+        </div>
+
     </x-form>
 </x-modal>
 
@@ -259,7 +355,16 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         }
     });
 
-    const select2Ids = ['bill_sundry_type','specify_account_purchase','specify_account_sale']
+    let hideSection = ['specify_sale_party_account_id_section','specify_sale_account_id_section','specify_purchase_party_account_id_section','specify_purchase_account_id_section'];
+
+    hideSection.forEach(id => {
+        const section = $(`#${id}`);
+        section.hide(); // ✅ extra parenthesis દૂર
+    });
+
+      
+
+    const select2Ids = ['bill_sundry_type','adjust_in_purchase_amount','adjust_in_sale_amount','specify_purchase_account_id','adjust_in_purchase_party_amount','specify_purchase_party_account_id','specify_sale_account_id','adjust_in_sale_party_amount','specify_sale_party_account_id','bill_sundry_amount_round_off']
 
         select2Ids.forEach(element => {
             let id = `#${element}`;

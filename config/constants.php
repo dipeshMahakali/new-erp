@@ -98,5 +98,25 @@ return [
         'additive' => 'Additive',
         'subtractive' => 'Subtractive',
     ],
+    'adjust_in_sale_amount' => [
+        'yes' => 'Yes',
+        'no' => 'No'
+    ],
+    'adjust_in_purchase_amount' => [
+        'yes' => 'Yes',
+        'no' => 'No'
+    ],
+    'adjust_in_purchase_party_amount' => [
+        'yes' => 'Yes',
+        'no' => 'No'
+    ],
+    'adjust_in_sale_party_amount' => [
+        'yes' => 'Yes',
+        'no' => 'No'
+    ],
+    'bill_sundry_amount_round_off' => [
+        'yes' => 'Yes',
+        'no' => 'No'
+    ],
     
 ];

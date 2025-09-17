@@ -84,8 +84,19 @@ return [
         'bill_sundry_type' => 'Select Type',
         'nature' => 'Select nature',
         'default_value' => 'Enter Default Value',
-        'specify_account_purchase' => 'Select Account',
-        'specify_account_sale' => 'Select Account'
+        
+
+        'adjust_in_purchase_amount' => 'Select Yes/No',
+        'specify_purchase_account_id' => 'Select Account',
+        'specify_purchase_party_account_id' => 'Select Account',
+        'adjust_in_purchase_party_amount' => 'Select Yes/No',
+        
+        'adjust_in_sale_amount' => 'Select Yes/No',
+        'specify_sale_account_id' => 'Select Account',
+        'specify_sale_party_account_id' => 'Select Account',
+        'adjust_in_sale_party_amount' => 'Select Yes/No',
+        'bill_sundry_amount_round_off' => 'Select Yes/No',
+
     ],
     
 
