@@ -98,19 +98,19 @@ return [
         'additive' => 'Additive',
         'subtractive' => 'Subtractive',
     ],
-    'adjust_in_sale_amount' => [
+    'sale_adjust_in_amount' => [
         'yes' => 'Yes',
         'no' => 'No'
     ],
-    'adjust_in_purchase_amount' => [
+    'purchase_adjust_in_amount' => [
         'yes' => 'Yes',
         'no' => 'No'
     ],
-    'adjust_in_purchase_party_amount' => [
+    'purchase_adjust_in_party_amount' => [
         'yes' => 'Yes',
         'no' => 'No'
     ],
-    'adjust_in_sale_party_amount' => [
+    'sale_adjust_in_party_amount' => [
         'yes' => 'Yes',
         'no' => 'No'
     ],
@@ -119,4 +119,29 @@ return [
         'no' => 'No'
     ],
     
+    'purchase_post_over_and_above' => [
+        'yes' => 'Yes',
+        'no' => 'No'
+    ],
+    'purchase_account_type' => [
+        'specify_account' => 'Specify Account hear',
+        'specify_account_in_voucher' => 'Specify Account in Voucher'
+    ],
+    'purchase_party_account_type' => [
+        'specify_account' => 'Specify Account hear',
+        'specify_account_in_voucher' => 'Specify Account in Voucher'
+    ],
+    
+    'sale_post_over_and_above' => [
+        'yes' => 'Yes',
+        'no' => 'No'
+    ],
+    'sale_account_type' => [
+        'specify_account' => 'Specify Account hear',
+        'specify_account_in_voucher' => 'Specify Account in Voucher'
+    ],
+    'sale_party_account_type' => [
+        'specify_account' => 'Specify Account hear',
+        'specify_account_in_voucher' => 'Specify Account in Voucher'
+    ],
 ];

@@ -129,15 +129,33 @@ return [
     'default_value' =>'Default Value', 
     'round_of_amount' =>'Round Off ',
 
-    'adjust_in_purchase_amount' => 'Adjust in Purchase Amount',
-    'specify_purchase_account_id' => 'Select Account to Adjust',
-    'specify_purchase_party_account_id' => 'Select Account to Adjust',
-    'adjust_in_purchase_party_amount' => 'Adjust in Party Amount',
+    //Purchase =========================
+    //1st Row
+    'purchase_adjust_in_amount' => 'Adjust in Amount',
+    'purchase_account_type' => 'Specify Account Type',
+    'purchase_account_id' => 'Select Account',
     
-    'adjust_in_sale_amount' => 'Adjust in Sale Amount',
-    'specify_sale_account_id' => 'Select Account',
-    'specify_sale_party_account_id' => 'Select Account',
-    'adjust_in_sale_party_amount' => 'Adjust in Party Amount',
+    //2nd Row
+    'purchase_adjust_in_party_amount' => 'Adjust in Amount',
+    'purchase_party_account_type' => 'Specify Account Type',
+    'purchase_party_account_id' => 'Select Account',
+
+    //3rd Row
+    'purchase_post_over_and_above'  => 'Post Over & Above',
+    
+    //Sale ================================
+    //1st Row
+    'sale_adjust_in_amount' => 'Adjust in Amount',
+    'sale_account_type' => 'Specify Account Type',
+    'sale_account_id' => 'Select Account',
+
+    //2nd Row
+    'sale_adjust_in_party_amount' => 'Adjust in Party Amount',
+    'sale_party_account_type' => 'Specify Party Account Type',
+    'sale_party_account_id' => 'Select Party Account',
+
+    //3rd Row
+    'sale_post_over_and_above'  => 'Post Over & Above',
 
     'bill_sundry_amount_round_off'  => 'Round Off',
   ],

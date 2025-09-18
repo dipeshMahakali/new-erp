@@ -82,21 +82,28 @@ return [
         'name' => 'Enter Bill Sundry Name',
         'print_name' => 'Enter Bill Sundry Print Name',
         'bill_sundry_type' => 'Select Type',
-        'nature' => 'Select nature',
+        'nature' => 'Select Nature',
         'default_value' => 'Enter Default Value',
-        
 
-        'adjust_in_purchase_amount' => 'Select Yes/No',
-        'specify_purchase_account_id' => 'Select Account',
-        'specify_purchase_party_account_id' => 'Select Account',
-        'adjust_in_purchase_party_amount' => 'Select Yes/No',
+        //Sale
+        'sale_adjust_in_amount' => 'Select Yes/No',
+        'sale_account_id' => 'Select Account',
+        'sale_party_account_id' => 'Select Account',
+        'sale_adjust_in_party_amount' => 'Select Yes/No',
+        'sale_post_over_and_above' => 'Select Yes/No',
+        'sale_account_type' => 'Select Option',
+        'sale_party_account_type' => 'Select Option',
+
+        //Purchase
+        'purchase_adjust_in_amount' => 'Select Yes/No',
+        'purchase_account_id' => 'Select Account',
+        'purchase_party_account_id' => 'Select Account',
+        'purchase_adjust_in_party_amount' => 'Select Yes/No',
+        'purchase_post_over_and_above' => 'Select Yes/No',
+        'purchase_account_type' => 'Select Option',
+        'purchase_party_account_type' => 'Select Option',
         
-        'adjust_in_sale_amount' => 'Select Yes/No',
-        'specify_sale_account_id' => 'Select Account',
-        'specify_sale_party_account_id' => 'Select Account',
-        'adjust_in_sale_party_amount' => 'Select Yes/No',
         'bill_sundry_amount_round_off' => 'Select Yes/No',
-
     ],
     
 
