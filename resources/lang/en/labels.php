@@ -131,12 +131,12 @@ return [
 
     //Purchase =========================
     //1st Row
-    'purchase_adjust_in_amount' => 'Adjust in Amount',
+    'purchase_adjust_in_amount' => 'Adjust in Purchase Amount',
     'purchase_account_type' => 'Specify Account Type',
     'purchase_account_id' => 'Select Account',
     
     //2nd Row
-    'purchase_adjust_in_party_amount' => 'Adjust in Amount',
+    'purchase_adjust_in_party_amount' => 'Adjust in Party Amount',
     'purchase_party_account_type' => 'Specify Account Type',
     'purchase_party_account_id' => 'Select Account',
 
@@ -145,7 +145,7 @@ return [
     
     //Sale ================================
     //1st Row
-    'sale_adjust_in_amount' => 'Adjust in Amount',
+    'sale_adjust_in_amount' => 'Adjust in Sale Amount',
     'sale_account_type' => 'Specify Account Type',
     'sale_account_id' => 'Select Account',
 

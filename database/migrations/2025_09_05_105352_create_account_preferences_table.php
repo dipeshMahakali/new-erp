@@ -14,18 +14,17 @@ return new class extends Migration
         Schema::create('account_preferences', function (Blueprint $table) {
             $table->id();
         
-            // Foreign keys
-            $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
-            $table->foreignId('sale_type_id')->nullable()->constrained('sale_types')->onDelete('set null');
-            $table->foreignId('purchase_type_id')->nullable()->constrained('purchase_types')->onDelete('set null');
-            
-        
             // Fields
             $table->enum('transport_mode', ['road','air','rail','ship'])->default('road');
             $table->integer('distance')->default(0);
             $table->string('station')->nullable();
             $table->string('contact_person')->nullable();
             $table->string('transport')->nullable();
+
+            // Foreign keys
+            $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
+            $table->foreignId('sale_type_id')->nullable()->constrained('sale_types')->onDelete('set null');
+            $table->foreignId('purchase_type_id')->nullable()->constrained('purchase_types')->onDelete('set null');
             
             $table->softDeletes();
             $table->timestamps();

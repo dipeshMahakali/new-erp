@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\AjaxResponse;
+use App\Http\Requests\StoreBillSundryRequest;
 use App\Http\Requests\StoreTaxCategoryRequest;
 use App\Http\Requests\UpdateTaxCategoryRequest;
 use App\Models\BillSundry;
@@ -76,9 +77,16 @@ class BillSundryController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreBillSundryRequest $request)
     {
-        //
+        if (!$request->ajax()) {
+            return AjaxResponse::error(__('messages.request.type'));
+        }
+
+        $validated = $request->validated();
+        
+
+
     }
 
     /**

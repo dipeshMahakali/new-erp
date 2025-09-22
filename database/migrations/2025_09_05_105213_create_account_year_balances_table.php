@@ -14,17 +14,16 @@ return new class extends Migration
         Schema::create('account_year_balances', function (Blueprint $table) {
             $table->id();
     
-            // Foreign keys
-            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
-            $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
-            $table->foreignId('financial_year_id')->constrained('financial_years')->onDelete('cascade');
-    
-    
             // Opening & closing balances
             $table->decimal('opening_balance', 15, 2)->default(0);
             $table->enum('opening_type', ['D', 'C'])->default('D');
             $table->decimal('closing_balance', 15, 2)->default(0);
             $table->enum('closing_type', ['D', 'C'])->default('D');
+
+            // Foreign keys
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
+            $table->foreignId('financial_year_id')->constrained('financial_years')->onDelete('cascade');
 
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();

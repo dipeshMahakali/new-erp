@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Cache;
 
 class TaxCategory extends Model
 {
-    use SoftDeletes,HasCompanyContext;
+    use SoftDeletes, HasCompanyContext;
 
     protected $fillable = [
         'code','uuid', 'company_id', 'name', 'type', 'cgst', 'sgst', 'igst','zero_tax_type', 'status','created_by', 'updated_by', 'deleted_by',

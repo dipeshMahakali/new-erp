@@ -14,9 +14,11 @@ return new class extends Migration
         Schema::create('financial_years', function (Blueprint $table) {
             $table->id();
             $table->string('name')->unique(); 
+            
             $table->date('start_date');       
             $table->date('end_date');         
             $table->boolean('is_active')->default(true); 
+
             $table->boolean('status')->default(true);
             $table->timestamps();
         });

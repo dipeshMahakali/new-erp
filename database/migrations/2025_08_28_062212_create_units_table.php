@@ -16,19 +16,19 @@ return new class extends Migration
             $table->string('name');
             $table->uuid('uuid')->unique();
         
+            $table->string('print_name');
+            $table->string('uqc')->nullable()->comment('Indicates GST e-Return Code');
+            $table->string('code', 10)->nullable();
+            $table->boolean('is_system')->default(false)->comment('Indicates if the unit is a system default and not editable');
+            
+            
             // Foreign keys using modern method (auto creates column)
             $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('deleted_by')->nullable ()->constrained('users')->nullOnDelete();
-        
-           
-            $table->string('print_name');
-            $table->string('uqc')->nullable()->comment('Indicates GST e-Return Code');
-            $table->string('code', 10)->nullable();
-            $table->boolean('is_system')->default(false)->comment('Indicates if the unit is a system default and not editable');
+            
             $table->boolean('status')->default(true)->comment('Indicates if the unit is active or inactive');
-        
             $table->softDeletes();
             $table->timestamps();
         

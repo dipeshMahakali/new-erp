@@ -144,4 +144,9 @@ return [
         'specify_account' => 'Specify Account hear',
         'specify_account_in_voucher' => 'Specify Account in Voucher'
     ],
+    'bill_sundry_nature' => [
+        'gst' => 'GST',
+        'other' => 'Other',
+        'tds' => 'TDS'
+    ]
 ];

@@ -30,8 +30,8 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         {{-- Hidden Inputs --}}
         <x-input type="hidden" name="uuid" id="uuid" :data="$data" value="{{ $modalData['uuid'] ?? '' }}" />
         <x-input type="hidden" name="form_mode" id="form_mode" :data="$data" value="{{ $formMode }}" />
-        
-        
+
+
         <x-form-fieldset title="{{ __('labels.bill_sundry.general_details') }}" fieldset-class="border rounded p-3 mb-3"
             legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
             <div class="row">
@@ -48,9 +48,9 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.bill_sundry.bill_sundry_type')"
                     :required="true">
                     @php
-                    $gstType = config('constants.bill_sundry_type');
+                    $billSundryType = config('constants.bill_sundry_type');
                     @endphp
-                    <x-select id="bill_sundry_type" name="bill_sundry_type" :options="$gstType"
+                    <x-select id="bill_sundry_type" name="bill_sundry_type" :options="$billSundryType"
                         :placeHolder="__('placeholders.bill_sundry.bill_sundry_type')"
                         :selected="$data?->bill_sundry_type ?? 'additive'" :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
@@ -88,27 +88,22 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         class="" />
                 </x-form-field-wrapper>
 
-                <x-form-field-wrapper class="col-lg-3 col-12"
-                    :label="__('labels.bill_sundry.purchase_account_type')" :required="true"
-                    id="purchase_account_type_section">
+                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.bill_sundry.purchase_account_type')"
+                    :required="true" id="purchase_account_type_section">
                     @php
                     $adjustInPurchase = config('constants.purchase_account_type');
                     @endphp
-                    <x-select id="purchase_account_type" name="purchase_account_type"
-                        :options="$adjustInPurchase"
+                    <x-select id="purchase_account_type" name="purchase_account_type" :options="$adjustInPurchase"
                         :placeHolder="__('placeholders.bill_sundry.purchase_account_type')"
-                        :selected="$data?->purchase_account_type ?? ''" :disabled="$formMode === 'view'"
-                        class="" />
+                        :selected="$data?->purchase_account_type ?? ''" :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
 
-                <x-form-field-wrapper class="col-lg-4 col-12"
-                    :label="__('labels.bill_sundry.purchase_account_id')" :required="true"
-                    id="purchase_account_id_section">
+                <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.bill_sundry.purchase_account_id')"
+                    :required="true" id="purchase_account_id_section">
                     <x-select id="purchase_account_id" name="purchase_account_id"
                         :options="$modalData['accounts']->pluck('name', 'id')"
                         :placeHolder="__('placeholders.bill_sundry.purchase_account_id')"
-                        :selected="$data?->purchase_account_id ?? ''" :disabled="$formMode === 'view'"
-                        class="" />
+                        :selected="$data?->purchase_account_id ?? ''" :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
             </div>
             <div class="row mt-1">
@@ -143,13 +138,13 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                     <x-select id="purchase_party_account_id" name="purchase_party_account_id"
                         :options="$modalData['accounts']->pluck('name', 'id')"
                         :placeHolder="__('placeholders.bill_sundry.purchase_party_account_id')"
-                        :selected="$data?->purchase_party_account_id ?? ''" :disabled="$formMode === 'view'"
-                        class="" />
+                        :selected="$data?->purchase_party_account_id ?? ''" :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
             </div>
             <div class="row mt-1">
                 <x-form-field-wrapper class="col-lg-3 col-12"
-                    :label="__('labels.bill_sundry.purchase_post_over_and_above')" :required="true">
+                    :label="__('labels.bill_sundry.purchase_post_over_and_above')" :required="true"
+                    id="purchase_post_over_and_above_section">
                     @php
                     $adjustInPurchase = config('constants.purchase_post_over_and_above');
                     @endphp
@@ -174,9 +169,8 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         :selected="$data?->sale_adjust_in_amount ?? 'yes'" :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
 
-                <x-form-field-wrapper class="col-lg-3 col-12"
-                    :label="__('labels.bill_sundry.sale_account_type')" :required="true"
-                    id="sale_account_type_section">
+                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.bill_sundry.sale_account_type')"
+                    :required="true" id="sale_account_type_section">
                     @php
                     $adjustInSale = config('constants.sale_account_type');
                     @endphp
@@ -211,26 +205,22 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                     @php
                     $adjustInSale = config('constants.sale_party_account_type');
                     @endphp
-                    <x-select id="sale_party_account_type" name="sale_party_account_type"
-                        :options="$adjustInSale"
+                    <x-select id="sale_party_account_type" name="sale_party_account_type" :options="$adjustInSale"
                         :placeHolder="__('placeholders.bill_sundry.sale_party_account_type')"
-                        :selected="$data?->sale_party_account_type ?? ''" :disabled="$formMode === 'view'"
-                        class="" />
+                        :selected="$data?->sale_party_account_type ?? ''" :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
 
-                <x-form-field-wrapper class="col-lg-4 col-12"
-                    :label="__('labels.bill_sundry.sale_party_account_id')" :required="true"
-                    id="sale_party_account_id_section">
+                <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.bill_sundry.sale_party_account_id')"
+                    :required="true" id="sale_party_account_id_section">
                     <x-select id="sale_party_account_id" name="sale_party_account_id"
                         :options="$modalData['accounts']->pluck('name', 'id')"
                         :placeHolder="__('placeholders.bill_sundry.sale_party_account_id')"
-                        :selected="$data?->sale_party_account_id ?? ''" :disabled="$formMode === 'view'"
-                        class="" />
+                        :selected="$data?->sale_party_account_id ?? ''" :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
             </div>
             <div class="row mt-1">
                 <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.bill_sundry.sale_post_over_and_above')"
-                    :required="true">
+                    :required="true" id="sale_post_over_and_above_section">
                     @php
                     $adjustInPurchase = config('constants.sale_post_over_and_above');
                     @endphp
@@ -250,8 +240,8 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
 <script>
     $(document).ready(function() {
-    const taxCategoryForm = document.getElementById('bill_sundry_form');
-       if (!taxCategoryForm) {
+    const billSundryForm = document.getElementById('bill_sundry_form');
+       if (!billSundryForm) {
         console.error('Form not found: bill_sundry_form');
         return;
     }
@@ -260,67 +250,176 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
     if(formMode === 'view') return; // disable submit in view mode
 
-    const taxCategoryFormValidation = FormValidation.formValidation(taxCategoryForm, {
+    const billSundryFormValidation = FormValidation.formValidation(billSundryForm, {
         fields: {
-                name: { validators: { notEmpty: { message: 'Please enter Tax Category name' } } },
-                type: { validators: { notEmpty: { message: 'Please Select Tax Type' } } },
-                cgst: { 
-                    validators: { 
-                        numeric: { 
-                            message: 'CGST must be a number'
-                        },
-                        greaterThan: {
-                            min: 0,
-                            inclusive: true,
-                            message: 'CGST must be 0 or greater'
-                        }
-                    }
-                },
-                sgst: { 
-                    validators: { 
-                        numeric: { 
-                            message: 'SGST must be a number'
-                        },
-                        greaterThan: {
-                            min: 0,
-                            inclusive: true,
-                            message: 'SGST must be 0 or greater'
-                        }
-                    }
-                },
-                igst: { 
-                    validators: { 
-                        numeric: { 
-                            message: 'IGST must be a number'
-                        },
-                        greaterThan: {
-                            min: 0,
-                            inclusive: true,
-                            message: 'IGST must be 0 or greater'
-                        }
-                    }
-                },
-                zero_tax_type: {
+                name: { validators: { notEmpty: { message: 'Please enter name' } } },
+                print_name: { validators: { notEmpty: { message: 'Please enter Print name' } } },
+                bill_sundry_type : { validators: { notEmpty: { message: 'Please select bill sundry type' } } },
+                bill_sundry_amount_round_off : { validators: { notEmpty: { message: 'Please select Round off Yes/No' } } },
+                purchase_account_id: {
                     validators: {
                         callback: {
-                            message: 'Please select Zero Tax Type',
+                            message: 'Please select purchase account',
                             callback: function(input) {
                                 const value = input.value;
-                                const igst = parseFloat($('#igst').val()) || 0;
-                                const cgst = parseFloat($('#cgst').val()) || 0;
-                                const sgst = parseFloat($('#sgst').val()) || 0;
 
-                                if (igst === 0 && cgst === 0 && sgst === 0) {
+                                const purchaseAccountType = $('#purchase_account_type').val();
+                                
+
+                                if (purchaseAccountType === 'specify_account') {
                                     return {
-                                        valid: value !== null && value !== ''
+                                        valid: value !== '' && value !== null
                                     };
                                 }
 
-                                return { valid: true }; // otherwise always valid
+
+                                return { valid: true };
                             }
                         }
                     }
-                }
+                },
+                purchase_party_account_id:{
+                    validators: {
+                        callback: {
+                            message: 'Please select party account',
+                            callback: function(input) {
+                                const value = input.value;
+
+                                const purchasePartyAccountType = $('#purchase_party_account_type').val();
+
+                                if (purchasePartyAccountType === 'specify_account') {
+                                    return {
+                                        valid: value !== '' && value !== null
+                                    };
+                                }
+
+
+                                return { valid: true };
+                            }
+                        }
+                    }
+                },
+                purchase_account_type:{
+                    validators: {
+                        callback: {
+                            message: 'Please select account type',
+                            callback: function(input) {
+                                const value = input.value;
+                                const purchaseAdjustInAmount = $('#purchase_adjust_in_amount').val();
+
+                                if (purchaseAdjustInAmount === 'no') {
+                                    return {
+                                        valid: value !== '' && value !== null
+                                    };
+                                }
+
+                                return { valid: true };
+                            }
+                        }
+                    }
+                },
+                purchase_party_account_type:{
+                    validators: {
+                        callback: {
+                            message: 'Please select account type',
+                            callback: function(input) {
+                                const value = input.value;
+
+                                const purchaseAdjustInPartyAmount = $('#purchase_adjust_in_party_amount').val();
+
+                                if (purchaseAdjustInPartyAmount === 'no') {
+                                    return {
+                                        valid: value !== '' && value !== null
+                                    };
+                                }
+
+                                return { valid: true };
+                            }
+                        }
+                    }
+                },
+                sale_account_id: {
+                    validators: {
+                        callback: {
+                            message: 'Please select sale account',
+                            callback: function(input) {
+                                const value = input.value;
+
+                                const saleAccountType = $('#sale_account_type').val();
+                                
+
+                                if (saleAccountType === 'specify_account') {
+                                    return {
+                                        valid: value !== '' && value !== null
+                                    };
+                                }
+
+
+                                return { valid: true };
+                            }
+                        }
+                    }
+                },
+                sale_party_account_id:{
+                    validators: {
+                        callback: {
+                            message: 'Please select party account',
+                            callback: function(input) {
+                                const value = input.value;
+
+                                const salePartyAccountType = $('#sale_party_account_type').val();
+
+                                if (salePartyAccountType === 'specify_account') {
+                                    return {
+                                        valid: value !== '' && value !== null
+                                    };
+                                }
+
+
+                                return { valid: true };
+                            }
+                        }
+                    }
+                },
+                sale_account_type:{
+                    validators: {
+                        callback: {
+                            message: 'Please select account type',
+                            callback: function(input) {
+                                const value = input.value;
+                                const saleAdjustInAmount = $('#sale_adjust_in_amount').val();
+
+                                if (saleAdjustInAmount === 'no') {
+                                    return {
+                                        valid: value !== '' && value !== null
+                                    };
+                                }
+
+                                return { valid: true };
+                            }
+                        }
+                    }
+                },
+                sale_party_account_type:{
+                    validators: {
+                        callback: {
+                            message: 'Please select account type',
+                            callback: function(input) {
+                                const value = input.value;
+
+                                const saleAdjustInPartyAmount = $('#sale_adjust_in_party_amount').val();
+
+                                if (saleAdjustInPartyAmount === 'no') {
+                                    return {
+                                        valid: value !== '' && value !== null
+                                    };
+                                }
+
+                                return { valid: true };
+                            }
+                        }
+                    }
+                },
             },
         plugins: {
             trigger: new FormValidation.plugins.Trigger(),
@@ -339,27 +438,13 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
     $('#bill_sundry_form').on('submit', function(e) {
         e.preventDefault();
-        taxCategoryFormValidation.validate().then(function(status) {
+        billSundryFormValidation.validate().then(function(status) {
             if (status !== 'Valid') return;
 
-            let formArray = $(taxCategoryForm).serializeArray();
-            let formDataObj = {};
-
-            
-            formArray.forEach(field => {
-                let value = field.value.trim();
-
-                if (['cgst', 'sgst', 'igst'].includes(field.name) && (value === '' || value === null)) {
-                    formDataObj[field.name] = 0;
-                } else {
-                    formDataObj[field.name] = value;
-                }
-            });
-
-            let formData = $.param(formDataObj);
+            let formData = $(billSundryForm).serializeArray();
             
             let uuid = $('#uuid').val();
-            let url = formMode === 'create' ? taxCategoryStore : taxCategoryUpdate(uuid);
+            let url = formMode === 'create' ? billSundryStore : billSundryUpdate(uuid);
             let method = formMode === 'create' ? 'POST' : 'PUT';
 
             $.ajax({
@@ -414,7 +499,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         }
     });
 
-    let hideSection = ['sale_party_account_id_section','sale_account_id_section','purchase_party_account_id_section','purchase_account_id_section','purchase_party_account_type_section','purchase_account_type_section','sale_party_account_type_section','sale_account_type_section'];
+    let hideSection = ['sale_party_account_id_section','sale_account_id_section','purchase_party_account_id_section','purchase_account_id_section','purchase_party_account_type_section','purchase_account_type_section','sale_party_account_type_section','sale_account_type_section','purchase_post_over_and_above_section','sale_post_over_and_above_section'];
 
     hideSection.forEach(id => {
         const section = $(`#${id}`);
@@ -438,7 +523,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             element: '#purchase_adjust_in_party_amount',
             value: 'no',
             show: [$('#purchase_party_account_type_section')],
-            hide: [$('#purchase_party_account_id_section')]
+            hide: [$('#purchase_party_account_type_section'),$('#purchase_party_account_id_section')]
         },
         {
             element: '#purchase_party_account_type',
@@ -463,7 +548,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             element: '#sale_adjust_in_party_amount',
             value: 'no',
             show: [$('#sale_party_account_type_section')],
-            hide: [$('#sale_party_account_id_section')]
+            hide: [$('#sale_party_account_id_section'),$('#sale_party_account_type_section')]
         },
         {
             element: '#sale_party_account_type',
@@ -478,6 +563,42 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             toggleElement($(this).val(), cfg.value, cfg.show, cfg.hide);
         });
     });
+
+    $(document).on('change', '#purchase_adjust_in_amount,#purchase_adjust_in_party_amount', function(){
+        let purchaseAdjustInAmount = $('#purchase_adjust_in_amount').val();
+        let purchaseAdjustInPartyAmount = $('#purchase_adjust_in_party_amount').val();
+        
+        if(purchaseAdjustInAmount === 'yes' && purchaseAdjustInPartyAmount === 'yes'){
+            $('#purchase_post_over_and_above_section').hide();
+            $('#purchase_post_over_and_above').val('no').trigger('change');
+        }else if(purchaseAdjustInAmount === 'no' && purchaseAdjustInPartyAmount === 'no'){
+            $('#purchase_post_over_and_above_section').hide();
+            $('#purchase_post_over_and_above').val('yes').trigger('change');
+        }
+         else {
+            $('#purchase_post_over_and_above').val('no').trigger('change');
+            $('#purchase_post_over_and_above_section').show();
+        }
+    });
+
+
+    $(document).on('change', '#sale_adjust_in_amount,#sale_adjust_in_party_amount', function(){
+        let saleAdjustInAmount = $('#sale_adjust_in_amount').val();
+        let saleAdjustInPartyAmount = $('#sale_adjust_in_party_amount').val();
+        
+        if(saleAdjustInAmount === 'yes' && saleAdjustInPartyAmount === 'yes'){
+            $('#sale_post_over_and_above_section').hide();
+            $('#sale_post_over_and_above').val('no').trigger('change');
+        }else if(saleAdjustInAmount === 'no' && saleAdjustInPartyAmount === 'no'){
+            $('#sale_post_over_and_above_section').hide();
+            $('#sale_post_over_and_above').val('yes').trigger('change');
+        }
+         else {
+            $('#sale_post_over_and_above_section').show();
+        }
+
+    });
+
 
     const select2Ids = ['bill_sundry_type','purchase_adjust_in_amount','sale_adjust_in_amount','purchase_account_id','purchase_adjust_in_party_amount','purchase_party_account_id','sale_account_id','sale_adjust_in_party_amount','sale_party_account_id','bill_sundry_amount_round_off','purchase_post_over_and_above','sale_post_over_and_above','sale_party_account_type','purchase_party_account_type','purchase_account_type','sale_account_type']
 
@@ -505,9 +626,6 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 });
 
 function toggleElement(selectedValue, value, showSections, hideSections) {
-    // console.log(selectedValue ,value);
-        console.log("showSections", showSections);
-        console.log("hideSections", hideSections);
         
     // Compare value
     if (selectedValue === value) {

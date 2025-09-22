@@ -15,9 +15,7 @@ return new class extends Migration
             $table->id();
             $table->uuid('uuid')->unique();
         
-            // Core Info
-            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
-            $table->foreignId('account_group_id')->constrained('account_groups')->onDelete('restrict');
+            
         
             $table->unsignedBigInteger('code');
             $table->string('name');
@@ -35,13 +33,16 @@ return new class extends Migration
 
             // Basic Flags
             $table->boolean('is_system')->default(false);
-            $table->boolean('status')->default(true);
-        
+            
+            // Core Info
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignId('account_group_id')->constrained('account_groups')->onDelete('restrict');
             // Audit
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
         
+            $table->boolean('status')->default(true);
             $table->softDeletes();
             $table->timestamps();
         

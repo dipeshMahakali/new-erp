@@ -16,12 +16,6 @@ return new class extends Migration
             $table->id();
             $table->uuid('uuid')->unique();
         
-            
-            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
-            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
-        
             $table->string('name');
             $table->enum('type', ['services', 'goods'])->default('goods');
             $table->enum('zero_tax_type', ['exempt', 'zero_rated', 'non_gst', 'nil_rated'])->nullable();
@@ -30,13 +24,18 @@ return new class extends Migration
             $table->decimal('cgst', 5, 2)->default(0);
             $table->decimal('sgst', 5, 2)->default(0);
             $table->decimal('igst', 5, 2)->default(0);
+
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
+
             $table->boolean('is_system')->default(false)->comment('Indicates if the tax category is a system default');
             $table->boolean('status')->default(true)->comment('Indicates if the tax category is active or inactive');
         
             $table->softDeletes();
             $table->timestamps();
         
-            
             $table->unique(['company_id', 'name']);
             $table->unique(['company_id', 'code']);
         });

@@ -13,10 +13,13 @@ return new class extends Migration
     {
         Schema::create('account_code_sequences', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
-            $table->foreignId('account_group_id')->constrained('account_groups')->onDelete('cascade');
-            $table->unsignedBigInteger('last_code')->default(0);
 
+            $table->unsignedBigInteger('last_code')->default(0);
+            
+            $table->foreignId('account_group_id')->constrained('account_groups')->onDelete('cascade');
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+
+            $table->boolean('status')->default(true);
             $table->softDeletes();
             $table->timestamps();
 

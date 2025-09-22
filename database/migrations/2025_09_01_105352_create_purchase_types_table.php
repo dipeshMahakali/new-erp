@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('purchase_types', function (Blueprint $table) {
             $table->id();
         
-        
             // Fields
             $table->enum('transport_mode', ['road','air','rail','ship'])->default('road');
             $table->integer('distance')->default(0);
         
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
         

@@ -14,11 +14,16 @@ return new class extends Migration
         Schema::create('item_groups', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
+
+            
+            $table->string('name');
+
             $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('name');
+            
+            $table->boolean('status')->default(true);
             $table->softDeletes();
             $table->timestamps();
             $table->unique(['company_id', 'name']);

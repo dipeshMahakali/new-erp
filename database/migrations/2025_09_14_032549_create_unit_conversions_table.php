@@ -14,13 +14,17 @@ return new class extends Migration
         Schema::create('unit_conversions', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
+
+            $table->decimal('conversion_factor',15,4)->comment('Number of sub_units in one main_unit');
+            $table->foreignId('main_unit_id')->constrained('units')->onDelete('cascade');
+            $table->foreignId('sub_unit_id')->constrained('units')->onDelete('cascade');
+
             $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->foreignId('main_unit_id')->constrained('units')->onDelete('cascade');
-            $table->foreignId('sub_unit_id')->constrained('units')->onDelete('cascade');
-            $table->decimal('conversion_factor',15,4)->comment('Number of sub_units in one main_unit');
+            
+            $table->boolean('status')->default(true);
             $table->softDeletes();
             $table->timestamps();
 

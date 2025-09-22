@@ -20,17 +20,17 @@ return new class extends Migration
             $table->enum('type', ['asset', 'liability', 'income', 'expense']);
             $table->string('f_v')->comment('Field Validation');
         
-            // Foreign keys using modern method
-            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
-            $table->foreignId('parent_id')->nullable()->constrained('account_groups')->onDelete('cascade');
-        
             $table->boolean('is_system')->default(false);
-            $table->boolean('status')->default(true);
+            
         
+            // Foreign keys using modern method
+            $table->foreignId('parent_id')->nullable()->constrained('account_groups')->onDelete('cascade');
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
         
+            $table->boolean('status')->default(true);
             $table->softDeletes();
             $table->timestamps();
         

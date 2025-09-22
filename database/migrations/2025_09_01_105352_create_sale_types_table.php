@@ -13,14 +13,18 @@ return new class extends Migration
     {
         Schema::create('sale_types', function (Blueprint $table) {
             $table->id();
-        
-            // Foreign keys
-            $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
+            $table->uuid('uuid')->unique();
+            
         
             // Fields
             $table->enum('transport_mode', ['road','air','rail','ship'])->default('road');
             $table->integer('distance')->default(0);
+
+            // Foreign keys
+            $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
         
+            $table->boolean('status')->default(true);
+            $table->softDeletes();
             $table->timestamps();
         });
         

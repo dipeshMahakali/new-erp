@@ -14,10 +14,8 @@ return new class extends Migration
         Schema::create('items', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
-            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
-            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
+            
+            
             $table->string('name');
             $table->string('sku');
             $table->string('print_name');
@@ -28,6 +26,12 @@ return new class extends Migration
             $table->foreignId('specify_sales_acc_id')->nullable()->constrained('accounts')->nullOnDelete();
             $table->foreignId('specify_purchase_acc_id')->nullable()->constrained('accounts')->nullOnDelete();
             $table->enum('is_maintain_stock_balance', ['yes','no']);
+            
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
+
             $table->boolean('status')->default(true);
             $table->softDeletes();
             $table->timestamps();

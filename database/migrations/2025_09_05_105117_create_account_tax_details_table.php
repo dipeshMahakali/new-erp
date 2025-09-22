@@ -14,11 +14,6 @@ return new class extends Migration
         Schema::create('account_tax_details', function (Blueprint $table) {
             $table->id();
         
-            // Foreign keys using modern method
-            $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
-           
-            $table->foreignId('tax_category_id')->nullable()->constrained('tax_categories')->nullOnDelete();
-        
             // Tax details
             $table->enum('type_of_dealer', ['registered','unregistered','composition','uni_holder'])->nullable();
             $table->enum('filing_frequency', ['not_known','monthly','quarterly'])->nullable();
@@ -30,7 +25,12 @@ return new class extends Migration
             $table->string('hsn_sac_code')->nullable();
             $table->enum('itc_eligibility', ['input_goods','input_service','capital_goods','none'])->nullable();
             $table->enum('rcm_nature', ['compulsory','service_import','based_on_daily_limit','not_applicable'])->nullable();;
-            
+           
+             // Foreign keys using modern method
+             $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
+           
+             $table->foreignId('tax_category_id')->nullable()->constrained('tax_categories')->nullOnDelete();
+
             $table->softDeletes();
             $table->timestamps();
         });
