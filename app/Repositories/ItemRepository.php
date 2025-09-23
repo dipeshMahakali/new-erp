@@ -3,53 +3,24 @@
 namespace App\Repositories;
 
 use App\Models\Item;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class ItemRepository
+class ItemRepository extends BaseRepository
 {
-    protected Item $model;
-
     public function __construct(Item $item)
     {
-        $this->model = $item;
-    }
-
-    /**
-     * Get all tax categories for a company.
-     */
-    public function all(int $companyId, array $columns = ['*'], array $with = []): Collection
-    {
-        return $this->model->select($columns)->where('company_id', $companyId)
-        ->when(!empty($with), function ($query) use ($with) {
-            $query->with($with);
-        })
-        ->orderBy('name')->get();
-    }
-
-    /**
-     * Find by ID.
-     */
-    public function find(int $id): ?Item
-    {
-        return $this->model->find($id);
-    }
-
-    /**
-     * Find by UUID (including soft deleted).
-     */
-    public function findByUuid(string $uuid): ?Item
-    {
-        return $this->withTrashed()->where('uuid', $uuid)->first();
+        parent::__construct($item);
     }
 
     /**
      * Create new item.
      */
-    public function create(array $data, $financialYearId): Item
+    public function create(array $data): Item
     {
-        return DB::transaction(function () use ($data, $financialYearId) {
+        return DB::transaction(function () use ($data) {
             $item = $this->model->create($data);
             
             $openingQty   = (float) ($data['opening_qty'] ?? 0);
@@ -61,7 +32,7 @@ class ItemRepository
                 
             $item->yearBalances()->create([
                 ...Arr::only($data, ['opening_value', 'opening_qty']),
-                'financial_year_id' => $financialYearId,
+                'financial_year_id' => $data['financial_year_id'],
                 'opening_rate'      => $openingRate,
                 'company_id'        => $item->company_id,
             ]);
@@ -73,7 +44,7 @@ class ItemRepository
     /**
      * Update existing item.
      */
-    public function update(Item $item, array $data): Item
+    public function update(Model $item, array $data): Model 
     {
         return DB::transaction(function () use ($item, $data) {
             $item->update($data);
@@ -101,96 +72,12 @@ class ItemRepository
             return $item->fresh();
         });
     }
-
-    /**
-     * Soft delete.
-     */
-    public function delete(Item $item): bool
-    {
-        return $item->delete();
-    }
-
     
     public function hasAccounts(Item $item):bool
     {
         return $item->accounts()->exists();
     }
 
-    /**
-     * Force delete.
-     */
-    public function forceDelete(Item $item): bool
-    {
-        return $item->forceDelete();
-    }
 
-    /**
-     * Restore soft-deleted record by UUID.
-     */
-    public function restoreByUuid(string $uuid): void
-    {
-        $item = $this->findByUuid($uuid);
-
-        if (!$item) {
-            throw new \Exception(__('messages.tax_category.not_found'));
-        }
-
-        // Optional: reset deleted_by before restore
-        $item->deleted_by = null;
-        $item->save();
-
-        $item->restore();
-    }
-
-    /**
-     * Get query for DataTables.
-     */
-    public function dataTableQuery(int $companyId)
-    {
-        return $this->model->withTrashed()
-            ->where('company_id', $companyId);
-    }
-
-    /**
-     * Get options for Select2.
-     */
-    public function getForSelect2(int $companyId, ?string $search = null, ?int $id = null): Collection
-    {
-        if ($id) {
-            $item = $this->model->where('company_id', $companyId)->find($id);
-
-            return $item
-                ? collect([['id' => $item->id, 'text' => $item->name]])
-                : collect();
-        }
-
-        $query = $this->model->where('company_id', $companyId)
-            ->where('status', 1)
-            ->select('id', 'name as text')
-            ->orderBy('name');
-
-        if ($search) {
-            $query->where('name', 'LIKE', "%{$search}%");
-        }
-
-        return $query->get();
-    }
-
-    /**
-     * Include soft-deleted records in query.
-     */
-    public function withTrashed()
-    {
-        return $this->model->withTrashed();
-    }
-
-    /**
-     * Create New Record With next Code
-     */
-    public function createWithNextCode(array $data): Item
-    {
-        $data['code'] = Item::nextCode($data['type']);
-        return $this->model->create($data);
-    }
 
 }

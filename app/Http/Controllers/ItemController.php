@@ -57,7 +57,7 @@ class ItemController extends Controller
     public function create(Request $request): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $taxCategories = $this->commonRepository->getTaxCategories($this->companyId,['name','id']);
@@ -79,7 +79,7 @@ class ItemController extends Controller
             'accounts' => $accounts,
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-item', compact('modalData'))->render(),
         ]);
     }
@@ -91,14 +91,14 @@ class ItemController extends Controller
     {
         try {
             $validated = $request->validated();
-            $validated['uuid'] = $request->uuid;
             $validated['company_id'] = $this->companyId;
+            $validated['financial_year_id'] = $this->financialYearId;
 
-            $item = $this->repository->create($validated, $this->financialYearId);
+            $item = $this->repository->create($validated);
 
-            return AjaxResponse::success(__('messages.item.created'), $item, 201);
+            return AjaxResponse::success(message: __('messages.item.created'),data: $item,code: 201);
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
@@ -127,7 +127,7 @@ class ItemController extends Controller
             'accounts' => $accounts,
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-item', compact('modalData'))->render(),
         ]);
     }
@@ -136,7 +136,7 @@ class ItemController extends Controller
     public function edit(Request $request, Item $item): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
         $item->load(['currentYearBalance']);
 
@@ -158,7 +158,7 @@ class ItemController extends Controller
             'accounts' => $accounts,
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-item', compact('modalData'))->render(),
         ]);
     }
@@ -171,9 +171,9 @@ class ItemController extends Controller
 
             $updated = $this->repository->update($item, $validated, $this->financialYearId);
 
-            return AjaxResponse::success(__('messages.item.updated'), $updated);
+            return AjaxResponse::success(message: __('messages.item.updated'),data: $updated);
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
     /** List (DataTable) */

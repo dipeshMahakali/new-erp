@@ -31,6 +31,7 @@ class UpdateItemRequest extends FormRequest
                 'max:255',
                 Rule::unique('items', 'name')
                     ->where(fn($query) => $query->where('company_id', session('company_id')))
+                    ->whereNull('deleted_at')
                     ->ignore($item->uuid, 'uuid'), // ignore current UUID
             ],
             'print_name' => [

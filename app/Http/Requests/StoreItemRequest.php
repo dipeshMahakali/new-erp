@@ -27,7 +27,13 @@ class StoreItemRequest extends FormRequest
                 'required',
                 'string',
                 'max:255',
+                Rule::unique('items')->where(function ($query) {
+                    return $query
+                        ->where('company_id', session('company_id'))
+                        ->whereNull('deleted_at');
+                })
             ],
+            'uuid' => ['required', 'uuid', 'unique:items,uuid'],
             'print_name' => [
                 'required',
                 'string',
@@ -63,6 +69,13 @@ class StoreItemRequest extends FormRequest
                 },
             ],
             'is_maintain_stock_balance'  => ['nullable', Rule::in(['yes', 'no'])],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'uuid' => 'This entry has already been processed. Please refresh the page to create a new one',
         ];
     }
 }
