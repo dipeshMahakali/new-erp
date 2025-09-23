@@ -103,14 +103,15 @@ export function openEditModal({route, section, modal}) {
 
 export function deleteRecord({route, table}) {
     Swal.fire({
-      title: "Are you sure?",
-      text: "This record will be deleted!",
+      title: "Delete Record?",
+      html: "Are you sure? This record will be <b>permanently removed</b>. Do you want to continue?",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#d33",
       cancelButtonColor: "#6c757d",
       confirmButtonText: "Yes, delete it!",
       cancelButtonText: "Cancel",
+      focusCancel: true 
     }).then((result) => {
       if (result.isConfirmed) {
         $.ajax({

@@ -45,7 +45,12 @@ class TaxCategoryExportController extends Controller
 
         $company = $this->companyService->current($this->companyId);
 
-        $taxCategories = $this->repository->all($this->companyId);
+        $taxCategories = $this->repository->all(
+            columns: ['*'],
+            with: [],
+            filters: ['company_id' => $this->companyId],
+            orderBy: 'name'
+        );
 
         $table = [
             "head" => [
@@ -126,8 +131,13 @@ class TaxCategoryExportController extends Controller
     private function exportByFormat(string $format): JsonResponse
     {
         $company = $this->companyService->current($this->companyId);
-        $taxCategories = $this->repository->all($this->companyId);
-
+        
+        $taxCategories = $this->repository->all(
+            columns: ['*'],
+            with: [],
+            filters: ['company_id' => $this->companyId],
+            orderBy: 'name'
+        );
 
         $headings = ['Name', 'Type', 'CGST', 'SGST', 'IGST'];
 

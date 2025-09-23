@@ -105,6 +105,7 @@ class AccountExport implements FromView, WithEvents
                     ],
                 ]);
                 $sheet->getRowDimension(1)->setRowHeight(25);
+                
                $widths = [];
 
                 for ($i = 1; $i <= $totalColumn; $i++) {

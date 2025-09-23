@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +15,16 @@ abstract class BaseRepository
     {
         $this->model = $model;
     }
+
+    /**
+     * Return a fresh query builder instance.
+     */
+    public function query() : Builder
+    {
+        return $this->model->newQuery();
+    }
+
+
 
     /**
      * Get all records with optional filters, relations, and ordering.

@@ -50,7 +50,7 @@ class TaxCategoryController extends Controller
     public function create(Request $request): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $modalData = [
@@ -59,10 +59,13 @@ class TaxCategoryController extends Controller
             'data'      => null,
             'form_mode' => 'create',
         ];
-        // dd(view('_partials._modals.master.modal-tax-category', compact('modalData'))->render());
-        return AjaxResponse::success(__('messages.modal.load_success'), [
-            'html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render(),
-        ]);
+
+        return AjaxResponse::success(
+            message: __('messages.modal.load_success'),
+            data: ['html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render()],
+            code: 200
+        );
+
     }
 
     /** Store */
@@ -70,14 +73,17 @@ class TaxCategoryController extends Controller
     {
         try {
             $validated = $request->validated();
-            $validated['uuid'] = $request->uuid;
             $validated['company_id'] = $this->companyId;
+            $validated['code'] = $this->repository->nextCode($this->companyId);
 
-            $taxCategory = $this->repository->createWithNextCode($validated);
+            $taxCategory = $this->repository->create($validated);
 
-            return AjaxResponse::success(__('messages.tax_category.created'), $taxCategory, 201);
+            return AjaxResponse::success(message: __('messages.tax_category.created'), data: $taxCategory, code: 201);
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(
+                message: __('messages.common.unexpected_error'), 
+                errors: $e->getMessage()
+            );
         }
     }
 
@@ -85,7 +91,7 @@ class TaxCategoryController extends Controller
     public function show(Request $request, TaxCategory $taxCategory): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $modalData = [
@@ -95,16 +101,18 @@ class TaxCategoryController extends Controller
             'form_mode' => 'view',
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
-            'html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render(),
-        ]);
+        return AjaxResponse::success(
+            message: __('messages.modal.load_success'),
+            data: ['html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render()],
+            code: 200
+        );
     }
 
     /** Load Edit Modal */
     public function edit(Request $request, TaxCategory $taxCategory): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $modalData = [
@@ -114,9 +122,11 @@ class TaxCategoryController extends Controller
             'form_mode' => 'edit',
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
-            'html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render(),
-        ]);
+        return AjaxResponse::success(
+            message: __('messages.modal.load_success'),
+            data: ['html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render()],
+            code: 200
+        );
     }
 
     /** Update */
@@ -126,9 +136,17 @@ class TaxCategoryController extends Controller
             $validated = $request->validated();
             $updated = $this->repository->update($taxCategory, $validated);
 
-            return AjaxResponse::success(__('messages.tax_category.updated'), $updated);
+            return AjaxResponse::success(
+                message: __('messages.tax_category.updated'),
+                data: $updated,
+                code: 200
+            );
+            
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(
+                message: __('messages.common.unexpected_error'), 
+                errors: $e->getMessage()
+            );
         }
     }
 
@@ -136,18 +154,26 @@ class TaxCategoryController extends Controller
     public function destroy(Request $request, TaxCategory $taxCategory): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(
+                message: __('messages.messages.request.type'), 
+            );
         }
 
         if ($this->repository->hasAccounts($taxCategory)) {
-            return AjaxResponse::error(__('messages.tax_category.has_accounts'));
+            return AjaxResponse::error(
+                message: __('messages.tax_category.has_accounts'), 
+            );
         }
 
         try {
             $this->repository->delete($taxCategory);
-            return AjaxResponse::success(__('messages.tax_category.deleted'));
+
+            return AjaxResponse::success(message: __('messages.tax_category.deleted'));
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(
+                message: __('messages.common.unexpected_error'), 
+                errors: $e->getMessage()
+            );
         }
     }
 
@@ -155,21 +181,29 @@ class TaxCategoryController extends Controller
     public function restore(Request $request, string $uuid): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(
+                message: __('messages.messages.request.type'), 
+            );
         }
 
         try {
             $this->repository->restoreByUuid($uuid);
-            return AjaxResponse::success(__('messages.tax_category.restored'));
+            return AjaxResponse::success(message: __('messages.tax_category.restored'));
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
     /** List (DataTable) */
     public function list(): JsonResponse
     {
-        $query = $this->repository->dataTableQuery($this->companyId);
-        return $this->dataTable->getData($query);
+        $data = $this->repository->all(
+            columns: ['*'],
+            with: ['creator:id,name', 'updater:id,name'],
+            filters: ['company_id' => $this->companyId],
+            orderBy: 'name'
+        );
+        
+        return $this->dataTable->getData($data);
     }
 }

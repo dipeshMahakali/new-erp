@@ -22,8 +22,11 @@ class UpdateTaxCategoryRequest extends FormRequest
                 'string',
                 'max:255',
                 Rule::unique('tax_categories', 'name')
-                    ->where(fn($query) => $query->where('company_id', session('company_id')))
-                    ->ignore($taxCategory->uuid, 'uuid'), // ignore current UUID
+                    ->where(fn($query) => $query
+                        ->where('company_id', session('company_id'))
+                        ->whereNull('deleted_at') // ignore soft-deleted records
+                    )
+                    ->ignore($taxCategory->uuid, 'uuid'), // ignore current record by UUID
             ],
             'type' => 'required|string|in:goods,services',
             'igst' => 'nullable|numeric|max:100',

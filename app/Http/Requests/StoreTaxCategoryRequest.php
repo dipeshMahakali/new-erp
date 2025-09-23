@@ -28,9 +28,12 @@ class StoreTaxCategoryRequest extends FormRequest
                 'string',
                 'max:255',
                 Rule::unique('tax_categories')->where(function ($query) {
-                    return $query->where('company_id', session('company_id'));
-                })
+                    return $query
+                        ->where('company_id', session('company_id'))
+                        ->whereNull('deleted_at');
+                }),
             ],
+            'uuid' => 'required|uuid|unique:tax_categories,uuid',
             'type' => 'required|string|in:goods,services',
             'igst' => 'nullable|numeric|max:100',
             'cgst' => 'nullable|numeric|max:100',
@@ -46,6 +49,13 @@ class StoreTaxCategoryRequest extends FormRequest
                 'nullable',
                 Rule::in(['exempt', 'zero_rated', 'non_gst', 'nil_rated']),
             ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'uuid.unique'  => __('messages.common.uuid'),
         ];
     }
 }
