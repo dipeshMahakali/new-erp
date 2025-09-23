@@ -27,7 +27,13 @@ class StoreUnitRequest extends FormRequest
                 'required',
                 'string',
                 'max:255',
+                Rule::unique('units')->where(function ($query) {
+                    return $query
+                        ->where('company_id', session('company_id'))
+                        ->whereNull('deleted_at');
+                }),
             ],
+            'uuid' => 'required|uuid|unique:units,uuid',
             'print_name' => [
                 'required',
                 'string',
@@ -38,6 +44,13 @@ class StoreUnitRequest extends FormRequest
                 'string',
                 'max:255',
             ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'uuid.unique'  => __('messages.common.uuid'),
         ];
     }
 }

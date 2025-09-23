@@ -204,7 +204,7 @@ class AccountController extends Controller
     /** Restore account */
     public function restore(Request $request, string $uuid): JsonResponse
     {
-       if (!$request->ajax()) {
+        if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 

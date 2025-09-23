@@ -6,9 +6,9 @@ use App\Traits\HasCompanyContext;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class UnitConversion extends Model
+class UnitConversion extends BaseMaster
 {
-      use SoftDeletes,HasCompanyContext;
+    use HasCompanyContext;
 
     protected $fillable = [
         'name','main_unit_id','sub_unit_id','conversion_factor','uuid', 'company_id', 'created_by', 'updated_by', 'deleted_by',
@@ -24,20 +24,6 @@ class UnitConversion extends Model
         return $this->belongsTo(Company::class);
     }
 
-    public function creator()
-    {
-        return $this->belongsTo(User::class, 'created_by');
-    }
-
-    public function updater()
-    {
-        return $this->belongsTo(User::class, 'updated_by');
-    }
-
-    public function deleter()
-    {
-        return $this->belongsTo(User::class, 'deleted_by');
-    }
 
     public function mainUnit()
     {

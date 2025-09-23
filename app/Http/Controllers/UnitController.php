@@ -50,7 +50,7 @@ class UnitController extends Controller
     public function create(Request $request): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $modalData = [
@@ -59,7 +59,7 @@ class UnitController extends Controller
             'data'      => null,
             'form_mode' => 'create',
         ];
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message:__('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-unit', compact('modalData'))->render(),
         ]);
     }
@@ -69,14 +69,14 @@ class UnitController extends Controller
     {
         try {
             $validated = $request->validated();
-            $validated['uuid'] = $request->uuid;
             $validated['company_id'] = $this->companyId;
+            $validated['code'] = $this->repository->nextCode($this->companyId);
 
-            $unit = $this->repository->createWithNextCode($validated);
+            $unit = $this->repository->create($validated);
 
-            return AjaxResponse::success(__('messages.unit.created'), $unit, 201);
+            return AjaxResponse::success(message: __('messages.unit.created'),data: $unit,code: 201);
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
@@ -85,8 +85,8 @@ class UnitController extends Controller
     /** Load View Modal */
     public function show(Request $request, Unit $unit): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+       if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $modalData = [
@@ -96,7 +96,7 @@ class UnitController extends Controller
             'form_mode' => 'view',
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message:__('messages.modal.load_success'),data: [
             'html' => view('_partials._modals.master.modal-unit', compact('modalData'))->render(),
         ]);
     }
@@ -104,8 +104,8 @@ class UnitController extends Controller
     /** Load Edit Modal */
     public function edit(Request $request, Unit $unit): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+       if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $modalData = [
@@ -115,7 +115,7 @@ class UnitController extends Controller
             'form_mode' => 'edit',
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message:__('messages.modal.load_success'),data: [
             'html' => view('_partials._modals.master.modal-unit', compact('modalData'))->render(),
         ]);
     }
@@ -127,40 +127,36 @@ class UnitController extends Controller
             $validated = $request->validated();
             $updated = $this->repository->update($unit, $validated);
 
-            return AjaxResponse::success(__('messages.unit.updated'), $updated);
+            return AjaxResponse::success(message: __('messages.unit.updated'),data: $updated);
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message:__('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
        /** Delete */
     public function destroy(Request $request, Unit $unit): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+       if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
-        if ($this->repository->hasMainUnitConversion($unit)) {
-            return AjaxResponse::error(__('messages.unit.has_unit_conversion'));
-        }
-
-        if ($this->repository->hasSubUnitConversion($unit)) {
-            return AjaxResponse::error(__('messages.unit.has_unit_conversion'));
+        if ($this->repository->canDelete($unit)) {
+            return AjaxResponse::error(message: __('messages.unit.has_unit_conversion'));
         }
 
         try {
             $this->repository->delete($unit);
-            return AjaxResponse::success(__('messages.unit.deleted'));
+            return AjaxResponse::success(message: __('messages.unit.deleted'));
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
      /** Restore */
     public function restore(Request $request, string $uuid): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+       if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         try {
@@ -171,10 +167,19 @@ class UnitController extends Controller
         }
     }
 
-     /** List (DataTable) */
+    /** List (DataTable) */
     public function list(): JsonResponse
     {
-        $query = $this->repository->dataTableQuery($this->companyId);
-        return $this->dataTable->getData($query);
+        $data = $this->repository->all(
+            columns: ['*'],
+            with: ['creator:id,name', 'updater:id,name'],
+            filters: ['company_id' => $this->companyId],
+            scopes: [
+                fn($query) => $query->status() 
+            ],
+            orderBy: 'name'
+        );
+        
+        return $this->dataTable->getData($data);
     }
 }

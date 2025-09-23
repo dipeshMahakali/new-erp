@@ -22,6 +22,7 @@ class UpdateUnitConversionRequest extends FormRequest
                 Rule::unique('unit_conversions')
                     ->where(fn($query) => $query->where('company_id', session('company_id'))
                                                ->where('sub_unit_id', $this->sub_unit_id))
+                                               ->whereNull('deleted_at')
                     ->ignore($this->route('unitConversion'), 'uuid'), // ✅ ignores current record
             ],
             'sub_unit_id' => ['required', 'exists:units,id'],

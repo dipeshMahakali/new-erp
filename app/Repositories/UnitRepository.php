@@ -6,133 +6,45 @@ use App\Models\Unit;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class UnitRepository
+class UnitRepository extends BaseRepository
 {
-    protected Unit $model;
-
     public function __construct(Unit $unit)
     {
-        $this->model = $unit;
+        parent::__construct($unit);
     }
 
-    /**
-     * Get all tax categories for a company.
-     */
-    public function all(int $companyId, array $columns = ['*']): Collection
-    {
-        return $this->model->select($columns)->where('company_id', $companyId)->orderBy('name')->get();
-    }
-
-    /**
-     * Find by ID.
-     */
-    public function find(int $id): ?Unit
-    {
-        return $this->model->find($id);
-    }
-
-    /**
-     * Find by UUID (including soft deleted).
-     */
-    public function findByUuid(string $uuid): ?Unit
-    {
-        return $this->withTrashed()->where('uuid', $uuid)->first();
-    }
-
-    /**
-     * Create new tax category.
-     */
-    public function create(array $data): Unit
-    {
-        return DB::transaction(function () use ($data) {
-
-            $unit = $this->model->create($data);
-    
-            return $unit;
-        });
-    }
-
-    /**
-     * Update existing tax category.
-     */
-    public function update(Unit $unit, array $data): Unit
-    {
-         return DB::transaction(function () use ($unit, $data) {
-            $unit->update($data);
-            return $unit->fresh(); 
-        });
-    }
-
-    /**
-     * Soft delete.
-     */
-    public function delete(Unit $unit): bool
-    {
-        return $unit->delete();
-    }
-
-    
-    public function hasMainUnitConversion(Unit $unit):bool
+    private function hasMainUnitConversion(Unit $unit):bool
     {
         return $unit->mainUnitConversion()->exists();
     }
 
-     public function hasSubUnitConversion(Unit $unit):bool
+    private function hasSubUnitConversion(Unit $unit):bool
     {
         return $unit->subUnitConversion()->exists();
     }
 
-    /**
-     * Force delete.
-     */
-    public function forceDelete(Unit $unit): bool
+    public function canDelete(Unit $unit): bool
     {
-        return $unit->forceDelete();
+        return !($this->hasMainUnitConversion($unit) || $this->hasSubUnitConversion($unit));
     }
-
-    /**
-     * Restore soft-deleted record by UUID.
+    
+     /**
+     * Generate the next sequential code for a record in the given company.
+     *
+     * This method retrieves the current maximum `code` for the specified
+     * company and returns the next number in sequence. If no record exists,
+     * it starts with a default prefix value.
+     *
+     * @param  int  $companyId  The ID of the company to generate the code for.
+     * @return int  The next sequential code.
      */
-    public function restoreByUuid(string $uuid): void
+    public function nextCode(int $companyId): int
     {
-        $unit = $this->findByUuid($uuid);
+        $prefix = 1000;
 
-        if (!$unit) {
-            throw new \Exception(__('messages.tax_category.not_found'));
-        }
+        $maxCode = $this->model->where('company_id', $companyId)->max('code');
 
-        // Optional: reset deleted_by before restore
-        $unit->deleted_by = null;
-        $unit->save();
-
-        $unit->restore();
-    }
-
-    /**
-     * Get query for DataTables.
-     */
-    public function dataTableQuery(int $companyId)
-    {
-        return $this->model->withTrashed()
-            ->where('company_id', $companyId);
-    }
-
-
-    /**
-     * Include soft-deleted records in query.
-     */
-    public function withTrashed()
-    {
-        return $this->model->withTrashed();
-    }
-
-    /**
-     * Create New Record With next Code
-     */
-    public function createWithNextCode(array $data): Unit
-    {
-        $data['code'] = Unit::nextCode();
-        return $this->model->create($data);
+        return $maxCode ? $maxCode + 1 : $prefix + 1;
     }
 
 }

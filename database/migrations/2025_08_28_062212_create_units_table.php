@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('units', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
             $table->uuid('uuid')->unique();
+            $table->string('name');
         
             $table->string('print_name');
             $table->string('uqc')->nullable()->comment('Indicates GST e-Return Code');
@@ -33,8 +33,8 @@ return new class extends Migration
             $table->timestamps();
         
             // Unique constraints
-            $table->unique(['company_id', 'name']);
-            $table->unique(['company_id', 'code']);
+            $table->unique(['company_id', 'name','deleted_at']);
+            $table->unique(['company_id', 'code','deleted_at']);
         });
         
     }

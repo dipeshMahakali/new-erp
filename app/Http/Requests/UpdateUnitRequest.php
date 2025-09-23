@@ -30,6 +30,7 @@ class UpdateUnitRequest extends FormRequest
                 'max:255',
                 Rule::unique('units', 'name')
                     ->where(fn($query) => $query->where('company_id', session('company_id')))
+                    ->whereNull('deleted_at')
                     ->ignore($unit->uuid, 'uuid'), // ignore current UUID
             ],
             'print_name' => [

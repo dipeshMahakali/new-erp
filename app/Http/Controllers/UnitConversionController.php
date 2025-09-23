@@ -10,6 +10,7 @@ use App\Models\UnitConversion;
 use App\Repositories\UnitConversionRepository;
 use App\Services\DataTables\UnitConversionDataTable;
 use Exception;
+use GuzzleHttp\Psr7\Message;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controller;
@@ -53,7 +54,7 @@ class UnitConversionController extends Controller
     public function create(Request $request): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
         $units = $this->commonRepository->getUnits($this->companyId,['name','id']);
 
@@ -64,7 +65,7 @@ class UnitConversionController extends Controller
             'units'     => $units,
             'form_mode' => 'create',
         ];
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message:__('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-unit-conversion', compact('modalData'))->render(),
         ]);
     }
@@ -74,14 +75,13 @@ class UnitConversionController extends Controller
     {
         try {
             $validated = $request->validated();
-            $validated['uuid'] = $request->uuid;
             $validated['company_id'] = $this->companyId;
 
             $unitConversion = $this->repository->create($validated);
 
-            return AjaxResponse::success(__('messages.unit_conversion.created'), $unitConversion, 201);
+            return AjaxResponse::success(message: __('messages.unit_conversion.created'),data: $unitConversion,code: 201);
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
@@ -91,9 +91,11 @@ class UnitConversionController extends Controller
     public function show(Request $request, UnitConversion $unitConversion): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
+
         $units = $this->commonRepository->getUnits($this->companyId,['name','id']);
+
         $modalData = [
             'title'     => __('titles.unit_conversion.view'),
             'uuid'      => null,
@@ -102,7 +104,7 @@ class UnitConversionController extends Controller
             'form_mode' => 'view',
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'),data: [
             'html' => view('_partials._modals.master.modal-unit-conversion', compact('modalData'))->render(),
         ]);
     }
@@ -111,7 +113,7 @@ class UnitConversionController extends Controller
     public function edit(Request $request, UnitConversion $unitConversion): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
         $units = $this->commonRepository->getUnits($this->companyId,['name','id']);
 
@@ -123,7 +125,7 @@ class UnitConversionController extends Controller
             'form_mode' => 'edit',
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'),data: [
             'html' => view('_partials._modals.master.modal-unit-conversion', compact('modalData'))->render(),
         ]);
     }
@@ -135,9 +137,9 @@ class UnitConversionController extends Controller
             $validated = $request->validated();
             $updated = $this->repository->update($unitConversion, $validated);
 
-            return AjaxResponse::success(__('messages.unit_conversion.updated'), $updated);
+            return AjaxResponse::success(message: __('messages.unit_conversion.updated'),data: $updated);
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message:__('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
@@ -145,7 +147,7 @@ class UnitConversionController extends Controller
     public function destroy(Request $request, UnitConversion $unitConversion): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         // if ($this->repository->hasAccounts($unitConversion)) {
@@ -154,9 +156,9 @@ class UnitConversionController extends Controller
 
         try {
             $this->repository->delete($unitConversion);
-            return AjaxResponse::success(__('messages.unit_conversion.deleted'));
+            return AjaxResponse::success(message:__('messages.unit_conversion.deleted'));
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
@@ -164,21 +166,30 @@ class UnitConversionController extends Controller
     public function restore(Request $request, string $uuid): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         try {
             $this->repository->restoreByUuid($uuid);
-            return AjaxResponse::success(__('messages.unit_conversion.restored'));
+            return AjaxResponse::success(message: __('messages.unit_conversion.restored'));
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
      /** List (DataTable) */
     public function list(): JsonResponse
     {
-        $query = $this->repository->dataTableQuery($this->companyId);
-        return $this->dataTable->getData($query);
+        $data = $this->repository->all(
+            columns: ['*'],
+            with: ['creator:id,name', 'updater:id,name','mainUnit:id,name', 'subUnit:id,name'],
+            filters: ['company_id' => $this->companyId],
+            scopes: [
+                fn($query) => $query->status() 
+            ],
+            orderBy: 'id'
+        );
+        
+        return $this->dataTable->getData($data);
     }
 }

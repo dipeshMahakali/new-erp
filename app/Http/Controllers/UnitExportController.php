@@ -45,7 +45,15 @@ class UnitExportController extends Controller
 
         $company = $this->companyService->current($this->companyId);
 
-        $units = $this->repository->all($this->companyId);
+        $units = $this->repository->all(
+            columns: ['*'],
+            with: [],
+            filters: ['company_id' => $this->companyId],
+            scopes: [
+                fn($query) => $query->status('active'), 
+            ],
+            orderBy: 'name'
+        );
 
         $table = [
             "head" => [
@@ -114,8 +122,16 @@ class UnitExportController extends Controller
     private function exportByFormat(string $format): JsonResponse
     {
         $company = $this->companyService->current($this->companyId);
-        $units = $this->repository->all($this->companyId);
 
+        $units = $this->repository->all(
+            columns: ['*'],
+            with: [],
+            filters: ['company_id' => $this->companyId],
+            scopes: [
+                fn($query) => $query->status('active'), 
+            ],
+            orderBy: 'name'
+        );
 
         $headings = ['Name', 'Print Name', 'UQC'];
 

@@ -28,9 +28,11 @@ class StoreUnitConversionRequest extends FormRequest
                 'exists:units,id',
                 Rule::unique('unit_conversions')
                     ->where(fn($query) => $query->where('company_id', session('company_id'))
+                                                ->whereNull('deleted_at')
                                                ->where('sub_unit_id', $this->sub_unit_id)),
             ],
             'sub_unit_id' => ['required', 'exists:units,id'],
+            'uuid' => 'required|uuid|unique:units,uuid',
             'conversion_factor' => ['required', 'numeric', 'gt:0'],
         ];
     }
@@ -47,6 +49,7 @@ class StoreUnitConversionRequest extends FormRequest
     {
         return [
             'main_unit_id.unique' => 'This Main Unit and Sub Unit combination already exists.',
+            'uuid.unique'  => __('messages.common.uuid'),
         ];
     }
 }

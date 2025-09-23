@@ -44,7 +44,15 @@ class AccountExportController extends Controller
 
         $company = $this->companyService->current($this->companyId);
 
-        $accounts = $this->repository->all($this->companyId, ['*'], ['currentYearBalance', 'accountGroup']);
+        $accounts = $this->repository->all(
+            columns: ['*'],
+            with: ['currentYearBalance', 'accountGroup'],
+            filters: ['company_id' => $this->companyId],
+            scopes: [
+                fn($query) => $query->status('active'), 
+            ],
+            orderBy: 'name'
+        );
 
         $table = [
             "head" => [
@@ -133,7 +141,16 @@ class AccountExportController extends Controller
     private function exportByFormat(string $format): JsonResponse
     {
         $company = $this->companyService->current($this->companyId);
-        $accounts = $this->repository->all($this->companyId,['*'], ['currentYearBalance', 'accountGroup','bankDetail','taxDetail','preference','state','country']);
+        $accounts = $this->repository->all(
+            columns: ['*'],
+            with: ['currentYearBalance', 'accountGroup','bankDetail','taxDetail','preference','state','country'],
+            filters: ['company_id' => $this->companyId],
+            scopes: [
+                fn($query) => $query->status('active'), 
+            ],
+            orderBy: 'name'
+        );
+        // dd($accounts);
 
         $headings = ['Name',
                     'Group Name',

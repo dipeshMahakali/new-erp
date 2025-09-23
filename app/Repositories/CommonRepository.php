@@ -50,7 +50,6 @@ class CommonRepository
     {
         return $this->taxCategoryRepo->all(
             columns : $columns,with: [],filters: ['company_id' => $companyId],scopes:[],orderBy:'name');
-        
     }
 
     public function accountGroupsForFieldValidation(int $companyId){
@@ -59,11 +58,13 @@ class CommonRepository
 
     public function getUnits(int $companyId, $columns = ['*'])
     {
-        return $this->unitRepo->all($companyId, $columns);
+        return $this->unitRepo->all(
+            columns : $columns,with: [],filters: ['company_id' => $companyId],scopes:[],orderBy:'name');
     }
 
     public function getAccounts(int $companyId, $columns = ['*'])
     {
-        return $this->accountRepo->all($companyId, $columns);
+        return $this->accountRepo->all(
+            columns : $columns,with: [],filters: ['company_id' => $companyId],scopes:[],orderBy:'name');
     }
 }
