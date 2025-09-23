@@ -47,8 +47,8 @@ return new class extends Migration
             $table->timestamps();
         
             // Unique constraints
-            $table->unique(['company_id', 'name']);
-            $table->unique(['company_id', 'code']);
+            $table->unique(['company_id', 'name','deleted_at']);
+            $table->unique(['company_id', 'code','deleted_at']);
         });
         
     }

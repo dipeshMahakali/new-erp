@@ -24,7 +24,13 @@ class StoreAccountRequest extends FormRequest
             AccountRules::preferenceDetail(),
             [
                 'uuid' => ['required', 'uuid', 'unique:accounts,uuid'],
-                'name' => ['required', 'string', 'max:255', 'unique:accounts,name'],
+                'name' => ['required', 'string', 'max:255', 
+                    Rule::unique('accounts')->where(function ($query) {
+                        return $query
+                            ->where('company_id', session('company_id'))
+                            ->whereNull('deleted_at');
+                    })
+                ],
             ]
         );
     }

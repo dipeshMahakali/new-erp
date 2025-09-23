@@ -3,12 +3,10 @@
 namespace App\Models;
 
 use App\Traits\HasCompanyContext;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Account extends Model
+class Account extends BaseMaster
 {
-    use SoftDeletes ,HasCompanyContext;
+    use HasCompanyContext;
 
     protected $fillable = [
         'uuid', 'company_id', 'account_group_id', 'code', 'name', 'print_name', 'city','postal_code',
@@ -47,22 +45,8 @@ class Account extends Model
         return $this->belongsTo(AccountGroup::class);
     }
 
-    public function creator()
-    {
-        return $this->belongsTo(User::class, 'created_by');
-    }
-
-    public function updater()
-    {
-        return $this->belongsTo(User::class, 'updated_by');
-    }
-
-    public function deleter()
-    {
-        return $this->belongsTo(User::class, 'deleted_by');
-    }
     
-      public function country()
+    public function country()
     {
         return $this->belongsTo(Country::class, 'country_id');
     }
@@ -86,11 +70,6 @@ class Account extends Model
         return $this->hasOne(AccountYearBalance::class, 'account_id')
                     ->where('financial_year_id', session('financial_year_id'));
     }
-
-    // public function yearBalance($yearId)
-    // {
-    //     return $this->yearBalances()->where('financial_year_id', $yearId)->first();
-    // }
 
     public function group()
     {

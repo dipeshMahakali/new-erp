@@ -111,7 +111,7 @@ class AccountGroupController extends Controller
     /** Load Edit Modal */
     public function edit(Request $request, AccountGroup $accountGroup): JsonResponse
     {
-           if (!$request->ajax()) {
+        if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
@@ -193,6 +193,9 @@ class AccountGroupController extends Controller
             columns: ['*'],
             with: ['creator:id,name', 'updater:id,name'],
             filters: ['company_id' => $this->companyId],
+            scopes: [
+                fn($query) => $query->status() 
+            ],
             orderBy: 'name'
         );
         

@@ -14,6 +14,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Exception;
+use Illuminate\Contracts\View\View;
+
+use function Laravel\Prompts\error;
 
 class AccountController extends Controller
 {
@@ -45,7 +48,7 @@ class AccountController extends Controller
     }
 
     /** Show index page */
-    public function index()
+    public function index(): View
     {
         return view('pages.masters.account.index');
     }
@@ -53,8 +56,8 @@ class AccountController extends Controller
     /** Load Create Modal */
     public function create(Request $request): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+       if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $accountGroups = $this->commonRepository->getAccountGroups($this->companyId,['name','id']);
@@ -62,7 +65,7 @@ class AccountController extends Controller
         $states = $this->commonRepository->getStates(['name_with_gst_code as name','id']);
         $taxCategories = $this->commonRepository->getTaxCategories($this->companyId,['name','id']);
 
-        $accountGroupsForFieldFV = $this->commonRepository->accountGroupsForFieldValidation($this->companyId,['name','id']);
+        $accountGroupsForFieldFV = $this->commonRepository->accountGroupsForFieldValidation($this->companyId);
 
         $modalData = [
             'title'         => __('titles.account.add'),
@@ -76,7 +79,7 @@ class AccountController extends Controller
             'taxCategories' => $taxCategories,
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'),data: [
             'html' => view('_partials._modals.master.modal-account', compact('modalData'))->render(),
         ]);
     }
@@ -86,25 +89,21 @@ class AccountController extends Controller
     {
         try {
             $validated = $request->validated();
-            $validated['uuid'] = $request->uuid;
-            
-            if ($this->repository->existsByUuid($validated['uuid'])) {
-                return AjaxResponse::success(__('messages.common.uuid'));
-            }
+            $validated['company_id'] = $this->companyId;
+            $validated['financial_year_id'] = $this->companyId;
+            $account = $this->repository->create($validated);
 
-            $account = $this->repository->create($validated, $this->companyId,$this->financialYearId);
-
-            return AjaxResponse::success(__('messages.account.created'), $account, 201);
+            return AjaxResponse::success(message: __('messages.account.created'),data: $account,code: 201);
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message:__('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
     /** Load View Modal */
     public function show(Request $request, Account $account): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+       if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $account->load(['bankDetail','taxDetail','preference','currentYearBalance']);
@@ -128,7 +127,7 @@ class AccountController extends Controller
         ];
 
         // dd($modalData);
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'),data: [
             'html' => view('_partials._modals.master.modal-account', compact('modalData'))->render(),
         ]);
     }
@@ -136,8 +135,8 @@ class AccountController extends Controller
     /** Load Edit Modal */
     public function edit(Request $request, Account $account): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+       if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
         $account->load(['bankDetail','taxDetail','preference','currentYearBalance']);
 
@@ -162,7 +161,7 @@ class AccountController extends Controller
         ];
 
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'),data: [
             'html' => view('_partials._modals.master.modal-account', compact('modalData'))->render(),
         ]);
     }
@@ -172,20 +171,21 @@ class AccountController extends Controller
     {
         try {
             $validated = $request->validated();
+            $validated['financial_year_id'] = $this->financialYearId;
 
-            $updated = $this->repository->update($account, $validated, $this->financialYearId);
+            $updated = $this->repository->update($account, $validated);
 
-            return AjaxResponse::success(__('messages.account.updated'), $updated);
+            return AjaxResponse::success(message : __('messages.account.updated'),data: $updated);
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message:__('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
     /** Delete account */
     public function destroy(Request $request, Account $account): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+       if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         try {
@@ -193,35 +193,44 @@ class AccountController extends Controller
             //     return AjaxResponse::error(__('messages.account.has_transactions'));
             // }
 
-            $this->repository->delete($account, $this->financialYearId);
+            $this->repository->delete($account);
 
-            return AjaxResponse::success(__('messages.account.deleted'));
+            return AjaxResponse::success(message: __('messages.account.deleted'));
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message : __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
     /** Restore account */
     public function restore(Request $request, string $uuid): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+       if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         try {
             $this->repository->restoreByUuid($uuid, $this->financialYearId);
 
-            return AjaxResponse::success(__('messages.account.restored'));
+            return AjaxResponse::success(message: __('messages.account.restored'));
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
-    /** List (DataTable) */
-    public function list(): JsonResponse
-    {
-        $query = $this->repository->dataTableQuery($this->companyId);
-        return $this->dataTable->getData($query);
-    }
+     /** List (DataTable) */
+     public function list(): JsonResponse
+     {
+         $data = $this->repository->all(
+             columns: ['*'],
+             with: ['creator:id,name', 'updater:id,name','accountGroup:id,name','currentYearBalance'],
+             filters: ['company_id' => $this->companyId],
+             scopes: [
+                fn($query) => $query->status() 
+            ],
+             orderBy: 'name'
+         );
+         
+         return $this->dataTable->getData($data);
+     }
 }
     

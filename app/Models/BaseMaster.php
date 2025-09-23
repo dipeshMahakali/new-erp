@@ -14,22 +14,38 @@ class BaseMaster extends Model
         'status' => 'boolean',
     ];
 
-    /**
-     * Boot method to define global scope and audit events
-     */
-    protected static function booted()
-    {
-        static::addGlobalScope('active', function (Builder $builder) {
-            $builder->where('status', true);
-        });
-    }
+    // /**
+    //  * Boot method to define global scope and audit events
+    //  */
+    // protected static function booted()
+    // {
+    //     static::addGlobalScope('active', function (Builder $builder) {
+    //         $builder->where('status', true);
+    //     });
+    // }
 
-    /**
-     * Scope to include inactive records if needed
+    // /**
+    //  * Scope to include inactive records if needed
+    //  */
+    // public function scopeWithInactive($query)
+    // {
+    //     return $query->withoutGlobalScope('active');
+    // }
+
+     /**
+     * Scope for filtering active/inactive records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  string|null  $status ('active' | 'inactive' | null)
+     * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeWithInactive($query)
+    public function scopeStatus(Builder $query, ?string $status = null): Builder
     {
-        return $query->withoutGlobalScope('active');
+        return match ($status) {
+            'active'   => $query->where('status', true),
+            'inactive' => $query->where('status', false),
+            default    => $query, // no filter, return all
+        };
     }
 
     /**

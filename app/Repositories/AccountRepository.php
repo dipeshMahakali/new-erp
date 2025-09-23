@@ -4,67 +4,30 @@ namespace App\Repositories;
 
 use App\Models\Account;
 use App\Models\AccountCodeSequence;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class AccountRepository
+class AccountRepository extends BaseRepository
 {
-    protected Account $model;
 
     public function __construct(Account $account)
     {
-        $this->model = $account;
-    }
-
-    /**
-     * Get all accounts for a company.
-     */
-    public function all(int $companyId, array $columns = ['*'], array $with = []): Collection
-    {
-        return $this->model
-            ->when(!empty($with), function ($query) use ($with) {
-                $query->with($with);
-            })
-            ->select($columns)
-            ->where('company_id', $companyId)
-            ->orderBy('name')
-            ->get();
-    }
-
-
-    /**
-     * Find by ID.
-     */
-    public function find(int $id): ?Account
-    {
-        return $this->model->find($id);
-    }
-
-    /**
-     * Find by UUID.
-     */
-    public function findByUuid(string $uuid): ?Account
-    {
-        return $this->model->where('uuid', $uuid)->first();
-    }
-
-    public function existsByUuid(string $uuid): bool
-    {
-        return $this->model->where('uuid', $uuid)->exists();
+        parent::__construct($account);
     }
 
     /**
      * Create a new account.
      */
-    public function create(array $data, $companyId, $financialYearId): Account
+    public function create(array $data): Account
     {
 
-        return DB::transaction(function () use ($data, $companyId, $financialYearId) {
+        return DB::transaction(function () use ($data) {
 
             //Get Code 
             $sequenceCode = AccountCodeSequence::where('account_group_id', $data['account_group_id'])->first();
-            
+            $companyId = $data['company_id'];
             if (!$sequenceCode) {
                 throw new \Exception("Account code sequence not found for company [$companyId] and group [{$data['account_group_id']}]");
             }
@@ -78,7 +41,7 @@ class AccountRepository
             $account->taxDetail()->create(Arr::only($data, ['gst_number', 'pan', 'tin', 'hsn_sac_code','type_of_dealer','filing_frequency','tax_category_id','hsn_sac_code','itc_eligibility','rcm_nature','pan','tin','tax_type','gst_type']));
             $account->yearBalances()->create([
                 ...Arr::only($data, ['opening_balance', 'opening_type']),
-                'financial_year_id' => $financialYearId,
+                'financial_year_id' => $data['financial_year_id'],
             ]);
 
             $sequenceCode->increment('last_code');
@@ -90,14 +53,60 @@ class AccountRepository
     /**
      * Update an existing account.
      */
-    public function update(Account $account, array $data, $financialYearId): Account
+    // public function update(Account $account, array $data): Account
+    // {
+    //     return DB::transaction(function () use ($account, $data) {
+    
+            
+    //         $account->update($data);
+    
+            
+    //         if ($account->preference) {
+    //             $account->preference->update(
+    //                 Arr::only($data, [
+    //                     'transport_mode', 'sale_type_id', 'station',
+    //                     'purchase_type_id', 'distance', 'contact_person', 'transport'
+    //                 ])
+    //             );
+    //         }
+    
+    //         if ($account->bankDetail) {
+    //             $account->bankDetail->update(
+    //                 Arr::only($data, [
+    //                     'bank_name', 'bank_ifsc', 'bank_beneficiary_name',
+    //                     'bank_branch_name', 'bank_account_number', 'rtgs_form_id'
+    //                 ])
+    //             );
+    //         }
+    
+    //         if ($account->taxDetail) {
+    //             $account->taxDetail->update(
+    //                 Arr::only($data, [
+    //                     'gst_number', 'pan', 'tin', 'hsn_sac_code',
+    //                     'type_of_dealer', 'filing_frequency', 'tax_category_id',
+    //                     'itc_eligibility', 'rcm_nature', 'tax_type', 'gst_type'
+    //                 ])
+    //             );
+    //         }
+    
+    //         $yearBalance = $account->yearBalances()->where('financial_year_id', $data['financial_year_id'])->first();
+    //         if ($yearBalance) {
+    //             $yearBalance->update(
+    //                 Arr::only($data, ['opening_balance', 'opening_type'])
+    //             );
+    //         }
+    
+    //         return $account;
+    //     });
+    // }
+    public function update(Model $model, array $data): Model
     {
-        return DB::transaction(function () use ($account, $data, $financialYearId) {
-    
-            
+        /** @var Account $account */
+        $account = $model; // cast to Account
+
+        return DB::transaction(function () use ($account, $data) {
             $account->update($data);
-    
-            
+
             if ($account->preference) {
                 $account->preference->update(
                     Arr::only($data, [
@@ -106,7 +115,7 @@ class AccountRepository
                     ])
                 );
             }
-    
+
             if ($account->bankDetail) {
                 $account->bankDetail->update(
                     Arr::only($data, [
@@ -115,7 +124,7 @@ class AccountRepository
                     ])
                 );
             }
-    
+
             if ($account->taxDetail) {
                 $account->taxDetail->update(
                     Arr::only($data, [
@@ -125,88 +134,91 @@ class AccountRepository
                     ])
                 );
             }
-    
-            $yearBalance = $account->yearBalances()->where('financial_year_id', $financialYearId)->first();
+
+            $yearBalance = $account->yearBalances()
+                ->where('financial_year_id', $data['financial_year_id'])
+                ->first();
+
             if ($yearBalance) {
                 $yearBalance->update(
                     Arr::only($data, ['opening_balance', 'opening_type'])
                 );
             }
-    
-            return $account;
+
+            return $account->fresh(); // still returns Model, but actually Account
         });
     }
     
 
     /**
-     * Soft delete.
+     * Soft delete an Account and all its related data.
+     *
+     * @param \Illuminate\Database\Eloquent\Model $model
+     * @return bool
      */
-    public function delete(Account $account, $financialYearId): bool
+    public function delete(Model $model): bool
     {
-        return DB::transaction(function () use ($account, $financialYearId) {
-            // Delete related models if exist
+        /** @var Account $account */
+        $account = $model;
+
+        return DB::transaction(function () use ($account) {
+            // Delete related preference if exists
             if ($account->preference) {
                 $account->preference->delete();
             }
-    
+
+            // Delete bank details if exists
             if ($account->bankDetail) {
                 $account->bankDetail->delete();
             }
-    
+
+            // Delete tax details if exists
             if ($account->taxDetail) {
                 $account->taxDetail->delete();
             }
-    
-            // Delete all year balances (if multiple years exist)
-            $account->yearBalances()->where('financial_year_id',$financialYearId)->delete();
-    
-            // Finally delete the main account
+
+            // Delete all year balances for this account
+            $account->yearBalances()->delete();
+
+            // Finally delete the main account record
             return $account->delete();
         });
     }
 
-    /**
-     * Force delete.
-     */
-    public function forceDelete(Account $account): bool
-    {
-        return $account->forceDelete();
-    }
-
-    /**
-     * Restore soft-deleted by UUID (and its parent chain if needed).
-     */
-    public function restoreByUuid(string $uuid, $financialYearId): void
-    {
-        $account = $this->withTrashed()->where('uuid', $uuid)->first();
+    // /**
+    //  * Restore soft-deleted by UUID (and its parent chain if needed).
+    //  */
+    // public function restoreByUuid(string $uuid, $financialYearId): void
+    // {
+    //     $account = $this->withTrashed()->where('uuid', $uuid)->first();
     
-        if (!$account) {
-            throw new \Exception(__('messages.account_group.not_found'));
-        }
+    //     if (!$account) {
+    //         throw new \Exception(__('messages.account_group.not_found'));
+    //     }
     
-        DB::transaction(function () use ($account, $financialYearId) {
-            // Restore main account
-            $account->deleted_by = null;
-            $account->save();
-            $account->restore();
+    //     DB::transaction(function () use ($account, $financialYearId) {
+    //         // Restore main account
+    //         $account->deleted_by = null;
+    //         $account->save();
+    //         $account->restore();
     
-            // Restore related models manually
-            if ($account->preference()->withTrashed()->exists()) {
-                $account->preference()->withTrashed()->restore();
-            }
+    //         // Restore related models manually
+    //         if ($account->preference()->withTrashed()->exists()) {
+    //             $account->preference()->withTrashed()->restore();
+    //         }
     
-            if ($account->bankDetail()->withTrashed()->exists()) {
-                $account->bankDetail()->withTrashed()->restore();
-            }
+    //         if ($account->bankDetail()->withTrashed()->exists()) {
+    //             $account->bankDetail()->withTrashed()->restore();
+    //         }
     
-            if ($account->taxDetail()->withTrashed()->exists()) {
-                $account->taxDetail()->withTrashed()->restore();
-            }
+    //         if ($account->taxDetail()->withTrashed()->exists()) {
+    //             $account->taxDetail()->withTrashed()->restore();
+    //         }
     
-            // Restore all year balances
-            $account->yearBalances()->withTrashed()->where('financial_year_id',$financialYearId)->restore();
-        });
-    }
+    //         // Restore all year balances
+    //         $account->yearBalances()->withTrashed()->where('financial_year_id',$financialYearId)->restore();
+    //     });
+    // }
 
     /**
      * Check if account has children.
@@ -228,43 +240,22 @@ class AccountRepository
             ->get();
     }
 
-    /**
-     * Get query for DataTables.
-     */
-    public function dataTableQuery(int $companyId)
-    {
-        return $this->model->withTrashed()
-            ->where('company_id', $companyId)
-            ->with([
-                'preference' => fn($q) => $q->withTrashed(),
-                'bankDetail' => fn($q) => $q->withTrashed(),
-                'taxDetail' => fn($q) => $q->withTrashed(),
-                'currentYearBalance' => fn($q) => $q->withTrashed(),
-                'accountGroup'
-            ]);
-    }
+    
 
-    /**
-     * Include soft-deleted records in query.
-     */
-    public function withTrashed()
-    {
-        return $this->model->withTrashed();
-    }
 
-    /**
-     * Restore parent chain recursively.
-     */
-    protected function restoreParentChain(Account $group): void
-    {
-        if ($group->parent_id) {
-            $parent = $this->withTrashed()->find($group->parent_id);
-            if ($parent && $parent->trashed()) {
-                $parent->deleted_by = null;
-                $parent->save();
-                $parent->restore();
-                $this->restoreParentChain($parent);
-            }
-        }
-    }
+    // /**
+    //  * Restore parent chain recursively.
+    //  */
+    // protected function restoreParentChain(Account $group): void
+    // {
+    //     if ($group->parent_id) {
+    //         $parent = $this->withTrashed()->find($group->parent_id);
+    //         if ($parent && $parent->trashed()) {
+    //             $parent->deleted_by = null;
+    //             $parent->save();
+    //             $parent->restore();
+    //             $this->restoreParentChain($parent);
+    //         }
+    //     }
+    // }
 }

@@ -108,13 +108,17 @@ abstract class BaseRepository
     }
 
     /**
-     * Soft delete record.
+     * Soft delete a model instance.
+     *
+     * @param \Illuminate\Database\Eloquent\Model $model
+     * @return bool
      */
     public function delete(Model $model): bool
     {
-        return $model->delete();
+        return DB::transaction(function () use ($model) {
+            return $model->delete();
+        });
     }
-
     /**
      * Force delete record.
      */

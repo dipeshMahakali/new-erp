@@ -26,8 +26,15 @@ class UpdateAccountRequest extends FormRequest
             AccountRules::bankDetail(),
             AccountRules::preferenceDetail(),
             [
-                'uuid' => ['required', 'uuid', Rule::unique('accounts', 'uuid')->ignore($accountId)],
-                'name' => ['required', 'string', 'max:255', Rule::unique('accounts', 'name')->ignore($accountId)],
+                // 'uuid' => ['required', 'uuid', Rule::unique('accounts', 'uuid')->ignore($accountId)],
+                'name' => ['required', 'string', 'max:255',
+                Rule::unique('accounts')->where(function ($query) {
+                    return $query
+                        ->where('company_id', session('company_id'))
+                        ->whereNull('deleted_at');
+                })->ignore($accountId),
+                 
+                ],
             ]
         );
     }
