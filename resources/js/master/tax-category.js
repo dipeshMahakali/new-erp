@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
-    tax_category_table : ['80px', '120px', '400px', '120px', '180px', '100px', '100px', '100px', '110px', '150px', '150px']
+    tax_category_table : ['80px', '120px', '400px', '120px', '180px', '100px', '100px', '100px', '130px', '150px', '150px']
   };
 
   injectDataTableCSS(tableConfigs);

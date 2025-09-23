@@ -13,10 +13,11 @@ class TaxCategoryDataTable
             ->editColumn('type', function ($row) {
                 return ucfirst($row->type); // goods -> Goods
             })
-            ->editColumn('status', function ($row) {
-                return $row->deleted_at ?  '<span class="badge bg-label-danger">Deleted</span>'
-                    : '<span class="badge bg-label-success">Active</span>';
-            })
+            ->editColumn('status', fn($row) =>
+                $row->status
+                    ? '<span class="badge bg-label-success">Active</span>'
+                    : '<span class="badge bg-label-danger">Inactive</span>'
+            )
             ->addColumn('created_by', function ($row) {
                 return $row->creator?->name ?? '--';
             })

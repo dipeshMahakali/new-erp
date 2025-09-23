@@ -24,7 +24,8 @@ class UpdateAccountGroupRequest extends FormRequest
                 'max:255',
                 Rule::unique('account_groups', 'name')
                     ->where(fn ($query) => $query->where('company_id', session('company_id')))
-                    ->ignore($accountGroup->uuid, 'uuid'), 
+                    ->whereNull('deleted_at')
+                    ->ignore($accountGroup->uuid, 'uuid'),
             ],
             'type' => [
                 'required',

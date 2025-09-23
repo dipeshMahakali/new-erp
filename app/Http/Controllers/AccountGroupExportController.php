@@ -45,7 +45,12 @@ class AccountGroupExportController extends Controller
 
         $company = $this->companyService->current($this->companyId);
 
-        $accountGroups = $this->repository->all($this->companyId);
+        $accountGroups = $this->repository->all(
+            columns: ['*'],
+            with: [],
+            filters: ['company_id' => $this->companyId],
+            orderBy: 'name'
+        );
 
         $table = [
             "head" => [
@@ -114,7 +119,13 @@ class AccountGroupExportController extends Controller
     private function exportByFormat(string $format): JsonResponse
     {
         $company = $this->companyService->current($this->companyId);
-        $accountGroups = $this->repository->all($this->companyId);
+        $accountGroups = $this->repository->all(
+            columns: ['*'],
+            with: [],
+            filters: ['company_id' => $this->companyId],
+            orderBy: 'name'
+        );
+
 
 
         $headings = ['Name', 'Parent Group', 'Group Type'];

@@ -26,29 +26,51 @@ abstract class BaseRepository
 
 
 
-    /**
-     * Get all records with optional filters, relations, and ordering.
+        /**
+     * Get all records with optional filters, relations, scopes, and ordering.
+     *
+     * @param array $columns Columns to select
+     * @param array $with Relationships to eager load
+     * @param array $filters Filters as field => value
+     * @param array $scopes Array of closures that receive the query
+     * @param string|null $orderBy Column to order by
+     * @param string $direction Order direction
+     * @return \Illuminate\Support\Collection
      */
     public function all(
         array $columns = ['*'],
         array $with = [],
         array $filters = [],
+        array $scopes = [],       
         ?string $orderBy = 'id',
         string $direction = 'asc'
     ): Collection {
-        return $this->model
-            ->select($columns)
-            ->with($with)
-            ->when($filters, function ($query) use ($filters) {
-                foreach ($filters as $field => $value) {
-                    is_array($value)
-                        ? $query->whereIn($field, $value)
-                        : $query->where($field, $value);
-                }
-            })
-            ->when($orderBy, fn($q) => $q->orderBy($orderBy, $direction))
-            ->get();
+        $query = $this->model->select($columns)->with($with);
+
+        // Apply filters
+        if ($filters) {
+            foreach ($filters as $field => $value) {
+                is_array($value)
+                    ? $query->whereIn($field, $value)
+                    : $query->where($field, $value);
+            }
+        }
+
+        // Apply scopes
+        foreach ($scopes as $scope) {
+            if ($scope instanceof \Closure) {
+                $query = $scope($query) ?? $query;
+            }
+        }
+
+        // Apply ordering
+        if ($orderBy) {
+            $query->orderBy($orderBy, $direction);
+        }
+
+        return $query->get();
     }
+
 
     /**
      * Find by primary key.

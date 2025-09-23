@@ -2,63 +2,56 @@
 
 namespace App\Repositories;
 
-use App\Models\AccountCodeSequence;
 use App\Models\AccountGroup;
-use Illuminate\Support\Arr;
+use App\Models\AccountCodeSequence;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class AccountGroupRepository
+class AccountGroupRepository extends BaseRepository
 {
-    protected AccountGroup $model;
-
+    /**
+     * AccountGroupRepository constructor.
+     *
+     * @param AccountGroup $accountGroup
+     */
     public function __construct(AccountGroup $accountGroup)
     {
-        $this->model = $accountGroup;
-    }
-
-    /**
-     * Get all account groups for a company.
-     */
-    public function all(int $companyId, array $columns = ['*']): Collection
-    {
-        return $this->model->with('parent')
-            ->select($columns)
-            ->orderBy('name')
-            ->where('company_id', $companyId)
-            ->get();
-    }
-
-    /**
-     * Find by ID.
-     */
-    public function find(int $id): ?AccountGroup
-    {
-        return $this->model->find($id);
-    }
-
-    /**
-     * Find by UUID.
-     */
-    public function findByUuid(string $uuid): ?AccountGroup
-    {
-        return $this->model->where('uuid', $uuid)->first();
+        parent::__construct($accountGroup);
     }
 
     /**
      * Create a new account group.
+     *
+     * This method generates the next account code for the company,
+     * sets the financial value (f_v) based on parent if provided,
+     * creates the account group and its code sequence in a DB transaction.
+     *
+     * @param array $data
+     * @return AccountGroup
+     * @throws \Exception
      */
-    public function create(array $data, $companyId): AccountGroup
+    public function create(array $data): AccountGroup
     {
-        return DB::transaction(function () use ($data, $companyId) {
-            $fv = $data['parent_id'] ?? null  ? $this->model->where('id', $data['parent_id'])->value('f_v') : null;
-        
+        return DB::transaction(function () use ($data) {
+            $companyId = $data['company_id'] ?? null;
+
+            if (!$companyId) {
+                throw new \Exception(__('messages.common.company_id_missing'));
+            }
+
+            // Set financial value based on parent group or default
+            $fv = isset($data['parent_id']) 
+                ? $this->model->where('id', $data['parent_id'])->value('f_v') 
+                : null;
+
             $data['f_v'] = $fv ?? 'f_v_1';
 
-            $data['code'] = AccountGroup::nextCode($companyId, $data['type']);
+            // Generate next code
+            $data['code'] = $this->nextCode($companyId);
 
             $accountGroup = $this->model->create($data);
 
+            // Create account code sequence
             $accountGroup->accountCodeSequence()->create([
                 'last_code' => $accountGroup->code * 100,
                 'company_id' => $companyId,
@@ -69,67 +62,63 @@ class AccountGroupRepository
     }
 
     /**
-     * Update an existing account group.
+     * Generate the next account code for a company.
+     *
+     * @param int $companyId
+     * @return int
      */
-    public function update(AccountGroup $accountGroup, array $data): AccountGroup
+    private function nextCode(int $companyId): int
     {
-        return DB::transaction(function () use ($accountGroup, $data) {
-            $accountGroup->update($data);
-            return $accountGroup->fresh(); 
-        });
+        $maxCode = $this->model->where('company_id', $companyId)->max('code');
 
+        return ($maxCode ?? 0) + 10;
     }
 
-    /**
-     * Soft delete.
-     */
-    public function delete(AccountGroup $accountGroup): bool
-    {
-        $accountGroup->accountCodeSequence()->delete();
+    // /**
+    //  * Restore a soft-deleted account group by UUID.
+    //  *
+    //  * This will also restore its parent chain and associated account code sequences.
+    //  *
+    //  * @param string $uuid
+    //  * @return void
+    //  * @throws \Exception
+    //  */
+    // public function restoreByUuid(string $uuid): void
+    // {
+    //     $group = $this->withTrashed()->where('uuid', $uuid)->first();
 
-        return $accountGroup->delete();
-    }
+    //     if (!$group) {
+    //         throw new \Exception(__('messages.account_group.not_found'));
+    //     }
 
-    /**
-     * Force delete.
-     */
-    public function forceDelete(AccountGroup $accountGroup): bool
-    {
-        return $accountGroup->forceDelete();
-    }
+    //     $this->restoreParentChain($group);
 
-    /**
-     * Restore soft-deleted by UUID (and its parent chain if needed).
-     */
-    public function restoreByUuid(string $uuid): void
-    {
-        $group = $this->withTrashed()->where('uuid', $uuid)->first();
+    //     AccountCodeSequence::withTrashed()
+    //         ->where('account_group_id', $group->id)
+    //         ->restore();
 
-        if (!$group) {
-            throw new \Exception(__('messages.account_group.not_found'));
-        }
-
-        $this->restoreParentChain($group);
-
-        
-        AccountCodeSequence::withTrashed()
-        ->where('account_group_id', $group->id)
-        ->restore();
-
-        $group->deleted_by = null; 
-        $group->save();
-        $group->restore();
-    }
+    //     $group->deleted_by = null; 
+    //     $group->save();
+    //     $group->restore();
+    // }
 
     /**
-     * Check if account group has children.
+     * Check if the account group has child groups.
+     *
+     * @param AccountGroup $accountGroup
+     * @return bool
      */
     public function hasChildren(AccountGroup $accountGroup): bool
     {
         return $accountGroup->children()->exists();
     }
 
-
+    /**
+     * Check if the account group has associated accounts.
+     *
+     * @param AccountGroup $accountGroup
+     * @return bool
+     */
     public function hasAccounts(AccountGroup $accountGroup): bool
     {
         return $accountGroup->accounts()->exists();
@@ -137,6 +126,12 @@ class AccountGroupRepository
 
     /**
      * Get all possible parent groups for a company.
+     *
+     * Optionally exclude a specific group by ID.
+     *
+     * @param int $companyId
+     * @param int|null $excludeId
+     * @return Collection
      */
     public function getParentGroups(int $companyId, ?int $excludeId = null): Collection
     {
@@ -148,76 +143,40 @@ class AccountGroupRepository
     }
 
     /**
-     * Get query for DataTables.
+     * Get a collection of account groups for field validation.
+     *
+     * Returns an associative array of 'id' => 'f_v' for the company.
+     *
+     * @param int $companyId
+     * @return Collection
      */
-    public function dataTableQuery(int $companyId)
-    {
-        return $this->model->withTrashed()
-            ->with('parent')
-            ->where('company_id', $companyId);
-    }
-
-    /**
-     * Get options for Select2 (with Primary Group).
-     */
-    public function getParentGroupsForSelect2(int $companyId, ?string $search = null, ?int $id = null): Collection
-    {
-        if ($id) {
-            $item = $this->model->where('company_id', $companyId)->find($id);
-            return $item ? collect([['id' => $item->id, 'text' => $item->name]]) : collect();
-        }
-
-        $query = $this->model->where('company_id', $companyId)
-            ->where('status', 1)
-            ->select('id', 'name as text')
-            ->orderBy('name');
-
-        if ($search) {
-            $query->where('name', 'LIKE', "%{$search}%");
-        }
-
-        $items = $query->get();
-
-        $primaryGroup = collect([[
-            'id'   => 0,
-            'text' => 'Primary Group',
-        ]]);
-
-        return $primaryGroup->merge($items);
-    }
-
-    /**
-     * Include soft-deleted records in query.
-     */
-    public function withTrashed()
-    {
-        return $this->model->withTrashed();
-    }
-
-    /**
-     * Restore parent chain recursively.
-     */
-    protected function restoreParentChain(AccountGroup $group): void
-    {
-        if ($group->parent_id) {
-            $parent = $this->withTrashed()->find($group->parent_id);
-            
-            if ($parent && $parent->trashed()) {
-                $parent->deleted_by = null;
-                $parent->save();
-                $parent->restore();
-
-                AccountCodeSequence::withTrashed()
-                ->where('account_group_id', $group->parent_id)
-                ->restore();
-                
-                $this->restoreParentChain($parent);
-            }
-        }
-    }
-
-    public function accountGroupsForFieldValidation(int $companyId):Collection
+    public function accountGroupsForFieldValidation(int $companyId): Collection
     {
         return $this->model->where('company_id', $companyId)->pluck('f_v','id');
     }
+
+    // /**
+    //  * Recursively restore parent chain of a group if it is soft-deleted.
+    //  *
+    //  * @param AccountGroup $group
+    //  * @return void
+    //  */
+    // protected function restoreParentChain(AccountGroup $group): void
+    // {
+    //     if ($group->parent_id) {
+    //         $parent = $this->withTrashed()->find($group->parent_id);
+            
+    //         if ($parent && $parent->trashed()) {
+    //             $parent->deleted_by = null;
+    //             $parent->save();
+    //             $parent->restore();
+
+    //             AccountCodeSequence::withTrashed()
+    //                 ->where('account_group_id', $group->parent_id)
+    //                 ->restore();
+                
+    //             $this->restoreParentChain($parent);
+    //         }
+    //     }
+    // }
 }

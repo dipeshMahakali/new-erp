@@ -201,6 +201,9 @@ class TaxCategoryController extends Controller
             columns: ['*'],
             with: ['creator:id,name', 'updater:id,name'],
             filters: ['company_id' => $this->companyId],
+            scopes: [
+                fn($query) => $query->withInactive() // call the scope here
+            ],
             orderBy: 'name'
         );
         

@@ -50,7 +50,7 @@ class AccountGroupController extends Controller
     public function create(Request $request): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $parentGroups = $this->repository->getParentGroups($this->companyId);
@@ -63,9 +63,11 @@ class AccountGroupController extends Controller
             'parentGroups' => $parentGroups,
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
-            'html' => view('_partials._modals.master.modal-account-group', compact('modalData'))->render(),
-        ]);
+        return AjaxResponse::success(
+            message: __('messages.modal.load_success'),
+            data: ['html' => view('_partials._modals.master.modal-account-group', compact('modalData'))->render()],
+            code: 200
+        );
     }
 
     /** Store new record */
@@ -73,22 +75,22 @@ class AccountGroupController extends Controller
     {
         try {
             $validated = $request->validated();
-            $validated['uuid'] = $request->uuid;
             $validated['parent_id'] = $request->parent_id == 0 ? null : $request->parent_id;
+            $validated['company_id'] = $this->companyId;
 
-            $accountGroup = $this->repository->create($validated, $this->companyId);
+            $accountGroup = $this->repository->create($validated);
 
-            return AjaxResponse::success(__('messages.account_group.created'), $accountGroup, 201);
+            return AjaxResponse::success(message: __('messages.account_group.created'), data: $accountGroup, code: 201);
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'), errors: $e->getMessage());
         }
     }
 
     /** Load View Modal */
     public function show(Request $request, AccountGroup $accountGroup): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+           if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $parentGroups = $this->repository->getParentGroups($this->companyId);
@@ -101,7 +103,7 @@ class AccountGroupController extends Controller
             'parentGroups' => $parentGroups,
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-account-group', compact('modalData'))->render(),
         ]);
     }
@@ -109,8 +111,8 @@ class AccountGroupController extends Controller
     /** Load Edit Modal */
     public function edit(Request $request, AccountGroup $accountGroup): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+           if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $parentGroups = $this->repository->getParentGroups($this->companyId, $accountGroup->id);
@@ -123,7 +125,7 @@ class AccountGroupController extends Controller
             'parentGroups' => $parentGroups,
         ];
 
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'), data : [
             'html' => view('_partials._modals.master.modal-account-group', compact('modalData'))->render(),
         ]);
     }
@@ -132,6 +134,7 @@ class AccountGroupController extends Controller
     public function update(UpdateAccountGroupRequest $request, AccountGroup $accountGroup): JsonResponse
     {
         try {
+
             $validated = $request->validated();
             $validated['parent_id'] = $request->parent_id == 0 ? null : $request->parent_id;
 
@@ -146,47 +149,53 @@ class AccountGroupController extends Controller
     /** Delete record */
     public function destroy(Request $request, AccountGroup $accountGroup): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+           if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         try {
 
             if ($this->repository->hasAccounts($accountGroup)) {
-                return AjaxResponse::error(__('messages.account_group.has_accounts'));
+                return AjaxResponse::error(message : __('messages.account_group.has_accounts'));
             }
 
             if ($this->repository->hasChildren($accountGroup)) {
-                return AjaxResponse::error(__('messages.account_group.has_children'));
+                return AjaxResponse::error(message : __('messages.account_group.has_children'));
             }
 
             $this->repository->delete($accountGroup);
 
-            return AjaxResponse::success(__('messages.account_group.deleted'));
+            return AjaxResponse::success(message : __('messages.account_group.deleted'));
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message : __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
     /** Restore record */
     public function restore(Request $request, string $uuid): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+           if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         try {
             $this->repository->restoreByUuid($uuid);
-            return AjaxResponse::success(__('messages.account_group.restored'));
+            return AjaxResponse::success(message: __('messages.account_group.restored'));
         } catch (Exception $e) {
-            return AjaxResponse::error(__('messages.common.unexpected_error'), $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
 
     /** List (DataTable) */
     public function list(): JsonResponse
     {
-        $query = $this->repository->dataTableQuery($this->companyId);
-        return $this->dataTable->getData($query);
+        $data = $this->repository->all(
+            columns: ['*'],
+            with: ['creator:id,name', 'updater:id,name'],
+            filters: ['company_id' => $this->companyId],
+            orderBy: 'name'
+        );
+        
+        return $this->dataTable->getData($data);
     }
 }
