@@ -7,8 +7,42 @@ $hideSectionArray = ['sale_party_account_id_section','sale_account_id_section','
 $hideSectionArray = array_fill_keys($hideSectionArray, true);
 
 if($formMode == 'edit' || $formMode == 'view') {
-    
+    if($data?->purchase_adjust_in_amount === 'no'){
+        $hideSectionArray['purchase_account_id_section'] = false;
+        $hideSectionArray['purchase_account_type_section'] = false; 
+    }
+
+    if($data?->purchase_adjust_in_party_amount === 'no'){
+        $hideSectionArray['purchase_party_account_id_section'] = false;
+        $hideSectionArray['purchase_party_account_type_section'] = false; 
+    }
+
+    if($data?->sale_adjust_in_amount === 'no'){
+        $hideSectionArray['sale_account_id_section'] = false;
+        $hideSectionArray['sale_account_type_section'] = false; 
+    }
+
+    if($data?->sale_adjust_in_party_amount === 'no'){
+        $hideSectionArray['sale_party_account_id_section'] = false;
+        $hideSectionArray['sale_party_account_type_section'] = false; 
+    }
+
+    if($data?->purchase_adjust_in_amount == 'no' && $data?->purchase_adjust_in_party_amount == 'no' || $data?->purchase_adjust_in_amount == 'yes' && $data?->purchase_adjust_in_party_amount == 'yes'){
+        $hideSectionArray['purchase_post_over_and_above_section'] = true; 
+    } else {
+        $hideSectionArray['purchase_post_over_and_above_section'] = false; 
+    }
+
+    if($data?->sale_adjust_in_amount == 'no' && $data?->sale_adjust_in_party_amount == 'no' || $data?->sale_adjust_in_amount == 'yes' && $data?->sale_adjust_in_party_amount == 'yes'){
+        $hideSectionArray['sale_post_over_and_above_section'] = true; 
+    } else {
+        $hideSectionArray['sale_post_over_and_above_section'] = false; 
+    }
+
 }
+
+$hideSection = array_keys(array_filter($hideSectionArray, fn($v) => $v === true));
+
 @endphp
 
 <!-- Modal Start -->
@@ -110,9 +144,9 @@ if($formMode == 'edit' || $formMode == 'view') {
                 <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.bill_sundry.purchase_account_type')"
                     :required="true" id="purchase_account_type_section">
                     @php
-                    $adjustInPurchase = config('constants.purchase_account_type');
+                    $purchaseAccountType = config('constants.purchase_account_type');
                     @endphp
-                    <x-select id="purchase_account_type" name="purchase_account_type" :options="$adjustInPurchase"
+                    <x-select id="purchase_account_type" name="purchase_account_type" :options="$purchaseAccountType"
                         :placeHolder="__('placeholders.bill_sundry.purchase_account_type')"
                         :selected="$data?->purchase_account_type ?? ''" :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
@@ -264,7 +298,13 @@ if($formMode == 'edit' || $formMode == 'view') {
         console.error('Form not found: bill_sundry_form');
         return;
     }
+    const hideSections = @json($hideSection);
     
+    hideSections.forEach(id => {
+        const section = $(`#${id}`);
+        section.hide(); 
+    });
+
     const formMode = $('#form_mode').val();
 
     if(formMode === 'view') return; // disable submit in view mode
@@ -525,12 +565,12 @@ if($formMode == 'edit' || $formMode == 'view') {
         }
     });
 
-    let hideSection = ['sale_party_account_id_section','sale_account_id_section','purchase_party_account_id_section','purchase_account_id_section','purchase_party_account_type_section','purchase_account_type_section','sale_party_account_type_section','sale_account_type_section','purchase_post_over_and_above_section','sale_post_over_and_above_section'];
+    // let hideSection = ['sale_party_account_id_section','sale_account_id_section','purchase_party_account_id_section','purchase_account_id_section','purchase_party_account_type_section','purchase_account_type_section','sale_party_account_type_section','sale_account_type_section','purchase_post_over_and_above_section','sale_post_over_and_above_section'];
 
-    hideSection.forEach(id => {
-        const section = $(`#${id}`);
-        section.hide(); 
-    });
+    // hideSections.forEach(id => {
+    //     const section = $(`#${id}`);
+    //     section.hide(); 
+    // });
 
     const toggleConfig = [
         {

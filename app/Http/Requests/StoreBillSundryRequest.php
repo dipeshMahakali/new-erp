@@ -22,6 +22,7 @@ class StoreBillSundryRequest extends FormRequest
      */
     public function rules(): array
     {
+        
         $rules = [
             'name' => [
                 'required',
@@ -47,6 +48,23 @@ class StoreBillSundryRequest extends FormRequest
 
         ];
 
+        if ($this->input('purchase_adjust_in_amount') === 'no') {
+            $rules['purchase_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+        }
+
+        if ($this->input('sale_adjust_in_amount') === 'no') {
+            $rules['sale_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+        }
+
+        if ($this->input('purchase_adjust_in_party_amount') === 'no') {
+            $rules['purchase_party_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+        }
+
+        if ($this->input('sale_adjust_in_party_amount') === 'no') {
+            $rules['sale_party_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+        }
+        
+
         if ($this->input('purchase_adjust_in_amount') === 'no' && $this->input('purchase_account_type') === 'specify_account') {
             $rules['purchase_account_id'] = 'required|integer|exists:accounts,id';
         }
@@ -70,7 +88,7 @@ class StoreBillSundryRequest extends FormRequest
         if ($this->input('sale_party_account_type') === 'specify_account') {
             $rules['sale_party_account_id'] = 'required|integer|exists:accounts,id';
         }
-    
+        
         return $rules;
 
     }
