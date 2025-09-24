@@ -28,7 +28,7 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
 
-            $table->unique(['company_id','item_id','financial_year_id'], 'unique_item_year_balance');
+            $table->unique(['company_id','item_id','financial_year_id','deleted_at'], 'unique_item_year_balance');
     
         });
     }

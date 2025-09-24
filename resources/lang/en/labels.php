@@ -158,6 +158,8 @@ return [
     'sale_post_over_and_above'  => 'Post Over & Above',
 
     'bill_sundry_amount_round_off'  => 'Round Off',
+    
+    'bill_sundry_nature'  => 'Nature',
   ],
 
 ];

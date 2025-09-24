@@ -23,7 +23,7 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
 
-            $table->unique(['company_id', 'account_group_id']);
+            $table->unique(['company_id', 'account_group_id','deleted_at'], 'unique_account_code_sequence');
         });
     }
 

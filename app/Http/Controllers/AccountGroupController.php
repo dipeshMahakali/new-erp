@@ -97,7 +97,7 @@ class AccountGroupController extends Controller
 
         $modalData = [
             'title'        => __('titles.account_group.view'),
-            'uuid'         => $accountGroup->uuid,
+            'uuid'          => null,
             'data'         => $accountGroup,
             'form_mode'    => 'view',
             'parentGroups' => $parentGroups,

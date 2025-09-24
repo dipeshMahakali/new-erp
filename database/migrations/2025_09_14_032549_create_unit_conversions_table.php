@@ -28,7 +28,7 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
 
-            $table->unique(['company_id', 'main_unit_id', 'sub_unit_id']);
+            $table->unique(['company_id', 'main_unit_id', 'sub_unit_id', 'deleted_at'], 'unique_unit_conversion');
         });
     }
 

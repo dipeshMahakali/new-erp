@@ -60,7 +60,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         :placeholder="__('placeholders.bill_sundry.default_value')" :data="$data"
                         data-key="default_value" :form-mode="$formMode" />
                 </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-2    col-12"
+                <x-form-field-wrapper class="col-lg-2  col-12"
                     :label="__('labels.bill_sundry.bill_sundry_amount_round_off')" :required="true">
                     @php
                     $gstType = config('constants.bill_sundry_amount_round_off');
@@ -69,6 +69,17 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         :placeHolder="__('placeholders.bill_sundry.bill_sundry_amount_round_off')"
                         :selected="$data?->bill_sundry_amount_round_off ?? 'yes'" :disabled="$formMode === 'view'"
                         class="" />
+                </x-form-field-wrapper>
+            </div>
+            <div class="row">
+                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.bill_sundry.bill_sundry_nature')"
+                    :required="true">
+                    @php
+                    $billSundryNature = config('constants.bill_sundry_nature');
+                    @endphp
+                    <x-select id="bill_sundry_nature" name="bill_sundry_nature" :options="$billSundryNature"
+                        :placeHolder="__('placeholders.bill_sundry.bill_sundry_nature')"
+                        :selected="$data?->bill_sundry_nature ?? ''" :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
             </div>
         </x-form-fieldset>
@@ -256,6 +267,13 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 print_name: { validators: { notEmpty: { message: 'Please enter Print name' } } },
                 bill_sundry_type : { validators: { notEmpty: { message: 'Please select bill sundry type' } } },
                 bill_sundry_amount_round_off : { validators: { notEmpty: { message: 'Please select Round off Yes/No' } } },
+                bill_sundry_nature: { validators: { notEmpty: { message: 'Please select bill sundry nature' } } },
+
+                purchase_adjust_in_amount: { validators: { notEmpty: { message: 'Please select Purchase adjust Type' } } },
+                purchase_adjust_in_party_amount: { validators: { notEmpty: { message: 'Please select Purchase Party Adjust Type' } } },
+                sale_adjust_in_amount: { validators: { notEmpty: { message: 'Please select Sale adjust Type ' } } },
+                sale_adjust_in_party_amount: { validators: { notEmpty: { message: 'Please select Sale Party Adjust Type ' } } },
+                
                 purchase_account_id: {
                     validators: {
                         callback: {
@@ -600,7 +618,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
     });
 
 
-    const select2Ids = ['bill_sundry_type','purchase_adjust_in_amount','sale_adjust_in_amount','purchase_account_id','purchase_adjust_in_party_amount','purchase_party_account_id','sale_account_id','sale_adjust_in_party_amount','sale_party_account_id','bill_sundry_amount_round_off','purchase_post_over_and_above','sale_post_over_and_above','sale_party_account_type','purchase_party_account_type','purchase_account_type','sale_account_type']
+    const select2Ids = ['bill_sundry_type','purchase_adjust_in_amount','bill_sundry_nature','sale_adjust_in_amount','purchase_account_id','purchase_adjust_in_party_amount','purchase_party_account_id','sale_account_id','sale_adjust_in_party_amount','sale_party_account_id','bill_sundry_amount_round_off','purchase_post_over_and_above','sale_post_over_and_above','sale_party_account_type','purchase_party_account_type','purchase_account_type','sale_account_type'];
 
         select2Ids.forEach(element => {
             let id = `#${element}`;

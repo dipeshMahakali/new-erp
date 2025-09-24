@@ -148,11 +148,11 @@ Route::middleware('auth')->group(
                Route::get('/', [BillSundryController::class, 'index'])->name('index');
                Route::get('/create', [BillSundryController::class, 'create'])->name('create'); 
                Route::post('/', [BillSundryController::class, 'store'])->name('store');       
-               Route::get('/{item}/edit', [BillSundryController::class, 'edit'])->name('edit'); 
-               Route::put('/{item}', [BillSundryController::class, 'update'])->name('update');   
-               Route::delete('/{item}', [BillSundryController::class, 'destroy'])->name('destroy'); 
-               Route::get('/{item}/show', [BillSundryController::class, 'show'])->name('show');
-               Route::post('/{item}/restore', [BillSundryController::class, 'restore'])->name('restore');
+               Route::get('/{billSundry}/edit', [BillSundryController::class, 'edit'])->name('edit'); 
+               Route::put('/{billSundry}', [BillSundryController::class, 'update'])->name('update');   
+               Route::delete('/{billSundry}', [BillSundryController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{billSundry}/show', [BillSundryController::class, 'show'])->name('show');
+               Route::post('/{billSundry}/restore', [BillSundryController::class, 'restore'])->name('restore');
                Route::get('/list', [BillSundryController::class, 'list'])->name('list'); 
 
                   // Print and Export

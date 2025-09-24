@@ -10,10 +10,11 @@ class ItemDataTable
     public function getData($query): JsonResponse
     {
         return DataTables::of($query)
-            ->editColumn('status', function ($row) {
-                return $row->deleted_at ?  '<span class="badge bg-label-danger">Deleted</span>'
-                    : '<span class="badge bg-label-success">Active</span>';
-            })
+            ->editColumn('status', fn($row) =>
+                $row->status
+                    ? '<span class="badge bg-label-success">Active</span>'
+                    : '<span class="badge bg-label-danger">Inactive</span>'
+            )
             ->addColumn('under_group', function ($row) {
                 return $row->accountGroup?->name ?? '--';
             })

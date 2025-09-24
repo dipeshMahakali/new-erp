@@ -44,8 +44,15 @@ class ItemExportController extends Controller
         ]);
 
         $company = $this->companyService->current($this->companyId);
-
-        $items = $this->repository->all($this->companyId,['*'],['itemGroup','taxCategory','currentYearBalance','unit']);
+        $items = $this->repository->all(
+            columns: ['*'],
+            with: ['itemGroup','taxCategory','currentYearBalance','unit'],
+            filters: ['company_id' => $this->companyId],
+            scopes: [
+                fn($query) => $query->status('active'), 
+            ],
+            orderBy: 'name'
+        );
 
         $table = [
             "head" => [
@@ -137,7 +144,16 @@ class ItemExportController extends Controller
     private function exportByFormat(string $format): JsonResponse
     {
         $company = $this->companyService->current($this->companyId);
-        $items = $this->repository->all($this->companyId,['*'],['itemGroup','taxCategory','currentYearBalance','unit']);
+
+        $items = $this->repository->all(
+            columns: ['*'],
+            with: ['itemGroup','taxCategory','currentYearBalance','unit'],
+            filters: ['company_id' => $this->companyId],
+            scopes: [
+                fn($query) => $query->status('active'), 
+            ],
+            orderBy: 'name'
+        );
 
         $headings = ['Name', 'Print Name', 'Group','Unit','Tax Category','HSN/SAC','Opening Stock','Opening Value'];
 

@@ -96,7 +96,7 @@ class TaxCategoryController extends Controller
 
         $modalData = [
             'title'     => __('titles.tax_category.view'),
-            'uuid'      => $taxCategory->uuid,
+            'uuid'          => null,
             'data'      => $taxCategory,
             'form_mode' => 'view',
         ];

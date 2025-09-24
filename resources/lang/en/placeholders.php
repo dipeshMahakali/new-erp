@@ -104,6 +104,7 @@ return [
         'purchase_party_account_type' => 'Select Option',
         
         'bill_sundry_amount_round_off' => 'Select Yes/No',
+        'bill_sundry_nature' => 'Select Nature',
     ],
     
 

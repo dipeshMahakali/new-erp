@@ -2,7 +2,7 @@ import { openCreateModal, openEditModal, deleteRecord, openViewModal, restoreRec
 import { injectDataTableCSS } from '../utilities/data-table';
 
 document.addEventListener('DOMContentLoaded', function () {
-  const billSundryTable = $('#tax_category_table').DataTable({
+  const billSundryTable = $('#bill_sundry_table').DataTable({
     processing: true,
     serverSide: true,
     scrollY: 470,
@@ -11,18 +11,13 @@ document.addEventListener('DOMContentLoaded', function () {
     autoWidth: false,
     stateSave: true,
     ajax: {
-      url: '',
+      url: billSundryList,
       type: 'GET'
     },
     columns: [
       { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false , className: 'text-center'},
       { data: 'action', name: 'action', orderable: false, searchable: false },
       { data: 'name', name: 'name' },
-      { data: 'type', name: 'type', className: 'text-center' },
-      { data: 'zero_tax_type', name: 'zero_tax_type', className: 'text-center' },
-      { data: 'igst', name: 'igst' },
-      { data: 'cgst', name: 'cgst' },
-      { data: 'sgst', name: 'sgst' },
       { data: 'status', name: 'status' },
       { data: 'created_by', name: 'created_by' },
       { data: 'updated_by', name: 'updated_by' }
@@ -45,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
-    tax_category_table : ['80px', '120px', '400px', '120px', '180px', '100px', '100px', '100px', '110px', '150px', '150px']
+    bill_sundry_table : ['80px', '120px', '400px', '130px', '150px','150px']
   };
 
   injectDataTableCSS(tableConfigs);

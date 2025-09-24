@@ -4,13 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Helpers\AjaxResponse;
 use App\Http\Requests\StoreBillSundryRequest;
-use App\Http\Requests\StoreTaxCategoryRequest;
-use App\Http\Requests\UpdateTaxCategoryRequest;
 use App\Models\BillSundry;
-use App\Models\TaxCategory;
 use App\Repositories\CommonRepository;
-use App\Repositories\TaxCategoryRepository;
-use App\Services\DataTables\TaxCategoryDataTable;
+use App\Repositories\BillSundryRepository;
+use App\Services\DataTables\BillSundryDataTable;
 use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -22,11 +19,11 @@ use Illuminate\Support\Str;
 class BillSundryController extends Controller
 {
     protected CommonRepository $commonRepository;
-    protected TaxCategoryRepository $repository;
-    protected TaxCategoryDataTable $dataTable;
+    protected BillSundryRepository $repository;
+    protected BillSundryDataTable $dataTable;
     protected int $companyId;
 
-    public function __construct(TaxCategoryRepository $repository, TaxCategoryDataTable $dataTable, CommonRepository $commonRepository)
+    public function __construct(BillSundryRepository $repository, BillSundryDataTable $dataTable, CommonRepository $commonRepository)
     {
         // Apply middleware for permissions
         $this->middleware('permission:bill_sundry.list')->only(['index', 'list']);
@@ -48,7 +45,7 @@ class BillSundryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index() : View
     {
         return view('pages.masters.bill-sundry.index');
     }
@@ -57,7 +54,7 @@ class BillSundryController extends Controller
     public function create(Request $request): JsonResponse
     {
         if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+            return AjaxResponse::error(message: __('messages.request.type'));
         }
         
         $accounts = $this->commonRepository->getAccounts($this->companyId);
@@ -70,39 +67,74 @@ class BillSundryController extends Controller
             'accounts' => $accounts,
         ];
         // dd(view('_partials._modals.master.modal-tax-category', compact('modalData'))->render());
-        return AjaxResponse::success(__('messages.modal.load_success'), [
+        return AjaxResponse::success(message: __('messages.modal.load_success'),data: [
             'html' => view('_partials._modals.master.modal-bill-sundry', compact('modalData'))->render(),
         ]);
     }
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreBillSundryRequest $request)
+    public function store(StoreBillSundryRequest $request): JsonResponse
     {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(__('messages.request.type'));
+        try {
+            $validated = $request->validated();
+            $validated['company_id'] = $this->companyId;
+
+            $billSundry = $this->repository->create($validated);
+
+            return AjaxResponse::success(message: __('messages.bill_sundry.created'),data: $billSundry,code: 201);
+        } catch (Exception $e) {
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
+    }
 
-        $validated = $request->validated();
+     /** Load View Modal */
+     public function show(Request $request, BillSundry $billSundry): JsonResponse
+     {
+         if (!$request->ajax()) {
+             return AjaxResponse::error(message: __('messages.request.type'));
+         }
         
+        $accounts = $this->commonRepository->getAccounts($this->companyId);
 
-
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(BillSundry $billSundry)
-    {
-        //
-    }
-
+         $modalData = [
+             'title'     => __('titles.bill_sundry.view'),
+             'uuid'          => null,
+             'data'      => $billSundry,
+             'form_mode' => 'view',
+             'accounts' => $accounts,
+         ];
+ 
+         return AjaxResponse::success(
+             message: __('messages.modal.load_success'),
+             data: ['html' => view('_partials._modals.master.modal-bill-sundry', compact('modalData'))->render(),],
+             code: 200
+         );
+     }
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(BillSundry $billSundry)
+    public function edit(Request $request, BillSundry $billSundry): JsonResponse
     {
-        //
+        if (!$request->ajax()) {
+            return AjaxResponse::error(message: __('messages.request.type'));
+        }
+       
+       $accounts = $this->commonRepository->getAccounts($this->companyId);
+
+        $modalData = [
+            'title'     => __('titles.bill_sundry.view'),
+            'uuid'      => $billSundry->uuid,
+            'data'      => $billSundry,
+            'form_mode' => 'edit',
+            'accounts' => $accounts,
+        ];
+
+        return AjaxResponse::success(
+            message: __('messages.modal.load_success'),
+            data: ['html' => view('_partials._modals.master.modal-bill-sundry', compact('modalData'))->render(),],
+            code: 200
+        );
     }
 
     /**
@@ -120,4 +152,20 @@ class BillSundryController extends Controller
     {
         //
     }
+
+     /** List (DataTable) */
+     public function list(): JsonResponse
+     {
+         $data = $this->repository->all(
+             columns: ['*'],
+             with: ['creator:id,name', 'updater:id,name'],
+             filters: ['company_id' => $this->companyId],
+             scopes: [
+                 fn($query) => $query->status() 
+             ],
+             orderBy: 'name'
+         );
+         
+         return $this->dataTable->getData($data);
+     }
 }

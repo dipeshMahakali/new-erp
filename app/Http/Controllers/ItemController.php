@@ -118,7 +118,7 @@ class ItemController extends Controller
 
         $modalData = [
             'title'        => __('titles.item.add'),
-            'uuid'         => Str::uuid(),
+            'uuid'          => null,
             'data'         => $item,
             'form_mode'     => 'view',
             'itemGroups' => $itemGroups,
@@ -179,7 +179,16 @@ class ItemController extends Controller
     /** List (DataTable) */
     public function list(): JsonResponse
     {
-        $query = $this->repository->dataTableQuery($this->companyId);
-        return $this->dataTable->getData($query);
+        $data = $this->repository->all(
+            columns: ['*'],
+            with: ['creator:id,name', 'updater:id,name'],
+            filters: ['company_id' => $this->companyId],
+            scopes: [
+               fn($query) => $query->status() 
+           ],
+            orderBy: 'name'
+        );
+        
+        return $this->dataTable->getData($data);
     }
 }

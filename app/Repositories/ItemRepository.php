@@ -21,22 +21,29 @@ class ItemRepository extends BaseRepository
     public function create(array $data): Item
     {
         return DB::transaction(function () use ($data) {
-            $item = $this->model->create($data);
+            // dd($data);
+
+            $lastSku = $this->model->where('company_id', $data['company_id'])->max('sku');
+
+            $nextNumber = $lastSku ? intval(preg_replace('/[^0-9]/', '', $lastSku)) + 1 : 1;
+
+            $data['sku'] = 'SKU-' . str_pad($nextNumber, 5, '0', STR_PAD_LEFT);
+
             
+            $item = $this->model->create($data);
+
+            // Set opening balances
             $openingQty   = (float) ($data['opening_qty'] ?? 0);
             $openingValue = (float) ($data['opening_value'] ?? 0);
-            
-            $openingRate = ($openingQty > 0 && $openingValue > 0)
-                ? $openingValue / $openingQty
-                : 0;
-                
+            $openingRate  = ($openingQty > 0 && $openingValue > 0) ? $openingValue / $openingQty : 0;
+
             $item->yearBalances()->create([
                 ...Arr::only($data, ['opening_value', 'opening_qty']),
                 'financial_year_id' => $data['financial_year_id'],
                 'opening_rate'      => $openingRate,
                 'company_id'        => $item->company_id,
             ]);
-        
+
             return $item;
         });
     }
@@ -44,40 +51,37 @@ class ItemRepository extends BaseRepository
     /**
      * Update existing item.
      */
-    public function update(Model $item, array $data): Model 
+    public function update(Model $item, array $data): Model
     {
         return DB::transaction(function () use ($item, $data) {
             $item->update($data);
-    
+
             $openingQty   = (float) ($data['opening_qty'] ?? 0);
             $openingValue = (float) ($data['opening_value'] ?? 0);
             $openingRate  = ($openingQty > 0 && $openingValue > 0)
                 ? $openingValue / $openingQty
                 : 0;
-    
-            $financialYearId = session('financial_year_id'); 
-    
-            
+
+            $financialYearId = session('financial_year_id');
+
+
             $yearBalance = $item->yearBalances()
                 ->where('financial_year_id', $financialYearId)
                 ->first();
-    
+
             if ($yearBalance) {
                 $yearBalance->update([
                     ...Arr::only($data, ['opening_value', 'opening_qty']),
                     'opening_rate' => $openingRate,
                 ]);
             }
-    
+
             return $item->fresh();
         });
     }
-    
-    public function hasAccounts(Item $item):bool
+
+    public function hasAccounts(Item $item): bool
     {
         return $item->accounts()->exists();
     }
-
-
-
 }

@@ -28,7 +28,7 @@ class StoreBillSundryRequest extends FormRequest
                 'string',
                 'max:255',
                 Rule::unique('bill_sundries')->where(function ($query) {
-                    return $query->where('company_id', session('company_id'));
+                    return $query->where('company_id', session('company_id'))->whereNull('deleted_at');
                 })
             ],
             'print_name' => [
@@ -47,24 +47,24 @@ class StoreBillSundryRequest extends FormRequest
 
         ];
 
-        if ($this->input('purchase_account_type') === 'specify_account') {
+        if ($this->input('purchase_adjust_in_amount') === 'no' && $this->input('purchase_account_type') === 'specify_account') {
             $rules['purchase_account_id'] = 'required|integer|exists:accounts,id';
         }
 
-        if ($this->input('purchase_adjust_in_party_amount') === 'yes') {
-            $rules['purchase_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
-        }
-    
-        if ($this->input('purchase_party_account_type') === 'specify_account') {
-            $rules['purchase_party_account_id'] = 'required|integer|exists:accounts,id';
-        }
-    
-        if ($this->input('sale_account_type') === 'specify_account') {
+        if ($this->input('sale_adjust_in_amount') === 'no' && $this->input('sale_account_type') === 'specify_account') {
             $rules['sale_account_id'] = 'required|integer|exists:accounts,id';
         }
 
-        if ($this->input('sale_adjust_in_party_amount') === 'yes') {
+        if ($this->input('purchase_adjust_in_party_amount') === 'no') {
+            $rules['purchase_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+        }
+    
+        if ($this->input('sale_adjust_in_party_amount') === 'no') {
             $rules['sale_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+        }
+        
+        if ($this->input('purchase_party_account_type') === 'specify_account') {
+            $rules['purchase_party_account_id'] = 'required|integer|exists:accounts,id';
         }
     
         if ($this->input('sale_party_account_type') === 'specify_account') {

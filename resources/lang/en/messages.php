@@ -95,4 +95,16 @@ return [
     'delete_error' => 'Cannot delete Item as it is associated with other records.',
     'has_accounts' => 'Cannot delete Item as it is associated with Account Master.',
   ],
+
+  'bill_sundry' => [
+    'exists' => 'Bill Sundry already exists.',
+    'not_found' => 'Bill Sundry not found.',
+    'created' => 'Bill Sundry created successfully.',
+    'updated' => 'Bill Sundry updated successfully.',
+    'deleted' => 'Bill Sundry deleted successfully.',
+    'restored' => 'Bill Sundry restored successfully.',
+
+    'delete_error' => 'Cannot delete Bill Sundry as it is associated with other records.',
+    'has_accounts' => 'Cannot delete Bill Sundry as it is associated with Account Master.',
+  ],
 ];

@@ -26,7 +26,7 @@ return new class extends Migration
             $table->boolean('status')->default(true);
             $table->softDeletes();
             $table->timestamps();
-            $table->unique(['company_id', 'name']);
+            $table->unique(['company_id', 'name','deleted_at'], 'unique_item_group');
         });
     }
 
