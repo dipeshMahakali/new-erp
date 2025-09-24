@@ -5,6 +5,7 @@ use App\Http\Controllers\AccountExportController;
 use App\Http\Controllers\AccountGroupController;
 use App\Http\Controllers\AccountGroupExportController;
 use App\Http\Controllers\BillSundryController;
+use App\Http\Controllers\BillSundryExportController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanySelectorController;
 use Illuminate\Support\Facades\Route;
@@ -156,8 +157,8 @@ Route::middleware('auth')->group(
                Route::get('/list', [BillSundryController::class, 'list'])->name('list'); 
 
                   // Print and Export
-               Route::get('/print', [ItemExportController::class, 'print'])->name('print');
-               Route::get('/export-excel', [ItemExportController::class, 'exportExcel'])->name('export.excel');
+               Route::get('/print', [BillSundryExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [BillSundryExportController::class, 'exportExcel'])->name('export.excel');
             });
          });
       });
