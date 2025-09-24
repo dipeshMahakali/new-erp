@@ -1,6 +1,14 @@
 @php
 $data = $modalData['data'] ?? null;
 $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
+
+$hideSectionArray = ['sale_party_account_id_section','sale_account_id_section','purchase_party_account_id_section','purchase_account_id_section','purchase_party_account_type_section','purchase_account_type_section','sale_party_account_type_section','sale_account_type_section','purchase_post_over_and_above_section','sale_post_over_and_above_section'];
+
+$hideSectionArray = array_fill_keys($hideSectionArray, true);
+
+if($formMode == 'edit' || $formMode == 'view') {
+    
+}
 @endphp
 
 <!-- Modal Start -->
@@ -620,25 +628,25 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
     const select2Ids = ['bill_sundry_type','purchase_adjust_in_amount','bill_sundry_nature','sale_adjust_in_amount','purchase_account_id','purchase_adjust_in_party_amount','purchase_party_account_id','sale_account_id','sale_adjust_in_party_amount','sale_party_account_id','bill_sundry_amount_round_off','purchase_post_over_and_above','sale_post_over_and_above','sale_party_account_type','purchase_party_account_type','purchase_account_type','sale_account_type'];
 
-        select2Ids.forEach(element => {
-            let id = `#${element}`;
-            $(id).select2({
-                dropdownParent: $('#bill_sundry_modal')
-            });
+    select2Ids.forEach(element => {
+        let id = `#${element}`;
+        $(id).select2({
+            dropdownParent: $('#bill_sundry_modal')
+        });
 
-            $(id).on("select2:open", function() {
-                let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+        $(id).on("select2:open", function() {
+            let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
-                searchInput.on("keydown", function(event) {
-                    if (event.which === 13) {
-                        $(id).select2("close");
-                        if (typeof moveFocusToNextField === 'function') {
-                            moveFocusToNextField($(id));
-                        }
+            searchInput.on("keydown", function(event) {
+                if (event.which === 13) {
+                    $(id).select2("close");
+                    if (typeof moveFocusToNextField === 'function') {
+                        moveFocusToNextField($(id));
                     }
-                });
+                }
             });
         });
+    });
 
     setTimeout(() => { $('#name').focus(); }, 400);
 });
