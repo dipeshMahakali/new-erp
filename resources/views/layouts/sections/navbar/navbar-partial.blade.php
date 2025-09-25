@@ -567,3 +567,26 @@
 				<!--/ User -->
 		</ul>
 </div>
+
+<script>
+  const elements = document.querySelectorAll('.bg-primary');
+  const mediaQuery = window.matchMedia('(max-width: 800px)');
+
+  function handleTabletChange(e) {
+    // Check if the media query is true (less than 800px)
+    if (e.matches) {
+      elements.forEach(element => {
+      element.classList.remove('bg-primary');
+      });
+    } else {
+      // Re-add the class if the screen is larger than 800px
+      elements.forEach(element => {
+      element.classList.add('bg-primary');
+      });
+    }
+  }
+  // Attach listener function on state changes
+  mediaQuery.addEventListener('change', handleTabletChange);
+  // Initial check to run on page load
+  handleTabletChange(mediaQuery);
+</script>
