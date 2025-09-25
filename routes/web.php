@@ -15,6 +15,7 @@ use App\Http\Controllers\ItemExportController;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\SaleTypeController;
 use App\Http\Controllers\SaleTypeExportController;
+use App\Http\Controllers\PurchaseTypeController;
 use App\Http\Controllers\TaxCategoryController;
 use App\Http\Controllers\TaxCategoryExportController;
 use App\Http\Controllers\UnitController;
@@ -39,24 +40,24 @@ Route::middleware('auth')->group(
          Route::get('/', [Analytics::class, 'index'])->name('dashboard');
 
 
-         
+
          Route::prefix('lookup')->as('lookup.')->group(function () {
             Route::get('/tax-categories', [LookupController::class, 'taxCategories'])->name('taxCategories');
             Route::get('/tax-categories-type', [LookupController::class, 'taxCategoriesType'])->name('taxCategoriesType');
             Route::get('/account-group-type', [LookupController::class, 'accountGroupType'])->name('accountGroupType');
             Route::get('/account-parent-group', [LookupController::class, 'accountParentGroup'])->name('accountParentGroup');
          });
-         
+
          //  Route::prefix('masters')->as('masters.')->group(function () {
          Route::prefix('masters')->group(function () {
             Route::prefix('tax-categories')->as('tax-categories.')->group(function () {
                Route::get('/', [TaxCategoryController::class, 'index'])->name('index');
-               Route::get('/create', [TaxCategoryController::class, 'create'])->name('create'); 
-               Route::post('/', [TaxCategoryController::class, 'store'])->name('store');       
-               Route::get('/{taxCategory}/edit', [TaxCategoryController::class, 'edit'])->name('edit'); 
-               Route::put('/{taxCategory}', [TaxCategoryController::class, 'update'])->name('update');   
-               Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy'); 
-               Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show'); 
+               Route::get('/create', [TaxCategoryController::class, 'create'])->name('create');
+               Route::post('/', [TaxCategoryController::class, 'store'])->name('store');
+               Route::get('/{taxCategory}/edit', [TaxCategoryController::class, 'edit'])->name('edit');
+               Route::put('/{taxCategory}', [TaxCategoryController::class, 'update'])->name('update');
+               Route::delete('/{taxCategory}', [TaxCategoryController::class, 'destroy'])->name('destroy');
+               Route::get('/{taxCategory}/show', [TaxCategoryController::class, 'show'])->name('show');
                Route::post('/{taxCategory}/restore', [TaxCategoryController::class, 'restore'])->name('restore');
                Route::get('/list', [TaxCategoryController::class, 'list'])->name('list');
 
@@ -64,101 +65,99 @@ Route::middleware('auth')->group(
                Route::get('/print', [TaxCategoryExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('export.excel');
             });
-            
+
             Route::prefix('accounts')->as('accounts.')->group(function () {
                Route::get('/', [AccountController::class, 'index'])->name('index');
-               Route::get('/create', [AccountController::class, 'create'])->name('create'); 
-               Route::post('/', [AccountController::class, 'store'])->name('store');       
-               Route::get('/{account}/edit', [AccountController::class, 'edit'])->name('edit'); 
-               Route::put('/{account}', [AccountController::class, 'update'])->name('update');   
-               Route::delete('/{account}', [AccountController::class, 'destroy'])->name('destroy'); 
+               Route::get('/create', [AccountController::class, 'create'])->name('create');
+               Route::post('/', [AccountController::class, 'store'])->name('store');
+               Route::get('/{account}/edit', [AccountController::class, 'edit'])->name('edit');
+               Route::put('/{account}', [AccountController::class, 'update'])->name('update');
+               Route::delete('/{account}', [AccountController::class, 'destroy'])->name('destroy');
                Route::get('/{account}/show', [AccountController::class, 'show'])->name('show');
                Route::post('/{account}/restore', [AccountController::class, 'restore'])->name('restore');
-               Route::get('/list', [AccountController::class, 'list'])->name('list'); 
+               Route::get('/list', [AccountController::class, 'list'])->name('list');
 
                //  Print and Export
                Route::get('/print', [AccountExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [AccountExportController::class, 'exportExcel'])->name('export.excel');
-               
             });
 
             Route::prefix('account-groups')->as('account-groups.')->group(function () {
                Route::get('/', [AccountGroupController::class, 'index'])->name('index');
-               Route::get('/create', [AccountGroupController::class, 'create'])->name('create'); 
-               Route::post('/', [AccountGroupController::class, 'store'])->name('store');       
-               Route::get('/{accountGroup}/edit', [AccountGroupController::class, 'edit'])->name('edit'); 
-               Route::put('/{accountGroup}', [AccountGroupController::class, 'update'])->name('update');   
-               Route::delete('/{accountGroup}', [AccountGroupController::class, 'destroy'])->name('destroy'); 
+               Route::get('/create', [AccountGroupController::class, 'create'])->name('create');
+               Route::post('/', [AccountGroupController::class, 'store'])->name('store');
+               Route::get('/{accountGroup}/edit', [AccountGroupController::class, 'edit'])->name('edit');
+               Route::put('/{accountGroup}', [AccountGroupController::class, 'update'])->name('update');
+               Route::delete('/{accountGroup}', [AccountGroupController::class, 'destroy'])->name('destroy');
                Route::get('/{accountGroup}/show', [AccountGroupController::class, 'show'])->name('show');
                Route::post('/{accountGroup}/restore', [AccountGroupController::class, 'restore'])->name('restore');
-               Route::get('/list', [AccountGroupController::class, 'list'])->name('list'); 
+               Route::get('/list', [AccountGroupController::class, 'list'])->name('list');
 
-                // Print and Export
+               // Print and Export
                Route::get('/print', [AccountGroupExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [AccountGroupExportController::class, 'exportExcel'])->name('export.excel');
-               
             });
 
             Route::prefix('units')->as('units.')->group(function () {
                Route::get('/', [UnitController::class, 'index'])->name('index');
-               Route::get('/create', [UnitController::class, 'create'])->name('create'); 
-               Route::post('/', [UnitController::class, 'store'])->name('store');       
-               Route::get('/{unit}/edit', [UnitController::class, 'edit'])->name('edit'); 
-               Route::put('/{unit}', [UnitController::class, 'update'])->name('update');   
-               Route::delete('/{unit}', [UnitController::class, 'destroy'])->name('destroy'); 
+               Route::get('/create', [UnitController::class, 'create'])->name('create');
+               Route::post('/', [UnitController::class, 'store'])->name('store');
+               Route::get('/{unit}/edit', [UnitController::class, 'edit'])->name('edit');
+               Route::put('/{unit}', [UnitController::class, 'update'])->name('update');
+               Route::delete('/{unit}', [UnitController::class, 'destroy'])->name('destroy');
                Route::get('/{unit}/show', [UnitController::class, 'show'])->name('show');
                Route::post('/{unit}/restore', [UnitController::class, 'restore'])->name('restore');
-               Route::get('/list', [UnitController::class, 'list'])->name('list'); 
+               Route::get('/list', [UnitController::class, 'list'])->name('list');
 
-                  // Print and Export
+               // Print and Export
                Route::get('/print', [UnitExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [UnitExportController::class, 'exportExcel'])->name('export.excel');
             });
 
             Route::prefix('unit-conversions')->as('unit-conversions.')->group(function () {
                Route::get('/', [UnitConversionController::class, 'index'])->name('index');
-               Route::get('/create', [UnitConversionController::class, 'create'])->name('create'); 
-               Route::post('/', [UnitConversionController::class, 'store'])->name('store');       
-               Route::get('/{unitConversion}/edit', [UnitConversionController::class, 'edit'])->name('edit'); 
-               Route::put('/{unitConversion}', [UnitConversionController::class, 'update'])->name('update');   
-               Route::delete('/{unitConversion}', [UnitConversionController::class, 'destroy'])->name('destroy'); 
+               Route::get('/create', [UnitConversionController::class, 'create'])->name('create');
+               Route::post('/', [UnitConversionController::class, 'store'])->name('store');
+               Route::get('/{unitConversion}/edit', [UnitConversionController::class, 'edit'])->name('edit');
+               Route::put('/{unitConversion}', [UnitConversionController::class, 'update'])->name('update');
+               Route::delete('/{unitConversion}', [UnitConversionController::class, 'destroy'])->name('destroy');
                Route::get('/{unitConversion}/show', [UnitConversionController::class, 'show'])->name('show');
                Route::post('/{unitConversion}/restore', [UnitConversionController::class, 'restore'])->name('restore');
-               Route::get('/list', [UnitConversionController::class, 'list'])->name('list'); 
+               Route::get('/list', [UnitConversionController::class, 'list'])->name('list');
 
-                  // Print and Export
+               // Print and Export
                Route::get('/print', [UnitExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [UnitExportController::class, 'exportExcel'])->name('export.excel');
             });
 
             Route::prefix('items')->as('items.')->group(function () {
                Route::get('/', [ItemController::class, 'index'])->name('index');
-               Route::get('/create', [ItemController::class, 'create'])->name('create'); 
-               Route::post('/', [ItemController::class, 'store'])->name('store');       
-               Route::get('/{item}/edit', [ItemController::class, 'edit'])->name('edit'); 
-               Route::put('/{item}', [ItemController::class, 'update'])->name('update');   
-               Route::delete('/{item}', [ItemController::class, 'destroy'])->name('destroy'); 
+               Route::get('/create', [ItemController::class, 'create'])->name('create');
+               Route::post('/', [ItemController::class, 'store'])->name('store');
+               Route::get('/{item}/edit', [ItemController::class, 'edit'])->name('edit');
+               Route::put('/{item}', [ItemController::class, 'update'])->name('update');
+               Route::delete('/{item}', [ItemController::class, 'destroy'])->name('destroy');
                Route::get('/{item}/show', [ItemController::class, 'show'])->name('show');
                Route::post('/{item}/restore', [ItemController::class, 'restore'])->name('restore');
-               Route::get('/list', [ItemController::class, 'list'])->name('list'); 
+               Route::get('/list', [ItemController::class, 'list'])->name('list');
 
-                  // Print and Export
+               // Print and Export
                Route::get('/print', [ItemExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [ItemExportController::class, 'exportExcel'])->name('export.excel');
             });
 
             Route::prefix('bill-sundries')->as('bill-sundries.')->group(function () {
                Route::get('/', [BillSundryController::class, 'index'])->name('index');
-               Route::get('/create', [BillSundryController::class, 'create'])->name('create'); 
-               Route::post('/', [BillSundryController::class, 'store'])->name('store');       
-               Route::get('/{billSundry}/edit', [BillSundryController::class, 'edit'])->name('edit'); 
-               Route::put('/{billSundry}', [BillSundryController::class, 'update'])->name('update');   
-               Route::delete('/{billSundry}', [BillSundryController::class, 'destroy'])->name('destroy'); 
+               Route::get('/create', [BillSundryController::class, 'create'])->name('create');
+               Route::post('/', [BillSundryController::class, 'store'])->name('store');
+               Route::get('/{billSundry}/edit', [BillSundryController::class, 'edit'])->name('edit');
+               Route::put('/{billSundry}', [BillSundryController::class, 'update'])->name('update');
+               Route::delete('/{billSundry}', [BillSundryController::class, 'destroy'])->name('destroy');
                Route::get('/{billSundry}/show', [BillSundryController::class, 'show'])->name('show');
                Route::post('/{billSundry}/restore', [BillSundryController::class, 'restore'])->name('restore');
-               Route::get('/list', [BillSundryController::class, 'list'])->name('list'); 
+               Route::get('/list', [BillSundryController::class, 'list'])->name('list');
 
-                  // Print and Export
+               // Print and Export
                Route::get('/print', [BillSundryExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [BillSundryExportController::class, 'exportExcel'])->name('export.excel');
             });
@@ -177,6 +176,18 @@ Route::middleware('auth')->group(
                   // Print and Export
                Route::get('/print', [SaleTypeExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [SaleTypeExportController::class, 'exportExcel'])->name('export.excel');
+            });
+            
+            Route::prefix('purchase-types')->as('purchase-types.')->group(function () {
+               Route::get('/', [PurchaseTypeController::class, 'index'])->name('index');
+               Route::get('/create', [PurchaseTypeController::class, 'create'])->name('create');
+               Route::post('/', [PurchaseTypeController::class, 'store'])->name('store');
+               Route::get('/{purchaseType}/edit', [PurchaseTypeController::class, 'edit'])->name('edit');
+               Route::put('/{purchaseType}', [PurchaseTypeController::class, 'update'])->name('update');
+               Route::delete('/{purchaseType}', [PurchaseTypeController::class, 'destroy'])->name('destroy');
+               Route::get('/{purchaseType}/show', [PurchaseTypeController::class, 'show'])->name('show');
+               Route::post('/{purchaseType}/restore', [PurchaseTypeController::class, 'restore'])->name('restore');
+               Route::get('/list', [PurchaseTypeController::class, 'list'])->name('list');
             });
          });
       });

@@ -5,11 +5,11 @@
 {{-- Global Route --}}
 
 <script>
-const dashboard = "{{ route('dashboard') }}";
-const companyStore = "{{ route('company.store') }}";
+    const dashboard = "{{ route('dashboard') }}";
+    const companyStore = "{{ route('company.store') }}";
 
-const companySelectList = "{{ route('select-company.show') }}";
-const companySelectSet = "{{ route('select-company.store') }}";
+    const companySelectList = "{{ route('select-company.show') }}";
+    const companySelectSet = "{{ route('select-company.store') }}";
 
 </script>
 
@@ -20,36 +20,41 @@ const companySelectSet = "{{ route('select-company.store') }}";
 
 {{-- Account Group --}}
 @if(Route::is('account-groups.*'))
-@include('_partials.routes.account-groups')
+    @include('_partials.routes.account-groups')
 @endif
 
 {{-- Account --}}
 @if(Route::is('accounts.*'))
-@include('_partials.routes.accounts')
+    @include('_partials.routes.accounts')
 @endif
 
 {{-- Unit --}}
 @if(Route::is('units.*'))
-@include('_partials.routes.units')
+    @include('_partials.routes.units')
 @endif
 
 
 {{-- Unit --}}
 @if(Route::is('unit-conversions.*'))
-@include('_partials.routes.unit-conversions')
+    @include('_partials.routes.unit-conversions')
 @endif
 
 {{-- Item --}}
 @if(Route::is('items.*'))
-@include('_partials.routes.items')
+    @include('_partials.routes.items')
 @endif
 
 {{-- Bill Sundry --}}
 @if(Route::is('bill-sundries.*'))
-@include('_partials.routes.bill-sundries')
+    @include('_partials.routes.bill-sundries')
 @endif
 
 {{-- Sale Type --}}
 @if(Route::is('sale-types.*'))
-@include('_partials.routes.sale-types')
+    @include('_partials.routes.sale-types')
+@endif
+
+{{-- Bill Sundry --}}
+@if(Route::is('purchase-types.*'))
+    @include('_partials.routes.purchase-types')
 @endif
