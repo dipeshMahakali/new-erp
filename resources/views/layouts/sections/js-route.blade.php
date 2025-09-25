@@ -58,3 +58,8 @@
 @if(Route::is('purchase-types.*'))
     @include('_partials.routes.purchase-types')
 @endif
+
+{{-- Bank Configuration --}}
+@if(Route::is('bank-configurations.*'))
+@include('_partials.routes.bank-configuration')
+@endif

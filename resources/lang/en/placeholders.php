@@ -30,6 +30,11 @@ return [
         'gender' => 'Select Gender',
         'profile_picture' => 'Profile Picture'
     ],
+    'bank_configuration' => [
+      'bank_name' => 'Select Bank Name',
+      'rtgs_name' => 'Select RTGS Name',
+      'cheque_name' => 'Select Cheque Name'
+    ],
     'account' => [
         'name' => 'Enter Account Name',
         'print_name' => 'Enter Print Name',

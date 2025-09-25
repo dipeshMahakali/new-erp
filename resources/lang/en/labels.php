@@ -11,6 +11,12 @@ return [
     'zero_tax_type' => 'Zero Tax Type',
     'category_details' => 'Category Details',
   ],
+  'bank_configuration' => [
+    'bank_configuration_details' => 'Bank Configuration Details',
+    'bank_name' => 'Bank Name',
+    'rtgs_name' => 'RTGS Name',
+    'cheque_name' => 'Cheque Name',
+  ],
   'user_profile' => [
     'user_details' => 'User Details',
     'full_name' => 'Full Name',

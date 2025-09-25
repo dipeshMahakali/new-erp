@@ -42,6 +42,15 @@ return [
     'deleted' => 'Account deleted successfully.',
     'delete_error' => 'Cannot delete Account as it is associated with other records.',
   ],
+  'bank_configuration' => [
+    'exists' => 'Bank Config already exists.',
+    'not_found' => 'Bank Config not found.',
+    'created' => 'Bank Config created successfully.',
+    'updated' => 'Bank Config updated successfully.',
+    'deleted' => 'Bank Config deleted successfully.',
+    'restored' => 'Bank Config restored successfully.',
+    'delete_error' => 'Cannot delete Bank Config as it is associated with other records.',
+  ],
   'user_profile' => [
     'exists' => 'User already exists.',
     'not_found' => 'User not found.',

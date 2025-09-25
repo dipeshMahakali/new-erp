@@ -20,6 +20,7 @@ use App\Http\Controllers\AccountExportController;
 use App\Http\Controllers\UnitConversionController;
 use App\Http\Controllers\CompanySelectorController;
 use App\Http\Controllers\BillSundryExportController;
+use App\Http\Controllers\BankConfigurationController;
 use App\Http\Controllers\TaxCategoryExportController;
 use App\Http\Controllers\AccountGroupExportController;
 
@@ -77,6 +78,23 @@ Route::middleware('auth')->group(
                Route::get('/print', [TaxCategoryExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('export.excel');
             });
+<<<<<<< HEAD
+=======
+            Route::prefix('bank-configurations')->as('bank-configurations.')->group(function () {
+              Route::get('/', [BankConfigurationController::class, 'index'])->name('index');
+              Route::get('/create', [BankConfigurationController::class, 'create'])->name('create');
+              Route::post('/', [BankConfigurationController::class, 'store'])->name('store');
+              Route::get('/{bankConfiguration}/edit', [BankConfigurationController::class, 'edit'])->name('edit');
+              Route::put('/{bankConfiguration}', [BankConfigurationController::class, 'update'])->name('update');
+              Route::delete('/{bankConfiguration}', [BankConfigurationController::class, 'destroy'])->name('destroy');
+              Route::get('/{bankConfiguration}/show', [BankConfigurationController::class, 'show'])->name('show');
+              Route::post('/{bankConfiguration}/restore', [BankConfigurationController::class, 'restore'])->name('restore');
+              Route::get('/list', [BankConfigurationController::class, 'list'])->name('list');
+              // Print and Export
+              // Route::get('/print', [BankConfigurationExportController::class, 'print'])->name('print');
+              // Route::get('/export-excel', [BankConfigurationExportController::class, 'exportExcel'])->name('export.excel');
+            });
+>>>>>>> 29f4599 (feat(bank configuration module): Add Bank Configuration Module with CURD.)
 
             Route::prefix('accounts')->as('accounts.')->group(function () {
                Route::get('/', [AccountController::class, 'index'])->name('index');

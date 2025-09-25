@@ -7,6 +7,13 @@ return [
     'view' => 'View Tax Category',
     'page_title' => 'Tax Categories | Master',
   ],
+  'bank_configuration' => [
+    'list' => 'Bank Configuration List',
+    'add' => 'Add Bank Configuration',
+    'edit' => 'Edit Bank Configuration',
+    'view' => 'View Bank Configuration',
+    'page_title' => 'Bank Configurations | Master',
+  ],
   'user_profile' => [
     'list' => 'User Profile List',
     'add' => 'Add User Profile',

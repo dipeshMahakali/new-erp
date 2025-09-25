@@ -4,6 +4,9 @@ return [
     'tax_category' => [
         'index'  => 'Tax Category List',
     ],
+    'bank_configuration'=> [
+        'index'  => 'Bank Configuration List',
+    ],
     'account' => [
         'index'  => 'Account List',
     ],
