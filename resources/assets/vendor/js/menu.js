@@ -168,9 +168,9 @@ class Menu {
           }
           e.stopPropagation()
         }
-        if (this._horizontal && window.screen.width > window.Helpers.LAYOUT_BREAKPOINT) {
-          this._el.addEventListener('mouseover', this._evntElMouseOver)
-        }
+        // if (this._horizontal && window.screen.width > window.Helpers.LAYOUT_BREAKPOINT) {
+        //   this._el.addEventListener('mouseover', this._evntElMouseOver)
+        // }
 
         /** ***********************************************
          * Horizontal Menu Mouse Out Event
@@ -227,9 +227,9 @@ class Menu {
           }
           e.stopPropagation()
         }
-        if (this._horizontal && window.screen.width > window.Helpers.LAYOUT_BREAKPOINT) {
-          this._el.addEventListener('mouseout', this._evntElMouseOut)
-        }
+        // if (this._horizontal && window.screen.width > window.Helpers.LAYOUT_BREAKPOINT) {
+        //   this._el.addEventListener('mouseout', this._evntElMouseOut)
+        // }
       }
     }
   }
