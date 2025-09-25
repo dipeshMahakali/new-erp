@@ -11,6 +11,11 @@ return [
         'non_gst' => 'Non-GST',
         'nil_rated' => 'Nil Rated',
     ],
+    'gender'=>[
+        'male'=>'Male',
+        'female'=>'Female',
+        'other'=>'Others'
+    ],
     'account_group_types' => [
         'asset' => 'Asset',
         'liability' => 'Liability',

@@ -16,6 +16,20 @@ return [
         'parent_group' => 'Select Parent Group',
         'confirmation_for_primary_group' => 'Select Yes/No',
     ],
+    'user_profile' => [
+        'user_details' => 'User Details',
+        'full_name' => 'Full Name',
+        'curent_password' => 'Current Password',
+        'new_password' => 'New Password',
+        'email' => 'Email Id',
+        'role' => 'Role',
+        'phone_number' => 'Phone Number',
+        'address' => 'Address',
+        'joining_date' => 'Joining Date',
+        'date_of_birth' => 'Date Of Birth',
+        'gender' => 'Select Gender',
+        'profile_picture' => 'Profile Picture'
+    ],
     'account' => [
         'name' => 'Enter Account Name',
         'print_name' => 'Enter Print Name',

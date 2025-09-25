@@ -42,6 +42,14 @@ return [
     'deleted' => 'Account deleted successfully.',
     'delete_error' => 'Cannot delete Account as it is associated with other records.',
   ],
+  'user_profile' => [
+    'exists' => 'User already exists.',
+    'not_found' => 'User not found.',
+    'created' => 'User created successfully.',
+    'updated' => 'User updated successfully.',
+    'deleted' => 'User deleted successfully.',
+    'delete_error' => 'Cannot delete User as it is associated with other records.',
+  ],
   'account_group' => [
     'exists' => 'Account Group already exists.',
     'not_found' => 'Account Group not found.',

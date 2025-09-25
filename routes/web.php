@@ -1,26 +1,27 @@
 <?php
 
-use App\Http\Controllers\AccountController;
-use App\Http\Controllers\AccountExportController;
-use App\Http\Controllers\AccountGroupController;
-use App\Http\Controllers\AccountGroupExportController;
-use App\Http\Controllers\BillSundryController;
-use App\Http\Controllers\BillSundryExportController;
-use App\Http\Controllers\CompanyController;
-use App\Http\Controllers\CompanySelectorController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\ItemController;
-use App\Http\Controllers\ItemExportController;
-use App\Http\Controllers\LookupController;
 use App\Http\Controllers\SaleTypeController;
 use App\Http\Controllers\SaleTypeExportController;
 use App\Http\Controllers\PurchaseTypeController;
-use App\Http\Controllers\TaxCategoryController;
-use App\Http\Controllers\TaxCategoryExportController;
 use App\Http\Controllers\UnitController;
-use App\Http\Controllers\UnitConversionController;
+use App\Http\Controllers\LookupController;
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\dashboard\Analytics;
+use App\Http\Controllers\BillSundryController;
+use App\Http\Controllers\ItemExportController;
 use App\Http\Controllers\UnitExportController;
+use App\Http\Controllers\TaxCategoryController;
+use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\AccountGroupController;
+use App\Http\Controllers\AccountExportController;
+use App\Http\Controllers\UnitConversionController;
+use App\Http\Controllers\CompanySelectorController;
+use App\Http\Controllers\BillSundryExportController;
+use App\Http\Controllers\TaxCategoryExportController;
+use App\Http\Controllers\AccountGroupExportController;
 
 Route::middleware('auth')->group(
    function () {
@@ -41,6 +42,17 @@ Route::middleware('auth')->group(
 
 
 
+         Route::prefix('pages')->group(function () {
+            Route::prefix('profile-user')->as('profile-user.')->group(function () {
+            // Route::get('/create', [UserProfileController::class, 'create'])->name('create');
+            // Route::post('/store', [UserProfileController::class, 'store'])->name('store');
+            Route::get('/put-user-details', [UserProfileController::class, 'index'])->name('index');
+            Route::get('/{userProfile}/edit', [UserProfileController::class, 'edit'])->name('edit');
+            Route::post('/{userProfile}', [UserProfileController::class, 'update'])->name('update');
+            Route::get('/check-password', [UserProfileController::class, 'checkPassword'])->name('checkPassword');
+        });
+      });
+         
          Route::prefix('lookup')->as('lookup.')->group(function () {
             Route::get('/tax-categories', [LookupController::class, 'taxCategories'])->name('taxCategories');
             Route::get('/tax-categories-type', [LookupController::class, 'taxCategoriesType'])->name('taxCategoriesType');

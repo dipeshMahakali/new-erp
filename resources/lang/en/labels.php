@@ -11,7 +11,21 @@ return [
     'zero_tax_type' => 'Zero Tax Type',
     'category_details' => 'Category Details',
   ],
-
+  'user_profile' => [
+    'user_details' => 'User Details',
+    'full_name' => 'Full Name',
+    'curent_password' => 'Current Password',
+    'new_password' => 'New Password',
+    'email' => 'Email Id',
+    'role' => 'Role',
+    'phone_number' => 'Phone Number',
+    'address' => 'Address',
+    'joining_date' => 'Joining Date',
+    'date_of_birth' => 'Date Of Birth',
+    'gender' => 'Gender',
+    'profile_picture' => 'Profile Picture',
+    'password_lockout' => 'Password Lockout Timer',
+  ],
   'account_group' => [
     'name'      => 'Group Name',
     'code'      => 'Group Code',

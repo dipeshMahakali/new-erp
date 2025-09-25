@@ -442,7 +442,7 @@
 								<div class="avatar avatar-online">
 										<img
 												src="{{ Auth::user() && isset(Auth::user()->profile_photo_url) ? Auth::user()->profile_photo_url : asset("assets/img/avatars/1.png") }}"
-												alt class="rounded-circle" />
+												alt class="rounded-circle user-profile-img" />
 								</div>
 						</a>
 						<ul class="dropdown-menu dropdown-menu-end">
@@ -454,11 +454,11 @@
 																<div class="avatar avatar-online">
 																		<img
 																				src="{{ Auth::user() && isset(Auth::user()->profile_photo_url) ? Auth::user()->profile_photo_url : asset("assets/img/avatars/1.png") }}"
-																				alt class="rounded-circle" />
+																				alt class="rounded-circle user-profile-img" />
 																</div>
 														</div>
 														<div class="flex-grow-1">
-																<h6 class="mb-0">
+																<h6 class="mb-0 user-name">
 																		@if (Auth::check())
 																				{{ Auth::user()->name }}
 																		@else

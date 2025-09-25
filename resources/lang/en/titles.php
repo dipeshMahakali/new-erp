@@ -7,6 +7,13 @@ return [
     'view' => 'View Tax Category',
     'page_title' => 'Tax Categories | Master',
   ],
+  'user_profile' => [
+    'list' => 'User Profile List',
+    'add' => 'Add User Profile',
+    'edit' => 'Edit User Profile',
+    'view' => 'View User Profile',
+    'page_title' => 'User Profile-Profile',
+  ],
   'account' => [
     'list' => 'Account List',
     'add' => 'Add Account',
