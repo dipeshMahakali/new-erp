@@ -65,7 +65,7 @@
 				@endif
 
 				<!-- Language -->
-				<li class="nav-item dropdown-language dropdown">
+				{{--  <li class="nav-item dropdown-language dropdown">
 						<a class="nav-link dropdown-toggle hide-arrow btn btn-icon btn-text-secondary rounded-pill"
 								href="javascript:void(0);" data-bs-toggle="dropdown">
 								<i class="icon-base ti tabler-language icon-22px text-heading"></i>
@@ -96,10 +96,10 @@
 										</a>
 								</li>
 						</ul>
-				</li>
+				</li>  --}}
 				<!--/ Language -->
 
-				@if ($configData["hasCustomizer"] == true)
+				{{--  @if ($configData["hasCustomizer"] == true)
 						<!-- Style Switcher -->
 						<li class="nav-item dropdown">
 								<a class="nav-link dropdown-toggle hide-arrow btn btn-icon btn-text-secondary rounded-pill" id="nav-theme"
@@ -130,7 +130,7 @@
 								</ul>
 						</li>
 						<!-- / Style Switcher-->
-				@endif
+				@endif  --}}
 
 				<!-- Quick links  -->
 				<li class="nav-item dropdown-shortcuts navbar-dropdown dropdown">
@@ -219,7 +219,7 @@
 				<!-- Quick links -->
 
 				<!-- Notification -->
-				<li class="nav-item dropdown-notifications navbar-dropdown dropdown me-xl-2 me-3">
+				{{--  <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-xl-2 me-3">
 						<a class="nav-link dropdown-toggle hide-arrow btn btn-icon btn-text-secondary rounded-pill"
 								href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
 								<span class="position-relative">
@@ -434,7 +434,7 @@
 										</div>
 								</li>
 						</ul>
-				</li>
+				</li>  --}}
 				<!--/ Notification -->
 				<!-- User -->
 				<li class="nav-item navbar-dropdown dropdown-user dropdown">
