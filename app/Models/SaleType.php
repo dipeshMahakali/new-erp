@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Traits\HasCompanyContext;
-use Illuminate\Database\Eloquent\Model;
 
 class SaleType extends BaseMaster
 {
@@ -25,5 +24,9 @@ class SaleType extends BaseMaster
         return 'uuid';
     }
 
+    public function account()
+    {
+        return $this->belongsTo(Account::class);
+    }
     
 }

@@ -10,6 +10,21 @@ class BillSundry extends BaseMaster
 {
     use HasCompanyContext;
 
+    public const BILL_SUNDRY_TYPE = ['additive', 'subtractive'];
+    public const BILL_SUNDRY_AMOUNT_ROUND_OFF = ['yes', 'no'];
+    public const PURCHASE_ADJUST_IN_AMOUNT = ['yes', 'no'];
+    public const PURCHASE_ADJUST_IN_PARTY_AMOUNT = ['yes', 'no'];
+    public const SALE_ADJUST_IN_AMOUNT = ['yes', 'no'];
+    public const SALE_ADJUST_IN_PARTY_AMOUNT = ['yes', 'no'];
+    public const PURCHASE_ACCOUNT_TYPE = ['specify_account', 'specify_account_in_voucher'];
+    public const PURCHASE_PARTY_ACCOUNT_TYPE = ['specify_account', 'specify_account_in_voucher'];
+    public const SALE_ACCOUNT_TYPE = ['specify_account', 'specify_account_in_voucher'];
+    public const SALE_PARTY_ACCOUNT_TYPE = ['specify_account', 'specify_account_in_voucher'];
+
+    public const PURCHASE_POST_OVER_AND_ABOVE = ['yes', 'no'];
+    public const SALE_POST_OVER_AND_ABOVE = ['yes', 'no'];
+    
+
     protected $fillable = [
         'uuid',
         'name',

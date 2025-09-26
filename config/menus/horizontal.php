@@ -298,6 +298,13 @@ return [
                     'slug' => 'bill-sundries.index',
                     'permission' => 'bill_sundry.list',
                 ],
+                [
+                    'url' => 'masters/sale-types',
+                    'name' => 'Sale Type',         
+                    'icon' => 'menu-icon icon-base ti tabler-receipt',
+                    'slug' => 'sale-types.index',
+                    'permission' => 'sale_type.list',
+                ],
             ],
 
         ],

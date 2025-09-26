@@ -7,6 +7,8 @@ use App\Traits\HasCompanyContext;
 class Item extends BaseMaster
 {
     use HasCompanyContext;
+    public const IS_MAINTAIN_STOCK_BALANCE = ['yes','no'];
+    
 
     protected $fillable = [
         'uuid', 'company_id', 'item_group_id','unit_id','tax_category_id', 'code', 'name', 'print_name','created_by', 'updated_by', 'deleted_by','is_maintain_stock_balance','sku','hsn_sac_code'

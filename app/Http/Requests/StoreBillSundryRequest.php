@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\BillSundry;
 use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -37,31 +38,46 @@ class StoreBillSundryRequest extends FormRequest
                 'string',
                 'max:255',
             ],
-            'bill_sundry_type' => 'required|string|in:additive,subtractive',
+            'bill_sundry_type' => ['required', Rule::in(BillSundry::BILL_SUNDRY_TYPE)],
             'default_value' => 'nullable|numeric',
-            'bill_sundry_amount_round_off' => 'required|in:yes,no',
+            'bill_sundry_amount_round_off' => ['required', Rule::in(BillSundry::BILL_SUNDRY_AMOUNT_ROUND_OFF)],
             'uuid' => 'required|uuid|unique:bill_sundries,uuid',
-            'purchase_adjust_in_amount' => 'required|in:yes,no',
-            'purchase_adjust_in_party_amount' => 'required|in:yes,no',
-            'sale_adjust_in_amount' => 'required|in:yes,no',
-            'sale_adjust_in_party_amount' => 'required|in:yes,no',
-
+            'purchase_adjust_in_amount' => ['required', Rule::in(BillSundry::PURCHASE_ADJUST_IN_AMOUNT)],
+            'purchase_adjust_in_party_amount' => ['required', Rule::in(BillSundry::PURCHASE_ADJUST_IN_PARTY_AMOUNT)],
+            'sale_adjust_in_amount' => ['required', Rule::in(BillSundry::SALE_ADJUST_IN_AMOUNT)],
+            'sale_adjust_in_party_amount' => ['required', Rule::in(BillSundry::SALE_ADJUST_IN_PARTY_AMOUNT)],
         ];
 
         if ($this->input('purchase_adjust_in_amount') === 'no') {
-            $rules['purchase_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+            $rules['purchase_account_type'] = ['required', Rule::in(BillSundry::PURCHASE_ACCOUNT_TYPE)];
         }
 
         if ($this->input('sale_adjust_in_amount') === 'no') {
-            $rules['sale_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+            $rules['sale_account_type'] = ['required', Rule::in(BillSundry::SALE_ACCOUNT_TYPE)];
+        }
+
+        if (
+            ($this->input('purchase_adjust_in_amount') === 'yes') 
+            xor 
+            ($this->input('purchase_adjust_in_party_amount') === 'yes')
+        ) {
+            $rules['purchase_post_over_and_above'] = ['required', Rule::in(BillSundry::PURCHASE_POST_OVER_AND_ABOVE)];
+        }
+
+        if (
+            ($this->input('sale_adjust_in_amount') === 'yes') 
+            xor 
+            ($this->input('sale_adjust_in_party_amount') === 'yes')
+        ) {
+            $rules['sale_post_over_and_above'] = ['required', Rule::in(BillSundry::SALE_POST_OVER_AND_ABOVE)];
         }
 
         if ($this->input('purchase_adjust_in_party_amount') === 'no') {
-            $rules['purchase_party_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+            $rules['purchase_party_account_type'] = ['required', Rule::in(BillSundry::PURCHASE_PARTY_ACCOUNT_TYPE)];
         }
 
         if ($this->input('sale_adjust_in_party_amount') === 'no') {
-            $rules['sale_party_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+            $rules['sale_party_account_type'] = ['required', Rule::in(BillSundry::SALE_PARTY_ACCOUNT_TYPE)];
         }
         
 
@@ -74,11 +90,11 @@ class StoreBillSundryRequest extends FormRequest
         }
 
         if ($this->input('purchase_adjust_in_party_amount') === 'no') {
-            $rules['purchase_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+            $rules['purchase_account_type'] = ['required', Rule::in(BillSundry::PURCHASE_ACCOUNT_TYPE)];
         }
     
         if ($this->input('sale_adjust_in_party_amount') === 'no') {
-            $rules['sale_account_type'] = 'required|in:specify_account,specify_account_in_voucher';
+            $rules['sale_account_type'] = ['required', Rule::in(BillSundry::SALE_ACCOUNT_TYPE)];
         }
         
         if ($this->input('purchase_party_account_type') === 'specify_account') {

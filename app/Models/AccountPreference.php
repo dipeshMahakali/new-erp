@@ -9,6 +9,8 @@ class AccountPreference extends Model
 {
     use SoftDeletes;
 
+    public const TRANSPORT_MODE = ['road', 'air', 'rail', 'ship'];
+
     protected $fillable = [
         'account_id', 'transport_mode', 'sale_type_id', 'purchase_type_id','distance',
         'station','contact_person','transport'

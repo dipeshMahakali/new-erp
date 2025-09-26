@@ -48,3 +48,8 @@ const companySelectSet = "{{ route('select-company.store') }}";
 @if(Route::is('bill-sundries.*'))
 @include('_partials.routes.bill-sundries')
 @endif
+
+{{-- Sale Type --}}
+@if(Route::is('sale-types.*'))
+@include('_partials.routes.sale-types')
+@endif

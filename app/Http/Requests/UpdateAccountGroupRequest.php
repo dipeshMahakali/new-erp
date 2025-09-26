@@ -27,10 +27,7 @@ class UpdateAccountGroupRequest extends FormRequest
                     ->whereNull('deleted_at')
                     ->ignore($accountGroup->uuid, 'uuid'),
             ],
-            'type' => [
-                'required',
-                'in:asset,liability,income,expense',
-            ],
+            'type'       => ['required', Rule::in(AccountGroup::TYPE)],
             'parent_id' => [
                 'nullable',
             ],

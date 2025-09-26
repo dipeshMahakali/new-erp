@@ -106,7 +106,16 @@ return [
         'bill_sundry_amount_round_off' => 'Select Yes/No',
         'bill_sundry_nature' => 'Select Nature',
     ],
-    
+    'sale_type' => [
+        'name' => 'Enter Sale Type Name',
+        'account_id' => 'Select Account',
+        'taxation_type' => 'Select Taxation Type',
+        'region' => 'Select Region',
+        'transaction_type' => 'Select Transaction Type',
+        'cgst' => 'Enter CGST %',
+        'sgst' => 'Enter SGST %',
+        'igst' => 'Enter IGST %',
+    ]
 
     //===================End Master Module ===================//
 ];

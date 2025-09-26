@@ -10,6 +10,8 @@ class AccountGroup  extends BaseMaster
 {
     use HasCompanyContext;
 
+    public const TYPE = ['asset,liability,income,expense'];
+
     protected $fillable = ['uuid','name','code','type','parent_id','f_v'];
 
     public function getRouteKeyName(): string

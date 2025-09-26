@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Item;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -68,7 +69,7 @@ class UpdateItemRequest extends FormRequest
                     }
                 },
             ],
-            'is_maintain_stock_balance'  => ['nullable', Rule::in(['yes', 'no'])],
+            'is_maintain_stock_balance'  => ['required', Rule::in(Item::IS_MAINTAIN_STOCK_BALANCE)],
 
         ];
     }

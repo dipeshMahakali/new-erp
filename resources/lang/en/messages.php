@@ -107,4 +107,16 @@ return [
     'delete_error' => 'Cannot delete Bill Sundry as it is associated with other records.',
     'has_accounts' => 'Cannot delete Bill Sundry as it is associated with Account Master.',
   ],
+
+  'sale_type' => [
+    'exists' => 'sale type already exists.',
+    'not_found' => 'sale type not found.',
+    'created' => 'sale type created successfully.',
+    'updated' => 'sale type updated successfully.',
+    'deleted' => 'sale type deleted successfully.',
+    'restored' => 'sale type restored successfully.',
+
+    'delete_error' => 'Cannot delete sale type as it is associated with other records.',
+    'has_accounts' => 'Cannot delete sale type as it is associated with Account Master.',
+  ],
 ];

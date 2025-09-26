@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\TaxCategory;
 use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -28,7 +29,7 @@ class UpdateTaxCategoryRequest extends FormRequest
                     )
                     ->ignore($taxCategory->uuid, 'uuid'), // ignore current record by UUID
             ],
-            'type' => 'required|string|in:goods,services',
+            'type' => ['required|string', Rule::in(TaxCategory::TYPES)],
             'igst' => 'nullable|numeric|max:100',
             'cgst' => 'nullable|numeric|max:100',
             'sgst' => 'nullable|numeric|max:100',
@@ -41,7 +42,7 @@ class UpdateTaxCategoryRequest extends FormRequest
                     );
                 }),
                 'nullable',
-                Rule::in(['exempt', 'zero_rated', 'non_gst', 'nil_rated']),
+                Rule::in(Rule::in(TaxCategory::ZERO_TAX_TYPE)),
             ],
         ];
     }

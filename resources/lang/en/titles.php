@@ -52,4 +52,11 @@ return [
     'view' => 'View Bill Sundry',
     'page_title' => 'Bill Sundry | Master',
   ],  
+  'sale_type' => [
+    'list' => 'Sale Type List',
+    'add' => 'Add Sale Type',
+    'edit' => 'Edit Sale Type',
+    'view' => 'View Sale Type',
+    'page_title' => 'Sale Type | Master',
+  ],  
 ];

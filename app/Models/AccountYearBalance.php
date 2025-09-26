@@ -10,6 +10,8 @@ class AccountYearBalance extends Model
 {
     use SoftDeletes ,HasCompanyContext;
 
+    public const OPENING_TYPE = ['D', 'C'];
+
     protected $fillable = [
         'company_id', 'account_id', 'financial_year_id', 'opening_balance',
         'opening_type', 'closing_balance', 'closing_type'

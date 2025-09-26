@@ -162,4 +162,19 @@ return [
     'bill_sundry_nature'  => 'Nature',
   ],
 
+  'sale_type' => [
+    'general_details' => 'General Detail',
+    'taxation_type_detail' => 'Taxation Type Detail',
+    'gst_detail' => 'GST Detail',
+    'name' => 'Name',
+    'account_id' => 'Specify Account',
+    'taxation_type' => 'Taxation Type',
+    'region' => 'Region',
+    'transaction_type' => 'Transaction Type',
+    'gst_detail' => 'GST Detail',
+    'cgst' => 'CGST(%)',
+    'sgst' => 'SGST(%)',
+    'igst' => 'IGST(%)',
+  ],
+
 ];

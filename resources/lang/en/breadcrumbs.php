@@ -22,4 +22,7 @@ return [
     'bill_sundry' => [
         'index'  => 'Bill Sundry List',
     ],
+    'sale_type' => [
+        'index'  => 'Sale Type List',
+    ],
 ];

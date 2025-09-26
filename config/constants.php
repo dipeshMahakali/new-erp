@@ -148,5 +148,35 @@ return [
         'gst' => 'GST',
         'other' => 'Other',
         'tds' => 'TDS'
-    ]
+    ],
+    'sale_taxation_types' => [
+        'taxable' => 'Taxable',
+        'exempt' => 'Exempt',
+        'nil_rated' => 'Nil Rated',
+        'zero_rated' => 'Zero Rated',
+        'non_gst' => 'Non-GST',],
+
+    'sale_transaction_types' => [
+        'domestic' => 'Domestic',
+        'export' => 'Export',
+    ],
+    'sale_regions' => [
+        'local' => 'Local',
+        'interstate' => 'Inter State',
+    ],
+    'purchase_taxation_types' => [
+        'taxable' => 'Taxable',
+        'exempt' => 'Exempt',
+        'nil_rated' => 'Nil Rated',
+        'zero_rated' => 'Zero Rated',
+        'non_gst' => 'Non-GST'
+    ],
+    'purchase_transaction_types' => [
+        'domestic' => 'Domestic',
+        'import' => 'Import',
+    ],
+    'purchase_regions' => [
+        'local' => 'Local',
+        'interstate' => 'Inter State',
+    ],
 ];

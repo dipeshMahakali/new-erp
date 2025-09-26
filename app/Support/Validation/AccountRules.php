@@ -2,6 +2,10 @@
 
 namespace App\Support\Validation;
 
+use App\Models\Account;
+use App\Models\AccountPreference;
+use App\Models\AccountTaxDetail;
+use App\Models\AccountYearBalance;
 use Illuminate\Validation\Rule;
 
 class AccountRules
@@ -21,7 +25,7 @@ class AccountRules
             'mobile_number'     => ['nullable', 'string', 'digits_between:10,15'],
             'whatsapp_number'   => ['nullable', 'string', 'digits_between:10,15'],
             'email'             => ['nullable', 'email'],
-            'is_billwise'       => ['nullable', Rule::in(['yes', 'no'])],
+            'is_billwise'       => ['nullable', Rule::in(Account::IS_BILLWISE)],
         ];
     }
 
@@ -30,7 +34,7 @@ class AccountRules
     {
         return [
             'opening_balance'   => ['nullable', 'numeric', 'min:0'],
-            'opening_type'      => ['nullable', Rule::in(['D', 'C'])],
+            'opening_type'      => ['nullable', Rule::in(AccountYearBalance::OPENING_TYPE)],
         ];
     }
 
@@ -38,18 +42,18 @@ class AccountRules
     public static function taxDetail(): array
     {
         return [
-            'type_of_dealer'    => ['nullable', Rule::in(['registered', 'unregistered', 'composition', 'uni_holder'])],
-            'filing_frequency'  => ['nullable', Rule::in(['not_known', 'monthly', 'quarterly'])],
+            'type_of_dealer'    => ['nullable', Rule::in(AccountTaxDetail::TAX_DETAIL)],
+            'filing_frequency'  => ['nullable', Rule::in(AccountTaxDetail::FILING_FREQUENCY)],
             'gst_number'        => ['nullable', 'string', 'size:15'],
             'tax_category_id'   => ['nullable', 'exists:tax_categories,id'],
             'hsn_sac_code'      => ['nullable', 'string', 'max:255'],
-            'itc_eligibility'   => ['nullable', Rule::in(['input_goods', 'input_service', 'capital_goods'])],
-            'rcm_nature'        => ['nullable', Rule::in(['based_on_daily_limit', 'compulsory', 'service_import'])],
+            'itc_eligibility'   => ['nullable', Rule::in(AccountTaxDetail::ITC_ELIGIBILITY)],
+            'rcm_nature'        => ['nullable', Rule::in(AccountTaxDetail::RCM_NATURE)],
             'pan'               => ['nullable', 'string', 'regex:/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/'],
             'tin'               => ['nullable', 'string', 'max:20'],
-            'gst_status'        => ['nullable', Rule::in(['active', 'inactive', 'cancelled', 'pending'])],
-            'tax_type'          => ['nullable', Rule::in(['igst', 'cgst', 'sgst', 'professional_tax'])],
-            'gst_type'          => ['nullable', Rule::in(['gst_applicable', 'gst_not_applicable', 'non_gst'])],
+            'gst_status'        => ['nullable', Rule::in(AccountTaxDetail::GST_STATUS)],
+            'tax_type'          => ['nullable', Rule::in(AccountTaxDetail::TAX_TYPE)],
+            'gst_type'          => ['nullable', Rule::in(AccountTaxDetail::GST_TYPE)],
         ];
     }
 
@@ -61,7 +65,7 @@ class AccountRules
             'distance'          => ['nullable', 'integer', 'min:0'],
             'contact_person'    => ['nullable', 'string', 'max:255'],
             'transport'         => ['nullable', 'string', 'max:255'],
-            'transport_mode'    => ['nullable', Rule::in(['road', 'air', 'rail', 'ship'])],
+            'transport_mode'    => ['nullable', Rule::in(AccountPreference::TRANSPORT_MODE)],
         ];
     }
 

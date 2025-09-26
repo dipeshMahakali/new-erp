@@ -8,6 +8,9 @@ class TaxCategory extends BaseMaster
 {
     use HasCompanyContext;
 
+    public const TYPES = ['goods', 'services'];
+    public const ZERO_TAX_TYPE = ['exempt', 'zero_rated','non_gst','nil_rated'];
+
     protected $fillable = [
         'code','uuid', 'company_id', 'name', 'type', 'cgst', 'sgst', 'igst','zero_tax_type', 'status','created_by', 'updated_by', 'deleted_by',
     ];

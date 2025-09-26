@@ -9,6 +9,15 @@ class AccountTaxDetail extends Model
 {
     use SoftDeletes;
 
+    public const TAX_DETAIL = ['registered', 'unregistered', 'composition', 'uni_holder'];
+    public const FILING_FREQUENCY = ['not_known', 'monthly', 'quarterly'];
+    public const ITC_ELIGIBILITY = ['input_goods', 'input_service', 'capital_goods'];
+    public const RCM_NATURE = ['based_on_daily_limit', 'compulsory', 'service_import'];
+    public const GST_STATUS = ['active', 'inactive', 'cancelled', 'pending'];
+    public const TAX_TYPE = ['igst', 'cgst', 'sgst', 'professional_tax'];
+    public const GST_TYPE = ['gst_applicable', 'gst_not_applicable', 'non_gst'];
+    
+
     protected $fillable = [
         'account_id', 'type_of_dealer', 'filing_frequency', 'gst_number',
         'tax_category_id', 'hsn_sac_code', 'itc_eligibility', 'rcm_nature','pan','tin','tax_type','gst_type'

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\AccountGroup;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,7 +27,7 @@ class StoreAccountGroupRequest extends FormRequest
                 }),
             ],
             'uuid'       => 'required|uuid|unique:account_groups,uuid',
-            'type'       => ['required', 'in:asset,liability,income,expense'],
+            'type'       => ['required', Rule::in(AccountGroup::TYPE)],
             'parent_id' => [
                 'nullable',
             ],

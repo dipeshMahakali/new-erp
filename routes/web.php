@@ -13,6 +13,8 @@ use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ItemExportController;
 use App\Http\Controllers\LookupController;
+use App\Http\Controllers\SaleTypeController;
+use App\Http\Controllers\SaleTypeExportController;
 use App\Http\Controllers\TaxCategoryController;
 use App\Http\Controllers\TaxCategoryExportController;
 use App\Http\Controllers\UnitController;
@@ -159,6 +161,22 @@ Route::middleware('auth')->group(
                   // Print and Export
                Route::get('/print', [BillSundryExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [BillSundryExportController::class, 'exportExcel'])->name('export.excel');
+            });
+
+            Route::prefix('sale-types')->as('sale-types.')->group(function () {
+               Route::get('/', [SaleTypeController::class, 'index'])->name('index');
+               Route::get('/create', [SaleTypeController::class, 'create'])->name('create'); 
+               Route::post('/', [SaleTypeController::class, 'store'])->name('store');       
+               Route::get('/{saleType}/edit', [SaleTypeController::class, 'edit'])->name('edit'); 
+               Route::put('/{saleType}', [SaleTypeController::class, 'update'])->name('update');   
+               Route::delete('/{saleType}', [SaleTypeController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{saleType}/show', [SaleTypeController::class, 'show'])->name('show');
+               Route::post('/{saleType}/restore', [SaleTypeController::class, 'restore'])->name('restore');
+               Route::get('/list', [SaleTypeController::class, 'list'])->name('list'); 
+
+                  // Print and Export
+               Route::get('/print', [SaleTypeExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [SaleTypeExportController::class, 'exportExcel'])->name('export.excel');
             });
          });
       });

@@ -8,6 +8,8 @@ class Account extends BaseMaster
 {
     use HasCompanyContext;
 
+    public const IS_BILLWISE = ['yes', 'no'];
+
     protected $fillable = [
         'uuid', 'company_id', 'account_group_id', 'code', 'name', 'print_name', 'city','postal_code',
         'address_one', 'address_two', 'mobile_number','whatsapp_number','email','is_billwise','state_id','country_id','is_active', 'created_by', 'updated_by', 'deleted_by'
