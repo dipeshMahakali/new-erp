@@ -65,7 +65,7 @@
 				@endif
 
 				<!-- Language -->
-				<li class="nav-item dropdown-language dropdown">
+				{{--  <li class="nav-item dropdown-language dropdown">
 						<a class="nav-link dropdown-toggle hide-arrow btn btn-icon btn-text-secondary rounded-pill"
 								href="javascript:void(0);" data-bs-toggle="dropdown">
 								<i class="icon-base ti tabler-language icon-22px text-heading"></i>
@@ -96,10 +96,10 @@
 										</a>
 								</li>
 						</ul>
-				</li>
+				</li>  --}}
 				<!--/ Language -->
 
-				@if ($configData["hasCustomizer"] == true)
+				{{--  @if ($configData["hasCustomizer"] == true)
 						<!-- Style Switcher -->
 						<li class="nav-item dropdown">
 								<a class="nav-link dropdown-toggle hide-arrow btn btn-icon btn-text-secondary rounded-pill" id="nav-theme"
@@ -130,7 +130,7 @@
 								</ul>
 						</li>
 						<!-- / Style Switcher-->
-				@endif
+				@endif  --}}
 
 				<!-- Quick links  -->
 				<li class="nav-item dropdown-shortcuts navbar-dropdown dropdown">
@@ -219,7 +219,7 @@
 				<!-- Quick links -->
 
 				<!-- Notification -->
-				<li class="nav-item dropdown-notifications navbar-dropdown dropdown me-xl-2 me-3">
+				{{--  <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-xl-2 me-3">
 						<a class="nav-link dropdown-toggle hide-arrow btn btn-icon btn-text-secondary rounded-pill"
 								href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
 								<span class="position-relative">
@@ -434,7 +434,7 @@
 										</div>
 								</li>
 						</ul>
-				</li>
+				</li>  --}}
 				<!--/ Notification -->
 				<!-- User -->
 				<li class="nav-item navbar-dropdown dropdown-user dropdown">
@@ -442,7 +442,7 @@
 								<div class="avatar avatar-online">
 										<img
 												src="{{ Auth::user() && isset(Auth::user()->profile_photo_url) ? Auth::user()->profile_photo_url : asset("assets/img/avatars/1.png") }}"
-												alt class="rounded-circle" />
+												alt class="rounded-circle user-profile-img" />
 								</div>
 						</a>
 						<ul class="dropdown-menu dropdown-menu-end">
@@ -454,11 +454,11 @@
 																<div class="avatar avatar-online">
 																		<img
 																				src="{{ Auth::user() && isset(Auth::user()->profile_photo_url) ? Auth::user()->profile_photo_url : asset("assets/img/avatars/1.png") }}"
-																				alt class="rounded-circle" />
+																				alt class="rounded-circle user-profile-img" />
 																</div>
 														</div>
 														<div class="flex-grow-1">
-																<h6 class="mb-0">
+																<h6 class="mb-0 user-name">
 																		@if (Auth::check())
 																				{{ Auth::user()->name }}
 																		@else
@@ -567,3 +567,26 @@
 				<!--/ User -->
 		</ul>
 </div>
+
+<script>
+  const elements = document.querySelectorAll('.bg-primary');
+  const mediaQuery = window.matchMedia('(max-width: 800px)');
+
+  function handleTabletChange(e) {
+    // Check if the media query is true (less than 800px)
+    if (e.matches) {
+      elements.forEach(element => {
+      element.classList.remove('bg-primary');
+      });
+    } else {
+      // Re-add the class if the screen is larger than 800px
+      elements.forEach(element => {
+      element.classList.add('bg-primary');
+      });
+    }
+  }
+  // Attach listener function on state changes
+  mediaQuery.addEventListener('change', handleTabletChange);
+  // Initial check to run on page load
+  handleTabletChange(mediaQuery);
+</script>

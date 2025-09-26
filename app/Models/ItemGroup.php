@@ -2,9 +2,31 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasCompanyContext;
 
-class ItemGroup extends Model
+class ItemGroup extends BaseMaster
 {
-    //
+    use HasCompanyContext;
+
+    protected $fillable = [
+        'uuid',
+        'name',
+        'company_id',
+        'status',
+        'created_by',
+        'updated_by',
+        'deleted_by',
+    ];
+    public function getRouteKeyName(): string
+    {
+        return 'uuid';
+    }
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+    public function items()
+    {
+        return $this->hasMany(Item::class, 'item_group_id');
+    }
 }

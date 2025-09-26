@@ -7,6 +7,20 @@ return [
     'view' => 'View Tax Category',
     'page_title' => 'Tax Categories | Master',
   ],
+  'bank_configuration' => [
+    'list' => 'Bank Configuration List',
+    'add' => 'Add Bank Configuration',
+    'edit' => 'Edit Bank Configuration',
+    'view' => 'View Bank Configuration',
+    'page_title' => 'Bank Configurations | Master',
+  ],
+  'user_profile' => [
+    'list' => 'User Profile List',
+    'add' => 'Add User Profile',
+    'edit' => 'Edit User Profile',
+    'view' => 'View User Profile',
+    'page_title' => 'User Profile-Profile',
+  ],
   'account' => [
     'list' => 'Account List',
     'add' => 'Add Account',
@@ -51,6 +65,7 @@ return [
     'edit' => 'Edit Bill Sundry',
     'view' => 'View Bill Sundry',
     'page_title' => 'Bill Sundry | Master',
+<<<<<<< HEAD
   ],
   'sale_type' => [
     'list' => 'Sale Type List',
@@ -66,4 +81,15 @@ return [
     'view' => 'View Purchase Type',
     'page_title' => 'Purchase Type | Master',
   ],
+=======
+  ],  
+  'item_group' => [
+    'list' => 'Item Group List',
+    'add' => 'Add Item Group',
+    'edit' => 'Edit Item Group',
+    'view' => 'View Item Group',
+    'page_title' => 'Item Group | Master',
+  ],  
+  
+>>>>>>> 2fa342a (feat(item-group): CURD Operation complete of item group master)
 ];

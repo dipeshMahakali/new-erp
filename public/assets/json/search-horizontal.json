@@ -12,6 +12,48 @@
         "url": "dashboards/crm"
       }
     ],
+    "Masters": [
+      {
+        "name":"Tax Category",
+        "icon":"tabler-percentage",
+        "url":"masters/tax-categories"
+      },
+      {
+        "name":"Accounts Group",
+        "icon":"tabler-git-branch",
+        "url":"masters/account-groups"
+      },
+      {
+        "name":"Accounts",
+        "icon":"tabler-wallet",
+        "url":"masters/accounts"
+      },
+      {
+        "name":"Unit Master",
+        "icon":"tabler-ruler",
+        "url":"masters/units"
+      },
+      {
+        "name":"Unit Conversion",
+        "icon":"tabler-scale",
+        "url":"masters/unit-conversions"
+      },
+      {
+        "name": "Bank Configuration",
+        "icon": "tabler-building-bank",
+        "url": "masters/bank-configurations"
+      },
+      {
+        "name": "Item Category",
+        "icon": "tabler-tags",
+        "url": "masters/item-category"
+      },
+      {
+        "name": "Item Master",
+        "icon": "tabler-box",
+        "url": "masters/items"
+      }
+    ],
     "Layouts": [
       {
         "name": "Layout Without menu",
@@ -871,6 +913,43 @@
     ]
   },
   "suggestions": {
+    "Masters": [
+      {
+        "name": "Tax Category",
+        "icon": "tabler-percentage",
+        "url": "masters/tax-categories"
+      },
+      {
+        "name": "Accounts Group",
+        "icon": "tabler-git-branch",
+        "url": "masters/account-groups"
+      },
+      {
+        "name": "Accounts",
+        "icon": "tabler-wallet",
+        "url": "masters/accounts"
+      },
+      {
+        "name": "Unit Master",
+        "icon": "tabler-ruler",
+        "url": "masters/units"
+      },
+      {
+        "name": "Unit Conversion",
+        "icon": "tabler-scale",
+        "url": "masters/unit-conversions"
+      },
+      {
+        "name": "Bank Configuration",
+        "icon": "tabler-building-bank",
+        "url": "masters/bank-configurations"
+      },
+      {
+        "name": "Item Master",
+        "icon": "tabler-box",
+        "url": "masters/items"
+      }
+    ],  
     "Popular Searches": [
       {
         "name": "Analytics",

@@ -1,26 +1,29 @@
 <?php
 
-use App\Http\Controllers\AccountController;
-use App\Http\Controllers\AccountExportController;
-use App\Http\Controllers\AccountGroupController;
-use App\Http\Controllers\AccountGroupExportController;
-use App\Http\Controllers\BillSundryController;
-use App\Http\Controllers\BillSundryExportController;
-use App\Http\Controllers\CompanyController;
-use App\Http\Controllers\CompanySelectorController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\ItemController;
-use App\Http\Controllers\ItemExportController;
-use App\Http\Controllers\LookupController;
 use App\Http\Controllers\SaleTypeController;
 use App\Http\Controllers\SaleTypeExportController;
 use App\Http\Controllers\PurchaseTypeController;
-use App\Http\Controllers\TaxCategoryController;
-use App\Http\Controllers\TaxCategoryExportController;
 use App\Http\Controllers\UnitController;
-use App\Http\Controllers\UnitConversionController;
+use App\Http\Controllers\LookupController;
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\dashboard\Analytics;
+use App\Http\Controllers\BillSundryController;
+use App\Http\Controllers\ItemExportController;
 use App\Http\Controllers\UnitExportController;
+use App\Http\Controllers\TaxCategoryController;
+use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\AccountGroupController;
+use App\Http\Controllers\AccountExportController;
+use App\Http\Controllers\UnitConversionController;
+use App\Http\Controllers\CompanySelectorController;
+use App\Http\Controllers\BillSundryExportController;
+use App\Http\Controllers\BankConfigurationController;
+use App\Http\Controllers\TaxCategoryExportController;
+use App\Http\Controllers\AccountGroupExportController;
+use App\Http\Controllers\ItemGroupController;
 
 Route::middleware('auth')->group(
    function () {
@@ -41,6 +44,17 @@ Route::middleware('auth')->group(
 
 
 
+         Route::prefix('pages')->group(function () {
+            Route::prefix('profile-user')->as('profile-user.')->group(function () {
+            // Route::get('/create', [UserProfileController::class, 'create'])->name('create');
+            // Route::post('/store', [UserProfileController::class, 'store'])->name('store');
+            Route::get('/put-user-details', [UserProfileController::class, 'index'])->name('index');
+            Route::get('/{userProfile}/edit', [UserProfileController::class, 'edit'])->name('edit');
+            Route::post('/{userProfile}', [UserProfileController::class, 'update'])->name('update');
+            Route::get('/check-password', [UserProfileController::class, 'checkPassword'])->name('checkPassword');
+        });
+      });
+         
          Route::prefix('lookup')->as('lookup.')->group(function () {
             Route::get('/tax-categories', [LookupController::class, 'taxCategories'])->name('taxCategories');
             Route::get('/tax-categories-type', [LookupController::class, 'taxCategoriesType'])->name('taxCategoriesType');
@@ -64,6 +78,20 @@ Route::middleware('auth')->group(
                // Print and Export
                Route::get('/print', [TaxCategoryExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('export.excel');
+            });
+            Route::prefix('bank-configurations')->as('bank-configurations.')->group(function () {
+              Route::get('/', [BankConfigurationController::class, 'index'])->name('index');
+              Route::get('/create', [BankConfigurationController::class, 'create'])->name('create');
+              Route::post('/', [BankConfigurationController::class, 'store'])->name('store');
+              Route::get('/{bankConfiguration}/edit', [BankConfigurationController::class, 'edit'])->name('edit');
+              Route::put('/{bankConfiguration}', [BankConfigurationController::class, 'update'])->name('update');
+              Route::delete('/{bankConfiguration}', [BankConfigurationController::class, 'destroy'])->name('destroy');
+              Route::get('/{bankConfiguration}/show', [BankConfigurationController::class, 'show'])->name('show');
+              Route::post('/{bankConfiguration}/restore', [BankConfigurationController::class, 'restore'])->name('restore');
+              Route::get('/list', [BankConfigurationController::class, 'list'])->name('list');
+              // Print and Export
+              // Route::get('/print', [BankConfigurationExportController::class, 'print'])->name('print');
+              // Route::get('/export-excel', [BankConfigurationExportController::class, 'exportExcel'])->name('export.excel');
             });
 
             Route::prefix('accounts')->as('accounts.')->group(function () {
@@ -96,6 +124,22 @@ Route::middleware('auth')->group(
                // Print and Export
                Route::get('/print', [AccountGroupExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [AccountGroupExportController::class, 'exportExcel'])->name('export.excel');
+            });
+
+            Route::prefix('item-groups')->as('item-groups.')->group(function () {
+               Route::get('/', [ItemGroupController::class, 'index'])->name('index');
+               Route::get('/create', [ItemGroupController::class, 'create'])->name('create'); 
+               Route::post('/', [ItemGroupController::class, 'store'])->name('store');       
+               Route::get('/list', [ItemGroupController::class, 'list'])->name('list'); 
+               Route::get('/{itemGroup}/edit', [ItemGroupController::class, 'edit'])->name('edit'); 
+               Route::put('/{itemGroup}', [ItemGroupController::class, 'update'])->name('update');   
+               Route::delete('/{itemGroup}', [ItemGroupController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{itemGroup}/show', [ItemGroupController::class, 'show'])->name('show');
+               Route::post('/{itemGroup}/restore', [ItemGroupController::class, 'restore'])->name('restore');
+
+               // Print and Export
+               // Route::get('/print', [ItemGroupExportController::class, 'print'])->name('print');
+               // Route::get('/export-excel', [ItemGroupExportController::class, 'exportExcel'])->name('export.excel');
             });
 
             Route::prefix('units')->as('units.')->group(function () {

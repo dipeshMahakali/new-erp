@@ -42,6 +42,23 @@ return [
     'deleted' => 'Account deleted successfully.',
     'delete_error' => 'Cannot delete Account as it is associated with other records.',
   ],
+  'bank_configuration' => [
+    'exists' => 'Bank Config already exists.',
+    'not_found' => 'Bank Config not found.',
+    'created' => 'Bank Config created successfully.',
+    'updated' => 'Bank Config updated successfully.',
+    'deleted' => 'Bank Config deleted successfully.',
+    'restored' => 'Bank Config restored successfully.',
+    'delete_error' => 'Cannot delete Bank Config as it is associated with other records.',
+  ],
+  'user_profile' => [
+    'exists' => 'User already exists.',
+    'not_found' => 'User not found.',
+    'created' => 'User created successfully.',
+    'updated' => 'User updated successfully.',
+    'deleted' => 'User deleted successfully.',
+    'delete_error' => 'Cannot delete User as it is associated with other records.',
+  ],
   'account_group' => [
     'exists' => 'Account Group already exists.',
     'not_found' => 'Account Group not found.',
@@ -107,6 +124,7 @@ return [
     'delete_error' => 'Cannot delete Bill Sundry as it is associated with other records.',
     'has_accounts' => 'Cannot delete Bill Sundry as it is associated with Account Master.',
   ],
+<<<<<<< HEAD
 
   'sale_type' => [
     'exists' => 'sale type already exists.',
@@ -131,4 +149,17 @@ return [
     'has_accounts' => 'Cannot delete Purchase Type as it is associated with Account Master.',
   ],
 
+=======
+  'item_group' => [
+    'exists' => 'Item Group already exists.',
+    'not_found' => 'Item Group not found.',
+    'created' => 'Item Group created successfully.',
+    'updated' => 'Item Group updated successfully.',
+    'deleted' => 'Item Group deleted successfully.',
+    'restored' => 'Item Group restored successfully.',
+    'delete_error' => 'Cannot delete Item Group as it is associated with other records.',
+    'has_items' => 'Cannot delete Item Group as it is associated with Item Master.',
+  ],
+  
+>>>>>>> 2fa342a (feat(item-group): CURD Operation complete of item group master)
 ];

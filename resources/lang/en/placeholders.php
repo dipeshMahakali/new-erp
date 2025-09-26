@@ -16,6 +16,25 @@ return [
         'parent_group' => 'Select Parent Group',
         'confirmation_for_primary_group' => 'Select Yes/No',
     ],
+    'user_profile' => [
+        'user_details' => 'User Details',
+        'full_name' => 'Full Name',
+        'curent_password' => 'Current Password',
+        'new_password' => 'New Password',
+        'email' => 'Email Id',
+        'role' => 'Role',
+        'phone_number' => 'Phone Number',
+        'address' => 'Address',
+        'joining_date' => 'Joining Date',
+        'date_of_birth' => 'Date Of Birth',
+        'gender' => 'Select Gender',
+        'profile_picture' => 'Profile Picture'
+    ],
+    'bank_configuration' => [
+      'bank_name' => 'Select Bank Name',
+      'rtgs_name' => 'Select RTGS Name',
+      'cheque_name' => 'Select Cheque Name'
+    ],
     'account' => [
         'name' => 'Enter Account Name',
         'print_name' => 'Enter Print Name',
@@ -106,6 +125,7 @@ return [
         'bill_sundry_amount_round_off' => 'Select Yes/No',
         'bill_sundry_nature' => 'Select Nature',
     ],
+<<<<<<< HEAD
     'sale_type' => [
         'name' => 'Enter Sale Type Name',
         'account_id' => 'Select Account',
@@ -126,6 +146,12 @@ return [
         'cgst' => 'Central Tax (CGST) %',
         'sgst' => 'State/UT Tax (SGST) %',
     ],
+=======
+     'item_group'=>[
+        'name'=>'Enter Item Group Name'
+    ],
+    
+>>>>>>> 2fa342a (feat(item-group): CURD Operation complete of item group master)
 
     //===================End Master Module ===================//
 ];

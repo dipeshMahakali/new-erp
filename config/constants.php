@@ -11,6 +11,29 @@ return [
         'non_gst' => 'Non-GST',
         'nil_rated' => 'Nil Rated',
     ],
+    'gender'=>[
+        'male'=>'Male',
+        'female'=>'Female',
+        'other'=>'Others'
+    ],
+    'bank_name' => [
+      '1' => 'HDFC Bank',
+      '2' => 'AXIS Bank',
+      '3' => 'Bank Of Baroda',
+      '4' => 'State Bank Of India'
+    ],
+    'rtgs_name' => [
+      '1' => 'HDFC RTGS Form',
+      '2' => 'AXIS RTGS Form',
+      '3' => 'BOB RTGS Form',
+      '4' => 'SBI RTGS Form',
+    ],
+    'cheque_name' => [
+      '1' => 'HDFC Cheque',
+      '2' => 'AXIS Cheque',
+      '3' => 'BOB Cheque',
+      '4' => 'SBI Cheque',
+    ],
     'account_group_types' => [
         'asset' => 'Asset',
         'liability' => 'Liability',

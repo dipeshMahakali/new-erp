@@ -2,6 +2,8 @@
 
 namespace App\Repositories;
 
+use App\Models\Account;
+
 class CommonRepository
 {
     protected $accountGroupRepo;
@@ -19,7 +21,7 @@ class CommonRepository
         TaxCategoryRepository $taxCategoryRepo,
         UnitRepository $unitRepo,
         AccountRepository $accountRepo
-
+        
     ) {
         $this->accountGroupRepo  = $accountGroupRepo;
         $this->countryRepo       = $countryRepo;
@@ -87,5 +89,15 @@ class CommonRepository
             scopes: [],
             orderBy: 'name'
         );
+    }
+
+    public function getBankdetails()
+    {
+        return Account::with('bankDetail:id,bank_name,account_id')
+        ->get()
+        ->pluck('bankDetail')
+        ->filter()
+        ->mapWithKeys(fn($detail) => [$detail->id => $detail->bank_name])
+        ->toArray();
     }
 }

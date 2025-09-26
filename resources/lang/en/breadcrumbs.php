@@ -4,6 +4,9 @@ return [
     'tax_category' => [
         'index'  => 'Tax Category List',
     ],
+    'bank_configuration'=> [
+        'index'  => 'Bank Configuration List',
+    ],
     'account' => [
         'index'  => 'Account List',
     ],
@@ -22,6 +25,7 @@ return [
     'bill_sundry' => [
         'index'  => 'Bill Sundry List',
     ],
+<<<<<<< HEAD
     'sale_type' => [
         'index'  => 'Sale Type List',
     ],
@@ -29,4 +33,10 @@ return [
         'index'  => 'Purchase Type List',
     ],
 
+=======
+    'item_group' => [
+        'index'  => 'Item Group List',
+    ],
+    
+>>>>>>> 2fa342a (feat(item-group): CURD Operation complete of item group master)
 ];

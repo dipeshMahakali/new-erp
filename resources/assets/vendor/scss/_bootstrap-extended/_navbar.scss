@@ -11,6 +11,32 @@
   }
 }
 
+nav .select-company span{
+  @media screen and (max-width: 800px) {
+    display: none;
+  }
+}
+#companyName{
+  @media screen and (max-width: 800px){
+    top:3.8rem;
+    font-size: small;
+  }
+}
+.select-company{
+  @media screen and (max-width: 800px){
+    position: absolute;
+  }
+}
+h5,.h5 {
+  @media screen and (max-width: 800px){
+    font-size: 0.8rem;
+  }
+}
+.breadcrumb{
+  @media screen and (max-width: 800px){
+    font-size: x-small;
+  }
+}
 /* Mega dropdown
 ****************************************************************************** */
 
