@@ -24,6 +24,7 @@ class PermissionSeeder extends Seeder
             'unit_conversion' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
             'item' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
             'bill_sundry' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'sale_type' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
 
         ];
 

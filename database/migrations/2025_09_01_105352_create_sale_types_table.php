@@ -14,18 +14,28 @@ return new class extends Migration
         Schema::create('sale_types', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
-            
-        
-            // Fields
-            $table->enum('transport_mode', ['road','air','rail','ship'])->default('road');
-            $table->integer('distance')->default(0);
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
 
+            $table->string('name')->unique();
             // Foreign keys
             $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
-        
+            $table->enum('taxation_type',['taxable','exempt','nil_rated','zero_rated','non_gst']);
+            $table->enum('transaction_type',['domestic', 'export']);
+            $table->enum('region',['local','interstate']);
+            $table->decimal('cgst',10,2)->default(0);
+            $table->decimal('sgst',10,2)->default(0);
+            $table->decimal('igst',10,2)->default(0);
+            // Audit
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
+
             $table->boolean('status')->default(true);
             $table->softDeletes();
             $table->timestamps();
+
+
+            $table->unique(['company_id', 'name','deleted_at']);
         });
         
     }
