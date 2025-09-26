@@ -18,7 +18,7 @@ use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\AccountGroupController;
 use App\Http\Controllers\AccountExportController;
 use App\Http\Controllers\UnitConversionController;
-use App\Http\Controllers\CompanySelectorController;
+use App\Http\Controllers\CompanySwitchController;
 use App\Http\Controllers\BillSundryExportController;
 use App\Http\Controllers\BankConfigurationController;
 use App\Http\Controllers\TaxCategoryExportController;
@@ -27,11 +27,12 @@ use App\Http\Controllers\ItemGroupController;
 
 Route::middleware('auth')->group(
    function () {
-      Route::group(['prefix' => 'select-company', 'as' => 'select-company.'], function () {
-         Route::get('/', [CompanySelectorController::class, 'index'])->name('index');
-         Route::get('/list', [CompanySelectorController::class, 'show'])->name('show');
-         Route::post('/store', [CompanySelectorController::class, 'store'])->name('store');
+      Route::prefix('select-company')->as('select-company.')->group(function () {
+         Route::get('/', [CompanySwitchController::class, 'index'])->name('index');
+         Route::get('/list', [CompanySwitchController::class, 'show'])->name('show');
+         Route::post('/', [CompanySwitchController::class, 'store'])->name('store');
       });
+
 
 
       Route::group(['prefix' => 'company', 'as' => 'company.'], function () {
@@ -41,8 +42,6 @@ Route::middleware('auth')->group(
 
       Route::middleware(['check.company.year'])->group(function () {
          Route::get('/', [Analytics::class, 'index'])->name('dashboard');
-
-
 
          Route::prefix('pages')->group(function () {
             Route::prefix('profile-user')->as('profile-user.')->group(function () {

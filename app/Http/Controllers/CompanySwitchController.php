@@ -5,11 +5,19 @@ namespace App\Http\Controllers;
 use App\Helpers\AjaxResponse;
 use App\Models\Company;
 use App\Models\FinancialYear;
+use App\Repositories\CommonRepository;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
-class CompanySelectorController extends Controller
+class CompanySwitchController extends Controller
 {
+    protected CommonRepository $repository;
+    
+    public function __construct(CommonRepository $repository)
+    {
+        $this->repository = $repository;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -32,34 +40,32 @@ class CompanySelectorController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request->all());
         $request->validate([
-            'company_id' => 'required|integer',
+            'company_id' => 'required|string',
             'financial_year_id' => 'required|integer',
         ]);
 
-        // Check if the company and year exist in the database
-        $company = Company::where('id', $request->company_id)->active()->first();
+        $company = $this->repository->getCompanyByUUID($request->company_id ,['id','name','state_id']);
+        $financialYear = $this->repository->getFinancialYear($request->financial_year_id ,['id','name']);
 
-        $year = FinancialYear::where('id', $request->financial_year_id)->active()->first();
-
-        // dd($year);
-
-        if (!$company && $year) {
+        if (!$company || !$financialYear) {
             return AjaxResponse::error('Company not found.');
         }
+
+        
 
         // store in session
         session([
             'company_id' => $company->id,
-            'financial_year_id'    => $year->id,
-            'company_name' => $company->name.' [ '. $year->name .' ]',
+            'financial_year_id'    => $financialYear->id,
+            'company_name' => $company->name.' [ '. $financialYear->name .' ]',
             'company_state_id' => $company->state_id,
         ]);
 
-
         return AjaxResponse::success('Company and year selected successfully.', [
             'company_id' => $company->id,
-            'financial_year_id'    => $year->id,
+            'financial_year_id'    => $financialYear->id,
             'url' => route('dashboard')
         ]);
     }
@@ -69,13 +75,10 @@ class CompanySelectorController extends Controller
      */
     public function show(): JsonResponse
     {
-        $years = FinancialYear::select('id','name')
-            ->where('is_active', true)->get();
+        $companies = $this->repository->getCompanies(['uuid','name']);
+        $financialYears = $this->repository->getFinancialYears(['id','name']);
 
-        $companies = Company::select('id','name')
-            ->where('is_active', true)->get();
-
-        $selectCompanyModal = view('pages.select-company.modal-select-company', compact('companies','years'))->render();
+        $selectCompanyModal = view('pages.select-company.modal-select-company', compact('companies','financialYears'))->render();
 
         return AjaxResponse::success('Company selector modal loaded successfully.', [
             'html' => $selectCompanyModal,

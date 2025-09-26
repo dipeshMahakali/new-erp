@@ -56,7 +56,7 @@ class BankConfigurationController extends Controller
       return AjaxResponse::error(__('messages.request.type'));
     }
     // $accounts = Account::with(['bankDetail:id,bank_name,account_id'])->get();
-    $accounts = $this->commonRepository->getBankdetails();
+    $accounts = $this->commonRepository->getBankDetails();
     // var_dump((array) $accounts);
     // dd($accounts);
     // dd($accounts->toArray());
@@ -107,7 +107,7 @@ class BankConfigurationController extends Controller
     if (!$request->ajax()) {
       return AjaxResponse::error(__('messages.request.type'));
     }
-    $accounts = $this->commonRepository->getBankdetails();
+    $accounts = $this->commonRepository->getBankDetails();
 
     $modalData = [
       'title'     => __('titles.bank_configuration.view'),
@@ -128,7 +128,7 @@ class BankConfigurationController extends Controller
     if (!$request->ajax()) {
       return AjaxResponse::error(__('messages.request.type'));
     }
-    $accounts = $this->commonRepository->getBankdetails();
+    $accounts = $this->commonRepository->getBankDetails();
 
     $modalData = [
       'title'     => __('titles.bank_configuration.edit'),

@@ -31,6 +31,7 @@ return new class extends Migration
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
 
+            
             $table->boolean('is_system')->default(false)->comment('Indicates if the tax category is a system default');
             
             $table->boolean('status')->default(true)->comment('Indicates if the tax category is active or inactive');

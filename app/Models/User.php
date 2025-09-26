@@ -35,6 +35,11 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', true);
+    }
+
     /**
      * Get the attributes that should be cast.
      *

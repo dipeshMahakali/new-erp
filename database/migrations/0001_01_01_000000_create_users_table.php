@@ -21,7 +21,7 @@ return new class extends Migration
             $table->boolean('is_approved')->default(false);
             $table->timestamp('approved_at')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();
-            $table->boolean('is_active')->default(true);
+            $table->boolean('status')->default(true);
             $table->rememberToken();
             $table->timestamps();
 

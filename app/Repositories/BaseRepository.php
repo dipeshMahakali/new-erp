@@ -19,14 +19,14 @@ abstract class BaseRepository
     /**
      * Return a fresh query builder instance.
      */
-    public function query() : Builder
+    public function query(): Builder
     {
         return $this->model->newQuery();
     }
 
 
 
-        /**
+    /**
      * Get all records with optional filters, relations, scopes, and ordering.
      *
      * @param array $columns Columns to select
@@ -41,7 +41,7 @@ abstract class BaseRepository
         array $columns = ['*'],
         array $with = [],
         array $filters = [],
-        array $scopes = [],       
+        array $scopes = [],
         ?string $orderBy = 'id',
         string $direction = 'asc'
     ): Collection {
@@ -75,18 +75,40 @@ abstract class BaseRepository
     /**
      * Find by primary key.
      */
-    public function find(int $id, array $with = []): ?Model
+    public function find(int $id, array $with = [], array $filter = [], array $columns = ['*']): ?Model
     {
-        return $this->model->with($with)->find($id);
+        $query = $this->model->with($with)->select($columns);
+
+        // Apply filters dynamically
+        foreach ($filter as $key => $value) {
+            $query->where($key, $value);
+        }
+
+        // Find by ID with filters
+        return $query->find($id);
     }
+
 
     /**
      * Find by UUID (including soft-deleted).
      */
-    public function findByUuid(string $uuid, array $with = []): ?Model
-    {
-        return $this->model->withTrashed()->with($with)->where('uuid', $uuid)->first();
+    public function findByUuid(
+        string $uuid,
+        array $with = [],
+        array $filter = [],
+        array $columns = ['*']
+    ): ?Model {
+        $query = $this->model->with($with)->select($columns);
+
+        // Apply filters dynamically
+        foreach ($filter as $key => $value) {
+            $query->where($key, $value);
+        }
+
+        // Filter by UUID
+        return $query->where('uuid', $uuid)->first();
     }
+
 
     /**
      * Create new record.

@@ -3,8 +3,6 @@
 namespace App\Repositories;
 
 use App\Models\TaxCategory;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 
 class TaxCategoryRepository extends BaseRepository
 {

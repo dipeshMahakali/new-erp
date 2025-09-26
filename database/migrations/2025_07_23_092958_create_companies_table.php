@@ -13,19 +13,26 @@ return new class extends Migration
     {
         Schema::create('companies', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->unique();
+
             $table->string('name');
+            $table->string('code', 20)->unique()->nullable();
+
             $table->string('print_name')->nullable();
             $table->string('legal_name')->nullable();
         
+            $table->foreignId('country_id')->constrained('countries')->nullable();
+            $table->foreignId('state_id')->constrained('states')->nullable();
             // Location
-            $table->unsignedBigInteger('country_id')->nullable();
-            $table->unsignedBigInteger('state_id')->nullable();
             $table->text('address')->nullable();
         
             // Legal & Tax
             $table->string('cin_number', 21)->nullable(); // Company Identification Number
             $table->string('pan_number', 10)->nullable();
             $table->string('gst_number', 15)->nullable();
+            $table->string('tan_number', 10)->nullable();
+    
+
         
             // Contact
             $table->string('phone_number', 15)->nullable();
@@ -41,19 +48,13 @@ return new class extends Migration
                 'overseas',
             ])->nullable();
         
-            // Bank
-            $table->string('bank_account_number', 30)->nullable();
-            $table->string('bank_ifsc', 15)->nullable();
-            $table->string('bank_name')->nullable();
-            $table->string('bank_branch_name')->nullable();
-        
-            // Flags
-            $table->boolean('is_active')->default(true);
-            $table->boolean('status')->default(true);
+
+            $table->boolean('status')->default(true)->comment('Indicates if the Company is active or inactive');
         
             // Audit
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
         
             $table->softDeletes();
             $table->timestamps();

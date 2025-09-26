@@ -11,7 +11,7 @@
                <div class="col-md-4 text-start">
                   <label for="financialYear" class="form-label fw-semibold mb-1">{{ __('labels.company_selection.fy_year') }}</label>
                   <select name="financial_year" class="form-select select2" id="financial_year_id">
-                     @foreach ($years as $year)
+                     @foreach ($financialYears as $year)
                      <option value="{{ $year->id }}">{{ $year->name }}</option>
                      @endforeach
                   </select>
@@ -34,7 +34,7 @@
                            </thead>
                            <tbody id="companyList">
                               @forelse ($companies as $index => $company)
-                              <tr tabindex="0" style="cursor: pointer;" data-company-id="{{ $company->id }}">
+                              <tr tabindex="0" style="cursor: pointer;" data-company-id="{{ $company->uuid }}">
                                  <!-- Index Column -->
                                  <td class="text-center align-middle fw-bold p-2" style="width: 30px;">
                                     {{ $index + 1 }}

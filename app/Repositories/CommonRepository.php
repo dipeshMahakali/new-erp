@@ -12,7 +12,8 @@ class CommonRepository
     protected $taxCategoryRepo;
     protected $unitRepo;
     protected $accountRepo;
-
+    protected $companyRepo;
+    protected $financialYearRepo;
 
     public function __construct(
         AccountGroupRepository $accountGroupRepo,
@@ -20,7 +21,9 @@ class CommonRepository
         StateRepository $stateRepo,
         TaxCategoryRepository $taxCategoryRepo,
         UnitRepository $unitRepo,
-        AccountRepository $accountRepo
+        AccountRepository $accountRepo,
+        CompanyRepository $companyRepo,
+        FinancialYearRepository $financialYearRepo
         
     ) {
         $this->accountGroupRepo  = $accountGroupRepo;
@@ -29,6 +32,8 @@ class CommonRepository
         $this->taxCategoryRepo   = $taxCategoryRepo;
         $this->unitRepo   = $unitRepo;
         $this->accountRepo   = $accountRepo;
+        $this->companyRepo   = $companyRepo;
+        $this->financialYearRepo   = $financialYearRepo;
 
     }
 
@@ -91,7 +96,7 @@ class CommonRepository
         );
     }
 
-    public function getBankdetails()
+    public function getBankDetails()
     {
         return Account::with('bankDetail:id,bank_name,account_id')
         ->get()
@@ -99,5 +104,58 @@ class CommonRepository
         ->filter()
         ->mapWithKeys(fn($detail) => [$detail->id => $detail->bank_name])
         ->toArray();
+    }
+
+    public function getCompanies($columns = ['*'],)
+    {
+        return $this->companyRepo->all(
+            columns: $columns,
+            with: [],
+            filters: ['status' => true],
+            scopes: [],
+            orderBy: 'name'
+        );
+
+    }
+
+    public function getFinancialYears($columns = ['*'])
+    {
+        return $this->financialYearRepo->all(
+            columns: $columns,
+            with: [],
+            filters: ['status' => true],
+            scopes: [],
+            orderBy: 'id'
+        );
+    }
+
+    public function getCompany(int $companyId, array $columns = ['*'])
+    {
+        return $this->companyRepo->find(
+            id: $companyId,
+            with: [],
+            filter: ['status' => true],
+            columns: ['*'],
+        );
+    }
+
+    public function getFinancialYear(int $financialYearId,array $columns = ['*'])
+    {
+        return $this->financialYearRepo->find(
+            id: $financialYearId,
+            with: [],
+            filter: ['status' => true],
+            columns: ['*'],
+        );
+    }
+
+    public function getCompanyByUUID(string $companyId, array $columns = ['*'])
+    {
+        return $this->companyRepo->findByUuid(
+            uuid: $companyId,
+            with: [],
+            filter: ['status' => true],
+            columns: ['*'],
+        );
     }
 }
