@@ -181,6 +181,7 @@ return [
 
     'bill_sundry_nature'  => 'Nature',
   ],
+<<<<<<< HEAD
 
   'sale_type' => [
     'general_details' => 'General Detail',
@@ -208,4 +209,11 @@ return [
     'gst_detail' => 'GST Detail',
   ],
 
+=======
+ 'item_group'=>[
+    'name'=>'Name',
+    'group_details'=>'Group Details',
+  ],
+  
+>>>>>>> 2fa342a (feat(item-group): CURD Operation complete of item group master)
 ];

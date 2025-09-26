@@ -27,6 +27,18 @@ class PermissionSeeder extends Seeder
             'sale_type' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
             'purchase_type' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
             'bank_configuration' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+<<<<<<< HEAD
+=======
+            'account_group' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'account' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'unit' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'unit_conversion' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'item' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'bill_sundry' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'sale_type' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'item_group' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            
+>>>>>>> 2fa342a (feat(item-group): CURD Operation complete of item group master)
 
         ];
 

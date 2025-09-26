@@ -124,6 +124,7 @@ return [
     'delete_error' => 'Cannot delete Bill Sundry as it is associated with other records.',
     'has_accounts' => 'Cannot delete Bill Sundry as it is associated with Account Master.',
   ],
+<<<<<<< HEAD
 
   'sale_type' => [
     'exists' => 'sale type already exists.',
@@ -148,4 +149,17 @@ return [
     'has_accounts' => 'Cannot delete Purchase Type as it is associated with Account Master.',
   ],
 
+=======
+  'item_group' => [
+    'exists' => 'Item Group already exists.',
+    'not_found' => 'Item Group not found.',
+    'created' => 'Item Group created successfully.',
+    'updated' => 'Item Group updated successfully.',
+    'deleted' => 'Item Group deleted successfully.',
+    'restored' => 'Item Group restored successfully.',
+    'delete_error' => 'Cannot delete Item Group as it is associated with other records.',
+    'has_items' => 'Cannot delete Item Group as it is associated with Item Master.',
+  ],
+  
+>>>>>>> 2fa342a (feat(item-group): CURD Operation complete of item group master)
 ];

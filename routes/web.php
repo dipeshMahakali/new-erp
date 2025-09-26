@@ -23,6 +23,7 @@ use App\Http\Controllers\BillSundryExportController;
 use App\Http\Controllers\BankConfigurationController;
 use App\Http\Controllers\TaxCategoryExportController;
 use App\Http\Controllers\AccountGroupExportController;
+use App\Http\Controllers\ItemGroupController;
 
 Route::middleware('auth')->group(
    function () {
@@ -126,6 +127,22 @@ Route::middleware('auth')->group(
                // Print and Export
                Route::get('/print', [AccountGroupExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [AccountGroupExportController::class, 'exportExcel'])->name('export.excel');
+            });
+
+            Route::prefix('item-groups')->as('item-groups.')->group(function () {
+               Route::get('/', [ItemGroupController::class, 'index'])->name('index');
+               Route::get('/create', [ItemGroupController::class, 'create'])->name('create'); 
+               Route::post('/', [ItemGroupController::class, 'store'])->name('store');       
+               Route::get('/list', [ItemGroupController::class, 'list'])->name('list'); 
+               Route::get('/{itemGroup}/edit', [ItemGroupController::class, 'edit'])->name('edit'); 
+               Route::put('/{itemGroup}', [ItemGroupController::class, 'update'])->name('update');   
+               Route::delete('/{itemGroup}', [ItemGroupController::class, 'destroy'])->name('destroy'); 
+               Route::get('/{itemGroup}/show', [ItemGroupController::class, 'show'])->name('show');
+               Route::post('/{itemGroup}/restore', [ItemGroupController::class, 'restore'])->name('restore');
+
+               // Print and Export
+               // Route::get('/print', [ItemGroupExportController::class, 'print'])->name('print');
+               // Route::get('/export-excel', [ItemGroupExportController::class, 'exportExcel'])->name('export.excel');
             });
 
             Route::prefix('units')->as('units.')->group(function () {

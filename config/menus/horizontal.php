@@ -319,6 +319,14 @@ return [
                   'slug' => 'bank-configurations.index',
                   'permission' => 'bank_configuration.list',
                 ],
+                [
+                    'url' => 'masters/item-groups',
+                    'name' => 'Item Groups',         
+                    'icon' => 'menu-icon icon-base ti tabler-package',
+                    'slug' => 'item-groups.index',
+                    'permission' => 'item_group.list',
+                ],
+                
             ],
 
         ],
