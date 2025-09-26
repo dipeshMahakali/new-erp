@@ -119,4 +119,16 @@ return [
     'delete_error' => 'Cannot delete sale type as it is associated with other records.',
     'has_accounts' => 'Cannot delete sale type as it is associated with Account Master.',
   ],
+  'purchase_type' => [
+    'exists' => 'Purchase Type already exists.',
+    'not_found' => 'Purchase Type not found.',
+    'created' => 'Purchase Type created successfully.',
+    'updated' => 'Purchase Type updated successfully.',
+    'deleted' => 'Purchase Type deleted successfully.',
+    'restored' => 'Purchase Type restored successfully.',
+
+    'delete_error' => 'Cannot delete Purchase Type as it is associated with other records.',
+    'has_accounts' => 'Cannot delete Purchase Type as it is associated with Account Master.',
+  ],
+
 ];

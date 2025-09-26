@@ -69,7 +69,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
                 row-class="">
                 <div class="row">
-                    <x-form-field-wrapper class="col-lg-4 col-12 "  :label="__('labels.tax_category.igst')" :required="false">
+                    <x-form-field-wrapper class="col-lg-4 col-12 "  :label="__('labels.purchase_type.igst')" :required="false">
                         <x-input type="number" name="igst" id="igst" class="decimal"
                             :placeholder="__('placeholders.tax_category.igst')"
                             :data="$data"

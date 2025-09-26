@@ -33,7 +33,12 @@ class CommonRepository
     public function getAccountGroups(int $companyId, $columns = ['*'])
     {
         return $this->accountGroupRepo->all(
-            columns : $columns,with: [],filters: ['company_id' => $companyId],scopes:[],orderBy:'name');
+            columns: $columns,
+            with: [],
+            filters: ['company_id' => $companyId],
+            scopes: [],
+            orderBy: 'name'
+        );
     }
 
     public function getCountries($columns = ['*'])
@@ -49,22 +54,38 @@ class CommonRepository
     public function getTaxCategories(int $companyId, $columns = ['*'])
     {
         return $this->taxCategoryRepo->all(
-            columns : $columns,with: [],filters: ['company_id' => $companyId],scopes:[],orderBy:'name');
+            columns: $columns,
+            with: [],
+            filters: ['company_id' => $companyId],
+            scopes: [],
+            orderBy: 'name'
+        );
     }
 
-    public function accountGroupsForFieldValidation(int $companyId){
+    public function accountGroupsForFieldValidation(int $companyId)
+    {
         return $this->accountGroupRepo->accountGroupsForFieldValidation($companyId);
     }
 
     public function getUnits(int $companyId, $columns = ['*'])
     {
         return $this->unitRepo->all(
-            columns : $columns,with: [],filters: ['company_id' => $companyId],scopes:[],orderBy:'name');
+            columns: $columns,
+            with: [],
+            filters: ['company_id' => $companyId],
+            scopes: [],
+            orderBy: 'name'
+        );
     }
 
     public function getAccounts(int $companyId, $columns = ['*'])
     {
         return $this->accountRepo->all(
-            columns : $columns,with: [],filters: ['company_id' => $companyId],scopes:[],orderBy:'name');
+            columns: $columns,
+            with: [],
+            filters: ['company_id' => $companyId],
+            scopes: [],
+            orderBy: 'name'
+        );
     }
 }

@@ -13,15 +13,27 @@ return new class extends Migration
     {
         Schema::create('purchase_types', function (Blueprint $table) {
             $table->id();
-        
-            // Fields
-            $table->enum('transport_mode', ['road','air','rail','ship'])->default('road');
-            $table->integer('distance')->default(0);
-        
+            $table->uuid('uuid')->unique();
+
+            $table->string('name');
+            $table->foreignId('specify_account')->constrained('accounts')->onDelete('cascade');
+            $table->enum('taxation_type', ['taxable', 'exempt', 'reverse_charge', 'non_gst', 'zero_rated', 'nil_rated']);
+            $table->enum('region', ['local', 'inter_state']);
+
+            $table->decimal('sgst', 15, 2)->default(0);
+            $table->decimal('cgst', 15, 2)->default(0);
+            $table->decimal('igst', 15, 2)->default(0);
+
+
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
+
             $table->boolean('status')->default(true);
+            $table->softDeletes();
             $table->timestamps();
         });
-        
     }
 
     /**

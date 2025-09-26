@@ -25,4 +25,8 @@ return [
     'sale_type' => [
         'index'  => 'Sale Type List',
     ],
+    'purchase_type' => [
+        'index'  => 'Purchase Type List',
+    ],
+
 ];

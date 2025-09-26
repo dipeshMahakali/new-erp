@@ -102,7 +102,7 @@ return [
         'purchase_post_over_and_above' => 'Select Yes/No',
         'purchase_account_type' => 'Select Option',
         'purchase_party_account_type' => 'Select Option',
-        
+
         'bill_sundry_amount_round_off' => 'Select Yes/No',
         'bill_sundry_nature' => 'Select Nature',
     ],
@@ -115,7 +115,17 @@ return [
         'cgst' => 'Enter CGST %',
         'sgst' => 'Enter SGST %',
         'igst' => 'Enter IGST %',
-    ]
+    ],
+
+    'purchase_type' => [
+        'name' => 'Enter Purchase Type Name',
+        'specify_account' => 'Enter Account Name',
+        'taxation_type' => 'Enter Taxation Type',
+        'region' => 'Enter Region',
+        'igst' => 'Integrated Tax (IGST) %',
+        'cgst' => 'Central Tax (CGST) %',
+        'sgst' => 'State/UT Tax (SGST) %',
+    ],
 
     //===================End Master Module ===================//
 ];

@@ -17,14 +17,15 @@ class PermissionSeeder extends Seeder
         $modules = [
             'role' => ['list', 'view', 'create', 'update', 'delete'],
             'user' => ['list', 'view', 'create', 'update', 'delete'],
-            'tax_category' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
-            'account_group' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
-            'account' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
-            'unit' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
-            'unit_conversion' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
-            'item' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
-            'bill_sundry' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
-            'sale_type' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'tax_category' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
+            'account_group' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
+            'account' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
+            'unit' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
+            'unit_conversion' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
+            'item' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
+            'bill_sundry' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
+            'sale_type' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
+            'purchase_type' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
 
         ];
 
@@ -33,8 +34,8 @@ class PermissionSeeder extends Seeder
         foreach ($modules as $module => $actions) {
             foreach ($actions as $action) {
                 $permission = Permission::updateOrCreate(
-                    ['name' => "{$module}.{$action}"], 
-                    ['module' => $module]              
+                    ['name' => "{$module}.{$action}"],
+                    ['module' => $module]
                 );
                 $allPermissions[] = $permission->id;
             }

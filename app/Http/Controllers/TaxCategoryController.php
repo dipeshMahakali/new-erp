@@ -65,7 +65,6 @@ class TaxCategoryController extends Controller
             data: ['html' => view('_partials._modals.master.modal-tax-category', compact('modalData'))->render()],
             code: 200
         );
-
     }
 
     /** Store */
@@ -81,7 +80,7 @@ class TaxCategoryController extends Controller
             return AjaxResponse::success(message: __('messages.tax_category.created'), data: $taxCategory, code: 201);
         } catch (Exception $e) {
             return AjaxResponse::error(
-                message: __('messages.common.unexpected_error'), 
+                message: __('messages.common.unexpected_error'),
                 errors: $e->getMessage()
             );
         }
@@ -141,10 +140,9 @@ class TaxCategoryController extends Controller
                 data: $updated,
                 code: 200
             );
-            
         } catch (Exception $e) {
             return AjaxResponse::error(
-                message: __('messages.common.unexpected_error'), 
+                message: __('messages.common.unexpected_error'),
                 errors: $e->getMessage()
             );
         }
@@ -155,13 +153,13 @@ class TaxCategoryController extends Controller
     {
         if (!$request->ajax()) {
             return AjaxResponse::error(
-                message: __('messages.messages.request.type'), 
+                message: __('messages.messages.request.type'),
             );
         }
 
         if ($this->repository->hasAccounts($taxCategory)) {
             return AjaxResponse::error(
-                message: __('messages.tax_category.has_accounts'), 
+                message: __('messages.tax_category.has_accounts'),
             );
         }
 
@@ -171,7 +169,7 @@ class TaxCategoryController extends Controller
             return AjaxResponse::success(message: __('messages.tax_category.deleted'));
         } catch (Exception $e) {
             return AjaxResponse::error(
-                message: __('messages.common.unexpected_error'), 
+                message: __('messages.common.unexpected_error'),
                 errors: $e->getMessage()
             );
         }
@@ -182,7 +180,7 @@ class TaxCategoryController extends Controller
     {
         if (!$request->ajax()) {
             return AjaxResponse::error(
-                message: __('messages.messages.request.type'), 
+                message: __('messages.messages.request.type'),
             );
         }
 
@@ -190,7 +188,7 @@ class TaxCategoryController extends Controller
             $this->repository->restoreByUuid($uuid);
             return AjaxResponse::success(message: __('messages.tax_category.restored'));
         } catch (Exception $e) {
-            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'), errors: $e->getMessage());
         }
     }
 
@@ -202,11 +200,11 @@ class TaxCategoryController extends Controller
             with: ['creator:id,name', 'updater:id,name'],
             filters: ['company_id' => $this->companyId],
             scopes: [
-                fn($query) => $query->status() 
+                fn($query) => $query->status()
             ],
             orderBy: 'name'
         );
-        
+
         return $this->dataTable->getData($data);
     }
 }

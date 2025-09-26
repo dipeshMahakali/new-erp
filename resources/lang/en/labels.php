@@ -126,15 +126,15 @@ return [
     'purchase_voucher' => 'In Purchase',
     'name' => 'Name',
     'print_name' => 'Print Name',
-    'default_value' =>'Default Value', 
-    'round_of_amount' =>'Round Off ',
+    'default_value' => 'Default Value',
+    'round_of_amount' => 'Round Off ',
 
     //Purchase =========================
     //1st Row
     'purchase_adjust_in_amount' => 'Adjust in Purchase Amount',
     'purchase_account_type' => 'Specify Account Type',
     'purchase_account_id' => 'Select Account',
-    
+
     //2nd Row
     'purchase_adjust_in_party_amount' => 'Adjust in Party Amount',
     'purchase_party_account_type' => 'Specify Account Type',
@@ -142,7 +142,7 @@ return [
 
     //3rd Row
     'purchase_post_over_and_above'  => 'Post Over & Above',
-    
+
     //Sale ================================
     //1st Row
     'sale_adjust_in_amount' => 'Adjust in Sale Amount',
@@ -158,7 +158,7 @@ return [
     'sale_post_over_and_above'  => 'Post Over & Above',
 
     'bill_sundry_amount_round_off'  => 'Round Off',
-    
+
     'bill_sundry_nature'  => 'Nature',
   ],
 
@@ -175,6 +175,17 @@ return [
     'cgst' => 'CGST(%)',
     'sgst' => 'SGST(%)',
     'igst' => 'IGST(%)',
+  ],
+  'purchase_type' => [
+    'name' => 'Name',
+    'specify_account' => 'Specify Account',
+    'taxation_type' => 'Taxation Type',
+    'region' => 'Region',
+    'igst' => 'IGST(%)',
+    'cgst' => 'CGST(%)',
+    'sgst' => 'SGST(%)',
+    'purchase_details' => 'Purchase Type Details',
+    'gst_detail' => 'GST Detail',
   ],
 
 ];

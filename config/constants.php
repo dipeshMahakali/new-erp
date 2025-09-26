@@ -118,7 +118,7 @@ return [
         'yes' => 'Yes',
         'no' => 'No'
     ],
-    
+
     'purchase_post_over_and_above' => [
         'yes' => 'Yes',
         'no' => 'No'
@@ -131,7 +131,7 @@ return [
         'specify_account' => 'Specify Account hear',
         'specify_account_in_voucher' => 'Specify Account in Voucher'
     ],
-    
+
     'sale_post_over_and_above' => [
         'yes' => 'Yes',
         'no' => 'No'
@@ -154,7 +154,8 @@ return [
         'exempt' => 'Exempt',
         'nil_rated' => 'Nil Rated',
         'zero_rated' => 'Zero Rated',
-        'non_gst' => 'Non-GST',],
+        'non_gst' => 'Non-GST',
+    ],
 
     'sale_transaction_types' => [
         'domestic' => 'Domestic',
