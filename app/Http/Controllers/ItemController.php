@@ -11,7 +11,6 @@ use App\Services\DataTables\ItemDataTable;
 use App\Repositories\CommonRepository;
 use Exception;
 use Illuminate\Contracts\View\View;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -163,7 +162,7 @@ class ItemController extends Controller
         ]);
     }
 
-    /** Update account */
+    /** Update item */
     public function update(UpdateItemRequest $request, Item $item): JsonResponse
     {
         try {
@@ -176,6 +175,22 @@ class ItemController extends Controller
             return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
         }
     }
+
+     /** Delete */
+     public function destroy(Request $request, Item $item): JsonResponse
+     {
+         try {
+             $this->repository->delete($item);
+ 
+             return AjaxResponse::success(message: __('messages.item.deleted'));
+         } catch (Exception $e) {
+             return AjaxResponse::error(
+                 message: __('messages.common.unexpected_error'), 
+                 errors: $e->getMessage()
+             );
+         }
+     }
+
     /** List (DataTable) */
     public function list(): JsonResponse
     {

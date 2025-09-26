@@ -92,13 +92,13 @@ allowEnterKey: true,
 						</div>
 						<div class="my-8">
 							<div class="d-flex justify-content-between">
-								<div class="form-check mb-0 ms-2">
+								{{-- <div class="form-check mb-0 ms-2">
 									<input class="form-check-input" type="checkbox" id="remember-me" />
 									<label class="form-check-label" for="remember-me"> Remember Me </label>
-								</div>
-								<a href="{{ url("auth/forgot-password-basic") }}">
+								</div> --}}
+								{{-- <a href="{{ url("auth/forgot-password-basic") }}">
 									<p class="mb-0">Forgot Password?</p>
-								</a>
+								</a> --}}
 							</div>
 						</div>
 						<div class="mb-6">
