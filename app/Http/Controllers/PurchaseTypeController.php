@@ -8,6 +8,7 @@ use App\Http\Requests\UpdatePurchaseTypeRequest;
 use App\Models\PurchaseType;
 use App\Models\TaxCategory;
 use App\Repositories\PurchaseTypeRepository;
+use App\Repositories\CommonRepository;
 use App\Services\DataTables\PurchaseTypeDataTable;
 use Exception;
 use Illuminate\Contracts\View\View;
@@ -20,9 +21,11 @@ class PurchaseTypeController extends Controller
 {
     protected PurchaseTypeRepository $repository;
     protected PurchaseTypeDataTable $dataTable;
+
+    protected CommonRepository $commonRepository;
     protected int $companyId;
 
-    public function __construct(PurchaseTypeRepository $repository, PurchaseTypeDataTable $dataTable)
+    public function __construct(PurchaseTypeRepository $repository, PurchaseTypeDataTable $dataTable, CommonRepository $commonRepository)
     {
         // Apply middleware for permissions
         $this->middleware('permission:purchase_type.list')->only(['index', 'list']);
@@ -32,6 +35,7 @@ class PurchaseTypeController extends Controller
         $this->middleware('permission:purchase_type.restore')->only('restore');
 
         $this->repository = $repository;
+        $this->commonRepository = $commonRepository;
         $this->dataTable = $dataTable;
 
         // Get company ID from session
@@ -54,11 +58,14 @@ class PurchaseTypeController extends Controller
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
+        $purchaseType = $this->commonRepository->getAccounts($this->companyId, ['name', 'id']);
+        // dd($purchaseType->toArray());
         $modalData = [
             'title'     => __('titles.purchase_types.add'),
             'uuid'      => Str::uuid(),
             'data'      => null,
             'form_mode' => 'create',
+            'purchaseType' => $purchaseType,
         ];
 
         return AjaxResponse::success(
@@ -75,7 +82,7 @@ class PurchaseTypeController extends Controller
             $validated = $request->validated();
             $validated['company_id'] = $this->companyId;
             // $validated['code'] = $this->repository->nextCode($this->companyId);
-
+            // dd($validated);
             $purchaseType = $this->repository->create($validated);
 
             return AjaxResponse::success(message: __('messages.purchase_type.created'), data: $purchaseType, code: 201);
@@ -94,11 +101,14 @@ class PurchaseTypeController extends Controller
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
+        $purchaseTypes = $this->commonRepository->getAccounts($this->companyId, ['name', 'id']);
+
         $modalData = [
             'title'     => __('titles.purchase_types.view'),
             'uuid'          => null,
             'data'      => $purchaseType,
             'form_mode' => 'view',
+            'purchaseType' => $purchaseTypes,
         ];
 
         return AjaxResponse::success(
@@ -114,12 +124,14 @@ class PurchaseTypeController extends Controller
         if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
+        $purchaseTypes = $this->commonRepository->getAccounts($this->companyId, ['name', 'id']);
 
         $modalData = [
             'title'     => __('titles.purchase_types.edit'),
             'uuid'      => $purchaseType->uuid,
             'data'      => $purchaseType,
             'form_mode' => 'edit',
+            'purchaseType' => $purchaseTypes,
         ];
 
         return AjaxResponse::success(

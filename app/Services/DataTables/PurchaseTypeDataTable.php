@@ -17,6 +17,9 @@ class PurchaseTypeDataTable
                     ? '<span class="badge bg-label-success">Active</span>'
                     : '<span class="badge bg-label-danger">Inactive</span>'
             )
+            ->addColumn('specify_account', function ($row) {
+                return $row->specifyAccount->name ?? '-';
+            })
             ->addColumn('created_by', function ($row) {
                 return $row->creator?->name ?? '--';
             })

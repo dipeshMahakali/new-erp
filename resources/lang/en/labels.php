@@ -184,7 +184,7 @@ return [
     'igst' => 'IGST(%)',
     'cgst' => 'CGST(%)',
     'sgst' => 'SGST(%)',
-    'purchase_details' => 'Purchase Details',
+    'purchase_details' => 'Purchase Type Details',
     'gst_detail' => 'GST Detail',
   ],
 

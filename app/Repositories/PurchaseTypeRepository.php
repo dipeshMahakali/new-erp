@@ -21,10 +21,10 @@ class PurchaseTypeRepository extends BaseRepository
      * @param  PurchaseType  $purchaseType
      * @return bool  True if at least one account exists, false otherwise.
      */
-    // public function hasAccounts(PurchaseType $purchaseType): bool
-    // {
-    //     return $purchaseType->accounts()->exists();
-    // }
+    public function hasAccounts(PurchaseType $purchaseType): bool
+    {
+        return $purchaseType->accounts()->exists();
+    }
 
     /**
      * Generate the next sequential code for a record in the given company.
@@ -36,14 +36,14 @@ class PurchaseTypeRepository extends BaseRepository
      * @param  int  $companyId  The ID of the company to generate the code for.
      * @return int  The next sequential code.
      */
-    // public function nextCode(int $companyId): int
-    // {
-    //     $prefix = 1000;
+    public function nextCode(int $companyId): int
+    {
+        $prefix = 1000;
 
-    //     $maxCode = $this->model->where('company_id', $companyId)->max('code');
+        $maxCode = $this->model->where('company_id', $companyId)->max('code');
 
-    //     return $maxCode ? $maxCode + 1 : $prefix + 1;
-    // }
+        return $maxCode ? $maxCode + 1 : $prefix + 1;
+    }
 
     public function scopeStatus($query, $status)
     {

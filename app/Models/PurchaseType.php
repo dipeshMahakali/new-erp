@@ -32,6 +32,11 @@ class PurchaseType extends BaseMaster
         return $this->belongsTo(Company::class);
     }
 
+    public function accounts()
+    {
+        return $this->hasMany(AccountTaxDetail::class, 'account_id');
+    }
+
     public function specifyAccount()
     {
         return $this->belongsTo(Account::class, 'specify_account');

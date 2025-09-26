@@ -37,11 +37,30 @@ class StorePurchaseTypeRequest extends FormRequest
             'specify_account' => 'required|string',
             'taxation_type' => 'required|string|in:taxable,exempt,reverse_charge, non_gst, zero_rated,nil_rated',
             'region' => 'required|string|in:local,inter_state',
-            'igst' => 'required|numeric|max:100',
-            'cgst' => 'required|numeric|max:100',
-            'sgst' => 'required|numeric|max:100',
+
+            'sgst' => [
+                Rule::requiredIf(fn() => $this->input('region') === 'local'),
+                'nullable',
+                'numeric',
+            ],
+
+            'cgst' => [
+                Rule::requiredIf(fn() => $this->input('region') === 'inter_state'),
+                'nullable',
+                'numeric',
+            ],
+
+            'igst' => [
+                Rule::requiredIf(fn() => $this->input('region') === 'inter_state'),
+                'nullable',
+                'numeric',
+            ],
+
+
         ];
     }
+
+
 
     public function messages(): array
     {

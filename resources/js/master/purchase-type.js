@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const tableConfigs = {
     purchase_type_table: [
       "80px",
-      "120px",
+      "140px",
       "100px",
       "200px",
       "180px",

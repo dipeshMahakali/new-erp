@@ -1,6 +1,6 @@
 @php
-    $data = $modalData['data'] ?? null;
-    $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
+$data = $modalData['data'] ?? null;
+$formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 @endphp
 
 <!-- Modal Start -->
@@ -50,12 +50,9 @@
                             data-key="name" :form-mode="$formMode" />
                     </x-form-field-wrapper>
     
-                    <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.purchase_type.specify_account')" :required="true">
-                        @php
-                            $specifyAccount = config('constants.specify_account');
-                        @endphp
-                        <x-select id="specify_account" name="specify_account" :options="$specifyAccount" :placeHolder="__('placeholders.purchase_type.specify_account')"
-                            :selected="$data->type ?? ''" :required="true" :disabled="$formMode === 'view'"
+                    <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.purchase_type.specify_account')" :required="true">                       
+                        <x-select id="specify_account" name="specify_account" :options="collect($modalData['purchaseType']->pluck('name', 'id'))" :placeHolder="__('placeholders.purchase_type.specify_account')"
+                            :selected="$data->specify_account ?? ''" :required="true" :disabled="$formMode === 'view'"
                             class="" />
                     </x-form-field-wrapper>
                 </div>
@@ -73,56 +70,42 @@
                 <div class="row">
                     <x-form-field-wrapper class="col-lg-6 col-12 mb-3" :label="__('labels.purchase_type.taxation_type')" :required="true">
                         @php
-                            $taxationType = config('constants.taxation_type');
+$taxationType = config('constants.taxation_type');
                         @endphp
                         <x-select id="taxation_type" name="taxation_type" :options="$taxationType"
-                            :placeHolder="__('placeholders.purchase_type.specify_account')" :selected="$data->type ?? ''" :required="true"
+                            :placeHolder="__('placeholders.purchase_type.specify_account')" :selected="$data->taxation_type ?? ''" :required="true"
                             :disabled="$formMode === 'view'" class="" />
                     </x-form-field-wrapper>
 
                     <x-form-field-wrapper class="col-lg-6 col-12 mb-3" :label="__('labels.purchase_type.region')" :required="true">
                         @php
-                            $taxTypes = config('constants.region');
+$taxTypes = config('constants.region');
                         @endphp
                         <x-select id="region" name="region" :options="$taxTypes"
-                            :placeHolder="__('placeholders.purchase_type.specify_account')" :selected="$data->type ?? ''" :required="true"
+                            :placeHolder="__('placeholders.purchase_type.region')" :selected="$data->region ?? ''" :required="true"
                             :disabled="$formMode === 'view'" class="" />
                     </x-form-field-wrapper>
 
-                    <x-form-field-wrapper class="col-lg-4 col-12 "  :label="__('labels.purchase_type.igst')" :required="true">
-                        <x-input type="number" name="igst" id="igst" class="decimal"
+                    <x-form-field-wrapper class="col-lg-4 col-12 " id="igst"  :label="__('labels.purchase_type.igst')" :required="true">
+                        <x-input type="number" name="igst" id="igst" class=""
                             :placeholder="__('placeholders.tax_category.igst')"
                             :data="$data"
                             data-key="igst" :form-mode="$formMode"/>
                     </x-form-field-wrapper>
-                    <x-form-field-wrapper class="col-lg-4 col-12 "  :label="__('labels.purchase_type.cgst')" :required="true">
-                        <x-input type="number" name="cgst" id="cgst" class="decimal"
+                    <x-form-field-wrapper class="col-lg-4 col-12 " id="cgst"  :label="__('labels.purchase_type.cgst')" :required="true">
+                        <x-input type="number" name="cgst" id="cgst" class=""
                             :placeholder="__('placeholders.tax_category.cgst')"
                             :data="$data"
                             data-key="cgst" :form-mode="$formMode" />
                     </x-form-field-wrapper>
-                    <x-form-field-wrapper class="col-lg-4 col-12 "  :label="__('labels.purchase_type.sgst')" :required="true">
-                        <x-input type="number" name="sgst" id="sgst" class="decimal"
+                    <x-form-field-wrapper class="col-lg-4 col-12 " id="sgst"  :label="__('labels.purchase_type.sgst')" :required="true">
+                        <x-input type="number" name="sgst" id="sgst" class=""
                             :placeholder="__('placeholders.tax_category.sgst')"
                             :data="$data"
                             data-key="sgst" :form-mode="$formMode" />
                     </x-form-field-wrapper>
                     
-                </div>
-                {{-- <x-form-field-wrapper 
-                    id="zero_tax_type_section"
-                    class="col-lg-4 "
-                    :label="__('labels.tax_category.zero_tax_type')" 
-                    :required="false"
-                    >
-
-                    @php
-                        $zero_tax_types = config('constants.zero_rate_tax_type');
-                    @endphp
-
-                    <x-select id="zero_tax_type" name="zero_tax_type" :placeHolder="__('placeholders.tax_category.zero_tax_type')" :options="$zero_tax_types" :selected="$data->zero_tax_type ?? ''" :disabled="$formMode === 'view'" />
-                </x-form-field-wrapper> --}}
-
+                </div>               
             </x-form-fieldset>
     </x-form>
 </x-modal>
@@ -132,6 +115,68 @@
 
 
 <script>
+
+      function updateTaxFieldsByRegion() {
+            const region = $('#region').val();
+
+            const $sgst = $('#sgst');
+            const $cgst = $('#cgst');
+            const $igst = $('#igst');
+
+            const $groupSgst = $('#sgst');
+            const $groupCgst = $('#cgst');
+            const $groupIgst = $('#igst');
+
+            if (region === 'local') {
+                // Show SGST, hide CGST/IGST
+                $groupSgst.show();
+                $groupCgst.hide();
+                $groupIgst.hide();
+
+                $sgst.prop('disabled', false);
+                $cgst.prop('disabled', true).val('');
+                $igst.prop('disabled', true).val('');
+
+                purchaseTypeFormValidation.enableValidator('sgst', 'notEmpty');
+                purchaseTypeFormValidation.disableValidator('cgst', 'notEmpty');
+                purchaseTypeFormValidation.disableValidator('igst', 'notEmpty');
+            } else if (region === 'inter_state') {
+                // Show CGST & IGST, hide SGST
+                $groupSgst.hide();
+                $groupCgst.show();
+                $groupIgst.show();
+
+                $sgst.prop('disabled', true).val('');
+                $cgst.prop('disabled', false);
+                $igst.prop('disabled', false);
+
+                purchaseTypeFormValidation.disableValidator('sgst', 'notEmpty');
+                purchaseTypeFormValidation.enableValidator('cgst', 'notEmpty');
+                purchaseTypeFormValidation.enableValidator('igst', 'notEmpty');
+            } else {
+                // No region selected
+                $groupSgst.hide();
+                $groupCgst.hide();
+                $groupIgst.hide();
+
+                $sgst.prop('disabled', true).val('');
+                $cgst.prop('disabled', true).val('');
+                $igst.prop('disabled', true).val('');
+
+                purchaseTypeFormValidation.disableValidator('sgst', 'notEmpty');
+                purchaseTypeFormValidation.disableValidator('cgst', 'notEmpty');
+                purchaseTypeFormValidation.disableValidator('igst', 'notEmpty');
+            }
+
+            purchaseTypeFormValidation.revalidateField('sgst');
+            purchaseTypeFormValidation.revalidateField('cgst');
+            purchaseTypeFormValidation.revalidateField('igst');
+        }
+
+        let purchaseTypeFormValidation; // ✅ Declare globally
+
+
+
     $(document).ready(function() {
     const purchaseTypeForm = document.getElementById('purchase_type_form');
        if (!purchaseTypeForm) {
@@ -148,9 +193,9 @@
             name: { validators: { notEmpty: { message: 'Please enter Purchase Types name' } } },
             specify_account: { validators: { notEmpty: { message: 'Please Select Specify_Account' } } },
             taxation_type: { validators: { notEmpty: { message: 'Please Select Taxation Type' } } },
-            region: { validators: { notEmpty: { message: 'Please Select region' } } },   
+            region: { validators: { notEmpty: { message: 'Please Select region' } } },               
              igst: {
-                validators: {
+                validators: {                                      
                     numeric: {
                         message: 'IGST must be a number'
                     },
@@ -162,7 +207,7 @@
                 }
             },                           
             cgst: { 
-                validators: { 
+                validators: {                    
                     numeric: { 
                         message: 'CGST must be a number'
                     },
@@ -173,8 +218,8 @@
                     }
                 }
             },
-            sgst: { 
-                validators: { 
+            sgst: {                 
+                validators: {                     
                     numeric: { 
                         message: 'SGST must be a number'
                     },
@@ -202,6 +247,10 @@
             });
         }
     });
+    
+
+    
+    
 
     $('#purchase_type_form').on('submit', function(e) {
         e.preventDefault();
@@ -269,65 +318,89 @@
             });
         });
     });
+    
+    
+    $('#specify_account').select2({
+        dropdownParent: $('#purchase_type_modal')
+    });
 
-     
+    $('#specify_account').on("select2:open", function () {
+        let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
-//     // toggleZeroTaxTypeSection();
-//     $('#igst, #cgst, #sgst').on('input change', toggleZeroTaxTypeSection);
-// //     // select2 
-//     $('#purchase_type').select2({
-//         dropdownParent: $('#tax_category_modal')
-//     });
+        searchInput.on("keydown", function (event) {
+            if (event.which === 13) {
+                $('#specify_account').select2("close");
+                if (typeof moveFocusToNextField === 'function') {
+                    moveFocusToNextField($('#specify_account'));
+                }
+            }
+        });
+    });
 
-//     $('#purchase_type').on("select2:open", function () {
-//         let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+    $('#taxation_type').select2({
+            dropdownParent: $('#purchase_type_modal')
+        });
 
-//         searchInput.on("keydown", function (event) {
-//             if (event.which === 13) {
-//                 $('#purchase_type').select2("close");
-//                 if (typeof moveFocusToNextField === 'function') {
-//                     moveFocusToNextField($('#purchase_type'));
-//                 }
-//             }
-//         });
-//     });
+    $('#taxation_type').on("select2:open", function () {
+        let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
-    // $('#zero_tax_type').select2({
-    //     dropdownParent: $('#tax_category_modal')
-    // });
+        searchInput.on("keydown", function (event) {
+            if (event.which === 13) {
+                $('#taxation_type').select2("close");
+                if (typeof moveFocusToNextField === 'function') {
+                    moveFocusToNextField($('#taxation_type'));
+                }
+            }
+        });
+    });
 
-    // $('#zero_tax_type').on("select2:open", function () {
-    //     let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+    $('#region').select2({
+            dropdownParent: $('#purchase_type_modal')
+        });
 
-    //     searchInput.on("keydown", function (event) {
-    //         if (event.which === 13) {
-    //             $('#zero_tax_type').select2("close");
-    //             if (typeof moveFocusToNextField === 'function') {
-    //                 moveFocusToNextField($('#zero_tax_type'));
-    //             }
-    //         }
-    //     });
-    // });
+    $('#region').on("select2:open", function () {
+        let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+
+        searchInput.on("keydown", function (event) {
+            if (event.which === 13) {
+                $('#region').select2("close");
+                if (typeof moveFocusToNextField === 'function') {
+                    moveFocusToNextField($('#region'));
+                }
+            }
+        });
+    });
+    
 
     setTimeout(() => { $('#name').focus(); }, 400);
+
+    // Run once on page load
+        updateTaxFieldsByRegions();
+    // Run every time region changes
+    $('#region').on('change', updateTaxFieldsByRegion);
+    
+
 });
 
-    // toggleZeroTaxTypeSection();
-    // function toggleZeroTaxTypeSection() {
-    //     const igst = parseFloat($('#igst').val()) || 0;
-    //     const cgst = parseFloat($('#cgst').val()) || 0;
-    //     const sgst = parseFloat($('#sgst').val()) || 0;
 
-    //     console.log(igst, cgst, sgst);
+    function updateTaxFieldsByRegions() {
+        // Cache jQuery objects for efficiency
+        const $sgstInput = $('#sgst');
+        const $igstInput = $('#igst');
+        const $cgstInput = $('#cgst');
+        const region = $('#region').val(); // Get the current value from the #region select
+
+        if (region === 'local') {
+            $sgstInput.prop('disabled', false);
+            $igstInput.prop('disabled', true).val(); // Chain jQuery methods
+            $cgstInput.prop('disabled', true).val();
+
+        } else if (region === 'inter_state') {
+            $sgstInput.prop('disabled', true).val();
+            $igstInput.prop('disabled', false);
+            $cgstInput.prop('disabled', false);
+        }
+    }
+    
         
-
-    //     if (igst === 0 && cgst === 0 && sgst === 0) {
-    //         $('#zero_tax_type_section').show();
-    //     } else {
-    //         console.log("calll hear");
-            
-    //         $('#zero_tax_type_section').hide();
-    //         $('#zero_tax_type').val('').trigger('change');
-    //     }
-    // }
 </script>
