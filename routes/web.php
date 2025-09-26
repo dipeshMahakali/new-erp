@@ -79,8 +79,6 @@ Route::middleware('auth')->group(
                Route::get('/print', [TaxCategoryExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('export.excel');
             });
-<<<<<<< HEAD
-=======
             Route::prefix('bank-configurations')->as('bank-configurations.')->group(function () {
               Route::get('/', [BankConfigurationController::class, 'index'])->name('index');
               Route::get('/create', [BankConfigurationController::class, 'create'])->name('create');
@@ -95,7 +93,6 @@ Route::middleware('auth')->group(
               // Route::get('/print', [BankConfigurationExportController::class, 'print'])->name('print');
               // Route::get('/export-excel', [BankConfigurationExportController::class, 'exportExcel'])->name('export.excel');
             });
->>>>>>> 29f4599 (feat(bank configuration module): Add Bank Configuration Module with CURD.)
 
             Route::prefix('accounts')->as('accounts.')->group(function () {
                Route::get('/', [AccountController::class, 'index'])->name('index');
