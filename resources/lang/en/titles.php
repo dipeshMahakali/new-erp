@@ -65,7 +65,6 @@ return [
     'edit' => 'Edit Bill Sundry',
     'view' => 'View Bill Sundry',
     'page_title' => 'Bill Sundry | Master',
-<<<<<<< HEAD
   ],
   'sale_type' => [
     'list' => 'Sale Type List',
@@ -81,8 +80,7 @@ return [
     'view' => 'View Purchase Type',
     'page_title' => 'Purchase Type | Master',
   ],
-=======
-  ],  
+  
   'item_group' => [
     'list' => 'Item Group List',
     'add' => 'Add Item Group',
@@ -91,5 +89,4 @@ return [
     'page_title' => 'Item Group | Master',
   ],  
   
->>>>>>> 2fa342a (feat(item-group): CURD Operation complete of item group master)
 ];

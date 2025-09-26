@@ -125,7 +125,6 @@ return [
         'bill_sundry_amount_round_off' => 'Select Yes/No',
         'bill_sundry_nature' => 'Select Nature',
     ],
-<<<<<<< HEAD
     'sale_type' => [
         'name' => 'Enter Sale Type Name',
         'account_id' => 'Select Account',
@@ -146,12 +145,10 @@ return [
         'cgst' => 'Central Tax (CGST) %',
         'sgst' => 'State/UT Tax (SGST) %',
     ],
-=======
      'item_group'=>[
         'name'=>'Enter Item Group Name'
     ],
     
->>>>>>> 2fa342a (feat(item-group): CURD Operation complete of item group master)
 
     //===================End Master Module ===================//
 ];
