@@ -6,12 +6,13 @@
 
 <script>
     const dashboard = "{{ route('dashboard') }}";
-    const companyStore = "{{ route('company.store') }}";
+    const companyStore = "{{ route('companies.store') }}";
 
     const companySelectList = "{{ route('select-company.show') }}";
     const companySelectSet = "{{ route('select-company.store') }}";
 
 </script>
+
 
 {{-- Tax Category --}}
 @if(Route::is('tax-categories.*'))

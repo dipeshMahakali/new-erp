@@ -69,7 +69,7 @@
 
          </div>
          <div class="modal-footer" id="selectCompanyModalFooter">
-            <a type="button" class="btn btn-primary btn-sm text-white fw-bold" href="{{ route('company.index') }}"> <i
+            <a type="button" class="btn btn-primary btn-sm text-white fw-bold" href="{{ route('companies.index') }}"> <i
                   class="menu-icon icon-base ti tabler-building-plus"></i> {{ __('buttons.common.create') }}</a>
          </div>
       </div>

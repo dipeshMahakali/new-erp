@@ -27,10 +27,10 @@ return new class extends Migration
             $table->text('address')->nullable();
         
             // Legal & Tax
-            $table->string('cin_number', 21)->nullable(); // Company Identification Number
-            $table->string('pan_number', 10)->nullable();
+            $table->string('cin', 21)->nullable(); // Company Identification Number
+            $table->string('pan', 10)->nullable();
             $table->string('gst_number', 15)->nullable();
-            $table->string('tan_number', 10)->nullable();
+            $table->string('tan', 10)->nullable();
     
 
         

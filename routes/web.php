@@ -33,27 +33,36 @@ Route::middleware('auth')->group(
          Route::post('/', [CompanySwitchController::class, 'store'])->name('store');
       });
 
+       Route::prefix('companies')->as('companies.')->group(function () {
+               Route::get('/', [CompanyController::class, 'index'])->name('index');
+               Route::get('/create', [CompanyController::class, 'create'])->name('create');
+               Route::post('/', [CompanyController::class, 'store'])->name('store');
+               // Route::get('/{company}/edit', [CompanyController::class, 'edit'])->name('edit');
+               // Route::put('/{company}', [CompanyController::class, 'update'])->name('update');
+               // Route::delete('/{company}', [CompanyController::class, 'destroy'])->name('destroy');
+               // Route::get('/{company}/show', [CompanyController::class, 'show'])->name('show');
+               // Route::post('/{company}/restore', [CompanyController::class, 'restore'])->name('restore');
+               // Route::get('/list', [CompanyController::class, 'list'])->name('list');
 
-
-      Route::group(['prefix' => 'company', 'as' => 'company.'], function () {
-         Route::get('/create', [CompanyController::class, 'index'])->name('index');
-         Route::post('/store', [CompanyController::class, 'store'])->name('store');
-      });
+               // Print and Export
+               // Route::get('/print', [TaxCategoryExportController::class, 'print'])->name('print');
+               // Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('export.excel');
+            });
 
       Route::middleware(['check.company.year'])->group(function () {
          Route::get('/', [Analytics::class, 'index'])->name('dashboard');
 
          Route::prefix('pages')->group(function () {
             Route::prefix('profile-user')->as('profile-user.')->group(function () {
-            // Route::get('/create', [UserProfileController::class, 'create'])->name('create');
-            // Route::post('/store', [UserProfileController::class, 'store'])->name('store');
-            Route::get('/put-user-details', [UserProfileController::class, 'index'])->name('index');
-            Route::get('/{userProfile}/edit', [UserProfileController::class, 'edit'])->name('edit');
-            Route::post('/{userProfile}', [UserProfileController::class, 'update'])->name('update');
-            Route::get('/check-password', [UserProfileController::class, 'checkPassword'])->name('checkPassword');
-        });
-      });
-         
+               // Route::get('/create', [UserProfileController::class, 'create'])->name('create');
+               // Route::post('/store', [UserProfileController::class, 'store'])->name('store');
+               Route::get('/put-user-details', [UserProfileController::class, 'index'])->name('index');
+               Route::get('/{userProfile}/edit', [UserProfileController::class, 'edit'])->name('edit');
+               Route::post('/{userProfile}', [UserProfileController::class, 'update'])->name('update');
+               Route::get('/check-password', [UserProfileController::class, 'checkPassword'])->name('checkPassword');
+            });
+         });
+
          Route::prefix('lookup')->as('lookup.')->group(function () {
             Route::get('/tax-categories', [LookupController::class, 'taxCategories'])->name('taxCategories');
             Route::get('/tax-categories-type', [LookupController::class, 'taxCategoriesType'])->name('taxCategoriesType');
@@ -79,18 +88,18 @@ Route::middleware('auth')->group(
                Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('export.excel');
             });
             Route::prefix('bank-configurations')->as('bank-configurations.')->group(function () {
-              Route::get('/', [BankConfigurationController::class, 'index'])->name('index');
-              Route::get('/create', [BankConfigurationController::class, 'create'])->name('create');
-              Route::post('/', [BankConfigurationController::class, 'store'])->name('store');
-              Route::get('/{bankConfiguration}/edit', [BankConfigurationController::class, 'edit'])->name('edit');
-              Route::put('/{bankConfiguration}', [BankConfigurationController::class, 'update'])->name('update');
-              Route::delete('/{bankConfiguration}', [BankConfigurationController::class, 'destroy'])->name('destroy');
-              Route::get('/{bankConfiguration}/show', [BankConfigurationController::class, 'show'])->name('show');
-              Route::post('/{bankConfiguration}/restore', [BankConfigurationController::class, 'restore'])->name('restore');
-              Route::get('/list', [BankConfigurationController::class, 'list'])->name('list');
-              // Print and Export
-              // Route::get('/print', [BankConfigurationExportController::class, 'print'])->name('print');
-              // Route::get('/export-excel', [BankConfigurationExportController::class, 'exportExcel'])->name('export.excel');
+               Route::get('/', [BankConfigurationController::class, 'index'])->name('index');
+               Route::get('/create', [BankConfigurationController::class, 'create'])->name('create');
+               Route::post('/', [BankConfigurationController::class, 'store'])->name('store');
+               Route::get('/{bankConfiguration}/edit', [BankConfigurationController::class, 'edit'])->name('edit');
+               Route::put('/{bankConfiguration}', [BankConfigurationController::class, 'update'])->name('update');
+               Route::delete('/{bankConfiguration}', [BankConfigurationController::class, 'destroy'])->name('destroy');
+               Route::get('/{bankConfiguration}/show', [BankConfigurationController::class, 'show'])->name('show');
+               Route::post('/{bankConfiguration}/restore', [BankConfigurationController::class, 'restore'])->name('restore');
+               Route::get('/list', [BankConfigurationController::class, 'list'])->name('list');
+               // Print and Export
+               // Route::get('/print', [BankConfigurationExportController::class, 'print'])->name('print');
+               // Route::get('/export-excel', [BankConfigurationExportController::class, 'exportExcel'])->name('export.excel');
             });
 
             Route::prefix('accounts')->as('accounts.')->group(function () {
@@ -127,12 +136,12 @@ Route::middleware('auth')->group(
 
             Route::prefix('item-groups')->as('item-groups.')->group(function () {
                Route::get('/', [ItemGroupController::class, 'index'])->name('index');
-               Route::get('/create', [ItemGroupController::class, 'create'])->name('create'); 
-               Route::post('/', [ItemGroupController::class, 'store'])->name('store');       
-               Route::get('/list', [ItemGroupController::class, 'list'])->name('list'); 
-               Route::get('/{itemGroup}/edit', [ItemGroupController::class, 'edit'])->name('edit'); 
-               Route::put('/{itemGroup}', [ItemGroupController::class, 'update'])->name('update');   
-               Route::delete('/{itemGroup}', [ItemGroupController::class, 'destroy'])->name('destroy'); 
+               Route::get('/create', [ItemGroupController::class, 'create'])->name('create');
+               Route::post('/', [ItemGroupController::class, 'store'])->name('store');
+               Route::get('/list', [ItemGroupController::class, 'list'])->name('list');
+               Route::get('/{itemGroup}/edit', [ItemGroupController::class, 'edit'])->name('edit');
+               Route::put('/{itemGroup}', [ItemGroupController::class, 'update'])->name('update');
+               Route::delete('/{itemGroup}', [ItemGroupController::class, 'destroy'])->name('destroy');
                Route::get('/{itemGroup}/show', [ItemGroupController::class, 'show'])->name('show');
                Route::post('/{itemGroup}/restore', [ItemGroupController::class, 'restore'])->name('restore');
 
@@ -207,20 +216,20 @@ Route::middleware('auth')->group(
 
             Route::prefix('sale-types')->as('sale-types.')->group(function () {
                Route::get('/', [SaleTypeController::class, 'index'])->name('index');
-               Route::get('/create', [SaleTypeController::class, 'create'])->name('create'); 
-               Route::post('/', [SaleTypeController::class, 'store'])->name('store');       
-               Route::get('/{saleType}/edit', [SaleTypeController::class, 'edit'])->name('edit'); 
-               Route::put('/{saleType}', [SaleTypeController::class, 'update'])->name('update');   
-               Route::delete('/{saleType}', [SaleTypeController::class, 'destroy'])->name('destroy'); 
+               Route::get('/create', [SaleTypeController::class, 'create'])->name('create');
+               Route::post('/', [SaleTypeController::class, 'store'])->name('store');
+               Route::get('/{saleType}/edit', [SaleTypeController::class, 'edit'])->name('edit');
+               Route::put('/{saleType}', [SaleTypeController::class, 'update'])->name('update');
+               Route::delete('/{saleType}', [SaleTypeController::class, 'destroy'])->name('destroy');
                Route::get('/{saleType}/show', [SaleTypeController::class, 'show'])->name('show');
                Route::post('/{saleType}/restore', [SaleTypeController::class, 'restore'])->name('restore');
-               Route::get('/list', [SaleTypeController::class, 'list'])->name('list'); 
+               Route::get('/list', [SaleTypeController::class, 'list'])->name('list');
 
-                  // Print and Export
+               // Print and Export
                Route::get('/print', [SaleTypeExportController::class, 'print'])->name('print');
                Route::get('/export-excel', [SaleTypeExportController::class, 'exportExcel'])->name('export.excel');
             });
-            
+
             Route::prefix('purchase-types')->as('purchase-types.')->group(function () {
                Route::get('/', [PurchaseTypeController::class, 'index'])->name('index');
                Route::get('/create', [PurchaseTypeController::class, 'create'])->name('create');

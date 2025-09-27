@@ -28,6 +28,7 @@ class PermissionSeeder extends Seeder
             'purchase_type' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
             'bank_configuration' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
             'item_group' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'company' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
             
 
         ];

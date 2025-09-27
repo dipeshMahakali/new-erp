@@ -148,6 +148,25 @@ return [
      'item_group'=>[
         'name'=>'Enter Item Group Name'
     ],
+    'company'=>[
+        'name'=>'Enter Company Name',
+        
+        'legal_name'=>'Enter Legal Name',
+        'print_name'=>'Enter Print Name',
+        'state_id' => 'Select State',
+        'country_id' => 'Select Country',
+        'address_one'=>'Enter Address Line 1',
+        'address_two'=>'Enter Address Line 2',
+        'cin'=>'Enter CIN',
+        'pan'=>'Enter PAN',
+        'gst_number'=>'GST Number',
+        'tan'=>'Enter TAN',
+        'phone_number'=>'Enter Phone Number',
+        'email'=>'Enter Email',
+        'currency'=>'Currency',
+        'type_of_dealer'=>'Select Type of Dealer',
+        'mobile_number' => 'Enter Mobile Number',
+    ],
     
 
     //===================End Master Module ===================//

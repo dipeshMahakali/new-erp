@@ -212,5 +212,25 @@ return [
     'name'=>'Name',
     'group_details'=>'Group Details',
   ],
+
+  'company'=>[
+    'details'=>'Company Details',
+    'name'=>'Name',
+    'legal_name'=>'Legal Name',
+    'print_name'=>'Print Name',
+    'state_id' => 'State',
+    'country_id' => 'Country',
+    'address_one'=>'Address Line 1',
+    'address_two'=>'Address Line 2',
+    'cin'=>'CIN',
+    'pan'=>'PAN',
+    'gst_number'=>'GST Number',
+    'tan'=>'TAN',
+    'phone_number'=>'Phone Number',
+    'email'=>'Email',
+    'currency'=>'Currency',
+    'type_of_dealer'=>'Type of Dealer',
+    'mobile_number' => 'Mobile Number',
+  ],
   
 ];

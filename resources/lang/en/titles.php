@@ -89,4 +89,11 @@ return [
     'page_title' => 'Item Group | Master',
   ],  
   
+  'company' => [
+    'list' => 'Company List',
+    'add' => 'Add Company',
+    'edit' => 'Edit Company',
+    'view' => 'View Company',
+    'page_title' => 'Company | Master',
+  ],
 ];

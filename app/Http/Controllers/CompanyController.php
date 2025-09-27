@@ -4,18 +4,44 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCompanyRequest;
 use App\Models\Company;
+use App\Repositories\CommonRepository;
+use App\Repositories\CompanyRepository;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Http\Resources\Json\JsonResource;; 
+use Illuminate\Routing\Controller;
 
 class CompanyController extends Controller
 {
+    protected CompanyRepository $repository;
+    protected CommonRepository $commonRepo;
+    // protected TaxCategoryDataTable $dataTable;
+    protected int $companyId;
+
+    public function __construct(CompanyRepository $repository,CommonRepository $commonRepo
+    // , TaxCategoryDataTable $dataTable
+    )
+    {
+        // Apply middleware for permissions
+        $this->middleware('permission:company.list')->only(['index', 'list']);
+        $this->middleware('permission:company.create')->only(['create', 'store']);
+        $this->middleware('permission:company.update')->only(['edit', 'update']);
+        $this->middleware('permission:company.delete')->only('destroy');
+        $this->middleware('permission:company.restore')->only('restore');
+
+        $this->repository = $repository;
+        $this->commonRepo = $commonRepo;
+        // $this->dataTable = $dataTable;
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
         $pageConfigs = ['myLayout' => 'blank'];
-        return view('pages.company.index', ['pageConfigs' => $pageConfigs]);
+        $states = $this->commonRepo->getStates();
+        $countries = $this->commonRepo->getCountries();
+        return view('pages.masters.company.index', compact('pageConfigs','states','countries'));
     }
 
     /**
