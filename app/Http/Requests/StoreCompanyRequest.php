@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Company;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreCompanyRequest extends FormRequest
 {
@@ -14,28 +16,44 @@ class StoreCompanyRequest extends FormRequest
   public function rules(): array
   {
     return [
-      'name' => 'required|string|max:255',
-      'print_name' => 'nullable|string|max:255',
-      'legal_name' => 'nullable|string|max:255',
-      'country' => 'nullable|string|max:255',
-      'state' => 'nullable|string|max:255',
-      'address' => 'nullable|string',
-      'cin' => 'nullable|string|max:21',
-      'it_pan' => 'nullable|string|max:10',
-      'phone_no' => 'nullable|string|max:15',
+      'uuid' => ['required', 'uuid', 'unique:companies,uuid'],
+      'name' => [
+        'required',
+        'string',
+        'max:255',
+        Rule::unique('companies')->where(function ($query) {
+          return $query
+            ->whereNull('deleted_at');
+        }),
+      ],
+      'print_name' => 'required|string|max:255',
+      'legal_name' => 'required|string|max:255',
+      'country_id'        => ['required', 'exists:countries,id'],
+      'state_id'          => ['required', 'exists:states,id'],
+      'financial_year_start' => 'required|date|date_format:Y-m-d',
+      'address_one' => 'nullable|string',
+      'address_two' => 'nullable|string',
+      'cin' => 'nullable|string|max:255',
+      'pan' => 'nullable|string|max:255',
+      'phone_no' => 'nullable|string|max:255',
       'email' => 'nullable|email|max:255',
       'gst_number' => 'nullable|string|max:15',
-      'owner_name' => 'nullable|string|max:255',
-      'industry_type' => 'nullable|string|max:255',
-      'currency' => 'nullable|string|max:5',
+      'currency' => 'nullable|string|max:255',
+      'type_of_dealer'       => ['nullable', Rule::in(Company::TYPE_OF_DEALER)],
+    ];
 
-      'type_of_dealer' => 'nullable|in:regular,composition,unregistered,consumer,overseas',
-      'is_active' => 'nullable|in:active,inactive',
+    if (
+      isset($data['type_of_dealer']) &&
+      in_array($data['type_of_dealer'], array_diff(Company::TYPE_OF_DEALER, ['unregistered']), true)
+    ) {
+      $rules['gst_number'] = ['required', 'string', 'size:15'];
+    }
+  }
 
-      'bank_acc_no' => 'nullable|string|max:30',
-      'bank_ifsc_code' => 'nullable|string|max:15',
-      'bank_name' => 'nullable|string|max:255',
-      'bank_branch' => 'nullable|string|max:255',
+  public function messages(): array
+  {
+    return [
+      'uuid' => 'This entry has already been processed. Please refresh the page to create a new one',
     ];
   }
 }

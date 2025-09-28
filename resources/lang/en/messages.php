@@ -158,5 +158,16 @@ return [
     'delete_error' => 'Cannot delete Item Group as it is associated with other records.',
     'has_items' => 'Cannot delete Item Group as it is associated with Item Master.',
   ],
+
+  'company' => [
+    'exists' => 'Company already exists.',
+    'not_found' => 'Company not found.',
+    'created' => 'Company created successfully.',
+    'updated' => 'Company updated successfully.',
+    'deleted' => 'Company deleted successfully.',
+    'restored' => 'Company restored successfully.',
+    'delete_error' => 'Cannot delete Company as it is associated with other records.',
+    'has_items' => 'Cannot delete Company as it is associated with Item Master.',
+  ],
   
 ];

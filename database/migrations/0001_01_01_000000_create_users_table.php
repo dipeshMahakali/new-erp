@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('password');
 
             $table->boolean('is_approved')->default(false);
+            $table->boolean('is_default')->default(false);
             $table->timestamp('approved_at')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();
             $table->boolean('status')->default(true);

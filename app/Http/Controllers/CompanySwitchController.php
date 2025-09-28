@@ -6,6 +6,7 @@ use App\Helpers\AjaxResponse;
 use App\Repositories\CommonRepository;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 
 class CompanySwitchController extends Controller
 {
@@ -22,7 +23,7 @@ class CompanySwitchController extends Controller
     public function index()
     {
         $pageConfigs = ['myLayout' => 'blank'];
-        return view('pages.select-company.index', ['pageConfigs' => $pageConfigs]);
+        return view('pages.company-selection.index', ['pageConfigs' => $pageConfigs]);
     }
 
     /**
@@ -36,38 +37,6 @@ class CompanySwitchController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    // public function store(Request $request)
-    // {
-    //     // dd($request->all());
-    //     $request->validate([
-    //         'company_id' => 'required|string',
-    //         'financial_year_id' => 'required|integer',
-    //     ]);
-
-    //     $company = $this->repository->getCompanyByUUID($request->company_id ,['id','name','state_id']);
-    //     $financialYear = $this->repository->getFinancialYear($request->financial_year_id ,['id','name']);
-
-    //     if (!$company || !$financialYear) {
-    //         return AjaxResponse::error('Company not found.');
-    //     }
-
-
-
-    //     // store in session
-    //     session([
-    //         'company_id' => $company->id,
-    //         'financial_year_id'    => $financialYear->id,
-    //         'company_name' => $company->name.' [ '. $financialYear->name .' ]',
-    //         'company_state_id' => $company->state_id,
-    //     ]);
-
-    //     return AjaxResponse::success('Company and year selected successfully.', [
-    //         'company_id' => $company->id,
-    //         'financial_year_id'    => $financialYear->id,
-    //         'url' => route('dashboard')
-    //     ]);
-    // }
-
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -77,49 +46,36 @@ class CompanySwitchController extends Controller
                 'uuid',
                 'exists:companies,uuid',
             ],
-            'financial_year_id' => [
-                'required',
-                'integer',
-                'exists:financial_years,id',
-            ],
         ]);
 
-        
         $company = $this->repository->getCompanyByUUID(
-            $validated['company_id'],
-            ['id', 'name', 'state_id']
+            uuid: $validated['company_id'],
+            columns: ['id', 'name', 'state_id'],
+            with: ['currentFinancialYear']
         );
 
-        $financialYear = $this->repository->getFinancialYear(
-            $validated['financial_year_id'],
-            ['id', 'name']
-        );
-
-        if (!$company || !$financialYear) {
-            return AjaxResponse::error('Invalid company or financial year.');
+        // Check if company exists and has current financial year
+        if (!$company) {
+            return AjaxResponse::error('Invalid company.');
         }
 
-        // // Business rule: ensure user has access to this company
-        // if (!auth()->user()->companies->contains('id', $company->id)) {
-        //     return AjaxResponse::error('You do not have permission to access this company.');
-        // }
+        if (!$company->currentFinancialYear) {
+            return AjaxResponse::error('Financial year not found for this company.');
+        }
 
-        // // Business rule: ensure financial year belongs to the company
-        // if ($financialYear->company_id !== $company->id) {
-        //     return AjaxResponse::error('Financial year does not belong to the selected company.');
-        // }
-
-        // Store in session securely
         session([
-            'company_id'         => $company->id,
-            'financial_year_id'  => $financialYear->id,
-            'company_name'       => $company->name . ' [ ' . $financialYear->name . ' ]',
-            'company_state_id'   => $company->state_id,
+            'company_id'             => $company->id,
+            'financial_year_id'      => $company->currentFinancialYear->id ?? null,
+            'company_name'           => $company->name,
+            'financial_year_name'    => $company->currentFinancialYear->name ?? null,
+            'financial_year_start'   => $company->currentFinancialYear->start_date ?? null,
+            'financial_year_end'     => $company->currentFinancialYear->end_date ?? null,
+            'company_state_id'       => $company->state_id,
         ]);
 
         return AjaxResponse::success('Company and financial year switched successfully.', [
             'company_id'        => $company->id,
-            'financial_year_id' => $financialYear->id,
+            'financial_year_id' => $company->currentFinancialYear->id,
             'url'               => route('dashboard'),
         ]);
     }
@@ -130,10 +86,12 @@ class CompanySwitchController extends Controller
      */
     public function show(): JsonResponse
     {
-        $companies = $this->repository->getCompanies(['uuid', 'name']);
-        $financialYears = $this->repository->getFinancialYears(['id', 'name']);
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
 
-        $selectCompanyModal = view('pages.select-company.modal-select-company', compact('companies', 'financialYears'))->render();
+        $companies = $user->companies()->get();
+
+        $selectCompanyModal = view('pages.company-selection.modal-company-selection', compact('companies'))->render();
 
         return AjaxResponse::success('Company selector modal loaded successfully.', [
             'html' => $selectCompanyModal,

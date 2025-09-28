@@ -13,7 +13,7 @@ class UpdateBillSundryRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()->can('bill_sundry.create');
+        return $this->user()->can('bill_sundry.update');
     }
 
     /**

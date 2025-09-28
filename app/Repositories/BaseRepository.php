@@ -17,9 +17,11 @@ abstract class BaseRepository
     }
 
     /**
-     * Return a fresh query builder instance.
+     * Get a new query builder for the model.
+     *
+     * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function query(): Builder
+    public function query()
     {
         return $this->model->newQuery();
     }

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class DefaultTaxCategory extends Model
+class CompanyUser extends Model
 {
     //
 }

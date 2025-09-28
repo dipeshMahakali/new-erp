@@ -57,46 +57,50 @@ class DefaultAccountGroupsSeeder extends Seeder
             
         ];
 
-        foreach ($groups as $group) {
-            $existing = DB::table('account_groups')
-                ->where('code', $group['code'])
-                ->first();
+        DB::table('default_account_groups')->insert($groups);
 
-            $parentId = null;
-            if ($group['parent_code'] !== null) {
-                $parentId = DB::table('account_groups')
-                    ->where('code', $group['parent_code'])
-                    ->value('id');
-            }
+        // foreach ($groups as $group) {
 
-            $data = [
-                'uuid' => $existing->uuid ?? Str::uuid(),
-                'company_id' => 1,
-                'name' => $group['name'],
-                'code' => $group['code'],
-                'type' => $group['type'],
-                'parent_id' => $parentId,
-                'f_v' => $group['f_v'],
-                'is_system' => true,
-                'status' => 1,
-                'updated_at' => now(),
-            ];
+
+        //     $existing = DB::table('account_groups')
+        //         ->where('code', $group['code'])
+        //         ->first();
+
+        //     $parentId = null;
+        //     if ($group['parent_code'] !== null) {
+        //         $parentId = DB::table('account_groups')
+        //             ->where('code', $group['parent_code'])
+        //             ->value('id');
+        //     }
+
+        //     $data = [
+        //         'uuid' => $existing->uuid ?? Str::uuid(),
+        //         'company_id' => 1,
+        //         'name' => $group['name'],
+        //         'code' => $group['code'],
+        //         'type' => $group['type'],
+        //         'parent_id' => $parentId,
+        //         'f_v' => $group['f_v'],
+        //         'is_system' => true,
+        //         'status' => 1,
+        //         'updated_at' => now(),
+        //     ];
 
             
 
-            if ($existing) {
-                DB::table('account_groups')->where('id', $existing->id)->update($data);
-                // DB::table
-            } else {
-                $id = DB::table('account_groups')->insertGetId($data);
-                $seqCode = [
-                    'account_group_id' => $id,
-                    'last_code' => $group['code'] * 100,
-                    'company_id' => 1,
-                ];
+        //     if ($existing) {
+        //         DB::table('account_groups')->where('id', $existing->id)->update($data);
+        //         // DB::table
+        //     } else {
+        //         $id = DB::table('account_groups')->insertGetId($data);
+        //         $seqCode = [
+        //             'account_group_id' => $id,
+        //             'last_code' => $group['code'] * 100,
+        //             'company_id' => 1,
+        //         ];
                 
-                DB::table('account_code_sequences')->insert($seqCode);
-            }
-        }
+        //         DB::table('account_code_sequences')->insert($seqCode);
+        //     }
+        // }
     }
 }

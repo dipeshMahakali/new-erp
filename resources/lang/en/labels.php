@@ -231,6 +231,7 @@ return [
     'currency'=>'Currency',
     'type_of_dealer'=>'Type of Dealer',
     'mobile_number' => 'Mobile Number',
+    'financial_year_start' => "Year Begin From",
   ],
   
 ];

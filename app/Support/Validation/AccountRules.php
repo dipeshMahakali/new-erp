@@ -55,6 +55,15 @@ class AccountRules
             'tax_type'          => ['nullable', Rule::in(AccountTaxDetail::TAX_TYPE)],
             'gst_type'          => ['nullable', Rule::in(AccountTaxDetail::GST_TYPE)],
         ];
+
+        if (
+            isset($data['type_of_dealer']) &&
+            in_array($data['type_of_dealer'], array_diff(AccountTaxDetail::TAX_DETAIL, ['unregistered']), true)
+        ) {
+            $rules['gst_number'] = ['required', 'string', 'size:15'];
+        }
+
+        return $rules;
     }
 
 

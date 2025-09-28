@@ -52,4 +52,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function companies()
+    {
+        return $this->belongsToMany(Company::class, 'company_user')
+                    ->with('financialYears')
+                    ->wherePivot('status', true);
+    }
 }

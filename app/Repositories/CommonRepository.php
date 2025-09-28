@@ -118,6 +118,18 @@ class CommonRepository
 
     }
 
+    public function getUserCompanies($columns = ['*'])
+    {
+        return $this->companyRepo->all(
+            columns: $columns,
+            with: [],
+            filters: ['status' => true],
+            scopes: [],
+            orderBy: 'name'
+        );
+
+    }
+
     public function getFinancialYears($columns = ['*'])
     {
         return $this->financialYearRepo->all(
@@ -149,11 +161,11 @@ class CommonRepository
         );
     }
 
-    public function getCompanyByUUID(string $companyId, array $columns = ['*'])
+    public function getCompanyByUUID(string $uuid, array $columns = ['*'], array $with = [])
     {
         return $this->companyRepo->findByUuid(
-            uuid: $companyId,
-            with: [],
+            uuid: $uuid,
+            with: $with,
             filter: ['status' => true],
             columns: ['*'],
         );

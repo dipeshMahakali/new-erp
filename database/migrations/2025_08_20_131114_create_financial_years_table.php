@@ -14,15 +14,19 @@ return new class extends Migration
         Schema::create('financial_years', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
-
+            
             $table->foreignId('company_id')->constrained()->cascadeOnDelete();
 
-            $table->string('name')->unique();
+            $table->string('name');
             $table->date('start_date');
             $table->date('end_date');
 
             $table->boolean('status')->default(true)->comment('Indicates if the Financial Year is active or inactive');
-            $table->boolean('is_closed')->default(false)->comment('Books closed for this year');
+
+            $table->boolean('is_current')->default(true)
+            ->comment('true = current open FY, false = closed FY');
+
+            // $table->boolean('is_closed')->default(false)->comment('Books closed for this year');
             $table->timestamp('closed_at')->nullable();
             $table->text('remarks')->nullable();
 
@@ -32,6 +36,9 @@ return new class extends Migration
 
             $table->softDeletes();
             $table->timestamps();
+
+            $table->unique(['company_id', 'name']);
+
         });
 
     }

@@ -582,8 +582,8 @@
         // // Form Validation
         const accountFormValidation = FormValidation.formValidation(accountForm, {
             fields: {
-                name: { validators: { notEmpty: { message: 'Please enter Account Group name' } } },
-                print_name: { validators: { notEmpty: { message: 'Please enter Account Group name' } } },
+                name: { validators: { notEmpty: { message: 'Please enter Account name' } } },
+                print_name: { validators: { notEmpty: { message: 'Please enter Account name' } } },
                 account_group_id: { validators: { notEmpty: { message: 'Please Select Group Type' } } },
                 opening_type: { validators: { notEmpty: { message: 'Enter Type' } } },
                 mobile_number: {
@@ -745,11 +745,24 @@
             }
         });
 
-        $(document).on('input', '#gst_number', function() {
+        $(document).on("input", "#gst_number", function () {
             let gstNumber = $(this).val();
+            if (gstNumber) {
+            gstNumber = gstNumber.toUpperCase();
+            $(this).val(gstNumber);
+            }
             var pan = gstNumber.substring(2, gstNumber.length - 3);
             $("#pan").val(pan);
         });
+
+          $(document).on("input", "#pan", function () {
+                let value = $(this).val();
+
+                if (value) {
+                value = value.toUpperCase();
+                $(this).val(value);
+                }
+            });
 
         $(document).on('change', '#type_of_dealer', function() {
             let value = $(this).val();

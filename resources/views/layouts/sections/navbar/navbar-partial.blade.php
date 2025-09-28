@@ -34,7 +34,7 @@
 	data-bs-toggle="tooltip" data-bs-placement="right" title="Change Org. [CTRL + M]" >
 	<span class="fw-semibold text-primary-emphasis me-2">
 		@if(session()->has('company_name') && session()->has('financial_year_id'))
-			{{ session('company_name') }}
+			{{ session('company_name') }} [{{session('financial_year_name') }}]
 		@endif
 	</span>
 	{{-- <i class="icon-base ti tabler-switch-vertical text-primary-emphasis" data-bs-toggle="tooltip"

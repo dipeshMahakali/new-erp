@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\AjaxResponse;
 use App\Http\Requests\StoreCompanyRequest;
 use App\Models\Company;
 use App\Repositories\CommonRepository;
 use App\Repositories\CompanyRepository;
+use App\Services\CompanyService;
+use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;; 
 use Illuminate\Routing\Controller;
@@ -13,11 +17,12 @@ use Illuminate\Routing\Controller;
 class CompanyController extends Controller
 {
     protected CompanyRepository $repository;
+    protected CompanyService $service;
     protected CommonRepository $commonRepo;
     // protected TaxCategoryDataTable $dataTable;
     protected int $companyId;
 
-    public function __construct(CompanyRepository $repository,CommonRepository $commonRepo
+    public function __construct(CompanyRepository $repository,CommonRepository $commonRepo, CompanyService $service
     // , TaxCategoryDataTable $dataTable
     )
     {
@@ -29,6 +34,7 @@ class CompanyController extends Controller
         $this->middleware('permission:company.restore')->only('restore');
 
         $this->repository = $repository;
+        $this->service = $service;
         $this->commonRepo = $commonRepo;
         // $this->dataTable = $dataTable;
     }
@@ -52,15 +58,19 @@ class CompanyController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    // JsonResource
+    public function store(StoreCompanyRequest $request): JsonResponse
     {
-        dd($request->all());
-        $data = $request->validated();
+        try {
+            $validated = $request->validated();
+            $company = $this->service->createCompany($validated);
 
-        $company = Company::create($data);
-
-        // return redirect()->back()->with('success', 'Company created successfully.');
+            return AjaxResponse::success(message: __('messages.company.created'), data: $company, code: 201);
+        } catch (Exception $e) {
+            return AjaxResponse::error(
+                message: __('messages.common.unexpected_error'),
+                errors: $e->getMessage()
+            );
+        }
     }
 
     /**

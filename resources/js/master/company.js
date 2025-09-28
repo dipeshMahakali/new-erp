@@ -1,12 +1,3 @@
-import {
-  openCreateModal,
-  openEditModal,
-  deleteRecord,
-  openViewModal,
-  restoreRecord,
-} from "./common";
-import { injectDataTableCSS } from "../utilities/data-table";
-
 document.addEventListener("DOMContentLoaded", function () {
   // const taxCategoryTable = $('#tax_category_table').DataTable({
   //   processing: true,
@@ -59,9 +50,212 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // const section = '#tax_category_modal_section';
   // const modal = '#tax_category_modal';
-  const form = "#company_form";
 
-  const select2Ids = ["country_id", "state_id",'type_of_dealer'];
+  const companyForm = document.getElementById("company_form");
+  const companyFormValidation = FormValidation.formValidation(companyForm, {
+    fields: {
+      name: {
+        validators: { notEmpty: { message: "Please enter Company name" } },
+      },
+      print_name: {
+        validators: {
+          notEmpty: { message: "Please enter Company Print name" },
+        },
+      },
+      legal_name: {
+        validators: {
+          notEmpty: { message: "Please enter Company Legal name" },
+        },
+      },
+      country_id: {
+        validators: { notEmpty: { message: "Please select Country" } },
+      },
+      state_id: {
+        validators: { notEmpty: { message: "Please select State" } },
+      },
+      type_of_dealer: {
+        validators: { notEmpty: { message: "Please select Type of Dealer" } },
+      },
+
+      mobile_number: {
+        validators: {
+          regexp: {
+            regexp: /^[6-9]\d{9}$/,
+            message: "Enter a valid 10-digit mobile number",
+          },
+          stringLength: {
+            min: 10,
+            max: 10,
+            message: "Mobile number must be exactly 10 digits",
+          },
+        },
+      },
+      email: {
+        validators: {
+          emailAddress: {
+            message: "Enter a valid email address",
+          },
+          regexp: {
+            regexp: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+            message: "Email format is not valid",
+          },
+        },
+      },
+      financial_year_start: {
+        validators: {
+          notEmpty: {
+            message: "Please select Year Start From",
+          },
+          regexp: {
+            regexp: /^\d{4}-\d{2}-\d{2}$/,
+            message: "Date must be in YYYY-MM-DD format",
+          },
+          callback: {
+            message: "Invalid date",
+            callback: function (value) {
+              let input = $("#financial_year_start").val();
+              let formatted = moment(input, "DD-MM-YYYY").format("YYYY-MM-DD");
+              return moment(formatted, "YYYY-MM-DD", true).isValid();
+            },
+          },
+        },
+      },
+      gst_number: {
+        validators: {
+          callback: {
+            message:
+              "GST Number is required for Registered, Composition and UIN Holder dealers",
+            callback: function (input) {
+              const gstNumber = input.value;
+
+              const value = document.getElementById("type_of_dealer").value;
+
+              if (
+                value === "registered" ||
+                value === "composition" ||
+                value === "uni_holder"
+              ) {
+                if (!gstNumber || gstNumber.trim() === "") {
+                  return {
+                    valid: false,
+                    message: "Please enter GST Number for selected dealer type",
+                  };
+                }
+              }
+
+              return { valid: true };
+            },
+          },
+        },
+      },
+    },
+    plugins: {
+      trigger: new FormValidation.plugins.Trigger(),
+      bootstrap5: new FormValidation.plugins.Bootstrap5({
+        eleValidClass: "",
+        rowSelector: ".form-control-validation",
+      }),
+      autoFocus: new FormValidation.plugins.AutoFocus(),
+      // submitButton: new FormValidation.plugins.SubmitButton(),
+    },
+    init: (instance) => {
+      instance.on("plugins.message.placed", function (e) {
+        if (e.element.parentElement.classList.contains("input-group")) {
+          e.element.parentElement.insertAdjacentElement(
+            "afterend",
+            e.messageElement
+          );
+        }
+      });
+    },
+  });
+
+  $("#company_form").on("submit", function (e) {
+    // console.log("call this");
+
+    e.preventDefault();
+    companyFormValidation.validate().then(function (status) {
+      if (status !== "Valid") return;
+
+      let formData = $(companyForm).serializeArray();
+
+      let uuid = $('input[name="uuid"]').val();
+      let formMode = $('input[name="form_mode"]').val();
+      let url = formMode === "create" ? companyStore : companyUpdate(uuid);
+      let method = formMode === "create" ? "POST" : "PUT";
+
+      let swalLoading;
+
+      $.ajax({
+        url,
+        type: method,
+        data: formData,
+        beforeSend: () => {
+          // Show Swal loader
+          swalLoading = Swal.fire({
+            title: "Creating Company",
+            text: "Please wait...",
+            allowOutsideClick: false,
+            didOpen: () => {
+              Swal.showLoading();
+            },
+          });
+
+          // Optional: disable save button
+          setLoading(
+            "#save_btn",
+            true,
+            formMode === "create" ? "Saving.." : "Updating.."
+          );
+        },
+        success: function (res) {
+          Swal.close(); // close loader
+
+          Swal.fire({
+            title: "Success",
+            text: res.message ?? "Saved successfully!",
+            icon: "success",
+            confirmButtonText: "OK",
+            allowOutsideClick: false,
+          }).then((result) => {
+            if (result.isConfirmed) {
+              location.reload();
+            }
+          });
+
+          if ($.fn.dataTable.isDataTable("#company_table"))
+            $("#company_table").DataTable().draw(false);
+        },
+        error: function (xhr) {
+          Swal.close(); // close loader
+          $(".text-danger").remove();
+
+          if (xhr.status === 422) {
+            $.each(xhr.responseJSON.errors, function (k, v) {
+              let input = $(`#company_form [name="${k}"]`);
+              if (input.length)
+                input.after(`<span class="text-danger">${v[0]}</span>`);
+            });
+          } else {
+            notyf.open({
+              type: "error",
+              message: xhr.responseJSON?.message ?? "Something went wrong!",
+            });
+          }
+        },
+        complete: () => {
+          // Re-enable button
+          setLoading(
+            "#save_btn",
+            false,
+            formMode === "create" ? "Save" : "Update"
+          );
+        },
+      });
+    });
+  });
+
+  const select2Ids = ["country_id", "state_id", "type_of_dealer"];
 
   select2Ids.forEach((element) => {
     let id = `#${element}`;
@@ -92,5 +286,70 @@ document.addEventListener("DOMContentLoaded", function () {
     XlsxReport(taxCategoryExportExcel, { format: format });
   });
 
-  $('#name').focus();
+  $(document).on("change", "#type_of_dealer", function () {
+    let value = $(this).val();
+    if (value == "unregistered") {
+      $("#gst_number").val("");
+      $("#gst_number").attr("readonly", true);
+    } else {
+      $("#gst_number").attr("readonly", false);
+    }
+  });
+
+  $(document).on("input paste", "[data-transform]", function () {
+    let $el = $(this);
+    let value = $el.val();
+
+    if (!value) {
+      switch ($el.data("transform")) {
+        case "gst_number":
+          $("#pan").val("");
+          break;
+        case "name":
+          $("#print_name, #legal_name").val("");
+          break;
+      }
+      return;
+    }
+
+    switch ($el.data("transform")) {
+      case "lower":
+        $el.val(value.toLowerCase());
+        break;
+
+      case "upper":
+        $el.val(value.toUpperCase());
+        break;
+
+      case "pan":
+        $el.val(value.replace(/[^A-Z0-9]/gi, "").toUpperCase());
+        break;
+
+      case "mobile_number":
+        // Keep only numbers, max 10 digits
+        value = value.replace(/[^0-9]/g, "").substring(0, 10);
+        $el.val(value);
+        break;
+
+      case "gst_number":
+        // Keep only alphabets and numbers
+        value = value.replace(/[^A-Z0-9]/gi, "").toUpperCase();
+        $el.val(value);
+
+        if (value.length >= 15) {
+          let pan = value.substring(2, value.length - 3);
+          // PAN also only alphabets + numbers
+          pan = pan.replace(/[^A-Z0-9]/gi, "").toUpperCase();
+          $("#pan").val(pan);
+        }
+        break;
+
+      case "name":
+        // No restrictions for name
+        $("#print_name, #legal_name").val(value);
+        break;
+    }
+  });
+
+  $("#name").focus();
 });

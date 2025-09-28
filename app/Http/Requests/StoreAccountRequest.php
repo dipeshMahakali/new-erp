@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Account;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use App\Support\Validation\AccountRules;
@@ -15,7 +16,7 @@ class StoreAccountRequest extends FormRequest
 
     public function rules(): array
     {
-        return array_merge(
+        $rules =  array_merge(
             AccountRules::generalInfo(),
             AccountRules::openingBalance(),
             AccountRules::taxDetail(),
@@ -33,6 +34,8 @@ class StoreAccountRequest extends FormRequest
                 ],
             ]
         );
+        
+      return $rules;
     }
 
     public function messages(): array

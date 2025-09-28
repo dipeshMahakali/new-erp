@@ -6,12 +6,17 @@
 
 <script>
     const dashboard = "{{ route('dashboard') }}";
-    const companyStore = "{{ route('companies.store') }}";
 
-    const companySelectList = "{{ route('select-company.show') }}";
-    const companySelectSet = "{{ route('select-company.store') }}";
+    const companyList = "{{ route('company-selectionshow') }}";
+    
+    const setActiveCompany = "{{ route('company-selectionstore') }}";
 
 </script>
+
+{{-- Company --}}
+@if(Route::is('companies.*'))
+    @include('_partials.routes.companies')
+@endif
 
 
 {{-- Tax Category --}}

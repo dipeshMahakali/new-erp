@@ -16,7 +16,7 @@ return new class extends Migration
             $table->uuid('uuid')->unique();
 
             $table->string('name');
-            $table->string('code', 20)->unique()->nullable();
+            $table->string('code', 20);
 
             $table->string('print_name')->nullable();
             $table->string('legal_name')->nullable();
@@ -24,7 +24,9 @@ return new class extends Migration
             $table->foreignId('country_id')->constrained('countries')->nullable();
             $table->foreignId('state_id')->constrained('states')->nullable();
             // Location
-            $table->text('address')->nullable();
+            $table->text('address_one')->nullable();
+            $table->text('address_two')->nullable();
+            $table->date('financial_year_start');
         
             // Legal & Tax
             $table->string('cin', 21)->nullable(); // Company Identification Number
@@ -36,16 +38,13 @@ return new class extends Migration
         
             // Contact
             $table->string('phone_number', 15)->nullable();
+            $table->string('mobile_number', 15)->nullable();
             $table->string('email')->nullable();
         
             // Finance
             $table->char('currency', 3)->default('INR');
             $table->enum('type_of_dealer', [
-                'regular',
-                'composition',
-                'unregistered',
-                'consumer',
-                'overseas',
+               'registered', 'unregistered', 'composition', 'uni_holder'
             ])->nullable();
         
 
@@ -58,6 +57,8 @@ return new class extends Migration
         
             $table->softDeletes();
             $table->timestamps();
+
+            $table->unique(['name','code','deleted_at']);            
         });
         
     }
