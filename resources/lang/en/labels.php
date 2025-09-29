@@ -109,7 +109,8 @@ return [
     'transport' => 'Transport',
     'tax_category_id' => 'Tax Category',
     'gst_type'       => 'GST Type',
-    'tax_type'       => 'Tax Type'
+    'tax_type'       => 'Tax Type',
+    'party_type'     => 'Party Type'
   ],
   'unit' => [
     'name' => 'Name',

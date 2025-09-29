@@ -72,7 +72,8 @@ return [
         'rcm_nature' => 'Select Reverse Charge',
         'gst_type' => 'Select GST Type',
         'tax_type' => 'Select Tax Type',
-        'filing_frequency' => 'Select Filing Frequency'
+        'filing_frequency' => 'Select Filing Frequency',
+        'party_type' => '-- Select Party Type --',
     ],
 
     'unit' => [

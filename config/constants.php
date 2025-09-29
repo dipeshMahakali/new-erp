@@ -203,4 +203,10 @@ return [
         'local' => 'Local',
         'interstate' => 'Inter State',
     ],
+    'party_type' => [
+        'account' => 'Account',
+        'supplier' => 'Supplier',
+        'customer' => 'Customer',
+    ],
+
 ];

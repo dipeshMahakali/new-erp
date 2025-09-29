@@ -11,9 +11,9 @@ class DefaultAccountSeeder extends Seeder
     public function run()
     {
         $accounts = [
-            ['name' => 'Cash','group_code' => 120],
-            ['name' => 'Sale', 'group_code' => 390],
-            ['name' => 'Purchase','group_code' => 450],
+            ['name' => 'Cash','party_type' => 'account','group_code' => 120],
+            ['name' => 'Sale','party_type' => 'account', 'group_code' => 390],
+            ['name' => 'Purchase','party_type' => 'account','group_code' => 450],
         ];
 
         $accounts = array_map(function ($account) {
@@ -24,7 +24,7 @@ class DefaultAccountSeeder extends Seeder
         DB::table('default_accounts')->upsert(
             $accounts,
             ['slug'],
-            ['name','group_code']
+            ['name','group_code','party_type']
         );
 
 

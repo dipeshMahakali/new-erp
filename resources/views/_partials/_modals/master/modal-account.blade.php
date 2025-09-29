@@ -124,12 +124,22 @@
                     </div>
                     <div class="row">
                         {{-- Account Group --}}
-                        <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.account.group')" :required="true">
+                        <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.group')" :required="true">
                             <x-select id="account_group_id" name="account_group_id" :options="collect($modalData['accountGroups']->pluck('name', 'id'))" :placeHolder="__('placeholders.account.group')"
                             :selected="$data->account_group_id ?? ''" :required="true" :disabled="$formMode === 'view'" class="" />
                         </x-form-field-wrapper> 
+
+                        <x-form-field-wrapper class="col-lg-3 col-12"  :label="__('labels.account.party_type')" id="party_type_section">
+                            @php
+                                $partyType = config('constants.party_type');
+                            @endphp
+                            <x-select id="party_type" name="party_type" :options="$partyType" :placeHolder="__('placeholders.account.party_type')"
+                                :selected="$data->party_type ?? 'account'"  :disabled="$formMode === 'view'" 
+                                class="" />
+                        </x-form-field-wrapper>
+
                         {{-- Account Balance --}}
-                        <x-form-field-wrapper class="col-lg-6 col-12"  :required="true">
+                        <x-form-field-wrapper class="col-lg-5 col-12"  :required="true">
                             <div class="d-flex align-items-center gap-1">
                                     <div class="col-9">
                                         <x-label for="opening_balance"  :text="__('labels.account.opening_balance')" /> <span class="small text-muted">(Rs.)</span>
@@ -633,7 +643,8 @@
                             }
                         }
                     }
-                }
+                },
+                party_type: { validators: { notEmpty: { message: 'Please Select Party Type' } } },
 
             },
             plugins: {
@@ -819,7 +830,7 @@
 
         // Initialize select2 for dropdowns
 
-        const select2Ids = ['purchase_type_id','gst_type','sale_type_id','tax_type','tax_category_id','itc_eligibility','is_billwise','transport_mode','filing_frequency','type_of_dealer','country_id','state_id','account_group_id','rcm_nature']
+        const select2Ids = ['purchase_type_id','gst_type','sale_type_id','tax_type','tax_category_id','itc_eligibility','is_billwise','transport_mode','filing_frequency','type_of_dealer','country_id','state_id','account_group_id','rcm_nature','party_type']
 
         select2Ids.forEach(element => {
             let id = `#${element}`;

@@ -26,6 +26,7 @@ class AccountRules
             'whatsapp_number'   => ['nullable', 'string', 'digits_between:10,15'],
             'email'             => ['nullable', 'email'],
             'is_billwise'       => ['nullable', Rule::in(Account::IS_BILLWISE)],
+            'party_type'       => ['required', Rule::in(Account::PARTY_TYPE)],
         ];
     }
 

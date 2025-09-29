@@ -145,6 +145,7 @@ class CompanySetupService
                 'account_group_id' => $groupId,
                 'company_id' => $company->id,
                 'name' => $account->name,
+                'party_type' => $account->party_type,
                 'print_name' => $account->name,
                 'code' => $sequenceCode->last_code,
                 'is_system' => true,

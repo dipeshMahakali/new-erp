@@ -28,6 +28,7 @@ return new class extends Migration
             $table->string('whatsapp_number', 15)->nullable();
             $table->string('email')->nullable();
             $table->enum('is_billwise', ['yes','no'])->nullable();
+            $table->enum('party_type', ['account','supplier','customer','broker'])->default('account');
             $table->foreignId('state_id')->nullable()->constrained('states')->onDelete('cascade');
             $table->foreignId('country_id')->nullable()->constrained('countries')->onDelete('cascade');
 
