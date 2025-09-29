@@ -326,26 +326,26 @@ document.addEventListener("DOMContentLoaded", function () {
         break;
 
       case "mobile_number":
-        // Keep only numbers, max 10 digits
+         
         value = value.replace(/[^0-9]/g, "").substring(0, 10);
         $el.val(value);
         break;
 
       case "gst_number":
-        // Keep only alphabets and numbers
+         
         value = value.replace(/[^A-Z0-9]/gi, "").toUpperCase();
         $el.val(value);
 
         if (value.length >= 15) {
           let pan = value.substring(2, value.length - 3);
-          // PAN also only alphabets + numbers
+           
           pan = pan.replace(/[^A-Z0-9]/gi, "").toUpperCase();
           $("#pan").val(pan);
         }
         break;
 
       case "name":
-        // No restrictions for name
+         
         $("#print_name, #legal_name").val(value);
         break;
     }

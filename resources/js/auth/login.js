@@ -16,9 +16,9 @@ document.addEventListener('DOMContentLoaded', function () {
               notEmpty: {
                 message: 'Please enter your email'
               },
-              emailAddress: {
-                message: 'Please enter a valid email address'
-              }
+              // emailAddress: {
+              //   message: 'Please enter a valid email address'
+              // }
             }
           },
           password: {

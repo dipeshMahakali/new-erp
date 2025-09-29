@@ -7,6 +7,7 @@ use App\Models\UserDetail;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Str;
 
 class UserTableSeeder extends Seeder
 {
@@ -27,47 +28,42 @@ class UserTableSeeder extends Seeder
             ['email' => 'root@gmail.com'],
             [
                 'name' => 'System Root',
+                'uuid' => Str::uuid(),
+                'username' => 'root',
                 'password' => Hash::make('root@123'),
                 'is_approved' => true,
                 'is_default' => true,
             ]
         );
         $rootUser->assignRole($rootRole);
-        UserDetail::firstOrCreate([
-            'user_id' => $rootUser->id,
-            'joining_date' => now()->format('Y-m-d')
-        ]);
-
+        
         // Ensure Super Admin User
         $superAdminUser = User::firstOrCreate(
             ['email' => 'superadmin@gmail.com'],
             [
                 'name' => 'System Super Admin',
+                'uuid' => Str::uuid(),
+                'username' => 'super_admin',
                 'password' => Hash::make('super@123'),
                 'is_approved' => true,
                 'is_default' => true,
             ]
         );
         $superAdminUser->assignRole($superAdminRole);
-        UserDetail::firstOrCreate([
-            'user_id' => $superAdminUser->id,
-            'joining_date' => now()->format('Y-m-d')
-        ]);
 
         // Ensure Admin User
         $adminUser = User::firstOrCreate(
             ['email' => 'admin@gmail.com'],
             [
                 'name' => 'System Admin',
+                'uuid' => Str::uuid(),
+                'username' => 'admin',
                 'password' => Hash::make('admin@123'),
                 'is_approved' => true,
                 'is_default' => true,
             ]
         );
         $adminUser->assignRole($adminRole);
-        UserDetail::firstOrCreate([
-            'user_id' => $adminUser->id,
-            'joining_date' => now()->format('Y-m-d')
-        ]);
+
     }
 }

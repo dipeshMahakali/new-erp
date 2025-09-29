@@ -14,7 +14,6 @@ use App\Http\Controllers\BillSundryController;
 use App\Http\Controllers\ItemExportController;
 use App\Http\Controllers\UnitExportController;
 use App\Http\Controllers\TaxCategoryController;
-use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\AccountGroupController;
 use App\Http\Controllers\AccountExportController;
 use App\Http\Controllers\UnitConversionController;
@@ -43,25 +42,10 @@ Route::middleware('auth')->group(
                // Route::get('/{company}/show', [CompanyController::class, 'show'])->name('show');
                // Route::post('/{company}/restore', [CompanyController::class, 'restore'])->name('restore');
                // Route::get('/list', [CompanyController::class, 'list'])->name('list');
-
-               // Print and Export
-               // Route::get('/print', [TaxCategoryExportController::class, 'print'])->name('print');
-               // Route::get('/export-excel', [TaxCategoryExportController::class, 'exportExcel'])->name('export.excel');
             });
 
       Route::middleware(['check.company.year'])->group(function () {
          Route::get('/', [Analytics::class, 'index'])->name('dashboard');
-
-         Route::prefix('pages')->group(function () {
-            Route::prefix('profile-user')->as('profile-user.')->group(function () {
-               // Route::get('/create', [UserProfileController::class, 'create'])->name('create');
-               // Route::post('/store', [UserProfileController::class, 'store'])->name('store');
-               Route::get('/put-user-details', [UserProfileController::class, 'index'])->name('index');
-               Route::get('/{userProfile}/edit', [UserProfileController::class, 'edit'])->name('edit');
-               Route::post('/{userProfile}', [UserProfileController::class, 'update'])->name('update');
-               Route::get('/check-password', [UserProfileController::class, 'checkPassword'])->name('checkPassword');
-            });
-         });
 
          Route::prefix('lookup')->as('lookup.')->group(function () {
             Route::get('/tax-categories', [LookupController::class, 'taxCategories'])->name('taxCategories');
