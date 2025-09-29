@@ -33,13 +33,12 @@ class CompanySetupService
 
     public function setupFor(Company $company, array $data): void
     {
-         $financialYear = $this->createFinancialYear($company, $data);
+        $financialYear = $this->createFinancialYear($company, $data);
 
         $this->assignDefaultUsers($company);
 
         $this->assignDefaultAccountGroup($company);
         $this->assignDefaultAccounts($company,  $financialYear->id);
-
     }
 
     protected function createFinancialYear(Company $company, array $data): FinancialYear
@@ -52,7 +51,7 @@ class CompanySetupService
 
         $financialYearName = 'FY ' . $start->year . '-' . substr($end->year, -2);
 
-         return $company->financialYears()->create([
+        return $company->financialYears()->create([
             ...Arr::only($data, ['uuid']),
             'name' => $financialYearName,
             'start_date' => $start->format('Y-m-d'),
@@ -81,18 +80,16 @@ class CompanySetupService
 
         $groups = DB::table('default_account_groups')
             ->where('status', true)
-            ->whereNull('deleted_at')
+
             ->get();
 
         foreach ($groups as $group) {
             $parentId = null;
 
             if ($group->parent_code !== null) {
-                $parentId = DB::table('account_groups')
-                    ->where('code', $group->parent_code)
+                $parentId = AccountGroup::where('code', $group->parent_code)
                     ->where('company_id', $company->id)
                     ->where('status', true)
-                    ->whereNull('deleted_at')
                     ->value('id');
             }
 
@@ -128,7 +125,6 @@ class CompanySetupService
     {
         $accounts = DB::table('default_accounts')
             ->where('status', true)
-            ->whereNull('deleted_at')
             ->get();
 
         foreach ($accounts as $account) {
@@ -153,33 +149,11 @@ class CompanySetupService
             $account->bankDetail()->create();
             $account->taxDetail()->create();
             $account->yearBalances()->create([
+                'company_id' => $company->id,
                 'financial_year_id' => $financialYearId,
             ]);
 
             $sequenceCode->increment('last_code');
         }
     }
-
-    // public function setupAccountDetails(Account $account, array $data): void
-    // {
-    //     $account->preference()->updateOrCreate(
-    //         ['account_id' => $account->id],
-    //         Arr::only($data, ['transport_mode', 'sale_type_id', 'station', 'purchase_type_id', 'distance', 'contact_person', 'transport'])
-    //     );
-
-    //     $account->bankDetail()->updateOrCreate(
-    //         ['account_id' => $account->id],
-    //         Arr::only($data, ['bank_name', 'bank_ifsc', 'bank_beneficiary_name', 'bank_branch_name', 'bank_account_number', 'rtgs_form_id'])
-    //     );
-
-    //     $account->taxDetail()->updateOrCreate(
-    //         ['account_id' => $account->id],
-    //         Arr::only($data, ['gst_number', 'pan', 'tin', 'hsn_sac_code', 'type_of_dealer', 'filing_frequency', 'tax_category_id', 'itc_eligibility', 'rcm_nature', 'tax_type', 'gst_type'])
-    //     );
-
-    //     $account->yearBalances()->updateOrCreate(
-    //         ['account_id' => $account->id, 'financial_year_id' => $data['financial_year_id']],
-    //         Arr::only($data, ['opening_balance', 'opening_type'])
-    //     );
-    // }
 }

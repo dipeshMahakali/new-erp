@@ -16,9 +16,14 @@ class DefaultAccountSeeder extends Seeder
             ['name' => 'Purchase','group_code' => 450],
         ];
 
+        $accounts = array_map(function ($account) {
+            $account['slug'] = Str::slug($account['name']);
+            return $account;
+        }, $accounts);
+
         DB::table('default_accounts')->upsert(
             $accounts,
-            ['name'],
+            ['slug'],
             ['name','group_code']
         );
 

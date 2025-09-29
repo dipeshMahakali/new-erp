@@ -13,11 +13,10 @@ return new class extends Migration
     {
         Schema::create('default_accounts', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
+            $table->string('name');
+            $table->string('slug')->unique();
             $table->unsignedBigInteger('group_code')->nullable();
             $table->boolean('status')->default(true);
-            $table->softDeletes();
-            $table->timestamps();
         });
 
     }

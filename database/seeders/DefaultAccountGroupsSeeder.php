@@ -57,6 +57,11 @@ class DefaultAccountGroupsSeeder extends Seeder
 
         ];
 
+        $groups = array_map(function ($group) {
+            $group['slug'] = Str::slug($group['name']);
+            return $group;
+        }, $groups);
+
         DB::table('default_account_groups')->upsert(
             $groups,
             ['code'],
