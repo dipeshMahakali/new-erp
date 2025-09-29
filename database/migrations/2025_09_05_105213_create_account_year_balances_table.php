@@ -45,6 +45,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('account_contacts');
+        Schema::dropIfExists('account_year_balances');
     }
 };
