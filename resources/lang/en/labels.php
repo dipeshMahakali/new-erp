@@ -55,7 +55,7 @@ return [
     'name'                  => 'Account Name',
     'alias'                 => 'Alias',
     'print_name'            => 'Print Name',
-    'group'                 => 'Group',
+    'account_group_id'                 => 'Group',
     'code'                  => 'Account Code',
     'type_of_dealer'        => 'Dealer Type',
     'filing_frequency'      => 'Fill. Frq.',
@@ -237,5 +237,35 @@ return [
     'mobile_number' => 'Mobile Number',
     'financial_year_start' => "Year Begin From",
   ],
-  
+
+  'broker' => [
+    'general_details'=>'General Details',
+    'name' => 'Name',
+    'account_group_id' => 'Group',
+    'print_name' => 'Print Name',
+    'pan' => 'PAN',
+    'mobile_number' => 'Mobile Number',
+    'email' => 'Email',
+    'address_one' => 'Address Line 1',
+    'address_two' => 'Address Line 2',
+    'country_id' => 'Country',
+    'state_id' => 'State',
+    'city' => 'City',
+    'postal_code' => 'PIN',
+
+    'commission_details' => 'Commission Details',
+    'sale_commission_rate' => 'Sale Commission Rate (%)',
+    'sale_unit_id' => 'Sale Commission Unit',
+    'purchase_commission_rate' => 'Purchase Commission Rate (%)',
+    'purchase_unit_id' => 'Purchase Commission Unit',
+    
+    'bank_details' => 'Bank Details',
+    'bank_name' => 'Bank Name',
+    'bank_branch_name' => 'Branch Name',
+    'bank_account_number' => 'Account No.',
+    'bank_ifsc' => 'IFSC Code',
+    'is_billwise' => 'Bill By Bill',
+    'opening_balance' => 'Opening Balance', 
+    'opening_type'          => 'Dr/Cr',
+  ]
 ];

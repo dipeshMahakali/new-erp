@@ -96,4 +96,14 @@ return [
     'view' => 'View Company',
     'page_title' => 'Company | Master',
   ],
+
+  'broker' => [
+    'list' => 'Broker List',
+    'add' => 'Add Broker',
+    'edit' => 'Edit Broker',
+    'view' => 'View Broker',
+    'page_title' => 'Broker | Master',
+  ],
+
+
 ];

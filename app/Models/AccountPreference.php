@@ -13,7 +13,7 @@ class AccountPreference extends Model
 
     protected $fillable = [
         'account_id', 'transport_mode', 'sale_type_id', 'purchase_type_id','distance',
-        'station','contact_person','transport'
+        'station','contact_person','transport','purchase_unit_id','sale_unit_id','purchase_commission_rate','sale_commission_rate'
     ];
 
     public function account()
@@ -29,5 +29,15 @@ class AccountPreference extends Model
     public function purchaseType()
     {
         return $this->belongsTo(PurchaseType::class, 'purchase_type_id');
+    }
+
+    public function saleUnit()
+    {
+        return $this->belongsTo(Unit::class, 'sale_unit_id');
+    }
+
+    public function purchaseUnit()
+    {
+        return $this->belongsTo(Unit::class, 'purchase_unit_id');
     }
 }

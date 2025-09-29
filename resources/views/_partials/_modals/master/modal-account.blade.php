@@ -124,7 +124,7 @@
                     </div>
                     <div class="row">
                         {{-- Account Group --}}
-                        <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.group')" :required="true">
+                        <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.account.account_group_id')" :required="true">
                             <x-select id="account_group_id" name="account_group_id" :options="collect($modalData['accountGroups']->pluck('name', 'id'))" :placeHolder="__('placeholders.account.group')"
                             :selected="$data->account_group_id ?? ''" :required="true" :disabled="$formMode === 'view'" class="" />
                         </x-form-field-wrapper> 

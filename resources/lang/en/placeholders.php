@@ -169,7 +169,34 @@ return [
         'type_of_dealer'=>'Select Type of Dealer',
         'mobile_number' => 'Enter Mobile Number',
     ],
-    
 
+    'broker' => [
+        'name' => 'Enter Name',
+        'account_group_id' => 'Select Group',
+        'print_name' => 'Enter Print Name',
+        'pan' => 'Enter PAN',
+        'mobile_number' => 'Enter Mobile Number',
+        'email' => 'Enter Email',
+        'address_one' => 'Enter Address Line 1',
+        'address_two' => 'Enter Address Line 2',
+        'country_id' => 'Select Country',
+        'state_id' => 'Select State',
+        'city' => 'Enter City',
+        'postal_code' => 'Enter PIN',
+
+        'commission_details' => 'Commission Details',
+        'sale_commission_rate' => 'Sale Commission Rate (%)',
+        'sale_unit_id' => 'Select Sale Commission Unit',
+        'purchase_commission_rate' => 'Purchase Commission Rate (%)',
+        'purchase_unit_id' => 'Select Purchase Commission Unit',
+        
+        'bank_details' => ' Bank Details',
+        'bank_name' => 'Enter Bank Name',
+        'bank_branch_name' => 'Enter Branch Name',
+        'bank_account_number' => 'Enter Account No.',
+        'bank_ifsc' => 'Enter IFSC Code',
+        'is_billwise' => 'Select Bill By Bill'
+    ]
+    
     //===================End Master Module ===================//
 ];

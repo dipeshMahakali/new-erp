@@ -35,5 +35,10 @@ return [
     'item_group' => [
         'index'  => 'Item Group List',
     ],
+
+    'broker' => [
+        'index'  => 'Broker List',
+    ],
+
     
 ];

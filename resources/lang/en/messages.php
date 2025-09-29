@@ -169,5 +169,18 @@ return [
     'delete_error' => 'Cannot delete Company as it is associated with other records.',
     'has_items' => 'Cannot delete Company as it is associated with Item Master.',
   ],
+
+  'broker' => [
+    'exists' => 'Broker already exists.',
+    'not_found' => 'Broker not found.',
+    'created' => 'Broker created successfully.',
+    'updated' => 'Broker updated successfully.',
+    'deleted' => 'Broker deleted successfully.',
+    'restored' => 'Broker restored successfully.',
+    'delete_error' => 'Cannot delete Broker as it is associated with other records.',
+    'has_items' => 'Cannot delete Broker as it is associated with Item Master.',
+  ],
+
+
   
 ];

@@ -21,10 +21,16 @@ return new class extends Migration
             $table->string('contact_person')->nullable();
             $table->string('transport')->nullable();
 
+            $table->decimal('purchase_commission_rate',10,2)->default(0);
+            $table->decimal('sale_commission_rate',10,2)->default(0);
+            
+
             // Foreign keys
             $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
             $table->foreignId('sale_type_id')->nullable()->constrained('sale_types')->onDelete('set null');
             $table->foreignId('purchase_type_id')->nullable()->constrained('purchase_types')->onDelete('set null');
+            $table->foreignId('sale_unit_id')->nullable()->constrained('units')->onDelete('set null');
+            $table->foreignId('purchase_unit_id')->nullable()->constrained('units')->onDelete('set null');
             
             $table->softDeletes();
             $table->timestamps();

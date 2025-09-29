@@ -326,6 +326,17 @@ return [
                     'slug' => 'unit-conversions.index',
                     'permission' => 'unit_conversion.list',
                 ],
+
+                [
+                    'url' => 'masters/brokers',
+                    'name' => 'Broker',
+                    'icon' => 'menu-icon icon-base ti tabler-user', 
+                    'slug' => 'brokers.index',
+                    'permission' => 'broker.list',
+                ],
+                
+                
+
             ],
 
         ],

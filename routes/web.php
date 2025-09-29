@@ -22,6 +22,7 @@ use App\Http\Controllers\BillSundryExportController;
 use App\Http\Controllers\BankConfigurationController;
 use App\Http\Controllers\TaxCategoryExportController;
 use App\Http\Controllers\AccountGroupExportController;
+use App\Http\Controllers\BrokerController;
 use App\Http\Controllers\ItemGroupController;
 use App\Http\Controllers\PurchaseTypeExportController;
 
@@ -230,6 +231,20 @@ Route::middleware('auth')->group(
                Route::get('/export-excel', [PurchaseTypeExportController::class, 'exportExcel'])->name('export.excel');
 
             });
+
+            Route::prefix('brokers')->as('brokers.')->group(function () {
+               Route::get('/', [BrokerController::class, 'index'])->name('index');
+               Route::get('/create', [BrokerController::class, 'create'])->name('create');
+               Route::post('/', [BrokerController::class, 'store'])->name('store');
+               Route::get('/{broker}/edit', [BrokerController::class, 'edit'])->name('edit');
+               Route::put('/{broker}', [BrokerController::class, 'update'])->name('update');
+               Route::delete('/{broker}', [BrokerController::class, 'destroy'])->name('destroy');
+               Route::get('/{broker}/show', [BrokerController::class, 'show'])->name('show');
+               Route::post('/{broker}/restore', [BrokerController::class, 'restore'])->name('restore');
+               Route::get('/list', [BrokerController::class, 'list'])->name('list');
+
+            });
+
          });
       });
 

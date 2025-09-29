@@ -74,3 +74,8 @@
 @if(Route::is('item-groups.*'))
 @include('_partials.routes.item-groups')
 @endif
+
+{{-- Broker --}}
+@if(Route::is('brokers.*'))
+@include('_partials.routes.brokers')
+@endif
