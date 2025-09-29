@@ -33,7 +33,9 @@ class PermissionSeeder extends Seeder
             'broker' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
 
             
+            'condition' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
 
+            
         ];
 
         $allPermissions = [];

@@ -196,7 +196,13 @@ return [
         'bank_account_number' => 'Enter Account No.',
         'bank_ifsc' => 'Enter IFSC Code',
         'is_billwise' => 'Select Bill By Bill'
-    ]
+    ],
+    
+    'condition'=>[
+        'name'=>'Enter Condition Name',
+        'print_name'=>'Enter Print Name',
+    ],
+
     
     //===================End Master Module ===================//
 ];

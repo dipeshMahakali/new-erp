@@ -183,4 +183,15 @@ return [
 
 
   
+  'condition' => [
+    'exists' => 'Condition already exists.',
+    'not_found' => 'Condition not found.',
+    'created' => 'Condition created successfully.',
+    'updated' => 'Condition updated successfully.',
+    'deleted' => 'Condition deleted successfully.',
+    'restored' => 'Condition restored successfully.',
+    'delete_error' => 'Cannot delete Condition as it is associated with other records.',
+    'has_condition_conversion' => 'Cannot delete Condition as it is associated with Condition Conversion Master.',
+  ],
+
 ];

@@ -267,5 +267,12 @@ return [
     'is_billwise' => 'Bill By Bill',
     'opening_balance' => 'Opening Balance', 
     'opening_type'          => 'Dr/Cr',
-  ]
+  ],
+  
+  'condition' => [
+    'name' => 'Name',
+    'print_name' => 'Print Name',
+    'condition_details' => 'Condition Detail',
+  ],
+
 ];

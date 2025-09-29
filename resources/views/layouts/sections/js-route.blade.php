@@ -79,3 +79,9 @@
 @if(Route::is('brokers.*'))
 @include('_partials.routes.brokers')
 @endif
+
+{{-- Condition --}}
+@if(Route::is('conditions.*'))
+@include('_partials.routes.conditions')
+@endif
+
