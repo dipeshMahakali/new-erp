@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
+use App\Models\PurchaseType;
 
 class UpdatePurchaseTypeRequest extends FormRequest
 {
@@ -22,35 +23,44 @@ class UpdatePurchaseTypeRequest extends FormRequest
                 'string',
                 'max:255',
                 Rule::unique('purchase_types', 'name')
-                    ->where(
-                        fn($query) => $query
-                            ->where('company_id', session('company_id'))
-                            ->whereNull('deleted_at') // ignore soft-deleted records
-                    )
-                    ->ignore($purchaseType->uuid, 'uuid'), // ignore current record by UUID
+                ->where(function ($query) {
+                    return $query
+                        ->where('company_id', session('company_id'))
+                        ->whereNull('deleted_at');
+                })
+                ->ignore($purchaseType->uuid, 'uuid'),
             ],
-            'specify_account' => 'required|string',
-            'taxation_type' => 'required|string|in:taxable,exempt,reverse_charge, non_gst, zero_rated,nil_rated',
-            'region' => 'required|string|in:local,inter_state',
-
-            'sgst' => [
-                Rule::requiredIf(fn() => $this->input('region') === 'local'),
-                'nullable',
-                'numeric',
+            'account_id' => [
+                'required',
+                'exists:accounts,id',
             ],
-
+            'taxation_type' => ['required', Rule::in(PurchaseType::TAXABLE_TYPES)],
+            'transaction_type' => ['required', Rule::in(PurchaseType::TRANSACTION_TYPES)],
+            'region' => ['required', Rule::in(PurchaseType::REGIONS)],
             'cgst' => [
-                Rule::requiredIf(fn() => $this->input('region') === 'inter_state'),
                 'nullable',
                 'numeric',
+                'min:0',
+                Rule::requiredIf(function () {
+                    return $this->input('region') === 'local';
+                }),
             ],
-
+            'sgst' => [
+                'nullable',
+                'numeric',
+                'min:0',
+                Rule::requiredIf(function () {
+                    return $this->input('region') === 'local';
+                }),
+            ],
             'igst' => [
-                Rule::requiredIf(fn() => $this->input('region') === 'inter_state'),
                 'nullable',
                 'numeric',
+                'min:0',
+                Rule::requiredIf(function () {
+                    return $this->input('region') === 'interstate';
+                }),
             ],
-
         ];
     }
 }

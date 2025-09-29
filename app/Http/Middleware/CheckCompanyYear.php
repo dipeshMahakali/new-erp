@@ -14,7 +14,7 @@ class CheckCompanyYear
     {
         if (!session()->has('company_id') || !session()->has('financial_year_id')) {
             // redirect if not set
-            return redirect()->route('company-selectionindex')
+            return redirect()->route('company-selection.index')
                              ->with('error', 'Please select a company and year first.');
         }
 

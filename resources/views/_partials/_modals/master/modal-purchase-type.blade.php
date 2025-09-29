@@ -1,6 +1,43 @@
 @php
 $data = $modalData['data'] ?? null;
 $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
+
+$hideSectionArray = [];
+
+
+$hideSectionArray['cgst_section'] = true;
+$hideSectionArray['sgst_section'] = true;
+$hideSectionArray['igst_section'] = true;
+$hideSectionArray['gst_detail_section'] = true;
+
+if (in_array($formMode, ['edit', 'view'])) {
+    if ($data?->taxation_type === 'taxable') {
+        // Show GST detail section
+        $hideSectionArray['gst_detail_section'] = false;
+
+        if ($data?->region === 'local') {
+            // Local/Intrastate → CGST + SGST visible
+            $hideSectionArray['gst_detail_section'] = false;
+            $hideSectionArray['cgst_section'] = false;
+            $hideSectionArray['sgst_section'] = false;
+            $hideSectionArray['igst_section'] = true;
+        } elseif ($data?->region === 'interstate') {
+            // Interstate → IGST visible
+            $hideSectionArray['gst_detail_section'] = false;
+            $hideSectionArray['cgst_section'] = true;
+            $hideSectionArray['sgst_section'] = true;
+            $hideSectionArray['igst_section'] = false;
+        } else {
+            // Fallback → show all
+            $hideSectionArray['cgst_section'] = false;
+            $hideSectionArray['sgst_section'] = false;
+            $hideSectionArray['igst_section'] = false;
+        }
+    }
+}
+
+$hideSection = array_keys(array_filter($hideSectionArray, fn($v) => $v === true));
+
 @endphp
 
 <!-- Modal Start -->
@@ -36,9 +73,9 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             <x-input type="hidden" name="uuid" id="uuid" :data="$data" value="{{ $modalData['uuid'] ?? '' }}" />
             <x-input type="hidden" name="form_mode" id="form_mode" :data="$data" value="{{ $formMode }}" />
 
-            <!-- Purchase Details -->
+            
             <x-form-fieldset 
-                title="{{ __('labels.purchase_type.purchase_details') }}"
+                title="{{ __('labels.purchase_type.general_details') }}"
                 fieldset-class="border rounded p-3 mb-3"
                 legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
                 row-class="">
@@ -49,138 +86,97 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                             :data="$data"
                             data-key="name" :form-mode="$formMode" />
                     </x-form-field-wrapper>
-    
-                    <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.purchase_type.specify_account')" :required="true">                       
-                        <x-select id="specify_account" name="specify_account" :options="collect($modalData['purchaseType']->pluck('name', 'id'))" :placeHolder="__('placeholders.purchase_type.specify_account')"
-                            :selected="$data->specify_account ?? ''" :required="true" :disabled="$formMode === 'view'"
+
+                    <x-form-field-wrapper class="col-lg-6 col-12"  :label="__('labels.purchase_type.account_id')" :required="true">
+                        <x-select id="account_id" name="account_id" :options="collect($modalData['accounts']->pluck('name', 'id'))" :placeHolder="__('placeholders.purchase_type.account_id')"
+                            :selected="$data->account_id ?? ''" :required="true" :disabled="$formMode === 'view'"
                             class="" />
                     </x-form-field-wrapper>
                 </div>
 
             </x-form-fieldset>
 
-            <!-- GST Detail -->
-            
             <x-form-fieldset 
-                title="{{ __('labels.purchase_type.gst_detail') }}"
-                fieldset-class="border rounded p-3 mb-3"
-                legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
-                row-class="">                
-
+            title="{{ __('labels.purchase_type.taxation_type_detail') }}"
+            fieldset-class="border rounded p-3 mb-3"
+            legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
+            row-class="">
                 <div class="row">
-                    <x-form-field-wrapper class="col-lg-6 col-12 mb-3" :label="__('labels.purchase_type.taxation_type')" :required="true">
+                    <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.purchase_type.taxation_type')" :required="true">
                         @php
-$taxationType = config('constants.taxation_type');
+                        $taxationType = config('constants.purchase_taxation_types');
                         @endphp
-                        <x-select id="taxation_type" name="taxation_type" :options="$taxationType"
-                            :placeHolder="__('placeholders.purchase_type.specify_account')" :selected="$data->taxation_type ?? ''" :required="true"
-                            :disabled="$formMode === 'view'" class="" />
+                        <x-select id="taxation_type" name="taxation_type" :options="$taxationType" :placeHolder="__('placeholders.purchase_type.taxation_type')"
+                            :selected="$data->taxation_type ?? ''" :required="true" :disabled="$formMode === 'view'"
+                            class="" />
                     </x-form-field-wrapper>
 
-                    <x-form-field-wrapper class="col-lg-6 col-12 mb-3" :label="__('labels.purchase_type.region')" :required="true">
+                    <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.purchase_type.region')" :required="true">
                         @php
-$taxTypes = config('constants.region');
+                        $regions = config('constants.purchase_regions');
                         @endphp
-                        <x-select id="region" name="region" :options="$taxTypes"
-                            :placeHolder="__('placeholders.purchase_type.region')" :selected="$data->region ?? ''" :required="true"
-                            :disabled="$formMode === 'view'" class="" />
+                        <x-select id="region" name="region" :options="$regions" :placeHolder="__('placeholders.purchase_type.region')"
+                            :selected="$data->region ?? ''" :required="true" :disabled="$formMode === 'view'"
+                            class="" />
                     </x-form-field-wrapper>
 
-                    <x-form-field-wrapper class="col-lg-4 col-12 " id="igst"  :label="__('labels.purchase_type.igst')" :required="true">
-                        <x-input type="number" name="igst" id="igst" class=""
-                            :placeholder="__('placeholders.tax_category.igst')"
-                            :data="$data"
-                            data-key="igst" :form-mode="$formMode"/>
+                    <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.purchase_type.transaction_type')" :required="true">
+                        @php
+                        $transactionTypes = config('constants.purchase_transaction_types');
+                        @endphp
+                        <x-select id="transaction_type" name="transaction_type" :options="$transactionTypes" :placeHolder="__('placeholders.purchase_type.transaction_type')"
+                            :selected="$data->transaction_type ?? ''" :required="true" :disabled="$formMode === 'view'"
+                            class="" />
                     </x-form-field-wrapper>
-                    <x-form-field-wrapper class="col-lg-4 col-12 " id="cgst"  :label="__('labels.purchase_type.cgst')" :required="true">
-                        <x-input type="number" name="cgst" id="cgst" class=""
-                            :placeholder="__('placeholders.tax_category.cgst')"
-                            :data="$data"
-                            data-key="cgst" :form-mode="$formMode" />
+                </div>
+            </x-form-fieldset>
+
+            <x-form-fieldset 
+            title="{{ __('labels.purchase_type.gst_detail') }}"
+            fieldset-class="border rounded p-3 mb-3"
+            legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle"
+            row-class="" id="gst_detail_section">
+                <div class="row">
+                    <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.purchase_type.cgst')"  id="cgst_section">
+                        <x-input type="number" name="cgst" id="cgst"
+                            :placeholder="__('placeholders.purchase_type.cgst')"
+                            {{-- :data="$data" --}}
+                            value="{{ $data?->cgst ?? '0.00' }}"
+                            data-key="cgst" :form-mode="$formMode" class="decimal"/>
                     </x-form-field-wrapper>
-                    <x-form-field-wrapper class="col-lg-4 col-12 " id="sgst"  :label="__('labels.purchase_type.sgst')" :required="true">
-                        <x-input type="number" name="sgst" id="sgst" class=""
-                            :placeholder="__('placeholders.tax_category.sgst')"
-                            :data="$data"
-                            data-key="sgst" :form-mode="$formMode" />
+                    <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.purchase_type.sgst')"  id="sgst_section">
+                        <x-input type="number" name="sgst" id="sgst"
+                            :placeholder="__('placeholders.purchase_type.sgst')"
+                            value="{{ $data?->sgst ?? '0.00' }}"
+                            {{-- :data="$data" --}}
+                            data-key="sgst" :form-mode="$formMode" class="decimal"/>
                     </x-form-field-wrapper>
-                    
-                </div>               
+                    <x-form-field-wrapper class="col-lg-4 col-12"  :label="__('labels.purchase_type.igst')"  id="igst_section">
+                        <x-input type="number" name="igst" id="igst"
+                            :placeholder="__('placeholders.purchase_type.igst')"
+                            value="{{ $data?->igst ?? '0.00' }}"
+                            {{-- :data="$data" --}}
+                            data-key="igst" :form-mode="$formMode" class="decimal"/>
+                    </x-form-field-wrapper>
+                </div>
             </x-form-fieldset>
     </x-form>
 </x-modal>
 
 <!-- Modal End -->
 
-
-
 <script>
-
-      function updateTaxFieldsByRegion() {
-            const region = $('#region').val();
-
-            const $sgst = $('#sgst');
-            const $cgst = $('#cgst');
-            const $igst = $('#igst');
-
-            const $groupSgst = $('#sgst');
-            const $groupCgst = $('#cgst');
-            const $groupIgst = $('#igst');
-
-            if (region === 'local') {
-                // Show SGST, hide CGST/IGST
-                $groupSgst.show();
-                $groupCgst.hide();
-                $groupIgst.hide();
-
-                $sgst.prop('disabled', false);
-                $cgst.prop('disabled', true).val('');
-                $igst.prop('disabled', true).val('');
-
-                purchaseTypeFormValidation.enableValidator('sgst', 'notEmpty');
-                purchaseTypeFormValidation.disableValidator('cgst', 'notEmpty');
-                purchaseTypeFormValidation.disableValidator('igst', 'notEmpty');
-            } else if (region === 'inter_state') {
-                // Show CGST & IGST, hide SGST
-                $groupSgst.hide();
-                $groupCgst.show();
-                $groupIgst.show();
-
-                $sgst.prop('disabled', true).val('');
-                $cgst.prop('disabled', false);
-                $igst.prop('disabled', false);
-
-                purchaseTypeFormValidation.disableValidator('sgst', 'notEmpty');
-                purchaseTypeFormValidation.enableValidator('cgst', 'notEmpty');
-                purchaseTypeFormValidation.enableValidator('igst', 'notEmpty');
-            } else {
-                // No region selected
-                $groupSgst.hide();
-                $groupCgst.hide();
-                $groupIgst.hide();
-
-                $sgst.prop('disabled', true).val('');
-                $cgst.prop('disabled', true).val('');
-                $igst.prop('disabled', true).val('');
-
-                purchaseTypeFormValidation.disableValidator('sgst', 'notEmpty');
-                purchaseTypeFormValidation.disableValidator('cgst', 'notEmpty');
-                purchaseTypeFormValidation.disableValidator('igst', 'notEmpty');
-            }
-
-            purchaseTypeFormValidation.revalidateField('sgst');
-            purchaseTypeFormValidation.revalidateField('cgst');
-            purchaseTypeFormValidation.revalidateField('igst');
-        }
-
-        let purchaseTypeFormValidation; // ✅ Declare globally
-
-
-
     $(document).ready(function() {
+    const hideSections = @json($hideSection);
+    
+    hideSections.forEach(id => {
+        const section = $(`#${id}`);
+        section.hide(); 
+    });
+    
     const purchaseTypeForm = document.getElementById('purchase_type_form');
        if (!purchaseTypeForm) {
-        console.error('Form not found: purchase_types_form');
+        console.error('Form not found: purchase_type_form');
         return;
     }
     
@@ -190,24 +186,10 @@ $taxTypes = config('constants.region');
 
     const purchaseTypeFormValidation = FormValidation.formValidation(purchaseTypeForm, {
         fields: {
-            name: { validators: { notEmpty: { message: 'Please enter Purchase Types name' } } },
-            specify_account: { validators: { notEmpty: { message: 'Please Select Specify_Account' } } },
-            taxation_type: { validators: { notEmpty: { message: 'Please Select Taxation Type' } } },
-            region: { validators: { notEmpty: { message: 'Please Select region' } } },               
-             igst: {
-                validators: {                                      
-                    numeric: {
-                        message: 'IGST must be a number'
-                    },
-                    greaterThan: {
-                        min: 0,
-                        inclusive: true,
-                        message: 'IGST must be 0 or greater'
-                    }
-                }
-            },                           
+            name: { validators: { notEmpty: { message: 'Please enter Tax Category name' } } },
+            type: { validators: { notEmpty: { message: 'Please Select Tax Type' } } },
             cgst: { 
-                validators: {                    
+                validators: { 
                     numeric: { 
                         message: 'CGST must be a number'
                     },
@@ -218,8 +200,8 @@ $taxTypes = config('constants.region');
                     }
                 }
             },
-            sgst: {                 
-                validators: {                     
+             sgst: { 
+                validators: { 
                     numeric: { 
                         message: 'SGST must be a number'
                     },
@@ -230,8 +212,18 @@ $taxTypes = config('constants.region');
                     }
                 }
             },
-                        
-
+             igst: { 
+                validators: { 
+                    numeric: { 
+                        message: 'IGST must be a number'
+                    },
+                    greaterThan: {
+                        min: 0,
+                        inclusive: true,
+                         message: 'IGST must be 0 or greater'
+                    }
+                }
+            },
             },
         plugins: {
             trigger: new FormValidation.plugins.Trigger(),
@@ -247,10 +239,6 @@ $taxTypes = config('constants.region');
             });
         }
     });
-    
-
-    
-    
 
     $('#purchase_type_form').on('submit', function(e) {
         e.preventDefault();
@@ -319,88 +307,74 @@ $taxTypes = config('constants.region');
         });
     });
     
-    
-    $('#specify_account').select2({
-        dropdownParent: $('#purchase_type_modal')
-    });
 
-    $('#specify_account').on("select2:open", function () {
-        let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+    // Initialize select2 for dropdowns
 
-        searchInput.on("keydown", function (event) {
-            if (event.which === 13) {
-                $('#specify_account').select2("close");
-                if (typeof moveFocusToNextField === 'function') {
-                    moveFocusToNextField($('#specify_account'));
-                }
-            }
-        });
-    });
+    const select2Ids = ['account_id','taxation_type','region','transaction_type'];
 
-    $('#taxation_type').select2({
+    select2Ids.forEach(element => {
+        let id = `#${element}`;
+        $(id).select2({
             dropdownParent: $('#purchase_type_modal')
         });
 
-    $('#taxation_type').on("select2:open", function () {
-        let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+        $(id).on("select2:open", function() {
+            let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
 
-        searchInput.on("keydown", function (event) {
-            if (event.which === 13) {
-                $('#taxation_type').select2("close");
-                if (typeof moveFocusToNextField === 'function') {
-                    moveFocusToNextField($('#taxation_type'));
+            searchInput.on("keydown", function(event) {
+                if (event.which === 13) {
+                    $(id).select2("close");
+                    if (typeof moveFocusToNextField === 'function') {
+                        moveFocusToNextField($(id));
+                    }
                 }
-            }
+            });
         });
     });
 
-    $('#region').select2({
-            dropdownParent: $('#purchase_type_modal')
-        });
-
-    $('#region').on("select2:open", function () {
-        let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
-
-        searchInput.on("keydown", function (event) {
-            if (event.which === 13) {
-                $('#region').select2("close");
-                if (typeof moveFocusToNextField === 'function') {
-                    moveFocusToNextField($('#region'));
-                }
-            }
-        });
+    // Show/Hide GST fields based on Taxation Type
+    $(document).on('change', '#region', function(){
+        regionBasedGST();
+        
     });
-    
+    $(document).on('change', '#taxation_type', function(){
+        toggleGSTSection();
+    });
 
     setTimeout(() => { $('#name').focus(); }, 400);
-
-    // Run once on page load
-        updateTaxFieldsByRegions();
-    // Run every time region changes
-    $('#region').on('change', updateTaxFieldsByRegion);
-    
-
 });
 
-
-    function updateTaxFieldsByRegions() {
-        // Cache jQuery objects for efficiency
-        const $sgstInput = $('#sgst');
-        const $igstInput = $('#igst');
-        const $cgstInput = $('#cgst');
-        const region = $('#region').val(); // Get the current value from the #region select
-
-        if (region === 'local') {
-            $sgstInput.prop('disabled', false);
-            $igstInput.prop('disabled', true).val(); // Chain jQuery methods
-            $cgstInput.prop('disabled', true).val();
-
-        } else if (region === 'inter_state') {
-            $sgstInput.prop('disabled', true).val();
-            $igstInput.prop('disabled', false);
-            $cgstInput.prop('disabled', false);
-        }
+function regionBasedGST(){
+    let region = $('#region').val();
+    if(region === 'interstate'){
+        $('#cgst_section').hide();
+        $('#sgst_section').hide();
+        $('#igst_section').show();
+        $('#cgst').val(0);
+        $('#sgst').val(0);
+    } else if(region === 'local'){
+        $('#cgst_section').show();
+        $('#sgst_section').show();
+        $('#igst_section').hide();
+        $('#igst').val(0);
+    } else {
+        $('#cgst_section').show();
+        $('#sgst_section').show();
+        $('#igst_section').show();
     }
-    
-        
-</script>
+}
+
+function toggleGSTSection(){
+    let taxationType = $('#taxation_type').val();
+    if(taxationType !== 'taxable'){
+        $('#gst_detail_section').hide();
+        $('#cgst').val(0);
+        $('#sgst').val(0);
+        $('#igst').val(0);
+    } else {
+        $('#gst_detail_section').show();
+        regionBasedGST();
+    }
+}
+
+</script>  

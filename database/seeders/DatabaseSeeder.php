@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
             DefaultAccountSeeder::class,
             DefaultUnitSeeder::class,
             DefaultSaleTypeSeeder::class,
-            // DefaultPurchaseTypeSeeder::class,
+            DefaultPurchaseTypeSeeder::class,
             DefaultTaxCategorySeeder::class,
 
 

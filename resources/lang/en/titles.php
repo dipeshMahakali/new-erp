@@ -73,7 +73,7 @@ return [
     'view' => 'View Sale Type',
     'page_title' => 'Sale Type | Master',
   ],
-  'purchase_types' => [
+  'purchase_type' => [
     'list' => 'Purchase Type List',
     'add' => 'Add Purchase Type',
     'edit' => 'Edit Purchase Type',
