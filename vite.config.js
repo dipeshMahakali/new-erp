@@ -81,7 +81,10 @@ export default defineConfig({
         'resources/js/master/unit.js',
         'resources/js/master/unit-conversion.js',
         'resources/js/master/item.js',
+        'resources/js/master/item-group.js',
         'resources/js/master/bill-sundry.js',
+        'resources/js/master/sale-type.js',
+        'resources/js/master/purchase-type.js',
         //>>>>>>>>>>>>>>>>>>End Master Js Files>>>>>>>>>>>>>>>>>>>>>>
         
       ],

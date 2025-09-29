@@ -4140,10 +4140,40 @@
     "src": "resources/js/master/company.js",
     "isEntry": true
   },
+  "resources/js/master/item-group.js": {
+    "file": "assets/item-group-LbSgRbcg.js",
+    "name": "item-group",
+    "src": "resources/js/master/item-group.js",
+    "isEntry": true,
+    "imports": [
+      "resources/js/master/common.js",
+      "_data-table-DJZa9gLX.js"
+    ]
+  },
   "resources/js/master/item.js": {
     "file": "assets/item-CgEQ4iEm.js",
     "name": "item",
     "src": "resources/js/master/item.js",
+    "isEntry": true,
+    "imports": [
+      "resources/js/master/common.js",
+      "_data-table-DJZa9gLX.js"
+    ]
+  },
+  "resources/js/master/purchase-type.js": {
+    "file": "assets/purchase-type-Bgf7-9b0.js",
+    "name": "purchase-type",
+    "src": "resources/js/master/purchase-type.js",
+    "isEntry": true,
+    "imports": [
+      "resources/js/master/common.js",
+      "_data-table-DJZa9gLX.js"
+    ]
+  },
+  "resources/js/master/sale-type.js": {
+    "file": "assets/sale-type-DYSMIfbK.js",
+    "name": "sale-type",
+    "src": "resources/js/master/sale-type.js",
     "isEntry": true,
     "imports": [
       "resources/js/master/common.js",
