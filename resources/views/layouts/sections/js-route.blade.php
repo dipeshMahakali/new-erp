@@ -7,9 +7,9 @@
 <script>
     const dashboard = "{{ route('dashboard') }}";
 
-    const companyList = "{{ route('company-selectionshow') }}";
+    const companyList = "{{ route('company-selection.show') }}";
     
-    const setActiveCompany = "{{ route('company-selectionstore') }}";
+    const setActiveCompany = "{{ route('company-selection.store') }}";
 
 </script>
 
@@ -74,4 +74,3 @@
 @if(Route::is('item-groups.*'))
 @include('_partials.routes.item-groups')
 @endif
-

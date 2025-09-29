@@ -7,6 +7,7 @@ use App\Models\AccountCodeSequence;
 use App\Models\AccountGroup;
 use App\Models\Company;
 use App\Models\FinancialYear;
+use App\Models\PurchaseType;
 use App\Repositories\CommonRepository;
 use App\Repositories\CompanyRepository;
 use App\Repositories\UserRepository;
@@ -39,6 +40,12 @@ class CompanySetupService
 
         $this->assignDefaultAccountGroup($company);
         $this->assignDefaultAccounts($company,  $financialYear->id);
+        $this->assignDefaultSaleTypes($company);
+        // $this->assignDefaultPurchaseTypes($company);
+        $this->assignDefaultUnits($company);
+        $this->assignDefaultTaxCategories($company);
+
+        
     }
 
     protected function createFinancialYear(Company $company, array $data): FinancialYear
@@ -132,18 +139,22 @@ class CompanySetupService
                 ->where('status', true)->value('id');
 
             $sequenceCode = AccountCodeSequence::where('account_group_id', $groupId)->first();
-
-            $account = Account::create([
+           
+            $accountId = DB::table('accounts')->insertGetId([
                 'uuid' => Str::uuid(),
                 'account_group_id' => $groupId,
                 'company_id' => $company->id,
                 'name' => $account->name,
                 'print_name' => $account->name,
                 'code' => $sequenceCode->last_code,
-                'group_id' => $groupId,
                 'is_system' => true,
                 'status' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
             ]);
+
+
+            $account = Account::find($accountId);
 
             $account->preference()->create();
             $account->bankDetail()->create();
@@ -156,4 +167,108 @@ class CompanySetupService
             $sequenceCode->increment('last_code');
         }
     }
+
+    protected function assignDefaultPurchaseTypes(Company $company): void
+    {
+        $purchaseTypes = DB::table('default_purchase_types')
+            ->where('status', true)
+            ->get();
+        $accountId = Account::where('company_id', $company->id)->where('code', 45000)->value('id');
+
+        foreach ($purchaseTypes as $type) {
+            DB::table('purchase_types')->insert([
+                'uuid' => Str::uuid(),
+                'company_id' => $company->id,
+                'account_id' => $accountId,
+                'name' => $type->name,
+                'region' => $type->region,
+                'taxation_type' => $type->taxation_type,
+                'cgst' => $type->cgst,
+                'sgst' => $type->sgst,
+                'igst' => $type->igst,
+                'is_system' => true,
+                'transaction_type' => $type->transaction_type,
+                'status' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+    }
+
+    protected function assignDefaultSaleTypes(Company $company): void
+    {
+        $saleTypes = DB::table('default_sale_types')
+            ->where('status', true)
+            ->get();
+
+        $accountId = Account::where('company_id', $company->id)->where('code', 39000)->value('id');
+
+        foreach ($saleTypes as $type) {
+            DB::table('sale_types')->insert([
+                'uuid' => Str::uuid(),
+                'company_id' => $company->id,
+                'account_id' => $accountId,
+                'name' => $type->name,
+                'region' => $type->region,
+                'taxation_type' => $type->taxation_type,
+                'cgst' => $type->cgst,
+                'sgst' => $type->sgst,
+                'igst' => $type->igst,
+                'is_system' => true,
+                'transaction_type' => $type->transaction_type,
+                'status' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+    }
+
+
+    protected function assignDefaultUnits(Company $company): void
+    {
+        $units = DB::table('default_units')
+            ->where('status', true)
+            ->get();
+
+        foreach ($units as $unit) {
+            DB::table('units')->insert([
+                'uuid' => Str::uuid(),
+                'name' => $unit->name,
+                'print_name' => $unit->name,
+                'company_id' => $company->id,
+                'uqc' => $unit->uqc,
+                'code' => $unit->code,
+                'is_system' => true,
+                'status' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+    }
+
+    protected function assignDefaultTaxCategories(Company $company): void
+    {
+        $taxCategories = DB::table('default_tax_categories')
+            ->where('status', true)
+            ->get();
+
+        foreach ($taxCategories as $taxCategory) {
+            DB::table('tax_categories')->insert([
+                'uuid' => Str::uuid(),
+                'company_id' => $company->id,
+                'name' => $taxCategory->name,
+                'type' => $taxCategory->type,
+                'zero_tax_type' => $taxCategory->zero_tax_type,
+                'code' => $taxCategory->code,
+                'cgst' => $taxCategory->cgst,
+                'sgst' => $taxCategory->sgst,
+                'igst' => $taxCategory->igst,
+                'is_system' => true,
+                'status' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+    }
+
 }

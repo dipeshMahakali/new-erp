@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 use Illuminate\Support\Str;
 
-class UserTableSeeder extends Seeder
+class DefaultUserSeeder extends Seeder
 {
     /**
      * Run the database seeds.

@@ -42,6 +42,7 @@ class AccountRepository extends BaseRepository
             $account->yearBalances()->create([
                 ...Arr::only($data, ['opening_balance', 'opening_type']),
                 'financial_year_id' => $data['financial_year_id'],
+                'company_id' => $companyId,
             ]);
 
             $sequenceCode->increment('last_code');

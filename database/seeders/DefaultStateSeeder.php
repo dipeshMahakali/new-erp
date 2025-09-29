@@ -6,7 +6,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class StateTableSeeder extends Seeder
+class DefaultStateSeeder extends Seeder
 {
   public function run()
   {
@@ -58,6 +58,8 @@ class StateTableSeeder extends Seeder
         array_merge([
           'country_id' => 1,
           'status' => true,
+          'updated_at' => now(),
+          'created_at' => now(),
         ], $state)
       );
     }

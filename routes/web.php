@@ -26,7 +26,7 @@ use App\Http\Controllers\ItemGroupController;
 
 Route::middleware('auth')->group(
    function () {
-      Route::prefix('company-selection')->as('company-selection')->group(function () {
+      Route::prefix('company-selection')->as('company-selection.')->group(function () {
          Route::get('/', [CompanySwitchController::class, 'index'])->name('index');
          Route::get('/list', [CompanySwitchController::class, 'show'])->name('show');
          Route::post('/', [CompanySwitchController::class, 'store'])->name('store');

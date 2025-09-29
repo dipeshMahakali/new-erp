@@ -16,11 +16,17 @@ class DatabaseSeeder extends Seeder
         $this->call([
             PermissionSeeder::class,
             RoleSeeder::class,
-            UserTableSeeder::class,
-            CountriesTableSeeder::class,
-            StateTableSeeder::class,
+            DefaultUserSeeder::class,
+            DefaultCountrySeeder::class,
+            DefaultStateSeeder::class,
             DefaultAccountGroupsSeeder::class,
-            DefaultAccountSeeder::class
+            DefaultAccountSeeder::class,
+            DefaultUnitSeeder::class,
+            DefaultSaleTypeSeeder::class,
+            // DefaultPurchaseTypeSeeder::class,
+            DefaultTaxCategorySeeder::class,
+
+
         ]);
     }
     

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->uuid('uuid')->unique();
             $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
 
-            $table->string('name')->unique();
+            $table->string('name');
             // Foreign keys
             $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
             $table->enum('taxation_type',['taxable','exempt','nil_rated','zero_rated','non_gst']);
@@ -30,6 +30,7 @@ return new class extends Migration
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
 
+            $table->boolean('is_system')->default(false);
             $table->boolean('status')->default(true);
             $table->softDeletes();
             $table->timestamps();

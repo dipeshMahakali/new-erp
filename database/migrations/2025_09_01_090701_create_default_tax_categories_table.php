@@ -14,17 +14,17 @@ return new class extends Migration
         Schema::create('default_tax_categories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->enum('type', ['services', 'goods'])->default('goods');
-            
-            $table->decimal('cgst', 5, 2)->default(0);
-            $table->decimal('sgst', 5, 2)->default(0);
-            $table->decimal('igst', 5, 2)->default(0);
-            $table->boolean('status')->default(true)->comment('Indicates if the tax category is active or inactive');
-            
-            $table->softDeletes();
-            
-            $table->timestamps();
+            $table->string('slug')->unique();
+            $table->string('type');
+            $table->string('zero_tax_type')->nullable();
+            $table->bigInteger('code');
+            $table->decimal('cgst',10,2)->default(0);
+            $table->decimal('sgst',10,2)->default(0);
+            $table->decimal('igst',10,2)->default(0);
+
+            $table->boolean('status')->default(true);
         });
+
     }
 
     /**

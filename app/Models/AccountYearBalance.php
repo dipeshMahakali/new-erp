@@ -2,13 +2,12 @@
 
 namespace App\Models;
 
-use App\Traits\HasCompanyContext;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class AccountYearBalance extends Model
 {
-    use SoftDeletes ,HasCompanyContext;
+    use SoftDeletes;
 
     public const OPENING_TYPE = ['D', 'C'];
 

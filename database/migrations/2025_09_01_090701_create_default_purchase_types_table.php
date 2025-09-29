@@ -18,9 +18,9 @@ return new class extends Migration
             $table->string('region');
             $table->string('taxation_type');
             $table->string('transaction_type');
-            $table->decimal('cgst',10,2)->nullable();
-            $table->decimal('sgst',10,2)->nullable();
-            $table->decimal('igst',10,2)->nullable();
+            $table->decimal('cgst',10,2)->default(0);
+            $table->decimal('sgst',10,2)->default(0);
+            $table->decimal('igst',10,2)->default(0);
             $table->boolean('status')->default(true);
         });
 

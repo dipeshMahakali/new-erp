@@ -26,6 +26,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             'class' => 'btn btn-sm fw-bold btn-secondary border-1 waves-effect',
             'icon' => 'icon-base ti tabler-x icon-sm',
             'spinner' => false,
+            'dismiss' => 'modal'
         ]
     ]"
 >
