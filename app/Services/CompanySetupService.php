@@ -41,7 +41,7 @@ class CompanySetupService
         $this->assignDefaultAccountGroup($company);
         $this->assignDefaultAccounts($company,  $financialYear->id);
         $this->assignDefaultSaleTypes($company);
-        // $this->assignDefaultPurchaseTypes($company);
+        $this->assignDefaultPurchaseTypes($company);
         $this->assignDefaultUnits($company);
         $this->assignDefaultTaxCategories($company);
 

@@ -50,7 +50,7 @@
                     <h5 class="">Crate New Company</h5>
                 </div>
                 <div class="dropdown">
-                    <a class="btn btn-sm btn-primary fw-bold" href="{{ route('company-selectionindex') }}">Back to List</a>
+                    <a class="btn btn-sm btn-primary fw-bold" href="{{ route('company-selection.index') }}">Back to List</a>
                 </div>
             </div>
             <div class="card-body border border-1">
