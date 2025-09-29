@@ -2,22 +2,24 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ItemController;
-use App\Http\Controllers\SaleTypeController;
-use App\Http\Controllers\SaleTypeExportController;
-use App\Http\Controllers\PurchaseTypeController;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\SaleTypeController;
+use App\Http\Controllers\ConditionController;
 use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\BillSundryController;
 use App\Http\Controllers\ItemExportController;
 use App\Http\Controllers\UnitExportController;
 use App\Http\Controllers\TaxCategoryController;
 use App\Http\Controllers\AccountGroupController;
+use App\Http\Controllers\PurchaseTypeController;
 use App\Http\Controllers\AccountExportController;
-use App\Http\Controllers\UnitConversionController;
 use App\Http\Controllers\CompanySwitchController;
+use App\Http\Controllers\SaleTypeExportController;
+use App\Http\Controllers\UnitConversionController;
+use App\Http\Controllers\ConditionExportController;
 use App\Http\Controllers\BillSundryExportController;
 use App\Http\Controllers\BankConfigurationController;
 use App\Http\Controllers\TaxCategoryExportController;
@@ -245,6 +247,21 @@ Route::middleware('auth')->group(
 
             });
 
+            Route::prefix('conditions')->as('conditions.')->group(function () {
+               Route::get('/', [ConditionController::class, 'index'])->name('index');
+               Route::get('/create', [ConditionController::class, 'create'])->name('create');
+               Route::post('/', [ConditionController::class, 'store'])->name('store');
+               Route::get('/{condition}/edit', [ConditionController::class, 'edit'])->name('edit');
+               Route::put('/{condition}', [ConditionController::class, 'update'])->name('update');
+               Route::delete('/{condition}', [ConditionController::class, 'destroy'])->name('destroy');
+               Route::get('/{condition}/show', [ConditionController::class, 'show'])->name('show');
+               Route::post('/{condition}/restore', [ConditionController::class, 'restore'])->name('restore');
+               Route::get('/list', [ConditionController::class, 'list'])->name('list');
+               // Print and Export
+               Route::get('/print', [ConditionExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [ConditionExportController::class, 'exportExcel'])->name('export.excel');
+
+            });
          });
       });
 

@@ -98,7 +98,7 @@ use Illuminate\Support\Facades\Route;
               <!-- Add Profile button -->
               {{-- <button class="btn btn-primary mb-1 me-2" id='addProfile'><i
                   class='icon-base ti tabler-user-check icon-xs me-2'></i>Add Profile Details</button> --}}
-              <button class="btn btn-primary mb-1" id="editProfile"> <i
+              <button class="btn btn-primary mb-1" value="{{Auth::user()->uuid}}" id="editProfile"> <i
                   class="icon-base ti tabler-user-check icon-xs me-2"></i>Edit Profile </button>
             </div>
           </div>

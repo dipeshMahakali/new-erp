@@ -106,4 +106,12 @@ return [
   ],
 
 
+  'condition' => [
+    'list' => 'Condition List',
+    'add' => 'Add Condition',
+    'edit' => 'Edit Condition',
+    'view' => 'View Condition',
+    'page_title' => 'Condition | Master',
+  ],
+
 ];

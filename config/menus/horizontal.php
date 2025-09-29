@@ -335,8 +335,15 @@ return [
                     'permission' => 'broker.list',
                 ],
                 
-                
+                [
 
+                    'url' => 'masters/conditions',
+                    'name' => 'Conditions',
+                    'icon' => 'menu-icon icon-base ti tabler-check',
+                    'slug' => 'condition.index',
+                    'permission' => 'condition.list',
+                ],
+                
             ],
 
         ],
