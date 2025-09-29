@@ -23,6 +23,7 @@ use App\Http\Controllers\BankConfigurationController;
 use App\Http\Controllers\TaxCategoryExportController;
 use App\Http\Controllers\AccountGroupExportController;
 use App\Http\Controllers\ItemGroupController;
+use App\Http\Controllers\PurchaseTypeExportController;
 
 Route::middleware('auth')->group(
    function () {
@@ -224,6 +225,10 @@ Route::middleware('auth')->group(
                Route::get('/{purchaseType}/show', [PurchaseTypeController::class, 'show'])->name('show');
                Route::post('/{purchaseType}/restore', [PurchaseTypeController::class, 'restore'])->name('restore');
                Route::get('/list', [PurchaseTypeController::class, 'list'])->name('list');
+               // Print and Export
+               Route::get('/print', [PurchaseTypeExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [PurchaseTypeExportController::class, 'exportExcel'])->name('export.excel');
+
             });
          });
       });

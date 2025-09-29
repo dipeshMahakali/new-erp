@@ -58,14 +58,14 @@ class PurchaseTypeController extends Controller
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
-        $purchaseType = $this->commonRepository->getAccounts($this->companyId, ['name', 'id']);
-        // dd($purchaseType->toArray());
+        $accounts = $this->commonRepository->getAccounts($this->companyId, columns: ['id', 'name']);
+
         $modalData = [
-            'title'     => __('titles.purchase_types.add'),
+            'title'     => __('titles.purchase_type.add'),
             'uuid'      => Str::uuid(),
             'data'      => null,
             'form_mode' => 'create',
-            'purchaseType' => $purchaseType,
+            'accounts' => $accounts,
         ];
 
         return AjaxResponse::success(
@@ -73,6 +73,7 @@ class PurchaseTypeController extends Controller
             data: ['html' => view('_partials._modals.master.modal-purchase-type', compact('modalData'))->render()],
             code: 200
         );
+
     }
 
     /** Store */
@@ -101,14 +102,14 @@ class PurchaseTypeController extends Controller
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
-        $purchaseTypes = $this->commonRepository->getAccounts($this->companyId, ['name', 'id']);
+        $accounts = $this->commonRepository->getAccounts($this->companyId, columns: ['id', 'name']);
 
         $modalData = [
-            'title'     => __('titles.purchase_types.view'),
+            'title'     => __('titles.purchase_type.view'),
             'uuid'          => null,
             'data'      => $purchaseType,
             'form_mode' => 'view',
-            'purchaseType' => $purchaseTypes,
+            'accounts' => $accounts,
         ];
 
         return AjaxResponse::success(
@@ -124,14 +125,15 @@ class PurchaseTypeController extends Controller
         if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
-        $purchaseTypes = $this->commonRepository->getAccounts($this->companyId, ['name', 'id']);
+
+        $accounts = $this->commonRepository->getAccounts($this->companyId, columns: ['id', 'name']);
 
         $modalData = [
-            'title'     => __('titles.purchase_types.edit'),
+           'title'     => __('titles.purchase_type.edit'),
             'uuid'      => $purchaseType->uuid,
             'data'      => $purchaseType,
             'form_mode' => 'edit',
-            'purchaseType' => $purchaseTypes,
+            'accounts' => $accounts,
         ];
 
         return AjaxResponse::success(
@@ -155,7 +157,7 @@ class PurchaseTypeController extends Controller
             );
         } catch (Exception $e) {
             return AjaxResponse::error(
-                message: __('messages.common.unexpected_error'),
+                message: __('messages.common.unexpected_error'), 
                 errors: $e->getMessage()
             );
         }
@@ -166,15 +168,15 @@ class PurchaseTypeController extends Controller
     {
         if (!$request->ajax()) {
             return AjaxResponse::error(
-                message: __('messages.messages.request.type'),
+                message: __('messages.request.type'),
             );
         }
 
-        if ($this->repository->hasAccounts($purchaseType)) {
-            return AjaxResponse::error(
-                message: __('messages.purchase_type.has_accounts'),
-            );
-        }
+        // if ($this->repository->hasAccounts($purchaseType)) {
+        //     return AjaxResponse::error(
+        //         message: __('messages.purchase_type.has_accounts'),
+        //     );
+        // }
 
         try {
             $this->repository->delete($purchaseType);
@@ -189,21 +191,21 @@ class PurchaseTypeController extends Controller
     }
 
     /** Restore */
-    public function restore(Request $request, string $uuid): JsonResponse
-    {
-        if (!$request->ajax()) {
-            return AjaxResponse::error(
-                message: __('messages.messages.request.type'),
-            );
-        }
+    // public function restore(Request $request, string $uuid): JsonResponse
+    // {
+    //     if (!$request->ajax()) {
+    //         return AjaxResponse::error(
+    //             message: __('messages.messages.request.type'),
+    //         );
+    //     }
 
-        try {
-            $this->repository->restoreByUuid($uuid);
-            return AjaxResponse::success(message: __('messages.purchase_type.restored'));
-        } catch (Exception $e) {
-            return AjaxResponse::error(message: __('messages.common.unexpected_error'), errors: $e->getMessage());
-        }
-    }
+    //     try {
+    //         $this->repository->restoreByUuid($uuid);
+    //         return AjaxResponse::success(message: __('messages.purchase_type.restored'));
+    //     } catch (Exception $e) {
+    //         return AjaxResponse::error(message: __('messages.common.unexpected_error'), errors: $e->getMessage());
+    //     }
+    // }
 
     /** List (DataTable) */
     public function list(): JsonResponse

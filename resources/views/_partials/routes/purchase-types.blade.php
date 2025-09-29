@@ -8,5 +8,7 @@
     const purchaseTypeRestore = (uuid) => "{{ route('purchase-types.restore', ':uuid') }}".replace(':uuid', uuid);
     const purchaseTypeList = "{{ route('purchase-types.list') }}";
     // Print and Export
+    const purchaseTypePrint   = "{{ route('purchase-types.print') }}";   
+    const purchaseTypeExportExcel   = "{{ route('purchase-types.export.excel') }}"; 
 
 </script>

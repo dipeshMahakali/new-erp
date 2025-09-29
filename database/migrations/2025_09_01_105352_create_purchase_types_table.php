@@ -14,18 +14,19 @@ return new class extends Migration
         Schema::create('purchase_types', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
+            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
 
             $table->string('name');
-            $table->foreignId('specify_account')->constrained('accounts')->onDelete('cascade');
-            $table->enum('taxation_type', ['taxable', 'exempt', 'reverse_charge', 'non_gst', 'zero_rated', 'nil_rated']);
-            $table->enum('region', ['local', 'inter_state']);
-
-            $table->decimal('sgst', 15, 2)->default(0);
-            $table->decimal('cgst', 15, 2)->default(0);
-            $table->decimal('igst', 15, 2)->default(0);
-
-
-            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+            // Foreign keys
+            $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
+            $table->enum('taxation_type',['taxable','exempt','nil_rated','zero_rated','non_gst']);
+            $table->enum('transaction_type',['domestic', 'import']);
+            $table->enum('region',['local','interstate']);
+            $table->decimal('sgst',10,2)->default(0);
+            $table->decimal('cgst',10,2)->default(0);
+            $table->decimal('igst',10,2)->default(0);
+            // Audit
+            $table->boolean('is_system')->default(false);
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
@@ -33,6 +34,8 @@ return new class extends Migration
             $table->boolean('status')->default(true);
             $table->softDeletes();
             $table->timestamps();
+            $table->unique(['company_id', 'name','deleted_at']);
+
         });
     }
 

@@ -138,12 +138,13 @@ return [
 
     'purchase_type' => [
         'name' => 'Enter Purchase Type Name',
-        'specify_account' => 'Enter Account Name',
-        'taxation_type' => 'Enter Taxation Type',
-        'region' => 'Enter Region',
-        'igst' => 'Integrated Tax (IGST) %',
-        'cgst' => 'Central Tax (CGST) %',
-        'sgst' => 'State/UT Tax (SGST) %',
+        'account_id' => 'Select Account',
+        'taxation_type' => 'Select Taxation Type',
+        'cgst' => 'Enter CGST %',
+        'sgst' => 'Enter SGST %',
+        'igst' => 'Enter IGST %',
+        'region' => 'Select Region',
+        'transaction_type' => 'Select Transaction Type',
     ],
      'item_group'=>[
         'name'=>'Enter Item Group Name'
