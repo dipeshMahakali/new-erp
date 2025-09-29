@@ -787,7 +787,7 @@
     "isEntry": true
   },
   "resources/assets/js/main.js": {
-    "file": "assets/main-Du_T4U81.js",
+    "file": "assets/main-DtjObJsZ.js",
     "name": "main",
     "src": "resources/assets/js/main.js",
     "isEntry": true
@@ -3242,7 +3242,7 @@
     "isEntry": true
   },
   "resources/assets/vendor/js/menu.js": {
-    "file": "assets/menu-Cc3Gq5JA.js",
+    "file": "assets/menu-DdyaizwQ.js",
     "name": "menu",
     "src": "resources/assets/vendor/js/menu.js",
     "isEntry": true
@@ -3934,7 +3934,7 @@
     "isEntry": true
   },
   "resources/assets/vendor/scss/core.scss": {
-    "file": "assets/core-VPPCZPcM.css",
+    "file": "assets/core-RFfch1GJ.css",
     "src": "resources/assets/vendor/scss/core.scss",
     "isEntry": true
   },
@@ -4081,7 +4081,7 @@
     "isEntry": true
   },
   "resources/js/auth/login.js": {
-    "file": "assets/login-BUTpGli4.js",
+    "file": "assets/login-DvjSd-BL.js",
     "name": "login",
     "src": "resources/js/auth/login.js",
     "isEntry": true
@@ -4092,12 +4092,6 @@
     "src": "resources/js/auth/register.js",
     "isEntry": true
   },
-  "resources/js/company.js": {
-    "file": "assets/company-BtPGuL9N.js",
-    "name": "company",
-    "src": "resources/js/company.js",
-    "isEntry": true
-  },
   "resources/js/laravel-user-management.js": {
     "file": "assets/laravel-user-management-Cxu_LAn_.js",
     "name": "laravel-user-management",
@@ -4105,7 +4099,7 @@
     "isEntry": true
   },
   "resources/js/master/account-group.js": {
-    "file": "assets/account-group-CY7JfOLk.js",
+    "file": "assets/account-group-C9FUHQCW.js",
     "name": "account-group",
     "src": "resources/js/master/account-group.js",
     "isEntry": true,
@@ -4115,7 +4109,7 @@
     ]
   },
   "resources/js/master/account.js": {
-    "file": "assets/account-C3ep1S0U.js",
+    "file": "assets/account-SjyL-IsZ.js",
     "name": "account",
     "src": "resources/js/master/account.js",
     "isEntry": true,
@@ -4125,19 +4119,29 @@
     ]
   },
   "resources/js/master/bill-sundry.js": {
-    "file": "assets/bill-sundry-l0sNRNKZ.js",
+    "file": "assets/bill-sundry-BTor-wCT.js",
     "name": "bill-sundry",
     "src": "resources/js/master/bill-sundry.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "resources/js/master/common.js",
+      "_data-table-DJZa9gLX.js"
+    ]
   },
   "resources/js/master/common.js": {
-    "file": "assets/common-B-J2sR-N.js",
+    "file": "assets/common-WlKrzy5v.js",
     "name": "common",
     "src": "resources/js/master/common.js",
     "isEntry": true
   },
+  "resources/js/master/company.js": {
+    "file": "assets/company-Blq3spjG.js",
+    "name": "company",
+    "src": "resources/js/master/company.js",
+    "isEntry": true
+  },
   "resources/js/master/item.js": {
-    "file": "assets/item-d81CilZE.js",
+    "file": "assets/item-CgEQ4iEm.js",
     "name": "item",
     "src": "resources/js/master/item.js",
     "isEntry": true,
@@ -4147,7 +4151,7 @@
     ]
   },
   "resources/js/master/tax-category.js": {
-    "file": "assets/tax-category-v5q7RBGD.js",
+    "file": "assets/tax-category-B7IZizOB.js",
     "name": "tax-category",
     "src": "resources/js/master/tax-category.js",
     "isEntry": true,
@@ -4157,7 +4161,7 @@
     ]
   },
   "resources/js/master/unit-conversion.js": {
-    "file": "assets/unit-conversion-BnBGWp9c.js",
+    "file": "assets/unit-conversion-CZ3vClcg.js",
     "name": "unit-conversion",
     "src": "resources/js/master/unit-conversion.js",
     "isEntry": true,
@@ -4167,7 +4171,7 @@
     ]
   },
   "resources/js/master/unit.js": {
-    "file": "assets/unit-CdY6EZie.js",
+    "file": "assets/unit-D2L6s4Dg.js",
     "name": "unit",
     "src": "resources/js/master/unit.js",
     "isEntry": true,

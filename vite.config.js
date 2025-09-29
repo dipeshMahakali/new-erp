@@ -72,8 +72,8 @@ export default defineConfig({
         //======================= Custom JS Files ================================
         'resources/js/auth/login.js',
         'resources/js/auth/register.js',
-        'resources/js/company.js',
-        //>>>>>>>>>>>>>>>>>>Master Js Files>>>>>>>>>>>>>>>>>>>>>>
+        //>>>>>>>>>>>>>>>>>>Start Master Js Files>>>>>>>>>>>>>>>>>>>>>>
+        'resources/js/master/company.js',
         'resources/js/master/common.js',
         'resources/js/master/tax-category.js',
         'resources/js/master/account-group.js',
@@ -82,6 +82,7 @@ export default defineConfig({
         'resources/js/master/unit-conversion.js',
         'resources/js/master/item.js',
         'resources/js/master/bill-sundry.js',
+        //>>>>>>>>>>>>>>>>>>End Master Js Files>>>>>>>>>>>>>>>>>>>>>>
         
       ],
       refresh: true
