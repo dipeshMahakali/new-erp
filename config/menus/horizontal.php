@@ -370,11 +370,26 @@ return [
                 ],
                 
                 [
-                    'url' => 'masters/elements',
-                    'name' => 'Elements',
-                    'icon' => 'menu-icon icon-base ti tabler-atom',
-                    'slug' => 'elements.index',
-                    'permission' => 'element.list',
+                    'name' => 'Dairy Analysis Parameter',
+                    'icon' => 'menu-icon icon-base ti tabler-home',
+                    'slug' => ['elements.index', 'dairy-analysis.index'],
+                    'permission' => ['unit.list', 'dairy_analysis.list'],
+                    'submenu' => [
+                        [
+                            'url' => 'masters/elements',
+                            'name' => 'Elements',
+                            'icon' => 'menu-icon icon-base ti tabler-atom',
+                            'slug' => 'elements.index',
+                            'permission' => 'element.list',
+                        ],
+                        [
+                            'url' => 'masters/dairy-analysis',
+                            'name' => 'Dairy Analysis Parameter',
+                            'icon' => 'menu-icon icon-base ti tabler-home-2',
+                            'slug' => 'dairy-analysis.index',
+                            'permission' => 'dairy_analysis.list',
+                        ],
+                    ],
                 ],
                 
             ],

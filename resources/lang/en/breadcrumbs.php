@@ -48,4 +48,8 @@ return [
     'element' => [
         'index'  => 'Element Group List',
     ],
+
+    'dairy_analysis' => [
+        'index'  => 'Element Group List',
+    ],
 ];
