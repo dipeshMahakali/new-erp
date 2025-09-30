@@ -74,7 +74,7 @@ class AccountExport implements FromView, WithEvents
 
        $this->totalColumn = $rows->isNotEmpty() ? count($rows->first()) : 0;
 
-        return view('pages.masters.account-group.export', [
+        return view('pages.masters.account.export', [
             'companyName' => $this->company->print_name,
             'gstNumber'       => $this->company->gst_number,
             'reportTitle' => 'Account Report',

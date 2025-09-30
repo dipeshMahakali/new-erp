@@ -1,10 +1,11 @@
 @php
 $data = $modalData['data'] ?? null;
 $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
+$selectedBrokerGroupeId = $modalData['selected_broker_group_id'] ?? null;
 @endphp
 
 <!-- Modal Start -->
-<x-modal id="broker_modal" :title="$modalData['title'] ?? ''" size="modal-xl" :footer-buttons="[
+<x-modal id="broker_modal" :title="$modalData['title'] ?? ''" size="modal-fullscreen" :footer-buttons="[
         [
             'type' => 'submit',
             'form' => 'broker_form',
@@ -35,43 +36,32 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         <x-form-fieldset title="{{ __('labels.broker.general_details') }}" fieldset-class="border rounded p-3 mb-3"
             legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
             <div class="row">
-                <x-form-field-wrapper class="col-lg-5 col-12" :label="__('labels.broker.name')" :required="true">
+                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.name')" :required="true">
                     <x-input type="text" name="name" id="name" :placeholder="__('placeholders.broker.name')"
                         :data="$data" data-key="name" :form-mode="$formMode" />
                 </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.broker.print_name')" :required="true">
+                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.print_name')" :required="true">
                     <x-input type="text" name="print_name" id="print_name"
                         :placeholder="__('placeholders.broker.print_name')" :data="$data" data-key="print_name"
                         :form-mode="$formMode" />
                 </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.account_group_id')"
+                <x-form-field-wrapper class="col-lg-1 col-12" :label="__('labels.account.party_type')"
+                :required="true">
+                    <x-select id="party_type" name="party_type"
+                        :placeHolder="__('placeholders.account.party_type')"
+                        :options="collect(['broker' => 'Broker'])"
+                        :selected="$data->party_type ?? 'broker'"  :disabled="$formMode === 'view'"
+                        class="" />
+                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.account_group_id')"
                 :required="true">
                     <x-select id="account_group_id" name="account_group_id"
                         :placeHolder="__('placeholders.broker.account_group_id')"
                         :options="collect($modalData['accountGroups']->pluck('name', 'id'))"
-                        :selected="$data->account_group_id ?? ''"  :disabled="$formMode === 'view'"
+                        :selected="$data->account_group_id ?? $selectedBrokerGroupeId"  :disabled="$formMode === 'view'"
                         class="" />
                 </x-form-field-wrapper>
-            </div>
-            <div class="row">
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.pan')" >
-                    <x-input type="text" name="pan" id="pan" :placeholder="__('placeholders.broker.pan')" :data="$data"
-                        data-key="pan" :form-mode="$formMode" />
-                </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.mobile_number')"
-                    >
-                    <x-input type="number" name="mobile_number" id="mobile_number"
-                        :placeholder="__('placeholders.broker.mobile_number')" :data="$data" data-key="mobile_number"
-                        :form-mode="$formMode" />
-                </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.broker.email')" :required="true">
-                    <x-input type="text" name="email" id="email" :placeholder="__('placeholders.broker.email')"
-                        :data="$data" data-key="email" :form-mode="$formMode" />
-                </x-form-field-wrapper>
-            </div>
-            <div class="row">
-                {{-- Account Balance --}}
-                <x-form-field-wrapper class="col-lg-5 col-12">
+                <x-form-field-wrapper class="col-lg-3 col-12">
                     <div class="d-flex align-items-center gap-1">
                         <div class="col-9">
                             <x-label for="opening_balance" :text="__('labels.account.opening_balance')" :required="true"/> <span
@@ -99,8 +89,23 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         </div>
                     </div>
                 </x-form-field-wrapper>
-                {{-- Is Bill Wise --}}
-                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.is_billwise')" :required="true">
+            </div>
+            <div class="row">
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.pan')" >
+                    <x-input type="text" name="pan" id="pan" :placeholder="__('placeholders.broker.pan')" :data="$data?->taxDetail"
+                        data-key="pan" :form-mode="$formMode" />
+                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.mobile_number')"
+                    >
+                    <x-input type="number" name="mobile_number" id="mobile_number"
+                        :placeholder="__('placeholders.broker.mobile_number')" :data="$data" data-key="mobile_number"
+                        :form-mode="$formMode" />
+                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.email')" :required="true">
+                    <x-input type="text" name="email" id="email" :placeholder="__('placeholders.broker.email')"
+                        :data="$data" data-key="email" :form-mode="$formMode" />
+                </x-form-field-wrapper>
+                <x-form-field-wrapper class="col-lg-1 col-12" :label="__('labels.broker.is_billwise')" :required="true">
                     @php
                     $isBillWise = config('constants.is_bill_wise');
                     @endphp
@@ -108,56 +113,51 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         :placeHolder="__('placeholders.broker.is_billwise')" :selected="$data->is_billwise ?? 'yes' "
                         :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
-            </div>
-            <div class="row">
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.country_id')" >
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.country_id')" >
                     <x-select id="country_id" name="country_id" :placeHolder="__('placeholders.broker.country_id')"
                         :options="collect($modalData['countries']->pluck('name', 'id'))"
-                        :selected="$data->country_id ?? ''"  :disabled="$formMode === 'view'"
+                        :selected="$data->country_id ?? 1"  :disabled="$formMode === 'view'"
                         class="" />
                 </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.state_id')" >
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.state_id')" >
                     <x-select id="state_id" name="state_id" :placeHolder="__('placeholders.broker.state_id')"
-                        :options="collect($modalData['states']->pluck('name', 'id'))" :selected="$data->state_id ?? ''"
+                        :options="collect($modalData['states']->pluck('name', 'id'))" :selected="$data->state_id  ?? session('company_state_id')"
                          :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
-
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.city')" >
+            </div>
+            <div class="row">
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.city')" >
                     <x-input type="text" name="city" id="city" :placeholder="__('placeholders.broker.city')"
                         :data="$data" data-key="city" :form-mode="$formMode" />
                 </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.postal_code')" >
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.postal_code')" >
                     <x-input type="number" name="postal_code" id="postal_code"
                         :placeholder="__('placeholders.broker.postal_code')" :data="$data" data-key="postal_code"
                         :form-mode="$formMode" />
                 </x-form-field-wrapper>
-            </div>
-            <div class="row">
-                <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.broker.address_one')" >
+                <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.broker.address_one')" >
                     <x-input type="text" name="address_one" id="address_one"
                         :placeholder="__('placeholders.broker.address_one')" :data="$data" data-key="address_one"
                         :form-mode="$formMode" />
                 </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.broker.address_two')" >
+                <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.broker.address_two')" >
                     <x-input type="text" name="address_two" id="address_two"
                         :placeholder="__('placeholders.broker.address_two')" :data="$data" data-key="address_two"
                         :form-mode="$formMode" />
                 </x-form-field-wrapper>
-
-
-
             </div>
         </x-form-fieldset>
         <x-form-fieldset title="{{ __('labels.broker.commission_details') }}" fieldset-class="border rounded p-3 mb-3"
             legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
             <div class="row">
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.sale_commission_rate')"
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.sale_commission_rate')"
                     >
                     <x-input type="number" name="sale_commission_rate" id="sale_commission_rate"
-                        :placeholder="__('placeholders.broker.sale_commission_rate')" class="decimal" :data="$data"
+                        :placeholder="__('placeholders.broker.sale_commission_rate')" class="decimal" 
+                        value="{{ $data?->preference?->sale_commission_rate ?? '0.00' }}"
                         data-key="sale_commission_rate" :form-mode="$formMode" />
                 </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.sale_unit_id')"
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.sale_unit_id')"
                     >
                     <x-select id="sale_unit_id" name="sale_unit_id"
                         :placeHolder="__('placeholders.broker.sale_unit_id')"
@@ -165,13 +165,14 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         :selected="$data->sale_unit_id ?? ''"  :disabled="$formMode === 'view'"
                         class="" />
                 </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.purchase_commission_rate')"
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.purchase_commission_rate')"
                     >
                     <x-input type="number" name="purchase_commission_rate" id="purchase_commission_rate"
-                        :placeholder="__('placeholders.broker.purchase_commission_rate')" class="decimal" :data="$data"
+                        :placeholder="__('placeholders.broker.purchase_commission_rate')" class="decimal"
+                        value="{{ $data?->preference?->purchase_commission_rate ?? '0.00' }}"
                         data-key="purchase_commission_rate" :form-mode="$formMode" />
                 </x-form-field-wrapper>
-                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.purchase_unit_id')"
+                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.purchase_unit_id')"
                     >
                     <x-select id="purchase_unit_id" name="purchase_unit_id"
                         :placeHolder="__('placeholders.broker.purchase_unit_id')"
@@ -184,29 +185,29 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         <x-form-fieldset title="{{ __('labels.broker.bank_details') }}" fieldset-class="border rounded p-3 mb-3"
             legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
             <div class="row">
-                <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.broker.bank_name')" >
+                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.bank_name')" >
                     <x-input type="text" name="bank_name" id="bank_name"
-                        :placeholder="__('placeholders.broker.bank_name')" :data="$data" data-key="bank_name"
+                        :placeholder="__('placeholders.broker.bank_name')" :data="$data?->bankDetail" data-key="bank_name"
                         :form-mode="$formMode" />
                 </x-form-field-wrapper>
 
-                <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.broker.bank_branch_name')"
+                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.bank_branch_name')"
                     >
                     <x-input type="text" name="bank_branch_name" id="bank_branch_name"
-                        :placeholder="__('placeholders.broker.bank_branch_name')" :data="$data"
+                        :placeholder="__('placeholders.broker.bank_branch_name')" :data="$data?->bankDetail"
                         data-key="bank_branch_name" :form-mode="$formMode" />
                 </x-form-field-wrapper>
 
-                <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.broker.bank_account_number')"
+                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.bank_account_number')"
                     >
                     <x-input type="number" name="bank_account_number" id="bank_account_number"
-                        :placeholder="__('placeholders.broker.bank_account_is_bill_wisenumber')" :data="$data"
+                        :placeholder="__('placeholders.broker.bank_account_number')" :data="$data?->bankDetail"
                         data-key="bank_account_number" :form-mode="$formMode" />
                 </x-form-field-wrapper>
 
-                <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.broker.bank_ifsc')" >
+                <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.broker.bank_ifsc')" >
                     <x-input type="text" name="bank_ifsc" id="bank_ifsc"
-                        :placeholder="__('placeholders.broker.bank_ifsc')" :data="$data" data-key="bank_ifsc"
+                        :placeholder="__('placeholders.broker.bank_ifsc')" :data="$data?->bankDetail" data-key="bank_ifsc"
                         :form-mode="$formMode" />
                 </x-form-field-wrapper>
             </div>
@@ -231,6 +232,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 print_name: { validators: { notEmpty: { message: 'Please enter broker name' } } },
                 account_group_id: { validators: { notEmpty: { message: 'Please Select Group Type' } } },
                 opening_type: { validators: { notEmpty: { message: 'Enter Type' } } },
+                party_type: { validators: { notEmpty: { message: 'Select Party Type' } } },
                 mobile_number: {
                     validators: {
                             regexp: {
@@ -309,7 +311,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         $('.text-danger').remove();
                         if(xhr.status === 422) {
                             $.each(xhr.responseJSON.errors, function(key, messages) {
-                                let input = $(`#item_form [name="${key}"]`);
+                                let input = $(`#broker_form [name="${key}"]`);
                                 if(input.length) input.after(`<span class="text-danger">${messages[0]}</span>`);
                             });
                         } else {
@@ -348,6 +350,46 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                     }
                 });
             });
+        });
+        $(document).on('input', '#opening_balance', function() {
+            let value = $(this).val();
+
+            // Remove negative sign
+            if (value < 0) {
+                $(this).val(Math.abs(value));
+            }
+        });
+
+          $(document).on("input", "#pan", function () {
+                let value = $(this).val();
+
+                if (value) {
+                value = value.toUpperCase();
+                $(this).val(value);
+                }
+            });
+
+
+        $(document).on('input', '.balance-type', function() {
+                let value = $(this).val().toUpperCase(); 
+            if (value !== 'D' && value !== 'C') {
+                value = '';
+                 notyf.open({
+                    type: 'warning',
+                    message: 'only D or C allowed!'
+                });
+            }
+            $(this).val(value);
+            $(this).select();
+        });
+
+        $(document).on('input', '#email', function () {
+            let value = $(this).val();
+
+            if (value) {
+                value = value.toLowerCase();
+                $(this).val(value);
+            }
         });
 
         $(document).on('input', '#name', function () {

@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
-    broker_table: ['80px', '120px', '300px', '150px', '300px', '180px', '180px', '160px', '110px','150px', '150px']
+    broker_table: ['80px', '120px', '300px', '150px', '300px', '180px', '180px', '160px', '110px','160px', '160px']
   };
 
   injectDataTableCSS(tableConfigs);

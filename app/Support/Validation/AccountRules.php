@@ -97,10 +97,14 @@ class AccountRules
     public static function preferenceDetail(): array
     {
         return [
-            'sale_type_id'      => ['nullable', 'exists:sale_types,id'],
-            'purchase_type_id'  => ['nullable', 'exists:purchase_types,id'],
-            'credit_limit'      => ['nullable', 'numeric', 'min:0'],
-            'credit_days'       => ['nullable', 'integer', 'min:0'],
+            'sale_type_id'                  => ['nullable', 'exists:sale_types,id'],
+            'purchase_type_id'              => ['nullable', 'exists:purchase_types,id'],
+            'credit_limit'                  => ['nullable', 'numeric', 'min:0'],
+            'credit_days'                   => ['nullable', 'integer', 'min:0'],
+            'purchase_commission_rate'      => ['nullable', 'numeric'],
+            'sale_commission_rate'          => ['nullable', 'numeric'],
+            'sale_unit_id'                  => ['nullable', 'exists:units,id'],
+            'purchase_unit_id'              => ['nullable', 'exists:units,id'],
         ];
     }
 }

@@ -27,6 +27,7 @@ use App\Http\Controllers\AccountGroupExportController;
 use App\Http\Controllers\BrokerController;
 use App\Http\Controllers\ItemGroupController;
 use App\Http\Controllers\PurchaseTypeExportController;
+use App\Http\Controllers\BrokerExportController;
 
 Route::middleware('auth')->group(
    function () {
@@ -244,6 +245,10 @@ Route::middleware('auth')->group(
                Route::get('/{broker}/show', [BrokerController::class, 'show'])->name('show');
                Route::post('/{broker}/restore', [BrokerController::class, 'restore'])->name('restore');
                Route::get('/list', [BrokerController::class, 'list'])->name('list');
+
+               // Print and Export
+               Route::get('/print', [BrokerExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [BrokerExportController::class, 'exportExcel'])->name('export.excel');
 
             });
 

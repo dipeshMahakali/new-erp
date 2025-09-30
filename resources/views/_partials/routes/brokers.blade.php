@@ -8,4 +8,7 @@
   const brokerRestore = (uuid) => "{{ route('brokers.restore', ':uuid') }}".replace(':uuid', uuid);
   const brokerList = "{{ route('brokers.list') }}";
 
+  // Print and Export
+  const brokerPrint   = "{{ route('brokers.print') }}";   
+  const brokerExportExcel   = "{{ route('brokers.export.excel') }}"; 
 </script>
