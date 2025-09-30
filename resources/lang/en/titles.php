@@ -122,4 +122,12 @@ return [
     'page_title' => 'Element | Master',
   ],
 
+  'dairy_analysis' => [
+    'list' => 'Dairy Analysis List',
+    'add' => 'Add Dairy Analysis',
+    'edit' => 'Edit Dairy Analysis',
+    'view' => 'View Dairy Analysis',
+    'page_title' => 'Dairy Analysis | Master',
+  ],
+
 ];
