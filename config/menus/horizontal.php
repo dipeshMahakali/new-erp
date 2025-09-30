@@ -289,7 +289,7 @@ return [
                     'url' => 'masters/conditions',
                     'name' => 'Conditions',
                     'icon' => 'menu-icon icon-base ti tabler-check',
-                    'slug' => 'condition.index',
+                    'slug' => 'conditions.index',
                     'permission' => 'condition.list',
                 ],
                 [
