@@ -89,3 +89,8 @@
 @if (Route::is('elements.*'))
     @include('_partials.routes.elements')
 @endif
+
+<!-- Dairy Analysis -->
+@if (Route::is('dairy-analysis.*'))
+    @include('_partials.routes.dairy-analysis')
+@endif

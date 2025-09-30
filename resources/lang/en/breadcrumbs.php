@@ -50,7 +50,7 @@ return [
     ],
 
     'dairy_analysis' => [
-        'index'  => 'Element Group List',
+        'index'  => 'Dairy Analysis Group List',
     ],
 
     'purchase_order' => [

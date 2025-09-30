@@ -291,5 +291,19 @@ return [
     'delivery_days'  => 'Delivery Days',
     'destination_id' => 'Destination',
 
-  ]
+  ],
+  'dairy_analysis' => [
+    'condition' => 'Condition',
+    'element' => 'Element',
+    'range' => 'Range',
+    'dairy_analysis_parameter_details' => 'Dairy Analysis Parameter Details',
+    'analysis_parameter_details'=>'Analysis Parameter Details',
+    'guarantee'=>'Guarantee',
+    'from'=>'From',
+    'to'=>'To',
+    'difference'=>'Difference',
+    'rebate'=>'Rebate',
+    'premium'=>'Premium',
+  ],
+
 ];

@@ -209,5 +209,12 @@ return [
         'range' => 'Enter Range',
     ],
 
+    'dairy_analysis' => [
+        'condition' => 'Select Dairy Analysis Condition',
+        'element' => 'Select Dairy Analysis Element',
+        'guarantee' => 'Enter Guarantee ',
+    ],
+
+
     //===================End Master Module ===================//
 ];

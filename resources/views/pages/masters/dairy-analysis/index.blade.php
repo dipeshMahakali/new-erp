@@ -63,7 +63,7 @@
 
     </div>
 </div>
-@canany(['tax_category.create', 'tax_category.print', 'tax_category.export'])
+@canany(['dairy_analysis.create', 'dairy_analysis.print', 'dairy_analysis.export'])
 <div class="card mb-3 shadow-sm">
     <div class="card-body p-3">
         <div class="row align-items-center">
@@ -75,23 +75,23 @@
 
             <!-- Right side: Add button -->
             <div class="col-md-3 d-flex justify-content-md-end gap-2 mt-md-0 mt-2">
-                @can('tax_category.create')
-                <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="add_tax_category"
+                @can('dairy_analysis.create')
+                <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="add_dairy_analysis"
                     class="btn btn-primary btn-sm fw-bold" />
                 @endcan
-                @canany(['tax_category.print', 'tax_category.export', 'tax_category.csv'])
+                @canany(['dairy_analysis.print', 'dairy_analysis.export', 'dairy_analysis.csv'])
                 <x-export-dropdown
-                    :permissions="['tax_category.print', 'tax_category.export']"
+                    :permissions="['dairy_analysis.print', 'dairy_analysis.export']"
                     label="Export" :actions="[
                                   [
                                       'label' => 'Print',
-                                      'permission' => 'tax_category.print',
+                                      'permission' => 'dairy_analysis.print',
                                       'id' => 'export_print_btn',
                                       'format' => 'print',
                                   ],
                                   [
                                       'label' => 'Excel',
-                                      'permission' => 'tax_category.export',
+                                      'permission' => 'dairy_analysis.export',
                                       'id' => 'export_xlsx_btn',
                                       'format' => 'xlsx',
                                   ],
@@ -105,17 +105,19 @@
 {{-- Data Table --}}
 <div class="card">
     <div class="card-datatable table-responsive pt-0">
-        <table id="tax_category_table" class="table data-table">
+        <table id="dairy_analysis_table" class="table data-table">
             <thead>
                 <tr>
                     <th class="text-nowrap">Sr No.</th>
                     <th>Action</th>
-                    <th>Name</th>
-                    <th>Type</th>
-                    <th class="text-nowrap">Zero Rate Type</th>
-                    <th>IGST</th>
-                    <th>CGST</th>
-                    <th>SGST</th>
+                    <th>Condition</th>
+                    <th>Element</th>
+                    <th>Guarantee</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Difference</th>
+                    <th>Rebate</th>
+                    <th>Premium</th>
                     <th>STATUS</th>
                     <th class="text-nowrap">Created By</th>
                     <th class="text-nowrap">Updated By</th>
@@ -126,6 +128,6 @@
 </div>
 
 {{-- Modal Section --}}
-<div id="tax_category_modal_section"></div>
+<div id="dairy_analysis_modal_section"></div>
 
 @endsection

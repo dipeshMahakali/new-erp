@@ -26,6 +26,8 @@ use App\Http\Controllers\PurchaseTypeExportController;
 use App\Http\Controllers\BrokerExportController;
 use App\Http\Controllers\ElementController;
 use App\Http\Controllers\ElementExportController;
+use App\Http\Controllers\DairyAnalysisController;
+use App\Http\Controllers\DairyAnalysisExportController;
 
 Route::prefix('tax-categories')->as('tax-categories.')->group(function () {
     Route::get('/', [TaxCategoryController::class, 'index'])->name('index');
@@ -244,4 +246,19 @@ Route::prefix('elements')->as('elements.')->group(function () {
     // Print and Export
     Route::get('/print', [ElementExportController::class, 'print'])->name('print');
     Route::get('/export-excel', [ElementExportController::class, 'exportExcel'])->name('export.excel');
+});
+
+Route::prefix('dairy-analysis')->as('dairy-analysis.')->group(function () {
+    Route::get('/', [DairyAnalysisController::class, 'index'])->name('index');
+    Route::get('/create', [DairyAnalysisController::class, 'create'])->name('create');
+    Route::post('/', [DairyAnalysisController::class, 'store'])->name('store');
+    Route::get('/{element}/edit', [DairyAnalysisController::class, 'edit'])->name('edit');
+    Route::put('/{element}', [DairyAnalysisController::class, 'update'])->name('update');
+    Route::delete('/{element}', [DairyAnalysisController::class, 'destroy'])->name('destroy');
+    Route::get('/{element}/show', [DairyAnalysisController::class, 'show'])->name('show');
+    Route::post('/{element}/restore', [DairyAnalysisController::class, 'restore'])->name('restore');
+    Route::get('/list', [DairyAnalysisController::class, 'list'])->name('list');
+    // Print and Export
+    Route::get('/print', [DairyAnalysisExportController::class, 'print'])->name('print');
+    Route::get('/export-excel', [DairyAnalysisExportController::class, 'exportExcel'])->name('export.excel');
 });
