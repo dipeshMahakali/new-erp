@@ -289,7 +289,7 @@ return [
                     'url' => 'masters/conditions',
                     'name' => 'Conditions',
                     'icon' => 'menu-icon icon-base ti tabler-check',
-                    'slug' => 'condition.index',
+                    'slug' => 'conditions.index',
                     'permission' => 'condition.list',
                 ],
                 [
@@ -369,7 +369,13 @@ return [
                     ],
                 ],
                 
-
+                [
+                    'url' => 'masters/elements',
+                    'name' => 'Elements',
+                    'icon' => 'menu-icon icon-base ti tabler-atom',
+                    'slug' => 'elements.index',
+                    'permission' => 'element.list',
+                ],
                 
             ],
 

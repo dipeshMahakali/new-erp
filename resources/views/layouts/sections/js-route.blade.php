@@ -85,3 +85,7 @@
 @include('_partials.routes.conditions')
 @endif
 
+<!-- Element -->
+@if (Route::is('elements.*'))
+    @include('_partials.routes.elements')
+@endif

@@ -45,4 +45,7 @@ return [
         'index'  => 'Condition List',
     ],
     
+    'element' => [
+        'index'  => 'Element Group List',
+    ],
 ];

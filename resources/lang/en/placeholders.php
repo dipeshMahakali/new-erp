@@ -203,6 +203,11 @@ return [
         'print_name'=>'Enter Print Name',
     ],
 
-    
+    'element' => [
+        'name' => 'Enter Element Name',
+        'print_name' => 'Enter Element Print Name',
+        'range' => 'Enter Range',
+    ],
+
     //===================End Master Module ===================//
 ];

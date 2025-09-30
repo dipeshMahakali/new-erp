@@ -28,6 +28,8 @@ use App\Http\Controllers\BrokerController;
 use App\Http\Controllers\ItemGroupController;
 use App\Http\Controllers\PurchaseTypeExportController;
 use App\Http\Controllers\BrokerExportController;
+use App\Http\Controllers\ElementController;
+use App\Http\Controllers\ElementExportController;
 
 Route::middleware('auth')->group(
    function () {
@@ -267,6 +269,22 @@ Route::middleware('auth')->group(
                Route::get('/export-excel', [ConditionExportController::class, 'exportExcel'])->name('export.excel');
 
             });
+
+            Route::prefix('elements')->as('elements.')->group(function () {
+               Route::get('/', [ElementController::class, 'index'])->name('index');
+               Route::get('/create', [ElementController::class, 'create'])->name('create');
+               Route::post('/', [ElementController::class, 'store'])->name('store');
+               Route::get('/{element}/edit', [ElementController::class, 'edit'])->name('edit');
+               Route::put('/{element}', [ElementController::class, 'update'])->name('update');
+               Route::delete('/{element}', [ElementController::class, 'destroy'])->name('destroy');
+               Route::get('/{element}/show', [ElementController::class, 'show'])->name('show');
+               Route::post('/{element}/restore', [ElementController::class, 'restore'])->name('restore');
+               Route::get('/list', [ElementController::class, 'list'])->name('list');
+               // Print and Export
+               Route::get('/print', [ElementExportController::class, 'print'])->name('print');
+               Route::get('/export-excel', [ElementExportController::class, 'exportExcel'])->name('export.excel');
+            });
+
          });
       });
 
