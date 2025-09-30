@@ -52,4 +52,9 @@ return [
     'dairy_analysis' => [
         'index'  => 'Element Group List',
     ],
+
+    'purchase_order' => [
+        'index'  => 'Purchase Order List',
+        'create'  => 'Purchase Order Add',
+    ],
 ];

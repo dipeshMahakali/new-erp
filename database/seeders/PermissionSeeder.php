@@ -39,6 +39,9 @@ class PermissionSeeder extends Seeder
 
             'dairy_analysis' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
 
+            'purchase_order' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+
+
 
             
         ];

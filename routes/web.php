@@ -5,6 +5,7 @@ use App\Http\Controllers\LookupController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\CompanySwitchController;
+use App\Http\Controllers\PurchaseOrderController;
 
 Route::middleware('auth')->group(
    function () {
@@ -34,6 +35,20 @@ Route::middleware('auth')->group(
 
          Route::prefix('masters')->group(function () {
             require __DIR__ . '/master.php';
+         });
+
+         Route::prefix('vouchers')->group(function () {
+            Route::prefix('purchase-orders')->as('purchase-orders.')->group(function () {
+               Route::get('/', [PurchaseOrderController::class, 'index'])->name('index');
+               Route::get('/create', [PurchaseOrderController::class, 'create'])->name('create');
+               Route::post('/', [PurchaseOrderController::class, 'store'])->name('store');
+               Route::get('/{purchaseOrder}/edit', [PurchaseOrderController::class, 'edit'])->name('edit');
+               Route::put('/{purchaseOrder}', [PurchaseOrderController::class, 'update'])->name('update');
+               Route::delete('/{purchaseOrder}', [PurchaseOrderController::class, 'destroy'])->name('destroy');
+               Route::get('/{purchaseOrder}/show', [PurchaseOrderController::class, 'show'])->name('show');
+               Route::post('/{purchaseOrder}/restore', [PurchaseOrderController::class, 'restore'])->name('restore');
+               Route::get('/list', [PurchaseOrderController::class, 'list'])->name('list');
+           });
          });
       });
    }

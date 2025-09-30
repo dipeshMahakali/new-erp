@@ -130,4 +130,12 @@ return [
     'page_title' => 'Dairy Analysis | Master',
   ],
 
+  'purchase_order' => [
+    'list' => 'Purchase Order List',
+    'add' => 'Add Purchase Order',
+    'edit' => 'Edit Purchase Order',
+    'view' => 'View Purchase Order',
+    'page_title' => 'Purchase Order | Voucher',
+  ],
+
 ];

@@ -392,7 +392,20 @@ return [
             ],
 
         ],
-
+        [
+            'name' => 'Purchase',
+            'icon' => 'menu-icon icon-base ti tabler-shopping-cart',
+            'slug' => 'purchase',
+            'submenu' => [
+                [
+                    'name' => 'Purchase Orders',
+                    'url' => 'vouchers/purchase-orders/create',
+                    'icon' => 'menu-icon icon-base ti tabler-file-text',
+                    'slug' => 'purchase-orders.create',
+                    'permission' => 'purchase_order.create',
+                ],
+            ],
+        ],
         [
             'name' => 'Administration',
             'icon' => 'menu-icon icon-base ti tabler-database',
