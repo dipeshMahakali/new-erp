@@ -259,10 +259,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   select2Ids.forEach((element) => {
     let id = `#${element}`;
-    $(id).select2();
-    $(id).select2({
-      dropdownParent: $('#company_form')
-  });
+    $(id).each(function () {
+      var $this = $(this);
+      $this.wrap('<div class="position-relative"></div>').select2({
+        dropdownParent: $this.parent()
+      });
+    });
 
     $(id).on("select2:open", function () {
       let searchInput = $(this)

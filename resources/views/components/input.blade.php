@@ -16,7 +16,7 @@
         </label>
     @endif
 
-    <input 
+    <input  onfocus="this.placeholder=''" 
         @foreach($inputAttributes as $key => $value)
             @if(is_bool($value))
                 @if($value) {{ $key }} @endif

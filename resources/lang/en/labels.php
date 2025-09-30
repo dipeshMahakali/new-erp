@@ -282,10 +282,10 @@ return [
     'element_details' => 'Element Detail',
   ],
 
-  'purchase-order'   => [
+  'purchase_order'   => [
     'po_number'      => 'PO Number',
     'date'           => 'Date',
-    'contract_no'    => 'Contract No.',
+    'contract_number'    => 'Contract No.',
     'broker_id'      => 'Broker Name',
     'account_id'     => 'Supplier Name',
     'delivery_days'  => 'Delivery Days',

@@ -215,6 +215,15 @@ return [
         'guarantee' => 'Enter Guarantee ',
     ],
 
+    'purchase_order'   => [
+        'po_number'      => 'Enter PO No.',
+        'date'           => 'Date',
+        'contract_number'=> 'Contract No.',
+        'broker_id'      => 'Select Broker',
+        'account_id'     => 'Select Supplier',
+        'delivery_days'  => 'Enter Delivery Days',
+        'destination_id' => 'Enter Destination',
+    ],  
 
     //===================End Master Module ===================//
 ];

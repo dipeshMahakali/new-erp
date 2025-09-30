@@ -15,10 +15,13 @@
 ])
 <style>
     .purchase-order-container {
-        max-width: 1600px;
-        margin: auto;
+        max-width: 1400px;
+         margin: auto;
+    }
+
+    .purchase-order-body {
+       
         background-color: #E3F2FD !important;
-        color: #E65100 !important;
     }
 </style>
 @endsection
@@ -43,12 +46,15 @@
 @vite(['resources/js/voucher/purchase-order.js'])
 @endsection
 @section('content')
-<div class="container-fluid p-0 m-0 py-1">
-    <div class="d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center mx-auto">
-            <h6 class="mb-1 p-1 bg-primary fw-bold text-white">{{ __('titles.purchase_order.add') }}</h6>
-        </div>
-        <div>
+<div class="purchase-order-container">
+    <div class="container py-1">
+        <!-- Header Section -->
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="d-flex align-items-center">
+                <h6 class="mb-0 p-1 bg-danger fw-bold text-white">
+                    {{ __('titles.purchase_order.add') }}
+                </h6>
+            </div>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item">
@@ -56,28 +62,35 @@
                             <i class="bi bi-people"></i> {{ __('breadcrumbs.dashboard') }}
                         </a>
                     </li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ __('breadcrumbs.purchase_order.create') }}
+                    <li class="breadcrumb-item active" aria-current="page">
+                        {{ __('breadcrumbs.purchase_order.create') }}
                     </li>
                 </ol>
             </nav>
         </div>
 
-    </div>
-</div>
-<div class="card mb-3 shadow-sm purchase-order-container">
-    <div class="card-body p-3">
-        <div class="row">
-                @php
-                    use Illuminate\Support\Str;
-                @endphp
-            <x-form id="item_form">
-                <x-input type="hidden" name="uuid" id="uuid" value="{{ Str::uuid() }}" />
-                <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.item.name')" :required="true">
-                    <x-input type="text" name="name" id="name" :placeholder="__('placeholders.item.name')" />
-                </x-form-field-wrapper>
-            </x-form>
+        <!-- Card Section -->
+        <div class="card mb-3 shadow-sm purchase-order-body">
+            <div class="card-body p-3">
+                <x-form id="item_form">
+                    <x-input type="hidden" name="uuid" id="uuid" value="{{ \Illuminate\Support\Str::uuid() }}" />
 
+                    <div class="row">
+                        <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.po_number')" :required="true">
+                            <x-input type="number" name="po_number" id="po_number" :placeholder="__('placeholders.purchase_order.po_number')" />
+                        </x-form-field-wrapper>
+
+                        <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.date')" :required="true">
+                            {{-- <x-input type="date" name="date" id="date-mask" :placeholder="__('placeholders.purchase_order.date')" /> --}}
+                            <input type="text" id="date-mask" class="form-control date-mask" placeholder="DD-MM-YYYY" />
+                        </x-form-field-wrapper>
+                        {{-- <label class="form-label" for="date-mask">Date</label>
+              <input type="text" id="date-mask" class="form-control date-mask" placeholder="YYYY-MM-DD" /> --}}
+                    </div>
+                </x-form>
+            </div>
         </div>
     </div>
 </div>
+
 @endsection

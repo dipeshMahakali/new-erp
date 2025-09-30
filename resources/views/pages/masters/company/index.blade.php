@@ -43,8 +43,8 @@
 
 @section('content')
 @section('content')
-    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
-        <div class="card w-100">
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;" >
+        <div class="card w-100" id="company_form_container"> 
             <div class="card-header d-flex justify-content-between">
                 <div class="card-title mb-0">
                     <h5 class="">Crate New Company</h5>
@@ -53,7 +53,7 @@
                     <a class="btn btn-sm btn-primary fw-bold" href="{{ route('company-selection.index') }}">Back to List</a>
                 </div>
             </div>
-            <div class="card-body border border-1">
+            <div class="card-body border border-1" >
                 @php
                     use Illuminate\Support\Str;
                 @endphp
