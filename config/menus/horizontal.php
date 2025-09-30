@@ -296,7 +296,6 @@ return [
                     'name' => 'Items & Item Groups',
                     'icon' => 'menu-icon icon-base ti tabler-package',
                     'slug' => ['item-groups.index', 'items.index'],
-                    'permission' => ['item_group.list', 'item.list'],
                     'submenu' => [
                         [
                             'url' => 'masters/items',
@@ -319,7 +318,6 @@ return [
                     'name' => 'Voucher Types',
                     'icon' => 'menu-icon icon-base ti tabler-receipt-2',
                     'slug' => ['purchase-types.index', 'sale-types.index'],
-                    'permission' => ['purchase_type.list', 'sale_type.list'],
                     'submenu' => [
                         [
                             'url' => 'masters/purchase-types',
@@ -350,7 +348,6 @@ return [
                     'name' => 'Units & Unit Conversions',
                     'icon' => 'menu-icon icon-base ti tabler-ruler',
                     'slug' => ['units.index', 'unit-conversions.index'],
-                    'permission' => ['unit.list', 'unit_conversion.list'],
                     'submenu' => [
                         [
                             'url' => 'masters/units',

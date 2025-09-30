@@ -149,7 +149,7 @@
     </style>
 </head>
 @php
-$reportTitle = "Account Report";
+$reportTitle = "Broker Report";
 $page = 1;
 $rowCountOnPage = 0;
 $firstPageRows = 35;
