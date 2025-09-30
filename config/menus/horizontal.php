@@ -378,6 +378,15 @@ return [
 
         ],
 
+        [
+            'name' => 'Administration',
+            'icon' => 'menu-icon icon-base ti tabler-database',
+            'slug' => 'masters',
+            'submenu' => [
+                                
+            ]
+        ]
+
     ],
 
 ];
