@@ -31,7 +31,7 @@ class DairyAnalysisController extends Controller
         }
 
         $modalData = [
-            'title'     => __('titles.element.add'),
+            'title'     => __('titles.dairy_analysis.add'),
             'uuid'      => Str::uuid(),
             'data'      => null,
             'form_mode' => 'create',
