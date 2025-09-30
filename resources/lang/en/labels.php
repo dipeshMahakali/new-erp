@@ -275,4 +275,11 @@ return [
     'condition_details' => 'Condition Detail',
   ],
 
+  'element' => [
+    'name' => 'Name',
+    'print_name' => 'Print Name',
+    'range' => 'Range',
+    'element_details' => 'Element Detail',
+  ],
+
 ];

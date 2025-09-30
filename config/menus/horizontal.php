@@ -369,7 +369,13 @@ return [
                     ],
                 ],
                 
-
+                [
+                    'url' => 'masters/elements',
+                    'name' => 'Elements',
+                    'icon' => 'menu-icon icon-base ti tabler-atom',
+                    'slug' => 'elements.index',
+                    'permission' => 'element.list',
+                ],
                 
             ],
 

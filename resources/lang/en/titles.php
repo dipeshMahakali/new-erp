@@ -114,4 +114,12 @@ return [
     'page_title' => 'Condition | Master',
   ],
 
+  'element' => [
+    'list' => 'Element List',
+    'add' => 'Add Element',
+    'edit' => 'Edit Element',
+    'view' => 'View Element',
+    'page_title' => 'Element | Master',
+  ],
+
 ];

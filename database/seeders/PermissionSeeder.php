@@ -34,6 +34,8 @@ class PermissionSeeder extends Seeder
 
             
             'condition' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            
+            'element' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
 
             
         ];

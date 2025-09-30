@@ -194,4 +194,14 @@ return [
     'has_condition_conversion' => 'Cannot delete Condition as it is associated with Condition Conversion Master.',
   ],
 
+  'element' => [
+    'exists' => 'Element already exists.',
+    'not_found' => 'Element not found.',
+    'created' => 'Element created successfully.',
+    'updated' => 'Element updated successfully.',
+    'deleted' => 'Element deleted successfully.',
+    'restored' => 'Element restored successfully.',
+    'delete_error' => 'Cannot delete Element as it is associated with other records.',
+  ],
+  
 ];
