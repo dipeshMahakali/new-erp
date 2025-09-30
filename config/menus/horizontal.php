@@ -293,33 +293,52 @@ return [
                     'permission' => 'condition.list',
                 ],
                 [
-                    'url' => 'masters/item-groups',
-                    'name' => 'Item Groups',
+                    'name' => 'Items & Item Groups',
                     'icon' => 'menu-icon icon-base ti tabler-package',
-                    'slug' => 'item-groups.index',
-                    'permission' => 'item_group.list',
+                    'slug' => ['item-groups.index', 'items.index'],
+                    'permission' => ['item_group.list', 'item.list'],
+                    'submenu' => [
+                        [
+                            'url' => 'masters/items',
+                            'name' => 'Items',
+                            'icon' => 'menu-icon icon-base ti tabler-package',
+                            'slug' => 'items.index',
+                            'permission' => 'item.list',
+                        ],
+                        [
+                            'url' => 'masters/item-groups',
+                            'name' => 'Item Groups',
+                            'icon' => 'menu-icon icon-base ti tabler-package',
+                            'slug' => 'item-groups.index',
+                            'permission' => 'item_group.list',
+                        ],
+                    ],
                 ],
+
                 [
-                    'url' => 'masters/items',
-                    'name' => 'Items',
-                    'icon' => 'menu-icon icon-base ti tabler-package',
-                    'slug' => 'items.index',
-                    'permission' => 'item.list',
-                ],
-                [
-                    'url' => 'masters/purchase-types',
-                    'name' => 'Purchase Types',
+                    'name' => 'Voucher Types',
                     'icon' => 'menu-icon icon-base ti tabler-receipt-2',
-                    'slug' => 'purchase-types.index',
-                    'permission' => 'purchase_type.list',
+                    'slug' => ['purchase-types.index', 'sale-types.index'],
+                    'permission' => ['purchase_type.list', 'sale_type.list'],
+                    'submenu' => [
+                        [
+                            'url' => 'masters/purchase-types',
+                            'name' => 'Purchase Types',
+                            'icon' => 'menu-icon icon-base ti tabler-receipt-2',
+                            'slug' => 'purchase-types.index',
+                            'permission' => 'purchase_type.list',
+                        ],
+                        [
+                            'url' => 'masters/sale-types',
+                            'name' => 'Sale Types',
+                            'icon' => 'menu-icon icon-base ti tabler-receipt',
+                            'slug' => 'sale-types.index',
+                            'permission' => 'sale_type.list',
+                        ],
+                    ],
                 ],
-                [
-                    'url' => 'masters/sale-types',
-                    'name' => 'Sale Types',
-                    'icon' => 'menu-icon icon-base ti tabler-receipt',
-                    'slug' => 'sale-types.index',
-                    'permission' => 'sale_type.list',
-                ],
+                
+                
                 [
                     'url' => 'masters/tax-categories',
                     'name' => 'Tax Categories',
@@ -328,19 +347,28 @@ return [
                     'permission' => 'tax_category.list',
                 ],
                 [
-                    'url' => 'masters/units',
-                    'name' => 'Units',
+                    'name' => 'Units & Unit Conversions',
                     'icon' => 'menu-icon icon-base ti tabler-ruler',
-                    'slug' => 'units.index',
-                    'permission' => 'unit.list',
+                    'slug' => ['units.index', 'unit-conversions.index'],
+                    'permission' => ['unit.list', 'unit_conversion.list'],
+                    'submenu' => [
+                        [
+                            'url' => 'masters/units',
+                            'name' => 'Units',
+                            'icon' => 'menu-icon icon-base ti tabler-ruler',
+                            'slug' => 'units.index',
+                            'permission' => 'unit.list',
+                        ],
+                        [
+                            'url' => 'masters/unit-conversions',
+                            'name' => 'Unit Conversions',
+                            'icon' => 'menu-icon icon-base ti tabler-exchange',
+                            'slug' => 'unit-conversions.index',
+                            'permission' => 'unit_conversion.list',
+                        ],
+                    ],
                 ],
-                [
-                    'url' => 'masters/unit-conversions',
-                    'name' => 'Unit Conversions',
-                    'icon' => 'menu-icon icon-base ti tabler-exchange',
-                    'slug' => 'unit-conversions.index',
-                    'permission' => 'unit_conversion.list',
-                ],
+                
 
                 
             ],
