@@ -1,10 +1,18 @@
 @php
     use Illuminate\Support\Facades\Route;
+    
+    $fiscalYearStart = session('financial_year_start');
+    $fiscalYearEnd = session('financial_year_end');
 @endphp
 
 {{-- Global Route --}}
 
 <script>
+
+    const fiscalYearStart = {!! json_encode($fiscalYearStart) !!};
+    const fiscalYearEnd = {!! json_encode($fiscalYearEnd) !!};
+
+
     const dashboard = "{{ route('dashboard') }}";
 
     const companyList = "{{ route('company-selection.show') }}";

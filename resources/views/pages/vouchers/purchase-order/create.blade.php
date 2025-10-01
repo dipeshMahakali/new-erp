@@ -16,11 +16,10 @@
 <style>
     .purchase-order-container {
         max-width: 1400px;
-         margin: auto;
+        margin: auto;
     }
 
     .purchase-order-body {
-       
         background-color: #E3F2FD !important;
     }
 </style>
@@ -39,6 +38,9 @@
 'resources/assets/vendor/libs/@form-validation/auto-focus.js',
 //sweetalert2
 'resources/assets/vendor/libs/sweetalert2/sweetalert2.js',
+//Date
+'resources/assets/vendor/libs/cleave-zen/cleave-zen.js',
+'resources/assets/vendor/libs/moment/moment.js',
 ])
 @endsection
 
@@ -68,7 +70,9 @@
                 </ol>
             </nav>
         </div>
-
+        @php
+            use App\Models\PurchaseOrder;
+        @endphp
         <!-- Card Section -->
         <div class="card mb-3 shadow-sm purchase-order-body">
             <div class="card-body p-3">
@@ -76,16 +80,53 @@
                     <x-input type="hidden" name="uuid" id="uuid" value="{{ \Illuminate\Support\Str::uuid() }}" />
 
                     <div class="row">
-                        <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.po_number')" :required="true">
-                            <x-input type="number" name="po_number" id="po_number" :placeholder="__('placeholders.purchase_order.po_number')" />
+                        <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.po_number')"
+                            :required="true">
+                            <x-input type="text" name="po_number" id="po_number"
+                                :placeholder="__('placeholders.purchase_order.po_number')" value="{{ $voucherNumber }}" />
                         </x-form-field-wrapper>
 
-                        <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.date')" :required="true">
-                            {{-- <x-input type="date" name="date" id="date-mask" :placeholder="__('placeholders.purchase_order.date')" /> --}}
-                            <input type="text" id="date-mask" class="form-control date-mask" placeholder="DD-MM-YYYY" />
+                        <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.purchase_order.date')"
+                            :required="true">
+                            <x-input type="text" name="date" id="date" class="date-format"
+                                :placeholder="__('placeholders.purchase_order.date')" />
                         </x-form-field-wrapper>
-                        {{-- <label class="form-label" for="date-mask">Date</label>
-              <input type="text" id="date-mask" class="form-control date-mask" placeholder="YYYY-MM-DD" /> --}}
+
+                        <x-form-field-wrapper class="col-lg-3 col-12"
+                            :label="__('labels.purchase_order.contract_number')" :required="true">
+                            <x-input type="text" name="contract_number" id="contract_number"
+                                :placeholder="__('placeholders.purchase_order.contract_number')" />
+                        </x-form-field-wrapper>
+
+                        <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.purchase_order.broker_id')"
+                            :required="true">
+                            <x-select id="broker_id" name="broker_id"
+                                :placeHolder="__('placeholders.purchase_order.broker_id')"
+                                :options="collect($brokers->pluck('name', 'id'))"
+                                class="" />
+                        </x-form-field-wrapper>
+                    </div>
+
+                    <div class="row">
+                        <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.purchase_order.account_id')"
+                            :required="true"> <span class="ps-2 fw-bold small">City : <span class="fw-bold italic text-capitalize city-color font-monospace" id="account_id_city"> </span></span>
+                            <x-select id="account_id" name="account_id"
+                                :placeHolder="__('placeholders.purchase_order.account_id')"
+                                :options="collect($suppliers->pluck('name', 'id'))"
+                                class="" />
+                                
+                        </x-form-field-wrapper>
+
+                        
+                        <x-form-field-wrapper class="col-lg-3 col-12"
+                        :label="__('labels.purchase_order.delivery_days')" :required="true">
+                            <x-input type="text" name="delivery_days" id="delivery_days" value="{{ $defaultDeliveryDays }}"
+                            :placeholder="__('placeholders.purchase_order.delivery_days')" />
+                        </x-form-field-wrapper>
+
+                        
+
+
                     </div>
                 </x-form>
             </div>

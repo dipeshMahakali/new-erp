@@ -1,55 +1,14 @@
+import { DateInput, initializeSelect2Fields } from '../utilities/index.js';
 
+document.addEventListener('DOMContentLoaded', () => {
+  new DateInput('.date-format', fiscalYearStart, fiscalYearEnd);
 
-let dateMask = document.getElementById('date-mask');
-class DateInput {
-    constructor(selector, options = {}) {
-        this.inputs = typeof selector === 'string'
-            ? document.querySelectorAll(selector)
-            : [selector];
+  const select2Ids = ['broker_id','account_id'];
 
-        this.maxDay = 31;
-        this.maxMonth = 12;
+  initializeSelect2Fields(select2Ids);
 
-        // Optional default year to auto-fill
-        this.defaultYear = options.year || null;
+$('#account_id_city').html('Dargam Jnamkdsf ')
 
-        this.inputs.forEach(input => {
-            input.addEventListener("input", this.handleInput.bind(this));
-        });
-    }
+$('#po_number').focus();
 
-    handleInput(e) {
-        const input = e.target;
-        let value = input.value;
-
-        // Remove unwanted chars
-        value = value.replace(/[^\d\/]/g, "");
-
-        // Split parts
-        let parts = value.split("/").map(v => v.replace(/\D/g, ""));
-
-        // Limit digits
-        if (parts[0]) parts[0] = parts[0].slice(0, 2);
-        if (parts[1]) parts[1] = parts[1].slice(0, 2);
-        if (parts[2]) parts[2] = parts[2].slice(0, 4);
-
-        // Insert slashes after 2 digits day/month
-        let formatted = "";
-        if (parts[0]) formatted += parts[0];
-        if (parts[0] && parts[0].length === 2) formatted += " / ";
-        if (parts[1]) formatted += parts[1];
-        if (parts[1] && parts[1].length === 2) formatted += " / ";
-        
-        // Auto-fill default year if set and user has typed day/month fully
-        if (this.defaultYear && parts[0] && parts[0].length === 2 && parts[1] && parts[1].length === 2) {
-            formatted += this.defaultYear;
-        } else if (parts[2]) {
-            formatted += parts[2];
-        }
-
-        input.value = formatted;
-    }
-}
-
-// Usage with default year
-new DateInput(dateMask, { year: 2025 });
+});

@@ -14,6 +14,8 @@ class CommonRepository
     protected $accountRepo;
     protected $companyRepo;
     protected $financialYearRepo;
+    protected $conditionRepo;
+    protected $voucherRepo;
 
     public function __construct(
         AccountGroupRepository $accountGroupRepo,
@@ -23,7 +25,9 @@ class CommonRepository
         UnitRepository $unitRepo,
         AccountRepository $accountRepo,
         CompanyRepository $companyRepo,
-        FinancialYearRepository $financialYearRepo
+        FinancialYearRepository $financialYearRepo,
+        ConditionRepository $conditionRepo,
+        VoucherRepository    $voucherRepo,
         
     ) {
         $this->accountGroupRepo  = $accountGroupRepo;
@@ -34,6 +38,8 @@ class CommonRepository
         $this->accountRepo   = $accountRepo;
         $this->companyRepo   = $companyRepo;
         $this->financialYearRepo   = $financialYearRepo;
+        $this->conditionRepo   = $conditionRepo;
+        $this->voucherRepo   = $voucherRepo;
 
     }
 
@@ -170,4 +176,38 @@ class CommonRepository
             columns: ['*'],
         );
     }
+
+    public function getBrokers(int $companyId, $columns = ['*'])
+    {
+        return $this->accountRepo->all(
+            columns: $columns,
+            with: [],
+            filters: ['company_id' => $companyId, 'party_type' => ['broker']],
+            scopes: [],
+            orderBy: 'name'
+        );
+    }
+
+    public function getSuppliers(int $companyId, $columns = ['*'])
+    {
+        return $this->accountRepo->all(
+            columns: $columns,
+            with: [],
+            filters: ['company_id' => $companyId, 'party_type' => ['supplier']],
+            scopes: [],
+            orderBy: 'name'
+        );
+    }
+
+    public function getConditions(int $companyId, $columns = ['*'])
+    {
+        return $this->accountRepo->all(
+            columns: $columns,
+            with: [],
+            filters: ['company_id' => $companyId, 'party_type' => ['supplier']],
+            scopes: [],
+            orderBy: 'name'
+        );
+    }
+
 }

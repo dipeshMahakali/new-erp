@@ -217,7 +217,7 @@ return [
 
     'purchase_order'   => [
         'po_number'      => 'Enter PO No.',
-        'date'           => 'Date',
+        'date'           => 'DD-MM-YYYY',
         'contract_number'=> 'Contract No.',
         'broker_id'      => 'Select Broker',
         'account_id'     => 'Select Supplier',

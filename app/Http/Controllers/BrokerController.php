@@ -6,7 +6,6 @@ use App\Helpers\AjaxResponse;
 use App\Http\Requests\StoreBrokerRequest;
 use App\Http\Requests\UpdateBrokerRequest;
 use App\Models\Account;
-use App\Models\Broker;
 use App\Repositories\AccountRepository;
 use App\Repositories\CommonRepository;
 use App\Services\DataTables\BrokerDataTable;
