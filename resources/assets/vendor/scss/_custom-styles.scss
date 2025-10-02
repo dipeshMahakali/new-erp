@@ -14,9 +14,11 @@ input[type="week"],
 input[type="time"] {
   border-radius: 0px !important;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 1rem !important;
+  font-size: 0.9800rem !important;
+  font-weight: 500;
   font-weight: 600 !important;
   line-height: 1.3;
+  color: #05468c;
   background-color: white !important;
 }
 
@@ -197,6 +199,9 @@ label.required::after {
   color: red;
 }
 
-.city-color {
-  color : magenta;
-}
+
+
+ #save_btn:focus {
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+      background-color: #0056b3; /* darker blue */
+  }

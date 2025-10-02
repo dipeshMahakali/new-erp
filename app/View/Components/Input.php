@@ -65,7 +65,7 @@ class Input extends Component
         $errorBag = 'default',
         $showLabel = false,
         $labelClass = 'form-label',
-        $containerClass = 'mb-3',
+        $containerClass = '',
         $inputClass = 'form-control',
         $wrapperClass = null
     ) {

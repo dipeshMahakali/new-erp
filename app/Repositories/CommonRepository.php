@@ -16,6 +16,7 @@ class CommonRepository
     protected $financialYearRepo;
     protected $conditionRepo;
     protected $voucherRepo;
+    protected $itemRepo;
 
     public function __construct(
         AccountGroupRepository $accountGroupRepo,
@@ -28,18 +29,20 @@ class CommonRepository
         FinancialYearRepository $financialYearRepo,
         ConditionRepository $conditionRepo,
         VoucherRepository    $voucherRepo,
+        ItemRepository    $itemRepo,
         
     ) {
         $this->accountGroupRepo  = $accountGroupRepo;
         $this->countryRepo       = $countryRepo;
         $this->stateRepo         = $stateRepo;
         $this->taxCategoryRepo   = $taxCategoryRepo;
-        $this->unitRepo   = $unitRepo;
-        $this->accountRepo   = $accountRepo;
-        $this->companyRepo   = $companyRepo;
-        $this->financialYearRepo   = $financialYearRepo;
-        $this->conditionRepo   = $conditionRepo;
-        $this->voucherRepo   = $voucherRepo;
+        $this->unitRepo          = $unitRepo;
+        $this->accountRepo       = $accountRepo;
+        $this->companyRepo       = $companyRepo;
+        $this->financialYearRepo = $financialYearRepo;
+        $this->conditionRepo     = $conditionRepo;
+        $this->voucherRepo       = $voucherRepo;
+        $this->itemRepo          = $itemRepo;
 
     }
 
@@ -201,10 +204,21 @@ class CommonRepository
 
     public function getConditions(int $companyId, $columns = ['*'])
     {
-        return $this->accountRepo->all(
+        return $this->conditionRepo->all(
             columns: $columns,
             with: [],
-            filters: ['company_id' => $companyId, 'party_type' => ['supplier']],
+            filters: ['company_id' => $companyId],
+            scopes: [],
+            orderBy: 'name'
+        );
+    }
+
+    public function getItems(int $companyId, $columns = ['*'])
+    {
+        return $this->itemRepo->all(
+            columns: $columns,
+            with: [],
+            filters: ['company_id' => $companyId],
             scopes: [],
             orderBy: 'name'
         );

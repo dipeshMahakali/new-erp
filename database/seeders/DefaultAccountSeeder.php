@@ -14,6 +14,7 @@ class DefaultAccountSeeder extends Seeder
             ['name' => 'Cash','party_type' => 'account','group_code' => 120],
             ['name' => 'Sale','party_type' => 'account', 'group_code' => 390],
             ['name' => 'Purchase','party_type' => 'account','group_code' => 450],
+            ['name' => 'Self','party_type' => 'broker','group_code' => 270],
         ];
 
         $accounts = array_map(function ($account) {

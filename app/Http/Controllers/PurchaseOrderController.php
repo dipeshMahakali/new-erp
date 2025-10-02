@@ -59,14 +59,16 @@ class PurchaseOrderController extends Controller
         $masterData = $this->masterService->purchaseOrderMasterData($this->companyId);
 
         $suppliers      = $masterData['suppliers'];
-        $brokers       = $masterData['brokers'];
-        $conditions    = $masterData['conditions'];
+        $brokers        = $masterData['brokers'];
+        $conditions     = $masterData['conditions'];
+        $items          = $masterData['items'];
+        
         $defaultDeliveryDays =  PurchaseOrder::DEFAULT_DELIVERY_DAYS;
         // getLastNumber
         $voucherNumber = $this->voucherService->getNextVoucherNumber(VoucherType::PURCHASE_ORDER, $this->companyId);
         // dd($voucherNumber);
 
-        return view('pages.vouchers.purchase-order.create', compact('suppliers', 'brokers','conditions','defaultDeliveryDays','voucherNumber'));
+        return view('pages.vouchers.purchase-order.create', compact('suppliers', 'brokers','conditions','defaultDeliveryDays','voucherNumber','items'));
     }
 
     /**
