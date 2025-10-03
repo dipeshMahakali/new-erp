@@ -16,7 +16,7 @@
         </label>
     @endif
 
-    <input  onfocus="this.placeholder=''" 
+    <input  onfocus="this.placeholder=''"  autocomplete="off"
         @foreach($inputAttributes as $key => $value)
             @if(is_bool($value))
                 @if($value) {{ $key }} @endif
