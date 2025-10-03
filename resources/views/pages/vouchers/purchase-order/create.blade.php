@@ -321,7 +321,7 @@
                                   @include('pages.vouchers._total-qty-and-total-amount')
 
                                 <div class="mt-2">
-                                    <textarea class="form-control bg-white non-selectable" name="po_remark" id="remark" rows="2" value=""
+                                    <textarea class="form-control bg-white non-selectable" name="remark" id="remark" rows="2" value=""
                                         autocomplete="off" spellcheck="false" placeholder="Enter Remark"></textarea>
                                 </div>
                                 <!-- Buttons -->

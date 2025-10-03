@@ -223,7 +223,7 @@ class AccountController extends Controller
          $data = $this->repository->all(
              columns: ['*'],
              with: ['creator:id,name', 'updater:id,name','accountGroup:id,name','currentYearBalance'],
-             filters: ['company_id' => $this->companyId, 'party_type' => ['account', 'vendor', 'customer']],
+             filters: ['company_id' => $this->companyId, 'party_type' => ['account', 'supplier', 'customer']],
              scopes: [
                 fn($query) => $query->status() 
             ],

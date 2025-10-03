@@ -86,9 +86,7 @@ class LookupController extends Controller
 
             $data = [
                 'name' => $account->name ?? null,
-                'account_transaction_type' => ($account->state_id ?? null) === session('company_state_id')
-                    ? Account::LOCAL
-                    : Account::INTERSTATE,
+                'account_transaction_type' => (int)$account->state_id === (int)session('company_state_id') ? Account::LOCAL : Account::INTERSTATE,
                 'city' => $account->city ?? null
             ];
 

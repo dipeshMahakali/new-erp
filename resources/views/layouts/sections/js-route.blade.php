@@ -12,12 +12,17 @@
 
 <script>
     //=========================== Lookup Routes ===========================
-    const getItemRoute =  "{{ route('lookup.item') }}";
-    const getAccountRoute =  "{{ route('lookup.account') }}";
+    const Routes = {
+        lookup: {
+            item: "{{ route('lookup.item') }}",
+            account: "{{ route('lookup.account') }}"
+        },
+    }
+    
     //=========================== Common Routes ===========================
 
-    const fiscalYearStart = {!! json_encode($fiscalYearStart) !!};
-    const fiscalYearEnd = {!! json_encode($fiscalYearEnd) !!};
+    const FINANCIAL_YEAR_START = {!! json_encode($fiscalYearStart) !!};
+    const FINANCIAL_YEAR_END = {!! json_encode($fiscalYearEnd) !!};
 
 
     const dashboard = "{{ route('dashboard') }}";

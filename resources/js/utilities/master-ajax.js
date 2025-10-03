@@ -1,17 +1,11 @@
-export function getItem({productId, route}) {
-    if (!productId) return;
-    
-    $.ajax({
+export function getItem({ itemId, route }) {
+    if (!itemId) return Promise.reject("No itemId provided");
+
+    return $.ajax({
         type: "GET",
         url: route,
-        data: { id: productId }, 
-        dataType: "json",
-        success: function(response) {
-            return response;
-        },
-        error: function(err) {
-            return err;
-        }
+        data: { id: itemId },
+        dataType: "json"
     });
 }
 

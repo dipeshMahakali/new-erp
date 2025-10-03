@@ -7,10 +7,10 @@ import {
   getAccount
 } from '../utilities/index.js';
 
-const dataStore = [];
+import { DECIMALS, ACCOUNT_TYPE } from '../config.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  new DateInput('.date-format', fiscalYearStart, fiscalYearEnd);
+  new DateInput('.date-format', FINANCIAL_YEAR_START, FINANCIAL_YEAR_END);
 
   const select2FieldIds = ['broker_id', 'account_id', 'destination_id'];
   const select2FieldClasses = ['item_id', 'condition_id'];
@@ -32,10 +32,31 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!accountId) return;
 
     try {
-      const { data } = await getAccount({ accountId, route: getAccountRoute });
-      fillAccountDetails(data);
+      const { data } = await getAccount({ accountId, route: Routes.lookup.account });
+      appStore.setAccount(data);
+      fillAccountDetails();
+      setGstSummaryColumns();
     } catch (err) {
       console.error(err);
+      appStore.setAccount(null);
+      console.warn('Account data cleared due to error');
+    }
+  });
+
+  $(document).on('change', '.item_id', async function () {
+    const itemId = $(this).val();
+    if (!itemId) return;
+
+    try {
+      const { data } = await getItem({ itemId, route: Routes.lookup.item });
+      appStore.setItem(data);
+      appStore.setGST({cgst: data.cgst, sgst: data.sgst, igst: data.igst});
+      const $row = $(this).closest('tr');
+      $row.find('.unit_name').val(data.unit_name || '');
+    } catch (err) {
+      appStore.setItem(null);
+
+      console.warn('Item data cleared due to error');
     }
   });
 
@@ -46,131 +67,120 @@ document.addEventListener('DOMContentLoaded', () => {
   // ));
 
   $('#po_number').focus();
+
+  // Event delegation for dynamically added rows
+  $(document).on('blur', '.qty, .rate, .inclusive_rate, .amount', function () {
+    let $row = $(this).closest('tr');
+    calculateRow($row);
+  });
+
+  // // Call after row calculation
+  // $(document).on('blur', '.qty, .rate, .inclusive_rate', function () {
+  //   updateGSTSummary();
+  // });
 });
 
-// Row-wise calculation
-function calculateRow($row) {
-  let qty = parseFloat($row.find('.qty').val()) || 0;
-  let rate = parseFloat($row.find('.rate').val()) || 0;
-  let inclusive_rate = parseFloat($row.find('.inclusive_rate').val()) || 0;
+class Store {
+  constructor() {
+    this.gstData = {};
+    this.accountData = {};
+    this.items = {}; // key = rowId, value = itemData
+  }
 
-  // If rate changes, calculate amount
-  let amount = qty * rate;
-  $row.find('.amount').val(formatDecimal(amount, $row.find('.amount').data('decimals')));
+  // GST
+  setGST(gstData) {
+    this.gstData = gstData;
+  }
+  getGST() {
+    return this.gstData;
+  }
 
-  // If inclusive_rate is entered, update rate
-  if (inclusive_rate > 0) {
-    // Assuming GST is 18% (change accordingly)
-    let gst_percent = 5;
-    rate = inclusive_rate / (1 + gst_percent / 100);
-    $row.find('.rate').val(formatDecimal(rate, $row.find('.rate').data('decimals')));
-    amount = qty * rate;
-    $row.find('.amount').val(formatDecimal(amount, $row.find('.amount').data('decimals')));
+  // Item
+  setItem(rowId, itemData) {
+    this.items[rowId] = itemData;
+  }
+  getItem(rowId) {
+    return this.items[rowId] || null;
+  }
+  deleteItem(rowId) {
+    delete this.items[rowId];
+  }
+  getAllItems() {
+    return Object.values(this.items);
+  }
+
+  // Account
+  setAccount(accountData) {
+    this.accountData = accountData;
+  }
+  getAccount() {
+    return this.accountData;
   }
 }
 
-function fillAccountDetails(data) {
-  $('#account_id_city').html('');
-  $('#account_id_type').html('');
-  if (!data) return;
 
-  $('#account_id_city').html(addEllipsis(data.city ?? '', 20));
-  $('#account_id_type').html(addEllipsis(data.account_transaction_type ?? '', 10));
+const appStore = new Store(); // Global store instance
+
+function calculateRow($row) {
+  let qty = parseFloat($row.find('.qty').val()) || 0;
+  let rate = parseFloat($row.find('.rate').val()) || 0;
+  let inclusiveRate = parseFloat($row.find('.inclusive_rate').val()) || 0;
+  let amount = parseFloat($row.find('.amount').val()) || 0;
+
+  const itemData = appStore.getItem();
+  const accountData = appStore.getAccount();
+
+  if (!itemData || !accountData) return;
+
+  let accountType = accountData.account_transaction_type ?? ACCOUNT_TYPE.LOCAL;
+  let cgst = itemData.cgst || 0;
+  let sgst = itemData.sgst || 0;
+  let igst = itemData.igst || 0;
+
+  let gstPercent = 0;
+  if (accountType === ACCOUNT_TYPE.LOCAL) gstPercent = cgst + sgst;
+  else if (accountType === ACCOUNT_TYPE.INTERSTATE) gstPercent = igst;
+
+  // CASE 1: Only qty and amount provided
+  console.log("qty", qty, "rate", rate, "inclusiveRate", inclusiveRate, "amount", amount);
+  
+  if (qty > 0 && rate === 0 && inclusiveRate === 0 && amount > 0) {
+      rate = amount / qty;
+      inclusiveRate = rate * (1 + gstPercent / 100);
+
+      $row.find('.rate').val(formatDecimal(rate, DECIMALS.RATE));
+      $row.find('.inclusive_rate').val(formatDecimal(inclusiveRate, DECIMALS.RATE));
+      $row.find('.amount').val(formatDecimal(amount, DECIMALS.AMOUNT));
+      
+  }
+
+  // CASE 2: Inclusive rate is given
+  if (inclusiveRate > 0) {
+      console.log("case2");
+      
+    
+      rate = inclusiveRate / (1 + gstPercent / 100);
+      $row.find('.rate').val(formatDecimal(rate, DECIMALS.RATE));
+      amount = qty * rate;
+      $row.find('.amount').val(formatDecimal(amount, DECIMALS.AMOUNT));
+  } 
+  // CASE 3: Rate is given
+  else if (rate > 0) {
+      inclusiveRate = rate * (1 + gstPercent / 100);
+      $row.find('.inclusive_rate').val(formatDecimal(inclusiveRate, DECIMALS.RATE));
+      amount = qty * rate;
+      $row.find('.amount').val(formatDecimal(amount, DECIMALS.AMOUNT));
+  }
 }
 
-// Event delegation for dynamically added rows
-$(document).on('blur', '.qty, .rate, .inclusive_rate', function () {
-  let $row = $(this).closest('tr');
-  calculateRow($row);
-});
 
-// Optional: calculate totals
-function calculateTotals() {
-  let totalAmount = 0;
-  $('#item_table_body tr').each(function () {
-    let amount = parseFloat($(this).find('.amount').val()) || 0;
-    totalAmount += amount;
-  });
-  console.log('Total Amount:', totalAmount.toFixed(2));
-}
-// //Rate Without Tax(GST)
-// function rateWithoutTax(row) {
-//     const currentRow = $(row).closest(".table-row");
-//     const igst = parseFloat($(currentRow).find(".igst").val()) || 0;
-//     const cgst = parseFloat($(currentRow).find(".cgst").val()) || 0;
-//     const sgst = parseFloat($(currentRow).find(".sgst").val()) || 0;
-//     const incltaxrate =
-//         parseFloat($(currentRow).find(".incltaxrate").val()) || 0;
-//     const rateField = $(currentRow).find(".rate");
-//     let updatedRate;
-//     // console.log("currUrl",currUrl);
 
-//     var arr = currUrl.split("/");
-//     var lastPart = arr[arr.length - 1];
+function updateGSTSummary() {
+  let accountData = appStore.getAccount();
+  let gstData = appStore.getGST();
 
-//     if (igst > 0) {
-//         if(lastPart == 'purchase-invoice'){
-//          $("#tigst").val(igst);
-//          $("#tcgst").val("");
-//          $("#tsgst").val("");
-//         }
-//         updatedRate = incltaxrate / (1 + igst / 100);
-//     } else if (cgst > 0 && sgst > 0) {
-//         if(lastPart == 'purchase-invoice'){
-//             $("#tcgst").val(cgst);
-//             $("#tsgst").val(sgst);
-//             $("#igst").val("0.000");
-//            }
-//         const gst = parseFloat(cgst) + parseFloat(sgst);
-//         updatedRate = incltaxrate * (igst / 100) + incltaxrate;
-//         updatedRate = updatedRate / (1 + gst / 100);
-//     } else {
-//         updatedRate = incltaxrate;
-//     }
-//     rateField.val(updatedRate.toFixed(2));
-//     calculateTotal(row);
-// }
-
-// //Include Tax Rate(GST)
-// function includeTaxRate(row) {
-//     const currentRow = $(row).closest(".table-row");
-//     const igst = parseFloat($(currentRow).find(".igst").val()) || 0;
-//     const cgst = parseFloat($(currentRow).find(".cgst").val()) || 0;
-//     const sgst = parseFloat($(currentRow).find(".sgst").val()) || 0;
-//     const rate = parseFloat($(currentRow).find(".rate").val()) || 0;
-//     const inclusiveRateField = $(currentRow).find(".incltaxrate");
-//     let updatedInclusiveRate;
-
-//     var arr = currUrl.split("/");
-//     var lastPart = arr[arr.length - 1];
-
-//     if (igst > 0) {
-//         updatedInclusiveRate = rate * (igst / 100) + rate;
-//           if (lastPart == "purchase-invoice") {
-//               $("#tigst").val(igst);
-//               $("#tcgst").val("");
-//               $("#tsgst").val("");
-//           }
-//     } else if (cgst > 0 && sgst > 0) {
-//         let gst = parseFloat(cgst) + parseFloat(sgst);
-//         updatedInclusiveRate = rate * (gst / 100) + rate;
-//           if (lastPart == "purchase-invoice") {
-//               $("#tcgst").val(cgst);
-//               $("#tsgst").val(sgst);
-//               $("#igst").val("");
-//           }
-//     } else {
-//         updatedInclusiveRate = rate;
-//     }
-//     inclusiveRateField.val(updatedInclusiveRate.toFixed(2));
-//     calculateTotal(row);
-// }
-
-// Example GST rates
-const gstRates = [5]; // 9% and 18% for example
-
-function updateGSTSummary(supplierType = 'inter-state') {
-  let gstData = {}; // { rate: {taxable:0, cgst:0, sgst:0, igst:0} }
+  if (!accountData || !accountData.account_transaction_type) return;
+  let supplierType = accountData.account_transaction_type === ACCOUNT_TYPE.LOCAL ? ACCOUNT_TYPE.LOCAL : ACCOUNT_TYPE.INTERSTATE;
 
   $('#item_table_body tr').each(function () {
     let $row = $(this);
@@ -248,7 +258,63 @@ function updateGSTSummary(supplierType = 'inter-state') {
   }
 }
 
-// Call after row calculation
-$(document).on('blur', '.qty, .rate, .inclusive_rate', function () {
-  updateGSTSummary();
-});
+function fillAccountDetails() {
+  const data = appStore.getAccount();
+
+  $('#account_id_city').html('');
+  $('#account_id_type').html('');
+  if (!data) return;
+  let city = data.city ?? '';
+  let accountTransactionType = data.account_transaction_type == ACCOUNT_TYPE.INTERSTATE ? 'OGS' : 'LOCAL';
+
+  $('#account_id_city').html(addEllipsis(city, 20));
+  $('#account_id_type').html(addEllipsis(accountTransactionType, 10));
+} 
+
+function setGstSummaryColumns() {
+  let $header = $('#gst_header_row');
+  let $totalRow = $('#gst_total_row');
+
+  $header.empty();
+  $totalRow.empty();
+
+
+  // Common columns
+  $header.append('<div class="col text-nowrap text-dark x-small">Tax Rate</div>');
+  $header.append('<div class="col text-nowrap text-dark x-small">Taxable Amt.</div>');
+
+  $totalRow.append('<div class="col text-dark x-small">Total</div>');
+  $totalRow.append(`<div class="col text-dark x-small" id="gst_summary_taxable_value">0.00</div>`);
+
+  const accountData = appStore.getAccount();
+  
+  if (!accountData) return;
+  if(!accountData.account_transaction_type) return;
+  const accountType = accountData.account_transaction_type === ACCOUNT_TYPE.LOCAL ? ACCOUNT_TYPE.LOCAL : ACCOUNT_TYPE.INTERSTATE;
+  if (!accountType) return;
+
+  // Local → CGST + SGST
+  if (accountType === ACCOUNT_TYPE.LOCAL) {
+    $header.append('<div class="col text-nowrap text-dark x-small">CGST</div>');
+    $header.append('<div class="col text-nowrap text-dark x-small">SGST</div>');
+
+    $totalRow.append(`<div class="col text-dark x-small" id="gst_summary_cgst">0.00</div>`);
+    $totalRow.append(`<div class="col text-dark x-small" id="gst_summary_sgst">0.00</div>`);
+  }
+  // Interstate → IGST
+  else {
+    $header.append('<div class="col text-nowrap text-dark x-small">IGST</div>');
+
+    $totalRow.append(`<div class="col text-dark x-small" id="gst_summary_igst">0.00</div>`);
+  }
+}
+
+
+// Optional: calculate totals
+function calculateTotals() {
+  let totalAmount = 0;
+  $('#item_table_body tr').each(function () {
+    let amount = parseFloat($(this).find('.amount').val()) || 0;
+    totalAmount += amount;
+  });
+}

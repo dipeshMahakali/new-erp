@@ -68,22 +68,22 @@
                 <x-select name="item_id" class="item_id" :options="collect($items->pluck('name', 'id'))" />
             </td>
             <td>
-                <x-input type="text" name="unit_name" class="unit_name" />
+                <x-input type="text" name="unit_name" class="unit_name" readonly/>
             </td>
             <td>
                 <x-select name="condition_id" class="condition_id" :options="collect($conditions->pluck('name', 'id'))" />
             </td>
             <td>
-                <x-input type="text" class="decimal-format text-end qty" data-decimals="3" name="qty" data-raw="0"/>
+                <x-input type="text" class="decimal-format text-end qty" name="qty" data-raw="0"/>
             </td>
             <td>
-                <x-input type="text" class="decimal-format text-end inclusive_rate" data-decimals="2" name="inclusive_rate" data-raw="0"/>
+                <x-input type="text" class="decimal-format text-end inclusive_rate" name="inclusive_rate" data-raw="0"/>
             </td>
             <td>
-                <x-input type="text" class="decimal-format text-end rate" data-decimals="2" name="rate" data-raw="0"/>
+                <x-input type="text" class="decimal-format text-end rate" name="rate" data-raw="0"/>
             </td>
             <td>
-                <x-input type="text" class="decimal-format text-end amount" data-decimals="2" name="amount" data-raw="0"/>
+                <x-input type="text" class="decimal-format text-end amount non-selectable" name="amount" data-raw="0"/>
             </td>
         </tr>
     </tbody>
