@@ -41,6 +41,8 @@ class PermissionSeeder extends Seeder
 
             'purchase_order' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
 
+            'destination' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
+
 
 
             

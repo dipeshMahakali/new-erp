@@ -57,4 +57,8 @@ return [
         'index'  => 'Purchase Order List',
         'create'  => 'Purchase Order Add',
     ],
+    
+    'destination' => [
+        'index'  => 'Destination List',
+    ],
 ];

@@ -223,7 +223,24 @@ return [
         'account_id'     => 'Select Supplier',
         'delivery_days'  => 'Enter Delivery Days',
         'destination_id' => 'Enter Destination',
-    ],  
+    ],
+
+    'destination' => [
+        'name' => 'Enter Godown Name',
+        'contact_person_name' => 'Enter Contact Person Name',
+        'email' => 'Enter Email',
+        'mobile' => 'Enter Mobile Number',
+        'phone' => 'Enter Phone Number',
+        'kms' => 'Enter kilometers',
+        'address_one' => 'Enter Address Line 1',
+        'address_two' => 'Enter Address Line 2',
+        'city' => 'Enter City',
+        'dist' => 'Enter District',
+        'taluka' => 'Enter Taluka',
+        'state' => 'Select  State',
+        'country' => 'Select Country',
+        'postal_code' => 'Enter Postal Code',
+    ],
 
     //===================End Master Module ===================//
 ];

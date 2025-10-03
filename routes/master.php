@@ -28,6 +28,9 @@ use App\Http\Controllers\ElementController;
 use App\Http\Controllers\ElementExportController;
 use App\Http\Controllers\DairyAnalysisController;
 use App\Http\Controllers\DairyAnalysisExportController;
+use App\Http\Controllers\DestinationController;
+use App\Http\Controllers\DestinationExportController;
+
 
 Route::prefix('tax-categories')->as('tax-categories.')->group(function () {
     Route::get('/', [TaxCategoryController::class, 'index'])->name('index');
@@ -261,4 +264,20 @@ Route::prefix('dairy-analysis')->as('dairy-analysis.')->group(function () {
     // Print and Export
     Route::get('/print', [DairyAnalysisExportController::class, 'print'])->name('print');
     Route::get('/export-excel', [DairyAnalysisExportController::class, 'exportExcel'])->name('export.excel');
+});
+
+Route::prefix('destinations')->as('destinations.')->group(function () {
+    Route::get('/', [DestinationController::class, 'index'])->name('index');
+    Route::get('/create', [DestinationController::class, 'create'])->name('create');
+    Route::post('/', [DestinationController::class, 'store'])->name('store');
+    Route::get('/{destination}/edit', [DestinationController::class, 'edit'])->name('edit');
+    Route::put('/{destination}', [DestinationController::class, 'update'])->name('update');
+    Route::delete('/{destination}', [DestinationController::class, 'destroy'])->name('destroy');
+    Route::get('/{destination}/show', [DestinationController::class, 'show'])->name('show');
+    Route::post('/{destination}/restore', [DestinationController::class, 'restore'])->name('restore');
+    Route::get('/list', [DestinationController::class, 'list'])->name('list');
+
+    // Print and Export
+    Route::get('/print', [DestinationExportController::class, 'print'])->name('print');
+    Route::get('/export-excel', [DestinationExportController::class, 'exportExcel'])->name('export.excel');
 });

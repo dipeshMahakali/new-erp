@@ -138,4 +138,13 @@ return [
     'page_title' => 'Purchase Order | Voucher',
   ],
 
+  'destination' => [
+    'list' => 'Destination List',
+    'add' => 'Add Destination',
+    'edit' => 'Edit Destination',
+    'view' => 'View Destination',
+    'page_title' => 'Destination | Master',
+  ],
+
+
 ];

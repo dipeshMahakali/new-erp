@@ -388,7 +388,14 @@ return [
                         ],
                     ],
                 ],
-                
+                [
+                    'url' => 'masters/destinations',
+                    'name' => 'Destination',
+                    'icon' => 'menu-icon icon-base ti tabler-map-pin',
+                    'slug' => 'destinations.index',
+                    'permission' => 'destination.list',
+                ],
+
             ],
 
         ],
