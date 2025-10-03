@@ -205,5 +205,18 @@ return [
     'restored' => 'Element restored successfully.',
     'delete_error' => 'Cannot delete Element as it is associated with other records.',
   ],
-  
+
+  'destination' => [
+    'exists' => 'Destination already exists.',
+    'not_found' => 'Destination not found.',
+    'created' => 'Destination created successfully.',
+    'updated' => 'Destination updated successfully.',
+    'deleted' => 'Destination deleted successfully.',
+    'restored' => 'Destination restored successfully.',
+
+    'delete_error' => 'Cannot delete Destination as it is associated with other records.',
+    'has_unit_conversion' => 'Cannot delete Destination as it is associated with Unit Conversion Master.',
+  ],
+
+
 ];

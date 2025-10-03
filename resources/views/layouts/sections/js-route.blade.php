@@ -5,6 +5,7 @@
     $fiscalYearEnd = session('financial_year_end');
 
     
+
 @endphp
 
 {{-- Global Route --}}
@@ -107,4 +108,9 @@
 <!-- Dairy Analysis -->
 @if (Route::is('dairy-analysis.*'))
     @include('_partials.routes.dairy-analysis')
+@endif
+
+<!-- Destination -->
+@if (Route::is('destinations.*'))
+    @include('_partials.routes.destinations')
 @endif
