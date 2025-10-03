@@ -2,99 +2,100 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\State;
-use App\Models\TaxCategory;
-use App\Repositories\AccountGroupRepository;
-use App\Repositories\TaxCategoryRepository;
-use Illuminate\Database\Eloquent\Casts\Json;
+use App\Helpers\AjaxResponse;
+use App\Models\Account;
+use App\Repositories\ItemRepository;
+use App\Repositories\AccountRepository;
+use App\Services\MasterDataService;
+use Illuminate\Routing\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
+
 
 class LookupController extends Controller
 {
-    protected TaxCategoryRepository $taxCategoryRepo;
-    protected AccountGroupRepository $accountGroupRepo;
     protected int $companyId;
+    protected MasterDataService $masterService;
+    protected ItemRepository $itemRepository;
+    protected AccountRepository $accountRepository;
 
-    public function __construct(TaxCategoryRepository $taxCategoryRepo, AccountGroupRepository $accountGroupRepo)
+    public function __construct(MasterDataService $masterService, ItemRepository $itemRepository, AccountRepository $accountRepository)
     {
-        $this->taxCategoryRepo = $taxCategoryRepo;
-        $this->accountGroupRepo = $accountGroupRepo;
-        $this->companyId = session('company_id');    
+        $this->masterService = $masterService;
+        $this->itemRepository = $itemRepository;
+        $this->accountRepository = $accountRepository;
+        // Get company ID from session
+        $this->middleware(function ($request, $next) {
+            $this->companyId = (int) session('company_id');
+            return $next($request);
+        });
     }
 
-    public function taxCategories(Request $request): JsonResponse
+    public function item(Request $request): JsonResponse
     {
-        $companyId = $this->companyId;
+        try {
+            if (!$request->filled('id')) {
+                return AjaxResponse::error(message: 'Item ID is missing.');
+            }
 
-        $items = $this->taxCategoryRepo->getForSelect2(
-            $companyId,
-            $request->q,
-            $request->id
-        );
+            $item = $this->itemRepository->find(
+                id: (int) $request->id,
+                with: ['taxCategory', 'unit'],
+                filter: ['company_id' => $this->companyId]
+            );
 
-        if ($request->has('id')) {
-            return $items->isNotEmpty()
-                ? response()->json($items->first())
-                : response()->json(['error' => 'Item not found'], 404);
-        }
 
-        return response()->json([
-            'results' => $items
-        ]);
-    }
+            if (!$item) {
+                return AjaxResponse::error(message: __('messages.common.data_not_found'));
+            }
 
-    public function taxCategoriesType(Request $request): JsonResponse
-    {
-        $types = config('constants.tax_category_types');
-        $results = [];
-        foreach ($types as $key => $value) {
-            $results[] = [
-                'id' => $key,
-                'text' => $value
+            $data = [
+                'name' => $item->name ?? null,
+                'tax_category_name' => $item->taxCategory->name ?? null,
+                'cgst' => $item->taxCategory->cgst ?? 0,
+                'sgst' => $item->taxCategory->sgst ?? 0,
+                'igst' => $item->taxCategory->igst ?? 0,
+                'unit_name' => $item->unit->name ?? null,
             ];
+
+            return AjaxResponse::success(message: __('messages.common.data_found'), data: $data);
+        } catch (\Throwable $e) {
+
+            return AjaxResponse::error(message: __('messages.common.something_went_wrong'), errors: $e->getMessage());
         }
-        // dd($results);
-        return response()->json([
-            'results' => $results
-        ]);
     }
 
-    public function accountGroupType(Request $request): JsonResponse
+
+    public function account(Request $request): JsonResponse
     {
-        $types = config('constants.account_group_types');
-        $results = [];
-        foreach ($types as $key => $value) {
-            $results[] = [
-                'id' => $key,
-                'text' => $value
+        try {
+
+            if (!$request->filled('id')) {
+                return AjaxResponse::error(message: __('Account ID is missing.'));
+            }
+
+            $account = $this->accountRepository->find(
+                id: (int) $request->id,
+                with: ['bankDetail', 'taxDetail', 'preference', 'currentYearBalance'],
+                filter: ['company_id' => $this->companyId]
+            );
+
+            if (!$account) {
+                return AjaxResponse::error(message: __('messages.common.data_not_found'));
+            }
+
+            $data = [
+                'name' => $account->name ?? null,
+                'account_transaction_type' => ($account->state_id ?? null) === session('company_state_id')
+                    ? Account::LOCAL
+                    : Account::INTERSTATE,
+                'city' => $account->city ?? null
             ];
+
+            return AjaxResponse::success(message: __('messages.common.data_found'), data: $data);
+        } catch (\Throwable $e) {
+
+            return AjaxResponse::error(message: __('messages.common.something_went_wrong'));
         }
-        // dd($results);
-        return response()->json([
-            'results' => $results
-        ]);
-    }
-
-    public function accountParentGroup(Request $request): JsonResponse
-    {
-        $companyId = $this->companyId;
-
-        $items = $this->accountGroupRepo->getForSelect2AccountParentGroup(
-            $companyId,
-            $request->q,
-            $request->id
-        );
-
-        if ($request->has('id')) {
-            return $items->isNotEmpty()
-                ? response()->json($items->first())
-                : response()->json(['error' => 'Item not found'], 404);
-        }
-
-        return response()->json([
-            'results' => $items
-        ]);
     }
 }

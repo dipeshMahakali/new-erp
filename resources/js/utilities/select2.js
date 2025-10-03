@@ -1,13 +1,14 @@
 /**
  * Initialize Select2 fields with custom behavior
  * @param {string[]} select2Ids - Array of element IDs (without #)
+ *  @param {string} str - Array of element IDs (without #)
  */
 
-export function initializeSelect2Fields(select2Ids) {
+export function initializeSelect2Fields(select2Ids,prefix = '#') {
   if (!Array.isArray(select2Ids)) return;
 
   select2Ids.forEach(elementId => {
-    let selector = `#${elementId}`;
+    let selector = `${prefix}${elementId}`;
 
     // Wrap and initialize select2
     $(selector).each(function () {

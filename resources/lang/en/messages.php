@@ -15,7 +15,9 @@ return [
     'unexpected_error' => 'Something went wrong. Please try again later.',
     'not_found' => 'The requested resource was not found.',
     'uuid' => 'This entry has already been processed. Please refresh the page to create a new one.',
-    'company_id_missing' => 'Company ID is missing.'
+    'company_id_missing' => 'Company ID is missing.',
+    'data_not_found' => 'No data found.',
+    'data_found' => 'Data found successfully.',
   ],
   'request' => [
     'invalid' => 'Invalid request. Please check your input and try again.',

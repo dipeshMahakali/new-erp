@@ -3,11 +3,17 @@
     
     $fiscalYearStart = session('financial_year_start');
     $fiscalYearEnd = session('financial_year_end');
+
+    
 @endphp
 
 {{-- Global Route --}}
 
 <script>
+    //=========================== Lookup Routes ===========================
+    const getItemRoute =  "{{ route('lookup.item') }}";
+    const getAccountRoute =  "{{ route('lookup.account') }}";
+    //=========================== Common Routes ===========================
 
     const fiscalYearStart = {!! json_encode($fiscalYearStart) !!};
     const fiscalYearEnd = {!! json_encode($fiscalYearEnd) !!};

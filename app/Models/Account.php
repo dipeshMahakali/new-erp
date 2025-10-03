@@ -10,6 +10,8 @@ class Account extends BaseMaster
 
     public const IS_BILLWISE = ['yes', 'no'];
     public const PARTY_TYPE = ['customer', 'supplier', 'broker', 'account'];
+    public const LOCAL = 'local';
+    public const INTERSTATE = 'interstate';
 
     protected $fillable = [
         'uuid', 'company_id', 'account_group_id', 'code', 'name', 'print_name', 'city','postal_code',

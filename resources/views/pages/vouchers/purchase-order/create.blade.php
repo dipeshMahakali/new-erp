@@ -274,11 +274,11 @@
                             <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.purchase_order.account_id')" :required="true">
                                 <span class="ps-2 fw-bold small">
                                     City : <span class="fw-bold italic text-capitalize city-color small"
-                                        id="account_id_city"> </span>
+                                        id="account_id_city"> -- </span>
                                 </span>
                                 <span class="ps-2 fw-bold small">
                                     Type : <span class="fw-bold italic text-capitalize city-color small"
-                                        id="account_id_city"> CENTRAL</span>
+                                        id="account_id_type"> -- </span>
                                 </span>
 
 
