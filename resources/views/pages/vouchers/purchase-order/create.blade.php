@@ -186,7 +186,7 @@
         }
 
         .xxl-small {
-            font-size: 0.780rem !important;
+            font-size: 0.880rem !important;
         }
     </style>
 @endsection

@@ -6,131 +6,106 @@ import {
   getItem,
   getAccount,
   toNumber,
-  formatIndianNumber
+  formatIndianNumber,
 } from "../utilities/index.js";
 
 import { DECIMALS, ACCOUNT_TYPE } from "../config.js";
 
-document.addEventListener("DOMContentLoaded", () => {
-  new DateInput(".date-format", FINANCIAL_YEAR_START, FINANCIAL_YEAR_END);
+// document.addEventListener("DOMContentLoaded", () => {
+//   new DateInput(".date-format", FINANCIAL_YEAR_START, FINANCIAL_YEAR_END);
 
-  const select2FieldIds = ["broker_id", "account_id", "destination_id"];
-  const select2FieldClasses = ["item_id", "condition_id"];
+//   const select2FieldIds = ["broker_id", "account_id", "destination_id"];
+//   const select2FieldClasses = ["item_id", "condition_id"];
 
-  initializeSelect2Fields(select2FieldIds, "#");
-  initializeSelect2Fields(select2FieldClasses, ".");
+//   initializeSelect2Fields(select2FieldIds, "#");
+//   initializeSelect2Fields(select2FieldClasses, ".");
 
-  // $(document).on("blur", ".decimal-format", function () {
-  //   $(this).val(formatDecimal($(this).val(), $(this).data("decimals")));
-  // });
 
-  $(document).on("change", "#account_id", async function () {
-    const accountId = $(this).val();
-    if (!accountId) return;
+//     $(document).on("change", "#account_id", async function () {
+//     const accountId = $(this).val();
+//     if (!accountId) return;
 
-    try {
-      const { data } = await getAccount({
-        accountId,
-        route: Routes.lookup.account,
-      });
+//     try {
+//       const { data } = await getAccount({
+//         accountId,
+//         route: Routes.lookup.account,
+//       });
 
-      appStore.setAccount(data);
+//       appStore.setAccount(data);
+//       fillAccountDetails();
 
-      fillAccountDetails();
-    } catch (err) {
-      appStore.setAccount(null);
-      console.warn("Account data cleared due to error", err);
-    }
-  });
+//       // Recalculate all rows because GST type may change
+//       recalculateAllRows();
+//     } catch (err) {
+//       appStore.setAccount(null);
+//       console.warn("Account data cleared due to error", err);
+//     }
+//   });
 
-//   $(document).on("change", "#account_id", async function () {
-//   const accountId = $(this).val();
-//   if (!accountId) return;
+//   $(document).on("change", ".item_id", async function () {
+//     const itemId = $(this).val();
 
-//   try {
-//     const { data } = await getAccount({
-//       accountId,
-//       route: Routes.lookup.account,
-//     });
-
-//     appStore.setAccount(data);
-//     fillAccountDetails();
-
-//     // Recalculate all rows because GST type may change
+//     const { $row, rowId } = getRowContext(this);
 //     recalculateAllRows();
-//   } catch (err) {
-//     appStore.setAccount(null);
-//     console.warn("Account data cleared due to error", err);
-//   }
+//     if (!itemId) return;
+
+//     try {
+//       const { data } = await getItem({ itemId, route: Routes.lookup.item });
+//       appStore.setItem(rowId, { ...data });
+//       $row.find(".unit_name").val(data.unit_name || "");
+//     } catch (err) {
+//       appStore.setItem(rowId, null);
+//       console.warn("Item data cleared due to error", err);
+//     }
+//   });
+
+//   $("#po_number").focus();
+
+//   $(document).on("blur", ".qty, .rate, .inclusive_rate, .amount", function () {
+//     const rowCtx = getRowContext(this);
+//     calculateRow(rowCtx);
+//   });
 // });
 
+// class Store {
+//   constructor() {
+//     this.gstData = {};
+//     this.accountData = {};
+//     this.items = {}; // key = rowId, value = itemData
+//   }
 
-  $(document).on("change", ".item_id", async function () {
-    const itemId = $(this).val();
+//   // GST
+//   setGST(gstData) {
+//     this.gstData = gstData;
+//   }
+//   getGST() {
+//     return this.gstData;
+//   }
 
-    const { $row, rowId } = getRowContext(this);
+//   // Item
+//   setItem(rowId, itemData) {
+//     this.items[rowId] = itemData;
+//   }
+//   getItem(rowId) {
+//     return this.items[rowId] || null;
+//   }
+//   deleteItem(rowId) {
+//     delete this.items[rowId];
+//   }
+//   getAllItems() {
+//     return Object.values(this.items);
+//   }
 
-    if (!itemId) return;
+//   // Account
+//   setAccount(accountData) {
+//     this.accountData = accountData;
+//   }
+//   getAccount() {
+//     return this.accountData;
+//   }
+// }
 
-    try {
-      const { data } = await getItem({ itemId, route: Routes.lookup.item });
-      appStore.setItem(rowId, { ...data });
-      $row.find(".unit_name").val(data.unit_name || "");
-    } catch (err) {
-      appStore.setItem(rowId, null);
-      console.warn("Item data cleared due to error", err);
-    }
-  });
-
-  $("#po_number").focus();
-
-  $(document).on("blur", ".qty, .rate, .inclusive_rate, .amount", function () {
-    const rowCtx = getRowContext(this);
-    calculateRow(rowCtx);
-  });
-
-
-});
-
-class Store {
-  constructor() {
-    this.gstData = {};
-    this.accountData = {};
-    this.items = {}; // key = rowId, value = itemData
-  }
-
-  // GST
-  setGST(gstData) {
-    this.gstData = gstData;
-  }
-  getGST() {
-    return this.gstData;
-  }
-
-  // Item
-  setItem(rowId, itemData) {
-    this.items[rowId] = itemData;
-  }
-  getItem(rowId) {
-    return this.items[rowId] || null;
-  }
-  deleteItem(rowId) {
-    delete this.items[rowId];
-  }
-  getAllItems() {
-    return Object.values(this.items);
-  }
-
-  // Account
-  setAccount(accountData) {
-    this.accountData = accountData;
-  }
-  getAccount() {
-    return this.accountData;
-  }
-}
-
-const appStore = new Store(); // Global store instance
+// const appStore = new Store(); // Global store instance
 
 
 // function calculateRow(rowCtx) {
@@ -138,7 +113,10 @@ const appStore = new Store(); // Global store instance
 
 //   let qty = toNumber($row.find(".qty").val(), DECIMALS.QTY);
 //   let rate = toNumber($row.find(".rate").val(), DECIMALS.RATE);
-//   let inclusiveRate = toNumber($row.find(".inclusive_rate").val(), DECIMALS.RATE);
+//   let inclusiveRate = toNumber(
+//     $row.find(".inclusive_rate").val(),
+//     DECIMALS.RATE
+//   );
 //   let amount = toNumber($row.find(".amount").val(), DECIMALS.AMOUNT);
 
 //   const itemData = appStore.getItem(rowId);
@@ -157,64 +135,66 @@ const appStore = new Store(); // Global store instance
 //   inclusiveRate = Math.max(inclusiveRate, 0);
 //   amount = Math.max(amount, 0);
 
-//   // Use **full precision** for internal calculations
+//   // Full precision variables
 //   let preciseRate = rate;
 //   let preciseInclusiveRate = inclusiveRate;
 //   let preciseAmount = amount;
-
-//   switch(changedField) {
-//     case 'rate':
-//       preciseRate = rate;
-//       preciseInclusiveRate = rate * (1 + gstPercent / 100);
-//       preciseAmount = qty * preciseRate;
-//       break;
-//     case 'inclusiveRate':
-//       preciseRate = inclusiveRate / (1 + gstPercent / 100);
-//       preciseInclusiveRate = inclusiveRate;
-//       preciseAmount = qty * preciseRate;
-//       break;
-//     case 'amount':
-//       if (qty > 0) {
-//         preciseRate = amount / qty;
-//         preciseInclusiveRate = preciseRate * (1 + gstPercent / 100);
-//         preciseAmount = amount;
-//       }
-//       break;
-//     default:
-//       if (qty > 0 && rate === 0 && inclusiveRate === 0 && amount > 0) {
-//         preciseRate = amount / qty;
-//         preciseInclusiveRate = preciseRate * (1 + gstPercent / 100);
-//         preciseAmount = amount;
-//       } else if (inclusiveRate > 0) {
-//         preciseRate = inclusiveRate / (1 + gstPercent / 100);
-//         preciseInclusiveRate = inclusiveRate;
-//         preciseAmount = qty * preciseRate;
-//       } else if (rate > 0) {
-//         preciseRate = rate;
-//         preciseInclusiveRate = rate * (1 + gstPercent / 100);
-//         preciseAmount = qty * preciseRate;
-//       }
+//   // Round only for display
+//   function round(value, decimals = 2) {
+//     return Number(Number(value).toFixed(decimals));
 //   }
 
-//   // Round **only for display**
+//   switch (changedField) {
+//     case "rate":
+//       preciseRate = round(rate, 2);
+//       preciseInclusiveRate = round(preciseRate * (1 + gstPercent / 100), 2);
+//       preciseRate = round(preciseInclusiveRate / (1 + gstPercent / 100), 2);
+//       preciseAmount = round(qty * preciseRate, 2);
+//       break;
+
+//     case "inclusiveRate":
+//       preciseInclusiveRate = round(inclusiveRate, 2);
+//       preciseRate = round(preciseInclusiveRate / (1 + gstPercent / 100), 2);
+//       preciseAmount = round(qty * preciseRate, 2);
+//       break;
+
+//     case "amount":
+//       if (qty > 0) {
+//         preciseRate = round(amount / qty, 2);
+//         preciseInclusiveRate = round(preciseRate * (1 + gstPercent / 100), 2);
+//         preciseRate = round(preciseInclusiveRate / (1 + gstPercent / 100), 2);
+//         preciseAmount = round(qty * preciseRate, 2);
+//       }
+//       break;
+//   }
+
 //   const displayRate = formatDecimal(preciseRate, DECIMALS.RATE);
-//   const displayInclusiveRate = formatDecimal(preciseInclusiveRate, DECIMALS.RATE);
+//   const displayInclusiveRate = formatDecimal(
+//     preciseInclusiveRate,
+//     DECIMALS.RATE
+//   );
 //   const displayAmount = formatDecimal(preciseAmount, DECIMALS.AMOUNT);
 
 //   $row.find(".rate").val(displayRate);
 //   $row.find(".inclusive_rate").val(displayInclusiveRate);
 //   $row.find(".amount").val(displayAmount);
 
+//   // Store both display and precise values
 //   appStore.setItem(rowId, {
 //     ...itemData,
 //     qty,
 //     rate: displayRate,
 //     inclusiveRate: displayInclusiveRate,
 //     amount: displayAmount,
+//     _preciseRate: preciseRate,
+//     _preciseInclusiveRate: preciseInclusiveRate,
+//     _preciseAmount: preciseAmount,
 //     cgst,
 //     sgst,
 //     igst,
 //   });
+
+//   console.log("getItemData=> ", appStore.getItem(rowId));
 
 //   updateGSTSummary();
 //   calculateTotals();
@@ -229,35 +209,35 @@ const appStore = new Store(); // Global store instance
 //       ? ACCOUNT_TYPE.LOCAL
 //       : ACCOUNT_TYPE.INTERSTATE;
 
-//   // Reset summary totals
 //   const gstSummary = {}; // key = gstPercent, value = { taxable, cgst, sgst, igst }
 
-//   // Loop through all items in store
+//   // Loop through items using precise amounts
 //   Object.entries(appStore.items).forEach(([rowId, item]) => {
 //     if (!item) return;
 
-//     const amount = toNumber(item.amount, DECIMALS.AMOUNT);
+//     const qty = toNumber(item.qty, DECIMALS.QTY);
+//     const preciseRate = item._preciseRate ?? toNumber(item.rate, DECIMALS.RATE);
 //     const cgst = toNumber(item.cgst);
 //     const sgst = toNumber(item.sgst);
 //     const igst = toNumber(item.igst);
 
-//     // Determine GST percent for grouping
+//     const preciseAmount = qty * preciseRate;
 //     const gstPercent = supplierType === ACCOUNT_TYPE.LOCAL ? cgst + sgst : igst;
 
 //     if (!gstSummary[gstPercent]) {
 //       gstSummary[gstPercent] = { taxable: 0, cgst: 0, sgst: 0, igst: 0 };
 //     }
 
-//     gstSummary[gstPercent].taxable += amount;
+//     gstSummary[gstPercent].taxable += preciseAmount;
 //     if (supplierType === ACCOUNT_TYPE.LOCAL) {
-//       gstSummary[gstPercent].cgst += (amount * cgst) / 100;
-//       gstSummary[gstPercent].sgst += (amount * sgst) / 100;
+//       gstSummary[gstPercent].cgst += (preciseAmount * cgst) / 100;
+//       gstSummary[gstPercent].sgst += (preciseAmount * sgst) / 100;
 //     } else {
-//       gstSummary[gstPercent].igst += (amount * igst) / 100;
+//       gstSummary[gstPercent].igst += (preciseAmount * igst) / 100;
 //     }
 //   });
 
-//   // Save aggregated GST summary in store if needed
+//   // Save aggregated GST summary
 //   appStore.setGST(gstSummary);
 
 //   // --- Update Header ---
@@ -299,16 +279,16 @@ const appStore = new Store(); // Global store instance
 
 //     let rowHtml = `
 //       <div class="row text-center pt-2 small">
-//         <div class="col text-dark x-small">${rateDisplay}</div>
-//         <div class="col text-dark x-small">${formatDecimal(data.taxable, DECIMALS.AMOUNT)}</div>`;
+//         <div class="col text-dark x-small text-nowrap">${rateDisplay}</div>
+//         <div class="col text-dark x-small text-nowrap">${formatIndianNumber(data.taxable, DECIMALS.AMOUNT)}</div>`;
 
 //     if (supplierType === ACCOUNT_TYPE.LOCAL) {
 //       rowHtml += `
-//         <div class="col text-dark x-small">${formatDecimal(data.cgst, DECIMALS.AMOUNT)}</div>
-//         <div class="col text-dark x-small">${formatDecimal(data.sgst, DECIMALS.AMOUNT)}</div>`;
+//         <div class="col text-dark x-small text-nowrap">${formatIndianNumber(data.cgst, DECIMALS.AMOUNT)}</div>
+//         <div class="col text-dark x-small text-nowrap">${formatIndianNumber(data.sgst, DECIMALS.AMOUNT)}</div>`;
 //     } else {
 //       rowHtml += `
-//         <div class="col text-dark x-small">${formatDecimal(data.igst, DECIMALS.AMOUNT)}</div>`;
+//         <div class="col text-dark x-small text-nowrap">${formatIndianNumber(data.igst, DECIMALS.AMOUNT)}</div>`;
 //     }
 
 //     rowHtml += `</div>`;
@@ -320,22 +300,200 @@ const appStore = new Store(); // Global store instance
 //   $totalRow.empty();
 //   $totalRow.append('<div class="col text-dark x-small">Total</div>');
 //   $totalRow.append(
-//     `<div class="col text-dark x-small">${formatDecimal(totalTaxable, DECIMALS.AMOUNT)}</div>`
+//     `<div class="col text-dark x-small text-nowrap">${formatIndianNumber(totalTaxable, DECIMALS.AMOUNT)}</div>`
 //   );
 
 //   if (supplierType === ACCOUNT_TYPE.LOCAL) {
 //     $totalRow.append(
-//       `<div class="col text-dark x-small">${formatDecimal(totalCgst, DECIMALS.AMOUNT)}</div>`
+//       `<div class="col text-dark x-small text-nowrap">${formatIndianNumber(totalCgst, DECIMALS.AMOUNT)}</div>`
 //     );
 //     $totalRow.append(
-//       `<div class="col text-dark x-small">${formatDecimal(totalSgst, DECIMALS.AMOUNT)}</div>`
+//       `<div class="col text-dark x-small text-nowrap">${formatIndianNumber(totalSgst, DECIMALS.AMOUNT)}</div>`
 //     );
 //   } else {
 //     $totalRow.append(
-//       `<div class="col text-dark x-small">${formatDecimal(totalIgst, DECIMALS.AMOUNT)}</div>`
+//       `<div class="col text-dark x-small text-nowrap">${formatIndianNumber(totalIgst, DECIMALS.AMOUNT)}</div>`
 //     );
 //   }
 // }
+
+// function getRowContext(el) {
+//   const $input = $(el);
+//   const $row = $input.closest("tr");
+
+//   let changedField = "";
+//   if ($input.hasClass("qty")) changedField = "qty";
+//   else if ($input.hasClass("rate")) changedField = "rate";
+//   else if ($input.hasClass("inclusive_rate")) changedField = "inclusiveRate";
+//   else if ($input.hasClass("amount")) changedField = "amount";
+
+//   return {
+//     $row,
+//     rowId: $row.data("row-id"),
+//     changedField,
+//   };
+// }
+
+// function fillAccountDetails() {
+//   const data = appStore.getAccount();
+
+//   $("#account_id_city").html("");
+//   $("#account_id_type").html("");
+//   if (!data) return;
+//   let city = data.city ?? "";
+//   let accountTransactionType =
+//     data.account_transaction_type == ACCOUNT_TYPE.INTERSTATE ? "OGS" : "LOCAL";
+
+//   $("#account_id_city").html(addEllipsis(city, 20));
+//   $("#account_id_type").html(addEllipsis(accountTransactionType, 10));
+// }
+
+// function calculateTotals() {
+//   let totalQty = 0;
+//   let totalAmount = 0;
+
+//   $("#item_table_body tr").each(function () {
+//     const $row = $(this);
+//     const qty = toNumber($row.find(".qty").val(), DECIMALS.QTY);
+//     const amount = toNumber($row.find(".amount").val(), DECIMALS.AMOUNT);
+
+//     totalQty += qty;
+//     totalAmount += amount;
+//   });
+
+//   $("#total_qty").html(formatIndianNumber(totalQty, DECIMALS.QTY));
+//   $("#total_amount").html(formatIndianNumber(totalAmount, DECIMALS.AMOUNT));
+// }
+
+// function recalculateAllRows() {
+//   $("#item_table_body tr").each(function () {
+//     const $row = $(this);
+//     const rowId = $row.data("row-id");
+
+//     const itemData = appStore.getItem(rowId);
+//     if (!itemData) return;
+
+//     const rowCtx = {
+//       $row,
+//       rowId,
+//       changedField: '' // empty means fallback calculation
+//     };
+
+//     calculateRow(rowCtx);
+//   });
+// }
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  new DateInput(".date-format", FINANCIAL_YEAR_START, FINANCIAL_YEAR_END);
+
+  const select2FieldIds = ["broker_id", "account_id", "destination_id"];
+  const select2FieldClasses = ["item_id", "condition_id"];
+
+  initializeSelect2Fields(select2FieldIds, "#");
+  initializeSelect2Fields(select2FieldClasses, ".");
+
+  // --- ACCOUNT CHANGE ---
+  $(document).on("change", "#account_id", async function () {
+    const accountId = $(this).val();
+    if (!accountId) return;
+
+    try {
+      const { data } = await getAccount({
+        accountId,
+        route: Routes.lookup.account,
+      });
+
+      appStore.setAccount(data);
+      fillAccountDetails();
+
+      // Recalculate all rows because GST type may change
+      recalculateAllRows(true); // force full recalculation
+    } catch (err) {
+      appStore.setAccount(null);
+      console.warn("Account data cleared due to error", err);
+    }
+  });
+
+  // --- ITEM CHANGE ---
+  $(document).on("change", ".item_id", async function () {
+    const itemId = $(this).val();
+    const { $row, rowId } = getRowContext(this);
+
+    // Clear any previous data
+    appStore.deleteItem(rowId);
+    if (!itemId) {
+      recalculateAllRows();
+      return;
+    }
+
+    try {
+      const { data } = await getItem({ itemId, route: Routes.lookup.item });
+      appStore.setItem(rowId, { ...data });
+      $row.find(".unit_name").val(data.unit_name || "");
+
+      // Recalculate this row after item data fetched
+      const rowCtx = { $row, rowId, changedField: "itemChanged" };
+      calculateRow(rowCtx);
+    } catch (err) {
+      appStore.setItem(rowId, null);
+      console.warn("Item data cleared due to error", err);
+    }
+  });
+
+  // --- INPUT CHANGE (qty/rate/inclusive_rate/amount) ---
+  $(document).on("blur", ".qty, .rate, .inclusive_rate, .amount", function () {
+    const rowCtx = getRowContext(this);
+    calculateRow(rowCtx);
+  });
+
+  $("#po_number").focus();
+});
+
+
+// ========================== STORE CLASS ==============================
+class Store {
+  constructor() {
+    this.gstData = {};
+    this.accountData = {};
+    this.items = {}; // key = rowId, value = itemData
+  }
+
+  // GST
+  setGST(gstData) {
+    this.gstData = gstData;
+  }
+  getGST() {
+    return this.gstData;
+  }
+
+  // Item
+  setItem(rowId, itemData) {
+    this.items[rowId] = itemData;
+  }
+  getItem(rowId) {
+    return this.items[rowId] || null;
+  }
+  deleteItem(rowId) {
+    delete this.items[rowId];
+  }
+  getAllItems() {
+    return Object.values(this.items);
+  }
+
+  // Account
+  setAccount(accountData) {
+    this.accountData = accountData;
+  }
+  getAccount() {
+    return this.accountData;
+  }
+}
+
+const appStore = new Store(); // Global store instance
+
+
+// ========================== CALCULATION ==============================
 
 function calculateRow(rowCtx) {
   const { $row, rowId, changedField } = rowCtx;
@@ -361,46 +519,47 @@ function calculateRow(rowCtx) {
   inclusiveRate = Math.max(inclusiveRate, 0);
   amount = Math.max(amount, 0);
 
+  // Precision control
+  function round(value, decimals = 2) {
+    return Number(Number(value).toFixed(decimals));
+  }
+
   // Full precision variables
   let preciseRate = rate;
   let preciseInclusiveRate = inclusiveRate;
   let preciseAmount = amount;
 
-  switch(changedField) {
-    case 'rate':
-      preciseRate = rate;
-      preciseInclusiveRate = rate * (1 + gstPercent / 100);
-      preciseAmount = qty * preciseRate;
+  switch (changedField) {
+    case "rate":
+      preciseRate = round(rate, 2);
+      preciseInclusiveRate = round(preciseRate * (1 + gstPercent / 100), 2);
+      preciseAmount = round(qty * preciseRate, 2);
       break;
-    case 'inclusiveRate':
-      preciseRate = inclusiveRate / (1 + gstPercent / 100);
-      preciseInclusiveRate = inclusiveRate;
-      preciseAmount = qty * preciseRate;
+
+    case "inclusiveRate":
+      preciseInclusiveRate = round(inclusiveRate, 2);
+      preciseRate = round(preciseInclusiveRate / (1 + gstPercent / 100), 2);
+      preciseAmount = round(qty * preciseRate, 2);
       break;
-    case 'amount':
+
+    case "amount":
       if (qty > 0) {
-        preciseRate = amount / qty;
-        preciseInclusiveRate = preciseRate * (1 + gstPercent / 100);
-        preciseAmount = amount;
+        preciseRate = round(amount / qty, 2);
+        preciseInclusiveRate = round(preciseRate * (1 + gstPercent / 100), 2);
+        preciseAmount = round(qty * preciseRate, 2);
       }
       break;
+
+    case "itemChanged":
+    case "accountChanged":
     default:
-      if (qty > 0 && rate === 0 && inclusiveRate === 0 && amount > 0) {
-        preciseRate = amount / qty;
-        preciseInclusiveRate = preciseRate * (1 + gstPercent / 100);
-        preciseAmount = amount;
-      } else if (inclusiveRate > 0) {
-        preciseRate = inclusiveRate / (1 + gstPercent / 100);
-        preciseInclusiveRate = inclusiveRate;
-        preciseAmount = qty * preciseRate;
-      } else if (rate > 0) {
-        preciseRate = rate;
-        preciseInclusiveRate = rate * (1 + gstPercent / 100);
-        preciseAmount = qty * preciseRate;
-      }
+      // Recalculate based on current GST type and existing values
+      preciseRate = round(rate, 2);
+      preciseInclusiveRate = round(preciseRate * (1 + gstPercent / 100), 2);
+      preciseAmount = round(qty * preciseRate, 2);
+      break;
   }
 
-  // Round only for display
   const displayRate = formatDecimal(preciseRate, DECIMALS.RATE);
   const displayInclusiveRate = formatDecimal(preciseInclusiveRate, DECIMALS.RATE);
   const displayAmount = formatDecimal(preciseAmount, DECIMALS.AMOUNT);
@@ -424,9 +583,13 @@ function calculateRow(rowCtx) {
     igst,
   });
 
+  console.log(`Row ${rowId} recalculated (GST ${gstPercent}%)`);
   updateGSTSummary();
   calculateTotals();
 }
+
+
+// ========================== GST SUMMARY ==============================
 
 function updateGSTSummary() {
   const accountData = appStore.getAccount();
@@ -448,7 +611,6 @@ function updateGSTSummary() {
     const cgst = toNumber(item.cgst);
     const sgst = toNumber(item.sgst);
     const igst = toNumber(item.igst);
-
     const preciseAmount = qty * preciseRate;
     const gstPercent = supplierType === ACCOUNT_TYPE.LOCAL ? cgst + sgst : igst;
 
@@ -465,7 +627,6 @@ function updateGSTSummary() {
     }
   });
 
-  // Save aggregated GST summary
   appStore.setGST(gstSummary);
 
   // --- Update Header ---
@@ -500,16 +661,16 @@ function updateGSTSummary() {
 
     let rowHtml = `
       <div class="row text-center pt-2 small">
-        <div class="col text-dark x-small">${rateDisplay}</div>
-        <div class="col text-dark x-small">${formatDecimal(data.taxable, DECIMALS.AMOUNT)}</div>`;
+        <div class="col text-dark x-small text-nowrap">${rateDisplay}</div>
+        <div class="col text-dark x-small text-nowrap">${formatIndianNumber(data.taxable, DECIMALS.AMOUNT)}</div>`;
 
     if (supplierType === ACCOUNT_TYPE.LOCAL) {
       rowHtml += `
-        <div class="col text-dark x-small">${formatDecimal(data.cgst, DECIMALS.AMOUNT)}</div>
-        <div class="col text-dark x-small">${formatDecimal(data.sgst, DECIMALS.AMOUNT)}</div>`;
+        <div class="col text-dark x-small text-nowrap">${formatIndianNumber(data.cgst, DECIMALS.AMOUNT)}</div>
+        <div class="col text-dark x-small text-nowrap">${formatIndianNumber(data.sgst, DECIMALS.AMOUNT)}</div>`;
     } else {
       rowHtml += `
-        <div class="col text-dark x-small">${formatDecimal(data.igst, DECIMALS.AMOUNT)}</div>`;
+        <div class="col text-dark x-small text-nowrap">${formatIndianNumber(data.igst, DECIMALS.AMOUNT)}</div>`;
     }
 
     rowHtml += `</div>`;
@@ -520,31 +681,62 @@ function updateGSTSummary() {
   const $totalRow = $("#gst_total_row");
   $totalRow.empty();
   $totalRow.append('<div class="col text-dark x-small">Total</div>');
-  $totalRow.append(`<div class="col text-dark x-small">${formatDecimal(totalTaxable, DECIMALS.AMOUNT)}</div>`);
+  $totalRow.append(`<div class="col text-dark x-small text-nowrap">${formatIndianNumber(totalTaxable, DECIMALS.AMOUNT)}</div>`);
 
   if (supplierType === ACCOUNT_TYPE.LOCAL) {
-    $totalRow.append(`<div class="col text-dark x-small">${formatDecimal(totalCgst, DECIMALS.AMOUNT)}</div>`);
-    $totalRow.append(`<div class="col text-dark x-small">${formatDecimal(totalSgst, DECIMALS.AMOUNT)}</div>`);
+    $totalRow.append(`<div class="col text-dark x-small text-nowrap">${formatIndianNumber(totalCgst, DECIMALS.AMOUNT)}</div>`);
+    $totalRow.append(`<div class="col text-dark x-small text-nowrap">${formatIndianNumber(totalSgst, DECIMALS.AMOUNT)}</div>`);
   } else {
-    $totalRow.append(`<div class="col text-dark x-small">${formatDecimal(totalIgst, DECIMALS.AMOUNT)}</div>`);
+    $totalRow.append(`<div class="col text-dark x-small text-nowrap">${formatIndianNumber(totalIgst, DECIMALS.AMOUNT)}</div>`);
   }
 }
 
+
+// ========================== HELPERS ==============================
+
+function recalculateAllRows(forceFull = false) {
+  const accountData = appStore.getAccount();
+  if (!accountData) {
+    console.warn("No account data — skipping recalculation.");
+    return;
+  }
+
+  $("#item_table_body tr").each(function () {
+    const $row = $(this);
+    const rowId = $row.data("row-id");
+    const itemData = appStore.getItem(rowId);
+
+    // Skip rows without valid item
+    if (!itemData && !forceFull) return;
+
+    const rowCtx = {
+      $row,
+      rowId,
+      changedField: forceFull ? "accountChanged" : ""
+    };
+
+    calculateRow(rowCtx);
+  });
+
+  // Always refresh GST and totals
+  updateGSTSummary();
+  calculateTotals();
+}
 
 function getRowContext(el) {
   const $input = $(el);
   const $row = $input.closest("tr");
 
-  let changedField = '';
-  if ($input.hasClass('qty')) changedField = 'qty';
-  else if ($input.hasClass('rate')) changedField = 'rate';
-  else if ($input.hasClass('inclusive_rate')) changedField = 'inclusiveRate';
-  else if ($input.hasClass('amount')) changedField = 'amount';
+  let changedField = "";
+  if ($input.hasClass("qty")) changedField = "qty";
+  else if ($input.hasClass("rate")) changedField = "rate";
+  else if ($input.hasClass("inclusive_rate")) changedField = "inclusiveRate";
+  else if ($input.hasClass("amount")) changedField = "amount";
 
   return {
     $row,
     rowId: $row.data("row-id"),
-    changedField,  
+    changedField,
   };
 }
 
@@ -562,7 +754,6 @@ function fillAccountDetails() {
   $("#account_id_type").html(addEllipsis(accountTransactionType, 10));
 }
 
-
 function calculateTotals() {
   let totalQty = 0;
   let totalAmount = 0;
@@ -576,24 +767,7 @@ function calculateTotals() {
     totalAmount += amount;
   });
 
-  $('#total_qty').html(formatIndianNumber(totalQty, DECIMALS.QTY));
-  $('#total_amount').html(formatIndianNumber(totalAmount, DECIMALS.AMOUNT));
+  $("#total_qty").html(formatIndianNumber(totalQty, DECIMALS.QTY));
+  $("#total_amount").html(formatIndianNumber(totalAmount, DECIMALS.AMOUNT));
 }
 
-// function recalculateAllRows() {
-//   $("#item_table_body tr").each(function () {
-//     const $row = $(this);
-//     const rowId = $row.data("row-id");
-
-//     const itemData = appStore.getItem(rowId);
-//     if (!itemData) return;
-
-//     const rowCtx = {
-//       $row,
-//       rowId,
-//       changedField: '' // empty means fallback calculation
-//     };
-
-//     calculateRow(rowCtx);
-//   });
-// }

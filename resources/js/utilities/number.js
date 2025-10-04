@@ -22,6 +22,7 @@ export function formatDecimal(value, decimals = 2) {
 
 export function toNumber(value, decimals = 2) {
     let num = parseFloat(value);
+    // return num;
   if (isNaN(num)) num = 0;
   if (decimals !== null) num = Number(num.toFixed(decimals)); // rounding if needed
   return num;
