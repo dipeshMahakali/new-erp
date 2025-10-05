@@ -5,7 +5,7 @@ export class DateInput {
         this.financialYearEndDate   = new Date(financialYearEndDate);
 
         this.init();
-        // this.addBlurValidation(); // optional, you can remove if you want to call individually
+        this.addBlurValidation(); // optional, you can remove if you want to call individually
     }
 
     init() {
@@ -16,12 +16,12 @@ export class DateInput {
         });
     }
 
-    // addBlurValidation() {
-    //     const self = this;
-    //     $(document).on('blur', this.selector, function () {
-    //         self.handleBlur(this);
-    //     });
-    // }
+    addBlurValidation() {
+        const self = this;
+        $(document).on('blur', this.selector, function () {
+            self.handleBlur(this);
+        });
+    }
 
     handleKeyup(inputElement, e) {
         let input = inputElement.value;
@@ -57,35 +57,37 @@ export class DateInput {
         }
     }
 
-    // handleBlur(inputElement) {
-    //     let input = inputElement.value;
-    //     if (!input) return;
+    handleBlur(inputElement) {
+        console.log("hear");
+        
+        let input = inputElement.value;
+        if (!input) return;
 
-    //     let parts = input.split("-");
-    //     if (parts.length !== 3) {
-    //         inputElement.value = "";
-    //         return;
-    //     }
+        let parts = input.split("-");
+        if (parts.length !== 3) {
+            inputElement.value = "";
+            return;
+        }
 
-    //     let day = parseInt(parts[0], 10);
-    //     let month = parseInt(parts[1], 10);
-    //     let year = parseInt(parts[2], 10);
+        let day = parseInt(parts[0], 10);
+        let month = parseInt(parts[1], 10);
+        let year = parseInt(parts[2], 10);
 
-    //     let date = new Date(year, month - 1, day); // month is 0-based
-    //     if (
-    //         date.getFullYear() !== year ||
-    //         date.getMonth() !== (month - 1) ||
-    //         date.getDate() !== day
-    //     ) {
-    //         inputElement.value = ""; // invalid date, clear
-    //         if (typeof notyf !== 'undefined') {
-    //             notyf.open({
-    //                 type: 'error',
-    //                 message: 'Invalid date! Please enter a valid date'
-    //             });
-    //         }
-    //     }
-    // }
+        let date = new Date(year, month - 1, day); // month is 0-based
+        if (
+            date.getFullYear() !== year ||
+            date.getMonth() !== (month - 1) ||
+            date.getDate() !== day
+        ) {
+            inputElement.value = ""; // invalid date, clear
+            if (typeof notyf !== 'undefined') {
+                notyf.open({
+                    type: 'error',
+                    message: 'Invalid date! Please enter a valid date'
+                });
+            }
+        }
+    }
 
     checkValue(str, max) {
         if (str.charAt(0) !== "0" || str == "00") {

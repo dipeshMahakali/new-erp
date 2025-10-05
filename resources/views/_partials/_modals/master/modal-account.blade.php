@@ -560,8 +560,6 @@
         const accountGroupId = @json($accountGroupId);
         const sections = @json($sectionValues);
             
-        console.log("section", sections);
-        
 
         const gstFields = $('#tax_category_id, #hsn_sac_code, #itc_eligibility, #rcm_nature');
 

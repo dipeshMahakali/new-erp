@@ -13,23 +13,35 @@
         //form validation
         'resources/assets/vendor/libs/@form-validation/form-validation.scss',
     ])
+  
     <style>
-        .purchase-order-container {
-            max-width: 1400px;
-            margin: auto;
+           /* --- Base Voucher Theme --- */
+        body.voucher {
+            font-family: "Inter", "Segoe UI", sans-serif;
+            font-size: 0.9rem;
+            background-color: #f8faf9;
         }
 
-        .purchase-order-body {
-            background-color: #fbf6d4 !important;
-            border: 1px solid hsl(54, 68%, 33%) !important;
-            border-radius: 0px;
+        /* --- Purchase Voucher Theme --- */
+        body.purchase-voucher {
+            --primary-color: #00695C;
+            --primary-light: #E8F5E9;
+            --text-dark: #1B5E20;
         }
 
-        .table,
-        .grid,
-        .input {
-            background-color: #FFFFFF;
+        /* --- Toolbar --- */
+        .voucher-toolbar {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 8px;
         }
+
+        .voucher-body {
+            background-color: var(--primary-light);
+            color: var(--primary-light);
+            border : 1px solid  var(--primary-color) !important;
+        }
+        
 
         .city-color {
             color: rgb(137, 9, 137);
@@ -64,7 +76,6 @@
             padding-right: 3px !important;
             padding-top: 3px !important;
             padding-bottom: 3px !important;
-            border: 0 !important;
         }
 
         /* Select2 single selection box */
@@ -188,7 +199,9 @@
         .xxl-small {
             font-size: 0.880rem !important;
         }
+
     </style>
+
 @endsection
 
 <!-- Vendor Script -->
@@ -214,45 +227,51 @@
     @vite(['resources/js/voucher/purchase-order.js'])
 @endsection
 @section('content')
-    <div class="purchase-order-container">
-        <div class="container-fluid py-1">
 
-            <!-- Card Section -->
-            <div class="card shadow-sm purchase-order-body p-0">
-                <div class="d-flex justify-content-end align-items-center gap-1 pe-2"
-                    style="background-color: hsl(54, 68%, 33%)">
-                    <span class="fw-bold xxl-small text-white border border-1 border-white px-1  rounded-0"> Alt + S => Save
-                    </span>
-                    <span class="fw-bold xxl-small text-white border border-1 border-white px-1  rounded-0"> Alt + O => P.O.
-                    </span>
-                    <span class="fw-bold xxl-small text-white border border-1 border-white px-1  rounded-0"> Alt + G => GRN
-                    </span>
-                    <span class="fw-bold xxl-small text-white border border-1 border-white px-1  rounded-0"> Alt + L =>
-                        Ledger
-                    </span>
-                    <span class="fw-bold xxl-small text-white border border-1 border-white px-1  rounded-0"> Alt + U => P.O
-                        List </span>
-                    <span class="fw-bold xxl-small text-white border border-1 border-white px-1  rounded-0"> Alt + U => GRN
-                        List </span>
-                    <span class="fw-bold xxl-small text-white border border-1 border-white px-1  rounded-0"> Alt + P =>
-                        Invoice
-                        List </span>
+    <body class="voucher purchase-voucher">
+        <div class="voucher-container container">
+            <!-- Toolbar -->
+            <div
+                class="voucher-toolbar d-flex justify-content-between align-items-center px-3 py-2 shadow-sm rounded-3 position-relative">
+                <div>
+                    <a href="" class="btn btn-sm btn-light"> 
+                        <i class="fas fa-edit me-2"></i>
+                         Edit </a>
                 </div>
 
-                <div class="card-header text-center fw-bold p-0 rounded-0 m-1">
-                    <h6 class="fw-bold m-0" style="color: #00695C;">
-                        {{ __('titles.purchase_order.add') }}
-                    </h6>
+                <!-- Center: Page Title -->
+                <h6 class="fw-bold m-0 text-center flex-grow-1 text-white">
+                    {{ __('titles.purchase_order.add') }}
+                </h6>
+
+                <!-- Right: Shortcut Dropdown -->
+                <div class="dropdown">
+                    <button id="shortcutDropdownBtn" class="btn btn-sm btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-keyboard text-secondary me-1"></i>Shortcuts
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" style="max-height: 400px; overflow-y: auto;">
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>S</kbd> → Save</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>O</kbd> → P.O.</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>G</kbd> → GRN</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>L</kbd> → Ledger</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>U</kbd> → P.O List</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>R</kbd> → GRN List</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>P</kbd> → Invoice List</span></li>
+                    </ul>
                 </div>
-                <div class="card-body">
+            </div>
+            <!-- Voucher Card -->
+            <div class="card voucher-card border-0 shadow-sm mt-3 rounded-4 voucher-body">
+                <div class="card-body px-4 py-3">
                     <x-form id="item_form">
                         <x-input type="hidden" name="uuid" id="uuid"
                             value="{{ \Illuminate\Support\Str::uuid() }}" />
 
-                        <div class="row">
+                        <!-- Row 1 -->
+                        <div class="row g-3">
                             <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.po_number')">
-                                <x-input type="text" name="po_number" id="po_number" :placeholder="__('placeholders.purchase_order.po_number')"
-                                    value="{{ $voucherNumber }}" readonly />
+                                <x-input type="text" name="po_number" id="po_number" value="{{ $voucherNumber }}"
+                                    readonly />
                             </x-form-field-wrapper>
 
                             <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.date')" :required="true">
@@ -265,78 +284,69 @@
                             </x-form-field-wrapper>
 
                             <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.purchase_order.broker_id')" :required="true">
-                                <x-select id="broker_id" name="broker_id" :placeHolder="__('placeholders.purchase_order.broker_id')" :options="collect($brokers->pluck('name', 'id'))"
-                                    class="" />
+                                <x-select id="broker_id" name="broker_id" :placeHolder="__('placeholders.purchase_order.broker_id')" :options="collect($brokers->pluck('name', 'id'))" />
                             </x-form-field-wrapper>
                         </div>
 
-                        <div class="row mt-2">
-                            <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.purchase_order.account_id')" :required="true">
-                                <span class="ps-2 fw-bold small">
-                                    City : <span class="fw-bold italic text-capitalize city-color small"
-                                        id="account_id_city"> -- </span>
-                                </span>
-                                <span class="ps-2 fw-bold small">
-                                    Type : <span class="fw-bold italic text-capitalize city-color small"
-                                        id="account_id_type"> -- </span>
-                                </span>
+                        <!-- Row 2 -->
+                        <div class="row g-3 mt-2">
+                            <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.purchase_order.account_id')" :required="true">
 
-
-                                <x-select id="account_id" name="account_id" :placeHolder="__('placeholders.purchase_order.account_id')" :options="collect($suppliers->pluck('name', 'id'))"
-                                    class="" />
-
+                                <x-select id="account_id" name="account_id" :placeHolder="__('placeholders.purchase_order.account_id')" :options="collect($suppliers->pluck('name', 'id'))" />
+                                <div class="small mt-1 text-primary-emphasis">
+                                    <span>City: <strong id="account_id_city" class="city-color">--</strong></span> |
+                                    <span>Type: <strong id="account_id_type" class="city-color">--</strong></span>
+                                </div>
                             </x-form-field-wrapper>
 
-
-                            <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.delivery_days')" :required="true">
+                            <x-form-field-wrapper class="col-lg-2 col-6" :label="__('labels.purchase_order.delivery_days')" :required="true">
                                 <x-input type="number" name="delivery_days" id="delivery_days"
-                                    value="{{ $defaultDeliveryDays }}" :placeholder="__('placeholders.purchase_order.delivery_days')" />
+                                    value="{{ $defaultDeliveryDays }}" />
                             </x-form-field-wrapper>
 
-                            <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.destination_id')" :required="true">
+                            <x-form-field-wrapper class="col-lg-2 col-6" :label="__('labels.purchase_order.destination_id')" :required="true">
                                 <x-select name="destination_id" class="destination_id" :options="collect($conditions->pluck('name', 'id'))" />
                             </x-form-field-wrapper>
-
-
                         </div>
 
+                        <!-- Items -->
                         <div class="row mt-3">
-                            <div class="col-lg-12">
+                            <div class="">
                                 @include('pages.vouchers.purchase-order._item-table', [
                                     'items' => $items,
                                     'conditions' => $conditions,
                                 ])
                             </div>
-
                         </div>
 
-                        <div class="row mt-3">
-
-                            <div class="col-lg-4">
+                        <!-- GST + Totals -->
+                        <div class="row mt-4 g-3">
+                            <div class="col-lg-5">
                                 @include('pages.vouchers._gst-summary-container')
                             </div>
-                            <div class="col-lg-2">
-                            </div>
-                            <div class="col-lg-5">
-                                  @include('pages.vouchers._total-qty-and-total-amount')
 
-                                <div class="mt-2">
-                                    <textarea class="form-control bg-white non-selectable" name="remark" id="remark" rows="2" value=""
-                                        autocomplete="off" spellcheck="false" placeholder="Enter Remark"></textarea>
+                            <div class="col-lg-1"></div>
+
+                            <div class="col-lg-5">
+                                @include('pages.vouchers._total-qty-and-total-amount')
+
+                                <div class="mt-3">
+                                    <textarea class="form-control bg-white non-selectable" name="remark" id="remark" rows="2" placeholder="Enter Remark"></textarea>
                                 </div>
-                                <!-- Buttons -->
+
                                 <div class="mt-4 d-flex gap-3">
                                     <x-button type="submit" icon="icon-base ti tabler-device-floppy icon-sm"
-                                        :id="'save_btn'" class="btn btn-sm btn-primary" :spinner="true" />
+                                        :id="'save_btn'" class="btn btn-primary btn-sm" :spinner="true"
+                                        :label="'Save'" />
                                     <x-button type="button" icon="icon-base ti tabler-refresh icon-sm" :id="'reset'"
-                                        class="btn btn-sm btn-secondary" :spinner="true" />
+                                        class="btn btn-secondary btn-sm" :spinner="true" :label="'Reset'"/>
                                 </div>
                             </div>
-
                         </div>
                     </x-form>
                 </div>
             </div>
         </div>
-    </div>
-</div @endsection
+    </body>
+
+@endsection

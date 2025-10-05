@@ -1,4 +1,8 @@
- <h6 class="fw-bold mb-1 x-small text-primary-emphasis">GST Summary</h6>
+<h6 class="fw-bold mb-1 x-small text-primary-emphasis d-flex align-items-center">
+      📊 GST Summary
+</h6>
+
+
  <div class="p-1 shadow-sm border rounded bg-white" id="gst_summary_container" style="min-height: 150px;">
      <!-- Header -->
      <div class="row text-center fw-semibold border-bottom pb-1" id="gst_header_row">
