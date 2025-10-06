@@ -21,4 +21,10 @@ class Element extends BaseMaster
     {
         return $this->belongsTo(Company::class);
     }
+
+    public function elementParameter(){
+        return $this->hasMany(DairyParameter::class, 'element_id');
+
+    }
+
 }

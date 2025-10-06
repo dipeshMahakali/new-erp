@@ -10,4 +10,14 @@ class ConditionRepository extends BaseRepository
     {
         parent::__construct($condition);
     }
+
+    private function hasConditionId(Condition $condition):bool
+    {
+        return $condition->conditionParameter()->exists();
+    }
+
+    public function canDelete(Condition $condition): bool
+    {
+        return $this->hasConditionId($condition);
+    }
 }

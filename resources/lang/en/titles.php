@@ -122,12 +122,12 @@ return [
     'page_title' => 'Element | Master',
   ],
 
-  'dairy_analysis' => [
-    'list' => 'Dairy Analysis List',
-    'add' => 'Add Dairy Analysis',
-    'edit' => 'Edit Dairy Analysis',
-    'view' => 'View Dairy Analysis',
-    'page_title' => 'Dairy Analysis | Master',
+  'dairy_parameter' => [
+    'list' => 'Dairy Parameter List',
+    'add' => 'Add Dairy Parameter',
+    'edit' => 'Edit Dairy Parameter',
+    'view' => 'View Dairy Parameter',
+    'page_title' => 'Dairy Parameter | Master',
   ],
 
   'purchase_order' => [

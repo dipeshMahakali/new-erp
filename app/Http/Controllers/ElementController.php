@@ -147,7 +147,9 @@ class ElementController extends Controller
        if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
-
+        if ($this->repository->canDelete($element)) {
+            return AjaxResponse::error(message: __('messages.element.delete_error'));
+        }
         try {
             $this->repository->delete($element);
             return AjaxResponse::success(message: __('messages.element.deleted'));

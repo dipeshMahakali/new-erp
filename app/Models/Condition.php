@@ -22,4 +22,8 @@ class Condition extends BaseMaster
         return $this->belongsTo(Company::class);
     }
 
+
+    public function conditionParameter(){
+        return $this->hasMany(DairyParameter::class,'condition_id');
+    }
 }

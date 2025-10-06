@@ -292,12 +292,12 @@ return [
     'destination_id' => 'Destination',
 
   ],
-  'dairy_analysis' => [
+  'dairy_parameter' => [
     'condition' => 'Condition',
     'element' => 'Element',
     'range' => 'Range',
-    'dairy_analysis_parameter_details' => 'Dairy Analysis Parameter Details',
-    'analysis_parameter_details'=>'Analysis Parameter Details',
+    'dairy_parameter_details' => 'Dairy Parameter Details',
+    'parameter_details'=>'Parameter Details',
     'guarantee'=>'Guarantee',
     'from'=>'From',
     'to'=>'To',

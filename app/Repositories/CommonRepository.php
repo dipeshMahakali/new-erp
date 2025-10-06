@@ -4,6 +4,10 @@ namespace App\Repositories;
 
 use App\Models\Account;
 
+use App\Models\Element;
+use App\Models\Condition;
+
+
 class CommonRepository
 {
     protected $accountGroupRepo;
@@ -224,4 +228,12 @@ class CommonRepository
         );
     }
 
+    public function getElement()
+    {
+        return Element::all();
+    }
+    public function getCondition(){
+        return Condition::all();
+    }
+    
 }
