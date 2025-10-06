@@ -266,6 +266,8 @@
                     <x-form id="item_form">
                         <x-input type="hidden" name="uuid" id="uuid"
                             value="{{ \Illuminate\Support\Str::uuid() }}" />
+                        <x-input type="hidden" name="form_mode" id="form_mode"
+                            value="create" />
 
                         <!-- Row 1 -->
                         <div class="row g-3">

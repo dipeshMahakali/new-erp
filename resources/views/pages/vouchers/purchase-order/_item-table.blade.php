@@ -30,7 +30,7 @@
                 <x-input type="text" name="items[0][unit_name]" class="unit_name" readonly/>
             </td>
             <td>
-                <x-select name="condition_id" class="condition_id " :options="collect($conditions->pluck('name', 'id'))" />
+                <x-select name="items[0][condition_id]" class="condition_id " :options="collect($conditions->pluck('name', 'id'))" />
             </td>
             <td>
                 <x-input type="text" name="items[0][qty]" class="decimal-format text-end qty" />

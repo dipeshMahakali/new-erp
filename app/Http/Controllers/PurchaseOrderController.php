@@ -66,7 +66,6 @@ class PurchaseOrderController extends Controller
         $defaultDeliveryDays =  PurchaseOrder::DEFAULT_DELIVERY_DAYS;
         // getLastNumber
         $voucherNumber = $this->voucherService->getNextVoucherNumber(VoucherType::PURCHASE_ORDER, $this->companyId);
-        // dd($voucherNumber);
 
         return view('pages.vouchers.purchase-order.create', compact('suppliers', 'brokers','conditions','defaultDeliveryDays','voucherNumber','items'));
     }
@@ -76,7 +75,7 @@ class PurchaseOrderController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        dd($request->all());
     }
 
     /**

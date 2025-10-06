@@ -119,3 +119,8 @@
 @if (Route::is('destinations.*'))
     @include('_partials.routes.destinations')
 @endif
+
+<!-- Purchase Order -->
+@if (Route::is('purchase-orders.*'))
+    @include('_partials.routes.purchase-orders')
+@endif

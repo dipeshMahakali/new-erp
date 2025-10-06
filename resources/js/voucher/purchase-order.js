@@ -158,22 +158,80 @@ document.addEventListener('DOMContentLoaded', () => {
   // Separate function to validate all table rows
 
   // Main form submit
-  $('#item_form').on('submit', function (e) {
-    e.preventDefault();
-    console.log('form submit');
+  // $('#item_form').on('submit', function (e) {
+  //   e.preventDefault();
+  //   console.log('form submit');
 
-    itemFormValidation.validate().then(status => {
-      if (status !== 'Valid') return;
+  //   itemFormValidation.validate().then(status => {
+  //     if (status !== 'Valid') return;
 
-      const firstInvalidField = validateItemRows();
-      if (firstInvalidField) {
-        firstInvalidField.focus();
-        return false;
+  //     const firstInvalidField = validateItemRows();
+  //     if (firstInvalidField) {
+  //       firstInvalidField.focus();
+  //       return false;
+  //     }
+
+  //     let formData = $(this).serializeArray();
+
+  //     $.ajax({
+  //       type: "POST",
+  //       url: Routes.purchaseOrder.store,
+  //       data : formData,
+  //       dataType: "dataType",
+  //       success: function (response) {
+  //         console.log(response);
+
+  //       }
+  //     });
+  //   });
+  // });
+  let uuid = $('#uuid').val();
+  let url = formMode === 'create' ? billSundryStore : billSundryUpdate(uuid);
+  let method = formMode === 'create' ? 'POST' : 'PUT';
+
+  $.ajax({
+    url: url,
+    type: method,
+    data: formData,
+    beforeSend: function () {
+      setLoading(
+        '#save_btn',
+        true,
+        formMode === 'create' ? 'Saving..' : 'Updating..',
+        formMode === 'create' ? 'Save' : 'Update'
+      );
+    },
+    success: function (response) {
+      $('#bill_sundry_modal').modal('hide');
+      notyf.open({
+        type: 'success',
+        message: response.message ?? (formMode === 'create' ? 'Saved successfully!' : 'Updated successfully!')
+      });
+
+      if ($.fn.dataTable.isDataTable('#bill_sundry_table')) {
+        var table = $('#bill_sundry_table').DataTable();
+        table.draw(false);
       }
-      
-      
-      this.submit();
-    });
+    },
+    error: function (xhr) {
+      $('.text-danger').remove();
+      if (xhr.status === 422) {
+        $.each(xhr.responseJSON.errors, function (key, messages) {
+          let input = $(`#bill_sundry_form [name="${key}"]`);
+          if (input.length) input.after(`<span class="text-danger">${messages[0]}</span>`);
+        });
+      } else {
+        notyf.open({ type: 'error', message: xhr.responseJSON?.message ?? 'Oops, something went wrong!' });
+      }
+    },
+    complete: function () {
+      setLoading(
+        '#save_btn',
+        false,
+        formMode === 'create' ? 'Saving' : 'Updating',
+        formMode === 'create' ? 'Save' : 'Update'
+      );
+    }
   });
 
   $('#po_number').focus();
