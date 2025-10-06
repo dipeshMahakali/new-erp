@@ -1,8 +1,8 @@
 @php
-    use Illuminate\Support\Facades\Route;
-    
-    $fiscalYearStart = session('financial_year_start');
-    $fiscalYearEnd = session('financial_year_end');
+use Illuminate\Support\Facades\Route;
+
+$fiscalYearStart = session('financial_year_start');
+$fiscalYearEnd = session('financial_year_end');
 
     
 
@@ -123,4 +123,9 @@
 <!-- Purchase Order -->
 @if (Route::is('purchase-orders.*'))
     @include('_partials.routes.purchase-orders')
+@endif
+
+<!-- Destination -->
+@if (Route::is('godowns.*'))
+    @include('_partials.routes.godowns')
 @endif

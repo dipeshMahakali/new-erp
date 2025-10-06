@@ -61,4 +61,8 @@ return [
     'destination' => [
         'index'  => 'Destination List',
     ],
+
+    'godown' => [
+        'index'  => 'Dodown List',
+    ],
 ];

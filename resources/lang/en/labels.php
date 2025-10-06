@@ -324,4 +324,10 @@ return [
     'country' => 'Country',
     'postal_code' => 'PIN',
   ],
+
+  'godown' => [
+    'godown_details' => 'General Details',    
+    'destination_name' => 'Destination Name',
+    'godown_name' => 'Godown Name',    
+  ],
 ];

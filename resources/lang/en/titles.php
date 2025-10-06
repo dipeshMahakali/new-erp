@@ -146,5 +146,13 @@ return [
     'page_title' => 'Destination | Master',
   ],
 
+  'godown' => [
+    'list' => 'Godown List',
+    'add' => 'Add Godown',
+    'edit' => 'Edit Godown',
+    'view' => 'View Godown',
+    'page_title' => 'Godown | Master',
+  ],
+
 
 ];
