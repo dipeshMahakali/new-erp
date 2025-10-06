@@ -37,7 +37,7 @@ class PermissionSeeder extends Seeder
             
             'element' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
 
-            'dairy_analysis' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
+            'dairy_parameter' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
 
             'purchase_order' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export','print'],
 

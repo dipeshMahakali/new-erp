@@ -148,7 +148,9 @@ class ConditionController extends Controller
        if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
-
+        if ($this->repository->canDelete($condition)) {
+            return AjaxResponse::error(message: __('messages.condition.delete_error'));
+        }
         try {
             $this->repository->delete($condition);
             return AjaxResponse::success(message: __('messages.condition.deleted'));

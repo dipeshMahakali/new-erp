@@ -49,8 +49,8 @@ return [
         'index'  => 'Element Group List',
     ],
 
-    'dairy_analysis' => [
-        'index'  => 'Dairy Analysis Group List',
+    'dairy_parameter' => [
+        'index'  => 'Dairy Parameter Group List',
     ],
 
     'purchase_order' => [

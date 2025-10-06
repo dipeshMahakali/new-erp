@@ -219,4 +219,15 @@ return [
   ],
 
 
+  
+  'dairy_parameter' => [
+    'exists' => 'Dairy Parameter already exists.',
+    'not_found' => 'Dairy Parameter not found.',
+    'created' => 'Dairy Parameter created successfully.',
+    'updated' => 'Dairy Parameter updated successfully.',
+    'deleted' => 'Dairy Parameter deleted successfully.',
+    'restored' => 'Dairy Parameter restored successfully.',
+    'delete_error' => 'Cannot delete Dairy Parameter as it is associated with other records.',
+  ],
+
 ];

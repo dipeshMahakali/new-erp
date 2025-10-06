@@ -209,9 +209,9 @@ return [
         'range' => 'Enter Range',
     ],
 
-    'dairy_analysis' => [
-        'condition' => 'Select Dairy Analysis Condition',
-        'element' => 'Select Dairy Analysis Element',
+    'dairy_parameter' => [
+        'condition' => 'Select Dairy Parameter Condition',
+        'element' => 'Select Dairy Parameter Element',
         'guarantee' => 'Enter Guarantee ',
     ],
 

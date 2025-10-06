@@ -110,9 +110,9 @@
     @include('_partials.routes.elements')
 @endif
 
-<!-- Dairy Analysis -->
-@if (Route::is('dairy-analysis.*'))
-    @include('_partials.routes.dairy-analysis')
+<!-- Dairy Parameter -->
+@if (Route::is('dairy-parameters.*'))
+    @include('_partials.routes.dairy-parameter')
 @endif
 
 <!-- Destination -->
