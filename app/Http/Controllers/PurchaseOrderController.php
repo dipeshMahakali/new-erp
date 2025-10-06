@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\AjaxResponse;
+use App\Http\Requests\StorePurchaseOrderRequest;
 use App\Models\PurchaseOrder;
 use App\Models\VoucherType;
 use App\Services\MasterDataService;
@@ -62,20 +63,23 @@ class PurchaseOrderController extends Controller
         $brokers        = $masterData['brokers'];
         $conditions     = $masterData['conditions'];
         $items          = $masterData['items'];
+        $destinations   = $masterData['destinations'];
         
         $defaultDeliveryDays =  PurchaseOrder::DEFAULT_DELIVERY_DAYS;
-        // getLastNumber
-        $voucherNumber = $this->voucherService->getNextVoucherNumber(VoucherType::PURCHASE_ORDER, $this->companyId);
+        $voucherInfo = $this->voucherService->getNextVoucherNumber(VoucherType::PURCHASE_ORDER, $this->companyId);
+        $voucherSerial = $voucherInfo->serial;
+        $voucherNumber = $voucherInfo->voucher_number;
 
-        return view('pages.vouchers.purchase-order.create', compact('suppliers', 'brokers','conditions','defaultDeliveryDays','voucherNumber','items'));
+        return view('pages.vouchers.purchase-order.create', compact('suppliers', 'brokers','conditions','defaultDeliveryDays','voucherNumber','items','destinations'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StorePurchaseOrderRequest $request)
     {
-        dd($request->all());
+        $validated = $request->validated();
+        $company = $this->service->createPurchaseOrder($validated, $this->companyId);
     }
 
     /**

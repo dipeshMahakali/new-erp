@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\VoucherType;
 use App\Repositories\VoucherRepository;
+use App\DTOs\VoucherNumberDTO;
 
 class VoucherService
 {
@@ -14,7 +15,7 @@ class VoucherService
         $this->voucherRepo = $voucherRepo;
     }
 
-    public function getNextVoucherNumber(int $voucherTypeId, int $companyId): string
+    public function getNextVoucherNumber(int $voucherTypeId, int $companyId): VoucherNumberDTO
     {
         $lastSerial = $this->voucherRepo->getNextVoucherSerial($voucherTypeId, $companyId);
         $nextSerial = $lastSerial + 1;
@@ -50,6 +51,10 @@ class VoucherService
         };
 
         $year = now()->format('Y');
-        return sprintf("%s-%s-%04d", $prefix, $year, $nextSerial);
+
+        return new VoucherNumberDTO(
+            serial: $nextSerial,
+            voucher_number: sprintf("%s-%s-%04d", $prefix, $year, $nextSerial)
+        );
     }
 }

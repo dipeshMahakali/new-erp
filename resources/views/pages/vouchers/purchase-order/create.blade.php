@@ -263,7 +263,7 @@
             <!-- Voucher Card -->
             <div class="card voucher-card border-0 shadow-sm mt-3 rounded-4 voucher-body">
                 <div class="card-body px-4 py-3">
-                    <x-form id="item_form">
+                    <x-form id="purchase_order_form">
                         <x-input type="hidden" name="uuid" id="uuid"
                             value="{{ \Illuminate\Support\Str::uuid() }}" />
                         <x-input type="hidden" name="form_mode" id="form_mode"
@@ -276,9 +276,9 @@
                                     readonly />
                             </x-form-field-wrapper>
 
-                            <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.date')" :required="true">
-                                <x-input type="text" name="date" id="date" class="date-format"
-                                    :placeholder="__('placeholders.purchase_order.date')" />
+                            <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.voucher_date')" :required="true">
+                                <x-input type="text" name="voucher_date" id="voucher_date" class="date-format voucher_date"
+                                    :placeholder="__('placeholders.purchase_order.voucher_date')" />
                             </x-form-field-wrapper>
 
                             <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.purchase_order.contract_number')">
@@ -306,8 +306,12 @@
                                     value="{{ $defaultDeliveryDays }}" />
                             </x-form-field-wrapper>
 
+                            <x-form-field-wrapper class="col-lg-2 col-6" :label="__('labels.purchase_order.due_date')" :required="true">
+                                <x-input type="text" name="due_date" id="due_date" readonly/>
+                            </x-form-field-wrapper>
+
                             <x-form-field-wrapper class="col-lg-2 col-6" :label="__('labels.purchase_order.destination_id')" :required="true">
-                                <x-select name="destination_id" class="destination_id" :options="collect($conditions->pluck('name', 'id'))" />
+                                <x-select name="destination_id" class="destination_id" :options="collect($destinations->pluck('name', 'id'))" />
                             </x-form-field-wrapper>
                         </div>
 

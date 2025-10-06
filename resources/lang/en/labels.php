@@ -282,15 +282,15 @@ return [
     'element_details' => 'Element Detail',
   ],
 
-  'purchase_order'   => [
-    'po_number'      => 'PO Number',
-    'date'           => 'Date',
-    'contract_number'    => 'Contract No.',
-    'broker_id'      => 'Broker Name',
-    'account_id'     => 'Supplier Name',
-    'delivery_days'  => 'Delivery Days',
-    'destination_id' => 'Destination',
-
+  'purchase_order'      => [
+    'po_number'         => 'PO Number',
+    'voucher_date'      => 'Date',
+    'contract_number'   => 'Contract No.',
+    'broker_id'         => 'Broker Name',
+    'account_id'        => 'Supplier Name',
+    'delivery_days'     => 'Delivery Days',
+    'destination_id'    => 'Destination',
+    'due_date'          => 'Due Date',
   ],
   'dairy_parameter' => [
     'condition' => 'Condition',

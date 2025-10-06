@@ -21,6 +21,7 @@ class CommonRepository
     protected $conditionRepo;
     protected $voucherRepo;
     protected $itemRepo;
+    protected $destinationRepo;
 
     public function __construct(
         AccountGroupRepository $accountGroupRepo,
@@ -34,6 +35,7 @@ class CommonRepository
         ConditionRepository $conditionRepo,
         VoucherRepository    $voucherRepo,
         ItemRepository    $itemRepo,
+        DestinationRepository    $destinationRepo,
         
     ) {
         $this->accountGroupRepo  = $accountGroupRepo;
@@ -47,6 +49,7 @@ class CommonRepository
         $this->conditionRepo     = $conditionRepo;
         $this->voucherRepo       = $voucherRepo;
         $this->itemRepo          = $itemRepo;
+        $this->destinationRepo          = $destinationRepo;
 
     }
 
@@ -228,6 +231,17 @@ class CommonRepository
         );
     }
 
+    public function getDestinations(int $companyId, $columns = ['*'])
+    {
+        return $this->destinationRepo->all(
+            columns: $columns,
+            with: [],
+            filters: ['company_id' => $companyId],
+            scopes: [],
+            orderBy: 'name'
+        );
+    }
+    
     public function getElement()
     {
         return Element::all();

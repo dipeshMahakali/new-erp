@@ -2,33 +2,39 @@
 
 namespace App\Services;
 
-use App\Models\Company;
-use App\Repositories\CommonRepository;
-
+use App\Models\VoucherType;
 use Illuminate\Support\Facades\DB;
 
 class PurchaseOrderService
 {
-    // protected CommonRepository $commonRepo;
-    // protected int $companyId;
+    protected VoucherService $voucherService;
 
-    // public function __construct() {
-    //     $this->companyId = (int) session('company_id');
-    // }
+    public function __construct(VoucherService $voucherService) {
+        $this->voucherService = $voucherService;
+    }
 
-    // public function createCompany(array $data): Company
-    // {
-    //     return DB::transaction(function () use ($data) {
+    public function createPurchaseOrder(array $data, int $companyId)
+    {
 
-    //         $data['code'] = $this->repository->nextCode();
+        return DB::transaction(function () use ($data, $companyId) {
 
-    //         $company = $this->repository->create($data);
+            $voucherInfo = $this->voucherService->getNextVoucherNumber(VoucherType::PURCHASE_ORDER, $companyId);
 
-    //         app(CompanySetupService::class)->setupFor($company, $data);
+            $voucherSerial = $voucherInfo->serial;
+            $voucherNumber = $voucherInfo->voucher_number;
+
+            dd($data);
+
+
+
+
+            // $company = $this->repository->create($data);
+
+            // app(CompanySetupService::class)->setupFor($company, $data);
             
-    //         return $company;
-    //     });
-    // }
+            // return $company;
+        });
+    }
     
 
    

@@ -33,12 +33,12 @@ return new class extends Migration
             $table->timestamps();
 
             $table->unique(
-                ['company_id', 'voucher_number'], 
+                ['company_id', 'voucher_number','deleted_at'], 
                 'uniq_company_voucher_number',
             );
             
             $table->unique(
-                ['company_id', 'voucher_type_id', 'voucher_serial'], 
+                ['company_id', 'voucher_type_id', 'voucher_serial', 'deleted_at'], 
                 'uniq_company_voucher_type_serial'
             );
         });

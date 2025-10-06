@@ -217,12 +217,13 @@ return [
 
     'purchase_order'   => [
         'po_number'      => 'Enter PO No.',
-        'date'           => 'DD-MM-YYYY',
+        'voucher_date'   => 'DD-MM-YYYY',
         'contract_number'=> 'Contract No.',
         'broker_id'      => 'Select Broker',
         'account_id'     => 'Select Supplier',
         'delivery_days'  => 'Enter Delivery Days',
         'destination_id' => 'Enter Destination',
+        'due_date'       => 'DD-MM-YYYY',
     ],
 
     'destination' => [

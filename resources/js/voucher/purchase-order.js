@@ -7,7 +7,9 @@ import {
   getAccount,
   toNumber,
   formatIndianNumber,
-  appStore
+  appStore,
+  formatDateToYMD,
+  calculateDueDate
 } from '../utilities/index.js';
 
 import { DECIMALS, ACCOUNT_TYPE } from '../config.js';
@@ -69,16 +71,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- INPUT CHANGE (qty/rate/inclusive_rate/amount) ---
-  $(document).on('blur', '.qty, .rate, .inclusive_rate, .amount', function () {
+  // --- INPUT CHANGE (quantity/rate/inclusive_rate/amount) ---
+  $(document).on('blur', '.quantity, .rate, .inclusive_rate, .amount', function () {
     const rowCtx = getRowContext(this);
     calculateRow(rowCtx);
   });
 
-  // --- FORM VALIDATION
+  $(document).on('blur', '#voucher_date, #delivery_days', function () {
+    let orderDate = $('#voucher_date').val();
+    let deliveryDays = $('#delivery_days').val();
+    if(orderDate && deliveryDays){
+      let dueDate = calculateDueDate(orderDate, deliveryDays);
+      $('#due_date').val(dueDate);
+    } else {
+      $('#due_date').val('');
+    }
+  });
 
-  const itemForm = document.getElementById('item_form');
-  const itemFormValidation = FormValidation.formValidation(itemForm, {
+
+  
+  const purchaseOrderForm = document.getElementById('purchase_order_form');
+  const purchaseOrderFormValidation = FormValidation.formValidation(purchaseOrderForm, {
     fields: {
       date: { validators: { notEmpty: { message: 'Required Field' } } },
       account_id: { validators: { notEmpty: { message: 'Required Field' } } },
@@ -106,132 +119,83 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
-
-  // $("#item_form").on("submit", function (e) {
-  //   e.preventDefault();
-  //   console.log("form submit");
-
-  //   itemFormValidation.validate().then(function (status) {
-  //     if (status !== "Valid") return;
-
-  //     let valid = true;
-  //     let firstInvalidField = null;
-
-  //     $("#item_table tbody tr").each(function (index, row) {
-  //       const item = $(row).find(".item_id");
-  //       const qty = $(row).find(".qty");
-  //       const rate = $(row).find(".rate");
-  //       const amount = $(row).find(".amount");
-
-  //       if (!item.val()) {
-  //         valid = false;
-  //         if (!firstInvalidField) firstInvalidField = item;
-  //         showNotification(`Row ${index + 1}: Product is required`);
-  //         return false;
-  //       }
-
-  //       if (!qty.val() || parseFloat(qty.val()) <= 0) {
-  //         valid = false;
-  //         if (!firstInvalidField) firstInvalidField = qty;
-  //         showNotification(`Row ${index + 1}: Qty should be greater than 0`);
-  //         return false;
-  //       }
-
-  //       if (!rate.val() || parseFloat(rate.val()) <= 0) {
-  //         valid = false;
-  //         if (!firstInvalidField) firstInvalidField = rate;
-  //         showNotification(`Row ${index + 1}: Rate should be greater than 0`);
-  //         return false;
-  //       }
-  //     });
-
-  //     if (!valid) {
-  //       firstInvalidField.focus();
-  //       return false;
-  //     }
-
-  //     // All valid, submit form
-  //     $("#item_form")[0].submit();
-  //   });
-  // });
-
-  // Separate function to validate all table rows
-
+  
   // Main form submit
-  // $('#item_form').on('submit', function (e) {
-  //   e.preventDefault();
-  //   console.log('form submit');
+  $("#purchase_order_form").on("submit", function (e) {
+    e.preventDefault();
 
-  //   itemFormValidation.validate().then(status => {
-  //     if (status !== 'Valid') return;
+    const formData = $(this).serializeArray()
 
-  //     const firstInvalidField = validateItemRows();
-  //     if (firstInvalidField) {
-  //       firstInvalidField.focus();
-  //       return false;
-  //     }
+    purchaseOrderFormValidation.validate().then(function (status) {
+      if (status !== "Valid") return;
 
-  //     let formData = $(this).serializeArray();
+      let valid = true;
 
-  //     $.ajax({
-  //       type: "POST",
-  //       url: Routes.purchaseOrder.store,
-  //       data : formData,
-  //       dataType: "dataType",
-  //       success: function (response) {
-  //         console.log(response);
+      const firstInvalidField = validateItemRows();
+      if (firstInvalidField) {
+        firstInvalidField.focus();
+        return false;
+      }
 
-  //       }
-  //     });
-  //   });
-  // });
-  let uuid = $('#uuid').val();
-  let url = formMode === 'create' ? billSundryStore : billSundryUpdate(uuid);
-  let method = formMode === 'create' ? 'POST' : 'PUT';
+      if (!valid) {
+        firstInvalidField.focus();
+        return false;
+      }
 
-  $.ajax({
-    url: url,
-    type: method,
-    data: formData,
-    beforeSend: function () {
-      setLoading(
-        '#save_btn',
-        true,
-        formMode === 'create' ? 'Saving..' : 'Updating..',
-        formMode === 'create' ? 'Save' : 'Update'
-      );
-    },
-    success: function (response) {
-      $('#bill_sundry_modal').modal('hide');
-      notyf.open({
-        type: 'success',
-        message: response.message ?? (formMode === 'create' ? 'Saved successfully!' : 'Updated successfully!')
+      let formMode = $('#form_mode').val(); // 'create' or 'edit'
+      let uuid = $('#uuid').val();
+      let url = formMode === 'create' ? Routes.purchaseOrder.store : billSundryUpdate(uuid);
+      let method = formMode === 'create' ? 'POST' : 'PUT';
+
+      //Order Date to YMD Format
+      formData.forEach(field => {
+          if (field.name === 'voucher_date') { 
+              field.value = formatDateToYMD(field.value);
+          }
+          if (field.name === 'due_date') { 
+            field.value = formatDateToYMD(field.value);
+        }
       });
 
-      if ($.fn.dataTable.isDataTable('#bill_sundry_table')) {
-        var table = $('#bill_sundry_table').DataTable();
-        table.draw(false);
-      }
-    },
-    error: function (xhr) {
-      $('.text-danger').remove();
-      if (xhr.status === 422) {
-        $.each(xhr.responseJSON.errors, function (key, messages) {
-          let input = $(`#bill_sundry_form [name="${key}"]`);
-          if (input.length) input.after(`<span class="text-danger">${messages[0]}</span>`);
-        });
-      } else {
-        notyf.open({ type: 'error', message: xhr.responseJSON?.message ?? 'Oops, something went wrong!' });
-      }
-    },
-    complete: function () {
-      setLoading(
-        '#save_btn',
-        false,
-        formMode === 'create' ? 'Saving' : 'Updating',
-        formMode === 'create' ? 'Save' : 'Update'
-      );
-    }
+      //Due Date to YMD Format
+    
+      $.ajax({
+        url: url,
+        type: method,
+        data: formData,
+        beforeSend: function () {
+          setLoading(
+            '#save_btn',
+            true,
+            formMode === 'create' ? 'Saving..' : 'Updating..',
+            formMode === 'create' ? 'Save' : 'Update'
+          );
+        },
+        success: function (response) {
+          console.log(response);
+          
+        },
+        error: function (xhr) {
+          $('.text-danger').remove();
+          if (xhr.status === 422) {
+            $.each(xhr.responseJSON.errors, function (key, messages) {
+              let input = $(`#purchase_order_form [name="${key}"]`);
+              if (input.length) input.after(`<span class="text-danger">${messages[0]}</span>`);
+            });
+          } else {
+            notyf.open({ type: 'error', message: xhr.responseJSON?.message ?? 'Oops, something went wrong!' });
+          }
+        },
+        complete: function () {
+          setLoading(
+            '#save_btn',
+            false,
+            formMode === 'create' ? 'Saving' : 'Updating',
+            formMode === 'create' ? 'Save' : 'Update'
+          );
+        }
+      });
+    });
   });
 
   $('#po_number').focus();
@@ -242,7 +206,7 @@ function validateItemRows() {
   for (let i = 0; i < rows.length; i++) {
     const row = $(rows[i]);
     const item = row.find('.item_id');
-    const qty = row.find('.qty');
+    const quantity = row.find('.quantity');
     const rate = row.find('.rate');
 
     if (!item.val()) {
@@ -250,9 +214,9 @@ function validateItemRows() {
       return item; // return the invalid field
     }
 
-    if (!qty.val() || parseFloat(qty.val()) <= 0) {
-      showNotification(`Row ${i + 1}: Qty should be greater than 0`);
-      return qty;
+    if (!quantity.val() || parseFloat(quantity.val()) <= 0) {
+      showNotification(`Row ${i + 1}: Quantity should be greater than 0`);
+      return quantity;
     }
 
     if (!rate.val() || parseFloat(rate.val()) <= 0) {
@@ -278,7 +242,7 @@ function showNotification(message) {
 function calculateRow(rowCtx) {
   const { $row, rowId, changedField } = rowCtx;
 
-  let qty = toNumber($row.find('.qty').val(), DECIMALS.QTY);
+  let quantity = toNumber($row.find('.quantity').val(), DECIMALS.QTY);
   let rate = toNumber($row.find('.rate').val(), DECIMALS.RATE);
   let inclusiveRate = toNumber($row.find('.inclusive_rate').val(), DECIMALS.RATE);
   let amount = toNumber($row.find('.amount').val(), DECIMALS.AMOUNT);
@@ -294,7 +258,7 @@ function calculateRow(rowCtx) {
   let gstPercent = accountType === ACCOUNT_TYPE.LOCAL ? cgst + sgst : igst;
 
   // Sanitize negative values
-  qty = Math.max(qty, 0);
+  quantity = Math.max(quantity, 0);
   rate = Math.max(rate, 0);
   inclusiveRate = Math.max(inclusiveRate, 0);
   amount = Math.max(amount, 0);
@@ -313,20 +277,20 @@ function calculateRow(rowCtx) {
     case 'rate':
       preciseRate = round(rate, 2);
       preciseInclusiveRate = round(preciseRate * (1 + gstPercent / 100), 2);
-      preciseAmount = round(qty * preciseRate, 2);
+      preciseAmount = round(quantity * preciseRate, 2);
       break;
 
     case 'inclusiveRate':
       preciseInclusiveRate = round(inclusiveRate, 2);
       preciseRate = round(preciseInclusiveRate / (1 + gstPercent / 100), 2);
-      preciseAmount = round(qty * preciseRate, 2);
+      preciseAmount = round(quantity * preciseRate, 2);
       break;
 
     case 'amount':
-      if (qty > 0) {
-        preciseRate = round(amount / qty, 2);
+      if (quantity > 0) {
+        preciseRate = round(amount / quantity, 2);
         preciseInclusiveRate = round(preciseRate * (1 + gstPercent / 100), 2);
-        preciseAmount = round(qty * preciseRate, 2);
+        preciseAmount = round(quantity * preciseRate, 2);
       }
       break;
 
@@ -336,7 +300,7 @@ function calculateRow(rowCtx) {
       // Recalculate based on current GST type and existing values
       preciseRate = round(rate, 2);
       preciseInclusiveRate = round(preciseRate * (1 + gstPercent / 100), 2);
-      preciseAmount = round(qty * preciseRate, 2);
+      preciseAmount = round(quantity * preciseRate, 2);
       break;
   }
 
@@ -351,7 +315,7 @@ function calculateRow(rowCtx) {
   // Store both display and precise values
   appStore.setItem(rowId, {
     ...itemData,
-    qty,
+    quantity,
     rate: displayRate,
     inclusiveRate: displayInclusiveRate,
     amount: displayAmount,
@@ -383,12 +347,12 @@ function updateGSTSummary() {
   Object.entries(appStore.items).forEach(([rowId, item]) => {
     if (!item) return;
 
-    const qty = toNumber(item.qty, DECIMALS.QTY);
+    const quantity = toNumber(item.quantity, DECIMALS.QTY);
     const preciseRate = item._preciseRate ?? toNumber(item.rate, DECIMALS.RATE);
     const cgst = toNumber(item.cgst);
     const sgst = toNumber(item.sgst);
     const igst = toNumber(item.igst);
-    const preciseAmount = qty * preciseRate;
+    const preciseAmount = quantity * preciseRate;
     const gstPercent = supplierType === ACCOUNT_TYPE.LOCAL ? cgst + sgst : igst;
 
     if (!gstSummary[gstPercent]) {
@@ -515,7 +479,7 @@ function getRowContext(el) {
   const $row = $input.closest('tr');
 
   let changedField = '';
-  if ($input.hasClass('qty')) changedField = 'qty';
+  if ($input.hasClass('quantity')) changedField = 'quantity';
   else if ($input.hasClass('rate')) changedField = 'rate';
   else if ($input.hasClass('inclusive_rate')) changedField = 'inclusiveRate';
   else if ($input.hasClass('amount')) changedField = 'amount';
@@ -546,10 +510,10 @@ function calculateTotals() {
 
   $('#item_table_body tr').each(function () {
     const $row = $(this);
-    const qty = toNumber($row.find('.qty').val(), DECIMALS.QTY);
+    const quantity = toNumber($row.find('.quantity').val(), DECIMALS.QTY);
     const amount = toNumber($row.find('.amount').val(), DECIMALS.AMOUNT);
 
-    totalQty += qty;
+    totalQty += quantity;
     totalAmount += amount;
   });
 

@@ -33,13 +33,13 @@
                 <x-select name="items[0][condition_id]" class="condition_id " :options="collect($conditions->pluck('name', 'id'))" />
             </td>
             <td>
-                <x-input type="text" name="items[0][qty]" class="decimal-format text-end qty" />
+                <x-input type="text" name="items[0][quantity]" class="decimal-format text-end quantity" />
             </td>
             <td>
                 <x-input type="text" name="items[0][inclusive_rate]" class="decimal-format text-end inclusive_rate" />
             </td>
             <td>
-                <x-input type="text" name="items[0][rete]" class="decimal-format text-end rate" />
+                <x-input type="text" name="items[0][rate]" class="decimal-format text-end rate" />
             </td>
             <td>
                 <x-input type="text" name="items[0][amount]" class="decimal-format text-end amount non-selectable" />

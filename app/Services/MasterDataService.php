@@ -31,6 +31,7 @@ class MasterDataService
             'taxCategories' => $this->commonRepo->getTaxCategories($companyId, $columns),
             'conditions'    => $this->commonRepo->getConditions($companyId,$columns),
             'items'         => $this->commonRepo->getItems($companyId,$columns),
+            'destinations'  => $this->commonRepo->getDestinations($companyId,$columns),
             'countries'     => $this->commonRepo->getCountries($columns),
             'states'        => $this->commonRepo->getStates($columns),
             'financialYears'=> $this->commonRepo->getFinancialYears($columns),
@@ -45,6 +46,7 @@ class MasterDataService
             'brokers'       => $this->get('brokers', $companyId),
             'conditions'   => $this->get('conditions', $companyId),
             'items'        => $this->get('items', $companyId),
+            'destinations'        => $this->get('destinations', $companyId),
         ];
     }
 
