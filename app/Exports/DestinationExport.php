@@ -32,7 +32,7 @@ class DestinationExport implements FromView, WithEvents
                 $destination->contact_person_name,
                 $destination->email,
                 $destination->mobile_number ?? 'N/A',
-                $destination->phone_number,
+                $destination->phone_number ?? 'N/A',
                 $destination->kms ?? '0',
                 $destination->address_one,
                 $destination->address_two,

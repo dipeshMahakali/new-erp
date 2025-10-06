@@ -37,43 +37,27 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
                 <div class="row">
                     {{-- Godown Name --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.name')"
+                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.destination.name')"
                         :required="true">
                         <x-input type="text" name="name" id="name" :placeholder="__('placeholders.destination.name')"
                             :data="$data" data-key="name" :form-mode="$formMode" />
                     </x-form-field-wrapper>
                     {{-- Contact Person Name --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.contact_person_name')"
-                        :required="true">
+                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.destination.contact_person_name')">
                         <x-input type="text" name="contact_person_name" id="contact_person_name"
                             :placeholder="__('placeholders.destination.contact_person_name')" :data="$data"
                             data-key="contact_person_name" :form-mode="$formMode" />
                     </x-form-field-wrapper>
                     {{-- Email --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.email')"
-                        :required="true">
+                    <x-form-field-wrapper class="col-lg-8 col-12" :label="__('labels.destination.email')">
                         <x-input type="text" name="email" id="email" :placeholder="__('placeholders.destination.email')"
                             :data="$data" data-key="email" :form-mode="$formMode" />
-                    </x-form-field-wrapper>
-                    {{-- Mobile Number --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.mobile')">
-                        <x-input type="number" name="mobile_number" id="mobile"
-                            :placeholder="__('placeholders.destination.mobile')" :data="$data" data-key="mobile"
-                            :form-mode="$formMode" />
-                    </x-form-field-wrapper>
-                    {{-- Phone Number --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.phone')"
-                        :required="true">
-                        <x-input type="number" name="phone_number" id="phone_number"
-                            :placeholder="__('placeholders.destination.phone')" :data="$data" data-key="phone_number"
-                            :form-mode="$formMode" />
-                    </x-form-field-wrapper>
+                    </x-form-field-wrapper>                  
                     {{-- KMS --}}
                     <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.kms')">
-                        <x-input type="text" name="kms" id="kms" :placeholder="__('placeholders.destination.kms')" :data="$data"
+                        <x-input type="text" name="kms" id="kms" :placeholder="__('placeholders.destination.kms')"  value="{{ $data->kms ?? '0' }}" :data="$data"
                             data-key="kms" :form-mode="$formMode" />
                     </x-form-field-wrapper>
-
                 </div>
             
             </x-form-fieldset>
@@ -86,48 +70,53 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                         <x-select id="country_id" name="country_id" :options="$modalData['countries']->pluck('name', 'id')"
                             :placeHolder="__('placeholders.destination.country')" :selected="$data->country_id ?? 1" :required="true"
                             :disabled="$formMode === 'view'" class="" />
-                    </x-form-field-wrapper>
-
+                    </x-form-field-wrapper>                    
                     {{-- state --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.state')" :required="true">
+                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.state')" id="state_id_section" :required="true">
                         <x-select id="state_id" name="state_id" :options="$modalData['states']->pluck('name', 'id')"
                             :placeHolder="__('placeholders.destination.state')" :selected="$data->state_id ?? session('company_state_id')" :required="true"
                             :disabled="$formMode === 'view'" class="" />
                     </x-form-field-wrapper>
-
                     {{-- City --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.city')" :required="true">
+                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.city')">
                         <x-input type="text" name="city" id="city" :placeholder="__('placeholders.destination.city')"
                             :data="$data" data-key="city" :form-mode="$formMode" />
                     </x-form-field-wrapper>
-
                     {{-- Address_one --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.address_one')" :required="true">
+                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.destination.address_one')">
                         <x-input type="text" name="address_one" id="address_one"
                             :placeholder="__('placeholders.destination.address_one')" :data="$data" data-key="address_one"
                             :form-mode="$formMode" />
                     </x-form-field-wrapper>
                     {{-- Address_two --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.address_two')" :required="true">
+                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.destination.address_two')">
                         <x-input type="text" name="address_two" id="address_two" :placeholder="__('placeholders.destination.address_two')"
                             :data="$data" data-key="address_two" :form-mode="$formMode" />
-                    </x-form-field-wrapper>
-                   
+                    </x-form-field-wrapper>                   
                     {{-- dist --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.dist')" :required="true">
+                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.dist')">
                         <x-input type="text" name="district" id="district" :placeholder="__('placeholders.destination.dist')"
                             :data="$data" data-key="district" :form-mode="$formMode" />
                     </x-form-field-wrapper>
                     {{-- taluka --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.taluka')" :required="true">
+                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.taluka')">
                         <x-input type="text" name="taluka" id="taluka" :placeholder="__('placeholders.destination.taluka')"
                             :data="$data" data-key="taluka" :form-mode="$formMode" />
-                    </x-form-field-wrapper>
-                                    
+                    </x-form-field-wrapper>                                    
                     {{-- postal_code --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.postal_code')" :required="true">
-                        <x-input type="text" name="postal_code" id="postal_code" :placeholder="__('placeholders.destination.postal_code')"
+                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.postal_code')">
+                        <x-input type="number" name="postal_code" id="postal_code" :placeholder="__('placeholders.destination.postal_code')"
                             :data="$data" data-key="postal_code" :form-mode="$formMode" />
+                    </x-form-field-wrapper>
+                    {{-- Mobile Number --}}
+                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.mobile')">
+                        <x-input type="number" name="mobile_number" id="mobile" :placeholder="__('placeholders.destination.mobile')"
+                            :data="$data" data-key="mobile" :form-mode="$formMode" />
+                    </x-form-field-wrapper>
+                    {{-- Phone Number --}}
+                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.phone')">
+                        <x-input type="number" name="phone_number" id="phone_number" :placeholder="__('placeholders.destination.phone')"
+                            :data="$data" data-key="phone_number" :form-mode="$formMode" />
                     </x-form-field-wrapper>
 
                 </div>
@@ -153,18 +142,48 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
         const destinationFormValidation = FormValidation.formValidation(destinationForm, {
             fields: {
-                name: { validators: { notEmpty: { message: 'Please enter Godown Name' } } },               
-                contact_person_name: { validators: { notEmpty: { message: 'Please enter Contact Person Name' } } },
-                email: { validators: { notEmpty: { message: 'Please enter Email' } } },
-                phone: { validators: { notEmpty: { message: 'Please enter Phone Number' } } },  
+                name: { validators: { notEmpty: { message: 'Please enter Godown Name' } } },                                                               
                 state_id: { validators: { notEmpty: { message: 'Please select State' } } },
-                country_id: { validators: { notEmpty: { message: 'Please select Country' } } },
-                city: { validators: { notEmpty: { message: 'Please enter City' } } },
-                address_one: { validators: { notEmpty: { message: 'Please enter Address One' } } },
-                address_two: { validators: { notEmpty: { message: 'Please enter Address two' } } },
-                district: { validators: { notEmpty: { message: 'Please enter Dist' } } },
-                taluka: { validators: { notEmpty: { message: 'Please enter Taluka' } } },      
-                postal_code: { validators: { notEmpty: { message: 'Please enter Postal Code' } } },           
+                country_id: { validators: { notEmpty: { message: 'Please select Country' } } },                                
+                mobile_number: {
+                    validators: {
+                        regexp: {
+                            regexp: /^[6-9]\d{9}$/,
+                            message: 'Enter a valid 10-digit mobile number'
+                        },
+                        stringLength: {
+                            min: 10,
+                            max: 10,
+                            message: 'Mobile number must be exactly 10 digits'
+                        }
+                    }
+                },
+                phone_number: {
+                    validators: {
+                        regexp: {
+                            regexp: /^[0-9]{6,15}$/,
+                            message: 'Enter a valid phone number (6-15 digits)'
+                        },
+                        stringLength: {
+                            min: 6,
+                            max: 15,
+                            message: 'Phone number must be between 6 and 15 digits'
+                        }
+                    }
+                },
+                email: {
+                    validators: {
+                        emailAddress: {
+                            message: 'Enter a valid email address'
+                        },
+                        regexp: {
+                            regexp: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 
+                            message: 'Email format is not valid'  ,
+                            regexp: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/,
+                            message: 'Email must be in lowercase only',                          
+                        }                                               
+                    }
+                },                 
             },
             plugins: {
                 trigger: new FormValidation.plugins.Trigger(),
@@ -188,7 +207,14 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
                 let formData = $(destinationForm).serializeArray();
                 console.log("formData", formData);
-
+                 
+                // if kms is null then set to 0 for kms
+                const kmsEntry = formData.find(item => item.name === 'kms');
+                if (kmsEntry && (kmsEntry.value === '' || kmsEntry.value === null)) {
+                        kmsEntry.value = 0;
+                } else if (!kmsEntry) {
+                        formData.push({ name: "kms", value: 0 });
+                }   
 
                 let uuid = $('#uuid').val();
                 let url = formMode === 'create' ? destinationStore : destinationUpdate(uuid);

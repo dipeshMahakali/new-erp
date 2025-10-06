@@ -12,7 +12,7 @@ class UpdateDestinationRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()->can('unit.update');
+        return $this->user()->can('destination.update');
     }
 
     /**
@@ -33,80 +33,19 @@ class UpdateDestinationRequest extends FormRequest
                     ->whereNull('deleted_at')
                     ->ignore($destination->uuid, 'uuid'), // ignore current UUID
             ],
-            'contact_person_name' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'email' => [
-                'required',
-                'string',
-                'email',
-                'max:255',
-            ],
-
-            'mobile_number' => [
-                'nullable',
-                'string',
-                'max:20',
-            ],
-
-            'phone_number' => [
-                'required',
-                'string',
-                'max:20',
-            ],
-
-            'kms' => [
-                'nullable',
-                'numeric',
-                'min:0',
-            ],
-
-            'address_one' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'address_two' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-
-            'city' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'district' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'taluka' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'state_id' => [
-                'required',
-                'integer',
-                'exists:states,id',
-            ],
-
-            'country_id' => [
-                'required',
-                'integer',
-                'exists:countries,id',
-            ],
-
-            'postal_code' => ['required', 'digits:6', 'regex:/^[1-9][0-9]{5}$/'],
+            'contact_person_name' => ['nullable','string', 'max:255'],
+            'email' => ['nullable','string', 'email', 'max:255'],
+            'mobile_number' => ['nullable', 'string', 'max:20'],
+            'phone_number' => ['nullable', 'string', 'max:20'],
+            'kms' => ['nullable', 'numeric', 'min:0'],
+            'address_one' => ['nullable', 'string', 'max:255'],
+            'address_two' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:255'],
+            'district' => ['nullable', 'string', 'max:255'],
+            'taluka' => ['nullable', 'string', 'max:255'],
+            'state_id' => ['required', 'integer', 'exists:states,id'],
+            'country_id' => ['required', 'integer', 'exists:countries,id'],
+            'postal_code' => ['nullable', 'digits:6', 'regex:/^[1-9][0-9]{5}$/'],
         ];
     }
 }

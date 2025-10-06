@@ -112,9 +112,7 @@
                         <th>Action</th>
                         <th>Name</th>
                         <th>Contact Person Name </th>
-                        <th>email</th>
-                        <th>Mobile Number</th>
-                        <th>Phone Number</th>
+                        <th>Email</th>                      
                         <th>KMS</th>
                         <th>Address One</th>
                         <th>Address two</th>
@@ -124,6 +122,8 @@
                         <th>district</th>                        
                         <th>taluka</th>
                         <th>postal code</th>
+                        <th>Mobile Number</th>
+                        <th>Phone Number</th>
                         <th>STATUS</th>
                         <th class="text-nowrap">Created By</th>
                         <th class="text-nowrap">Updated By</th>
