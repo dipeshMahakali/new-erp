@@ -1,5 +1,4 @@
 <table class="table table-bordered" id="item_table">
-    <!-- Colgroup to fix column widths -->
     <colgroup>
         <col style="width: 250px;">
         <col style="width: 100px;">
@@ -34,16 +33,16 @@
                 <x-select name="condition_id" class="condition_id " :options="collect($conditions->pluck('name', 'id'))" />
             </td>
             <td>
-                <x-input type="text" name="items[0][qty]" class="decimal-format text-end qty"  data-raw="0"/>
+                <x-input type="text" name="items[0][qty]" class="decimal-format text-end qty" />
             </td>
             <td>
-                <x-input type="text" class="decimal-format text-end inclusive_rate" name="inclusive_rate" data-raw="0"/>
+                <x-input type="text" name="items[0][inclusive_rate]" class="decimal-format text-end inclusive_rate" />
             </td>
             <td>
-                <x-input type="text" class="decimal-format text-end rate" name="rate" data-raw="0"/>
+                <x-input type="text" name="items[0][rete]" class="decimal-format text-end rate" />
             </td>
             <td>
-                <x-input type="text" class="decimal-format text-end amount non-selectable" name="amount" data-raw="0"/>
+                <x-input type="text" name="items[0][amount]" class="decimal-format text-end amount non-selectable" />
             </td>
         </tr>
     </tbody>
