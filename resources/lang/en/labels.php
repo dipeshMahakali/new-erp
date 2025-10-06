@@ -307,14 +307,14 @@ return [
   ],
 
   'destination' => [
-    'destination_details' => 'Destination Details',
-    'Address_details' => 'Address Details',
+    'destination_details' => 'General Details',
+    'Address_details' => 'Address Communication Details',
     'name' => 'Godown Name',
     'contact_person_name' => 'Contact Person Name',
     'email' => 'Email',
     'mobile' => 'Mobile',
     'phone' => 'Phone',
-    'kms' => 'kilometers',
+    'kms' => 'Distance (in Km)',
     'address_one' => 'Address One',
     'address_two' => 'Address Two',
     'city' => 'City',
@@ -322,6 +322,6 @@ return [
     'taluka' => 'Taluka',
     'state' => 'State',
     'country' => 'Country',
-    'postal_code' => 'Postal Code',
+    'postal_code' => 'PIN',
   ],
 ];

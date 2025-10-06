@@ -109,11 +109,11 @@ class DestinationExportController extends Controller
                 //     "class" => "text-start ps-2",
                 //     "style" => "width: 25%;",
                 // ],
-                // [
-                //     "value" => $destination->kms ?: '0',
-                //     "class" => "text-start ps-2",
-                //     "style" => "width: 25%;",
-                // ],
+                [
+                    "value" => $destination->kms ?: '0',
+                    "class" => "text-start ps-2",
+                    "style" => "width: 25%;",
+                ],
                 // [
                 //     "value" => $destination->address_one ?: '',
                 //     "class" => "text-start ps-2",

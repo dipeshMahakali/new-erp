@@ -23,9 +23,9 @@ return new class extends Migration
 
             $table->integer('kms')->default(0);
 
-            $table->string('address_one', 255);
+            $table->string('address_one', 255)->nullable();
             $table->string('address_two', 255)->nullable();
-            $table->string('city', 255);
+            $table->string('city', 255)->nullable();
             $table->string('district', 255)->nullable();
             $table->string('taluka', 255)->nullable();
 
