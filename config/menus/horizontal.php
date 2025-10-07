@@ -395,6 +395,13 @@ return [
                     'slug' => 'destinations.index',
                     'permission' => 'destination.list',
                 ],
+                [
+                    'url' => 'masters/godowns',
+                    'name' => 'Godowns',
+                    'icon' => 'menu-icon icon-base ti tabler-building-warehouse',
+                    'slug' => 'godowns.index',
+                    'permission' => 'godown.list',
+                ],
 
             ],
 

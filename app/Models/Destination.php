@@ -50,4 +50,11 @@ class Destination extends BaseMaster
     {
         return $this->belongsTo(State::class, 'state_id');
     }
+
+    public function DestinationName()
+    {
+        return $this->hasMany(Godown::class, 'destination_id');
+    }
+
+    
 }

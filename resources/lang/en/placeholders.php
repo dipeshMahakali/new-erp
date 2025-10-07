@@ -243,5 +243,11 @@ return [
         'postal_code' => 'Enter Postal Code',
     ],
 
+    'godown' => [
+        'destination_id' => '--Select Destination Name--',        
+        'godown_name' => 'Enter Godown Name',
+        'remark' => 'Enter Godown Renark',
+    ],
+
     //===================End Master Module ===================//
 ];

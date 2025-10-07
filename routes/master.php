@@ -31,6 +31,9 @@ use App\Http\Controllers\DestinationExportController;
 
 use App\Http\Controllers\DairyParameterController;
 use App\Http\Controllers\DairyParameterExportController;
+use App\Http\Controllers\GodownController;
+use App\Http\Controllers\GodownExportController;
+use App\Models\Godown;
 
 Route::prefix('tax-categories')->as('tax-categories.')->group(function () {
     Route::get('/', [TaxCategoryController::class, 'index'])->name('index');
@@ -284,3 +287,19 @@ Route::prefix('destinations')->as('destinations.')->group(function () {
 });
   
 
+
+Route::prefix('godowns')->as('godowns.')->group(function () {
+    Route::get('/', [GodownController::class, 'index'])->name('index');
+    Route::get('/create', [GodownController::class, 'create'])->name('create');
+    Route::post('/', [GodownController::class, 'store'])->name('store');
+    Route::get('/{godown}/edit', [GodownController::class, 'edit'])->name('edit');
+    Route::put('/{godown}', [GodownController::class, 'update'])->name('update');
+    Route::delete('/{godown}', [GodownController::class, 'destroy'])->name('destroy');
+    Route::get('/{godown}/show', [GodownController::class, 'show'])->name('show');
+    Route::post('/{godown}/restore', [GodownController::class, 'restore'])->name('restore');
+    Route::get('/list', [GodownController::class, 'list'])->name('list');
+    // Print and Export
+    Route::get('/print', [GodownExportController::class, 'print'])->name('print');
+    Route::get('/export-excel', [GodownExportController::class, 'exportExcel'])->name('export.excel');
+   
+});
