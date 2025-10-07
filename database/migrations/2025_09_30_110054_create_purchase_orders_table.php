@@ -13,6 +13,15 @@ return new class extends Migration
     {
         Schema::create('purchase_orders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('company_id')->constrained()->onDelete('cascade');
+            $table->foreignId('voucher_id')->constrained()->onDelete('cascade');
+            $table->string('contact_number')->nullable();
+            $table->foreignId('broker_id')->nullable()->constrained('accounts')->nullOnDelete();
+            $table->foreignId('account_id')->nullable()->constrained('accounts')->nullOnDelete();
+            $table->integer('delivery_days')->nullable();
+            $table->date('due_date')->nullable();
+            // $table->foreignId('destination_id')->nullable()->constrained('destinations')->nullOnDelete();
+            $table->softDeletes();
             $table->timestamps();
         });
     }
