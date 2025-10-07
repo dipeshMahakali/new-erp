@@ -243,7 +243,7 @@ class CommonRepository
         );
     }
 
-    public function getDestination(int $companyId, $columns = ['*'])
+    public function getDestinations(int $companyId, $columns = ['*'])
     {
         return $this->destinationRepo->all(
             columns: $columns,
