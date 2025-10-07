@@ -8,7 +8,6 @@ use App\Models\PurchaseOrder;
 use App\Models\VoucherType;
 use App\Services\MasterDataService;
 use App\Services\PurchaseOrderService;
-use App\Services\VoucherService;
 use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -20,11 +19,12 @@ class PurchaseOrderController extends Controller
 {
     protected PurchaseOrderService $service ;
     protected MasterDataService $masterService ;
-    protected VoucherService $voucherService;
     protected int $companyId;
+    protected int $financialYearId;
 
 
-    public function __construct(PurchaseOrderService $service, MasterDataService $masterService, VoucherService $voucherService)
+
+    public function __construct(PurchaseOrderService $service, MasterDataService $masterService)
     {
         // Apply middleware for permissions
         $this->middleware('permission:purchase_order.list')->only(['index', 'list']);
@@ -35,11 +35,11 @@ class PurchaseOrderController extends Controller
 
         $this->service = $service;
         $this->masterService = $masterService;
-        $this->voucherService = $voucherService;
 
          // Get company ID from session
          $this->middleware(function ($request, $next) {
             $this->companyId = (int) session('company_id');
+            $this->financialYearId = (int) session('financial_year_id');
             return $next($request);
         });
     }
@@ -66,9 +66,9 @@ class PurchaseOrderController extends Controller
         $destinations   = $masterData['destinations'];
         
         $defaultDeliveryDays =  PurchaseOrder::DEFAULT_DELIVERY_DAYS;
-        $voucherInfo = $this->voucherService->getNextVoucherNumber(VoucherType::PURCHASE_ORDER, $this->companyId);
-        $voucherSerial = $voucherInfo->serial;
-        $voucherNumber = $voucherInfo->voucher_number;
+        // $voucherInfo = $this->service->getNextVoucherNumber(VoucherType::PURCHASE_ORDER, $this->companyId);
+        // $voucherSerial = $voucherInfo->serial;
+        $voucherNumber = 2000;
 
         return view('pages.vouchers.purchase-order.create', compact('suppliers', 'brokers','conditions','defaultDeliveryDays','voucherNumber','items','destinations'));
     }
@@ -79,7 +79,7 @@ class PurchaseOrderController extends Controller
     public function store(StorePurchaseOrderRequest $request)
     {
         $validated = $request->validated();
-        $company = $this->service->createPurchaseOrder($validated, $this->companyId);
+        $company = $this->service->createPurchaseOrder(data : $validated,companyId: $this->companyId, financialYearId: $this->financialYearId);
     }
 
     /**

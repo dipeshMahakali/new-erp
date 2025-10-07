@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\PurchaseOrder;
 use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -25,9 +26,9 @@ class StorePurchaseOrderRequest extends FormRequest
         return [
             'uuid'                      => ['required', 'uuid', 'unique:vouchers,uuid'],
             'account_id'                => ['required','exists:accounts,id',],
-            'voucher_date'              => ['required', 'date', 'before_or_equal:due_date'],
+            'order_date'                => ['required', 'date', 'date_format:Y-m-d', 'before_or_equal:due_date'],
             'contract_number'           => ['nullable', 'string', 'max:255'],
-            'due_date'                  => ['nullable', 'date', 'after_or_equal:voucher_date'],
+            'due_date'                  => ['nullable', 'date', 'date_format:Y-m-d', 'after_or_equal:order_date'],
             'broker_id'                 => ['required', 'exists:accounts,id'],
             'destination_id'            => ['nullable', 'exists:destinations,id'],
             'remarks'                   => ['nullable', 'string', 'max:1000'],

@@ -124,7 +124,11 @@ document.addEventListener('DOMContentLoaded', () => {
   $("#purchase_order_form").on("submit", function (e) {
     e.preventDefault();
 
-    const formData = $(this).serializeArray()
+    const formData = $(this).serializeArray();
+    // formData.push({ name: 'tax_type', value: appStore.getAccount()?.account_transaction_type ?? '' });
+    // formData.push({ name: 'item_data', value: JSON.stringify(appStore.items) });
+    
+
 
     purchaseOrderFormValidation.validate().then(function (status) {
       if (status !== "Valid") return;

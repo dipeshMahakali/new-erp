@@ -6,6 +6,7 @@ use App\Helpers\AjaxResponse;
 use App\Models\Account;
 use App\Repositories\ItemRepository;
 use App\Repositories\AccountRepository;
+use App\Services\LookupService;
 use App\Services\MasterDataService;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\JsonResponse;
@@ -15,15 +16,12 @@ use Illuminate\Http\Request;
 class LookupController extends Controller
 {
     protected int $companyId;
-    protected MasterDataService $masterService;
-    protected ItemRepository $itemRepository;
-    protected AccountRepository $accountRepository;
+    protected LookupService $lookupService;
 
-    public function __construct(MasterDataService $masterService, ItemRepository $itemRepository, AccountRepository $accountRepository)
+    public function __construct(LookupService $lookupService)
     {
-        $this->masterService = $masterService;
-        $this->itemRepository = $itemRepository;
-        $this->accountRepository = $accountRepository;
+        $this->lookupService = $lookupService;
+
         // Get company ID from session
         $this->middleware(function ($request, $next) {
             $this->companyId = (int) session('company_id');
@@ -38,27 +36,13 @@ class LookupController extends Controller
                 return AjaxResponse::error(message: 'Item ID is missing.');
             }
 
-            $item = $this->itemRepository->find(
-                id: (int) $request->id,
-                with: ['taxCategory', 'unit'],
-                filter: ['company_id' => $this->companyId]
-            );
-
+            $item = $this->lookupService->getItemData($this->companyId, (int) $request->id);
 
             if (!$item) {
                 return AjaxResponse::error(message: __('messages.common.data_not_found'));
             }
 
-            $data = [
-                'name' => $item->name ?? null,
-                'tax_category_name' => $item->taxCategory->name ?? null,
-                'cgst' => $item->taxCategory->cgst ?? 0,
-                'sgst' => $item->taxCategory->sgst ?? 0,
-                'igst' => $item->taxCategory->igst ?? 0,
-                'unit_name' => $item->unit->name ?? null,
-            ];
-
-            return AjaxResponse::success(message: __('messages.common.data_found'), data: $data);
+            return AjaxResponse::success(message: __('messages.common.data_found'), data:  $item);
         } catch (\Throwable $e) {
 
             return AjaxResponse::error(message: __('messages.common.something_went_wrong'), errors: $e->getMessage());
@@ -74,26 +58,16 @@ class LookupController extends Controller
                 return AjaxResponse::error(message: __('Account ID is missing.'));
             }
 
-            $account = $this->accountRepository->find(
-                id: (int) $request->id,
-                with: ['bankDetail', 'taxDetail', 'preference', 'currentYearBalance'],
-                filter: ['company_id' => $this->companyId]
-            );
+            $account = $this->lookupService->getAccount($this->companyId, (int) $request->id);
 
             if (!$account) {
                 return AjaxResponse::error(message: __('messages.common.data_not_found'));
             }
 
-            $data = [
-                'name' => $account->name ?? null,
-                'account_transaction_type' => (int)$account->state_id === (int)session('company_state_id') ? Account::LOCAL : Account::INTERSTATE,
-                'city' => $account->city ?? null
-            ];
-
-            return AjaxResponse::success(message: __('messages.common.data_found'), data: $data);
+            return AjaxResponse::success(message: __('messages.common.data_found'), data: $account);
         } catch (\Throwable $e) {
 
-            return AjaxResponse::error(message: __('messages.common.something_went_wrong'));
+            return AjaxResponse::error(message: __('messages.common.data_found'), errors : $e->getMessage());
         }
     }
 }
