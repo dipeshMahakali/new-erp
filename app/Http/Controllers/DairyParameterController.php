@@ -54,8 +54,8 @@ class DairyParameterController extends Controller
         if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
-        $element=$this->common_repository->getElement();
-        $condition=$this->common_repository->getCondition();
+        $element=$this->common_repository->getElement($this->companyId);
+        $condition=$this->common_repository->getConditions($this->companyId);
         // dd($element->pluck('name','id'));
         // dd($condition->pluck('name','id'));
         $modalData = [
@@ -136,8 +136,8 @@ class DairyParameterController extends Controller
             return AjaxResponse::error(message: __('messages.request.type'));
         }
         $dairyParameter->load(['parameterDetails']);
-        $element=$this->common_repository->getElement();
-        $condition=$this->common_repository->getCondition();
+        $element=$this->common_repository->getElement($this->companyId);
+        $condition=$this->common_repository->getConditions($this->companyId);
         // dd($dairyParameter->toArray());
         // dd(count($dairyParameter['parameterDetails']));
         $modalData = [
@@ -162,8 +162,8 @@ class DairyParameterController extends Controller
             return AjaxResponse::error(message: __('messages.request.type'));
         }
         $dairyParameter->load(['parameterDetails']);
-        $element=$this->common_repository->getElement();
-        $condition=$this->common_repository->getCondition();
+        $element=$this->common_repository->getElement($this->companyId);
+        $condition=$this->common_repository->getConditions($this->companyId);
         // dd($dairyParameter->toArray());
         // dd(count($dairyParameter['parameterDetails']));
         $modalData = [

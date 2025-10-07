@@ -326,8 +326,9 @@ return [
   ],
 
   'godown' => [
-    'godown_details' => 'General Details',    
-    'destination_name' => 'Destination Name',
-    'godown_name' => 'Godown Name',    
+    'godown_details' => 'General Details',
+    'destination_id' => 'Destination Name',
+    'godown_name' => 'Godown Name',
+    'remark' => 'Remark',    
   ],
 ];

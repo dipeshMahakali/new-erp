@@ -4,9 +4,6 @@ namespace App\Repositories;
 
 use App\Models\Account;
 
-use App\Models\Element;
-use App\Models\Condition;
-
 
 class CommonRepository
 {
@@ -21,6 +18,7 @@ class CommonRepository
     protected $conditionRepo;
     protected $voucherRepo;
     protected $itemRepo;
+    protected $elementRepo;
     protected $destinationRepo;
 
     public function __construct(
@@ -35,7 +33,9 @@ class CommonRepository
         ConditionRepository $conditionRepo,
         VoucherRepository    $voucherRepo,
         ItemRepository    $itemRepo,
-        DestinationRepository    $destinationRepo,
+        ElementRepository $elementRepo,
+        DestinationRepository $destinationRepo,
+
         
     ) {
         $this->accountGroupRepo  = $accountGroupRepo;
@@ -49,7 +49,8 @@ class CommonRepository
         $this->conditionRepo     = $conditionRepo;
         $this->voucherRepo       = $voucherRepo;
         $this->itemRepo          = $itemRepo;
-        $this->destinationRepo          = $destinationRepo;
+        $this->elementRepo       = $elementRepo;
+        $this->destinationRepo   = $destinationRepo;
 
     }
 
@@ -231,7 +232,18 @@ class CommonRepository
         );
     }
 
-    public function getDestinations(int $companyId, $columns = ['*'])
+    public function getElement(int $companyId, $columns = ['*'])
+    {
+        return $this->elementRepo->all(
+            columns: $columns,
+            with: [],
+            filters: ['company_id' => $companyId],
+            scopes: [],
+            orderBy: 'name'
+        );
+    }
+
+    public function getDestination(int $companyId, $columns = ['*'])
     {
         return $this->destinationRepo->all(
             columns: $columns,
@@ -240,14 +252,6 @@ class CommonRepository
             scopes: [],
             orderBy: 'name'
         );
-    }
-    
-    public function getElement()
-    {
-        return Element::all();
-    }
-    public function getCondition(){
-        return Condition::all();
     }
     
 }

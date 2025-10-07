@@ -215,7 +215,7 @@ return [
     'restored' => 'Destination restored successfully.',
 
     'delete_error' => 'Cannot delete Destination as it is associated with other records.',
-    'has_unit_conversion' => 'Cannot delete Destination as it is associated with Unit Conversion Master.',
+    'has_destination' => 'Cannot delete Destination as it is associated with godown Master.',
   ],
 
 
@@ -230,4 +230,14 @@ return [
     'delete_error' => 'Cannot delete Dairy Parameter as it is associated with other records.',
   ],
 
+  'godown' => [
+    'exists' => 'Godown already exists.',
+    'not_found' => 'Godown not found.',
+    'created' => 'Godown created successfully.',
+    'updated' => 'Godown updated successfully.',
+    'deleted' => 'Godown deleted successfully.',
+    'restored' => 'Godown restored successfully.',
+    'delete_error' => 'Cannot delete Godown as it is associated with other records.',    
+  ],
+  
 ];

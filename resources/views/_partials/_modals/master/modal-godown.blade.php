@@ -36,20 +36,20 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 fieldset-class="border rounded p-3 mb-3"
                 legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
                 <div class="row">
-                    {{-- Destination Name --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.godown.destination_name')" :required="true">
-                        <x-select id="destination_name" name="destination_name" :options="$modalData['countries']->pluck('name', 'id')"
-                            :placeHolder="__('placeholders.godown.destination_name')" :selected="$data->country_id ?? 1" :required="true"
-                            :disabled="$formMode === 'view'" class="" />
+                    {{-- Destination Name --}}                    
+                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.godown.destination_id')" :required="true">
+                        <x-select id="destination_id" name="destination_id" :options="$modalData['destination_id']->pluck('name', 'id')"
+                            :placeHolder="__('placeholders.godown.destination_id')" :selected="$data->destination_id ?? '' " :required="true"
+                            :disabled="$formMode === 'view'" class=""/>
                     </x-form-field-wrapper>
                     {{-- Godown Name --}}
-                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.godown.godown_name')">
+                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.godown.godown_name')"  :required="true">
                         <x-input type="text" name="godown_name" id="godown_name"
                             :placeholder="__('placeholders.godown.godown_name')" :data="$data"
                             data-key="godown_name" :form-mode="$formMode" />
                     </x-form-field-wrapper>                                
                     {{-- Remark --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.godown.remark')">
+                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.godown.remark')">
                         <x-input type="text" name="remark" id="remark" :placeholder="__('placeholders.godown.remark')" :data="$data"
                             data-key="remark" :form-mode="$formMode" />
                     </x-form-field-wrapper>
@@ -77,7 +77,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
         const godownFormValidation = FormValidation.formValidation(godownForm, {
             fields: {
-                destination_name: { validators: { notEmpty: { message: 'Please Select Destination Name' } } },                                                               
+                destination_id: { validators: { notEmpty: { message: 'Please Select Destination Name' } } },                                                               
                 godown_name: { validators: { notEmpty: { message: 'Please Enter Godown Name' } } },                                                                              
             },
             plugins: {
@@ -99,6 +99,9 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             e.preventDefault();
             godownFormValidation.validate().then(function (status) {
                 if (status !== 'Valid') return;               
+
+                let formData = $(godownForm).serializeArray();
+                console.log(formData);
 
                 let uuid = $('#uuid').val();
                 let url = formMode === 'create' ? godownStore : godownUpdate(uuid);
@@ -148,7 +151,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
 
         // Initialize select2 for dropdowns         
-        const select2Ids = ['destination_name'];
+        const select2Ids = ['destination_id'];
 
         select2Ids.forEach(element => {
             let id = `#${element}`;

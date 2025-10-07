@@ -2,13 +2,13 @@
 
 namespace App\Repositories;
 
-use App\Models\Destination;
+use App\Models\Godown;
 
 class GodownRepository extends BaseRepository
 {
-    public function __construct(Destination $destination)
+    public function __construct(Godown $godown)
     {
-        parent::__construct($destination);
+        parent::__construct($godown);
     }
-
+     
 }

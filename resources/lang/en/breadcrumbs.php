@@ -63,6 +63,6 @@ return [
     ],
 
     'godown' => [
-        'index'  => 'Dodown List',
+        'index'  => 'Godown List',
     ],
 ];

@@ -16,7 +16,10 @@ class GodownDataTable
                 $row->status
                     ? '<span class="badge bg-label-success">Active</span>'
                     : '<span class="badge bg-label-danger">Inactive</span>'
-            )           
+            )
+            ->addColumn('destination_id', function ($row) {
+                return $row->destinationName?->name ?? '--';
+            })         
             ->addColumn('created_by', function ($row) {
                 return $row->creator?->name ?? '--';
             })
@@ -30,7 +33,7 @@ class GodownDataTable
                 $buttons = '<div class="d-flex align-items-center justify-content-center gap-1">';
 
                 // Edit button (only if not deleted and user has permission)
-                if (!$row->deleted_at && auth()->user()->can('unit.update')) {
+                if (!$row->deleted_at && auth()->user()->can('godown.update')) {
                     $buttons .= '<span data-uuid="' . $row->uuid . '"
                                     class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record"
                                     title="Edit">
@@ -39,7 +42,7 @@ class GodownDataTable
                 }
 
                 // View button (optional permission)
-                if (!$row->deleted_at && auth()->user()->can('unit.view')) {
+                if (!$row->deleted_at && auth()->user()->can('godown.view')) {
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                 class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record"
                                 title="View">
@@ -48,14 +51,14 @@ class GodownDataTable
                 }
 
                 // Delete or Restore button
-                if ($row->deleted_at && auth()->user()->can('unit.delete')) {
+                if ($row->deleted_at && auth()->user()->can('godown.delete')) {
                     // Soft-deleted → show Restore button
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                     class="btn btn-text-secondary rounded-pill waves-effect btn-icon restore-record"
                                     title="Restore">
                                 <i class="icon-base text-success ti tabler-restore"></i>
                              </span>';
-                } elseif (!$row->deleted_at && auth()->user()->can('unit.delete')) {
+                } elseif (!$row->deleted_at && auth()->user()->can('godown.delete')) {
                     // Active → show Delete button
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                     class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record"

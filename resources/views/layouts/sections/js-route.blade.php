@@ -125,7 +125,7 @@ $fiscalYearEnd = session('financial_year_end');
     @include('_partials.routes.purchase-orders')
 @endif
 
-<!-- Destination -->
+<!-- Godowns -->
 @if (Route::is('godowns.*'))
     @include('_partials.routes.godowns')
 @endif

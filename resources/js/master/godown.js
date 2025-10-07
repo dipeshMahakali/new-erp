@@ -8,7 +8,7 @@ import {
 import { injectDataTableCSS } from "../utilities/data-table";
 
 document.addEventListener("DOMContentLoaded", function () {
-  const godownTable = $("#destination_table").DataTable({
+  const godownTable = $("#godown_table").DataTable({
     processing: true,
     serverSide: true,
     scrollY: 470,
@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
         className: "text-center",
       },
       { data: "action", name: "action", orderable: false, searchable: false },
-      { data: "destination_name", name: "destination_name" },
+      { data: "destination_id", name: "destination_id" },
       { data: "godown_name", name: "godown_name" },
       { data: "remark", name: "remark" },
       { data: "status", name: "status" },
@@ -44,20 +44,10 @@ document.addEventListener("DOMContentLoaded", function () {
       "80px",
       "120px",
       "250px",
-      "250px",
-      "200px",
-      "200px",
-      "150px",
-      "150px",
-      "300px",
-      "300px",
-      "150px",
-      "300px",
-      "150px",
-      "150px",
-      "150px",
-      "150px",
-      "150px",
+      "100px",
+      "100px",
+      "100px",
+      "100px",      
     ],
   };
 
@@ -66,7 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const section = "#godown_modal_section";
   const modal = "#godown_modal";
-  const form = "#destination_form";
+  const form = "#godown_form";
 
   //Create Record
   $(document).on("click", "#add_godown", function () {
@@ -81,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return notyf.open({ type: "warning", message: "Oops! UUID missing" });
 
     let param = {
-      route: destinationEdit(uuid),
+      route: godownEdit(uuid),
       section: section,
       modal: modal,
     };
@@ -96,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!uuid)
       return notyf.open({ type: "warning", message: "Oops! UUID missing" });
 
-    let param = { route: destinationDestroy(uuid), table: godownTable };
+    let param = { route: godownDestroy(uuid), table: godownTable };
     deleteRecord(param);
   });
 
@@ -107,7 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return notyf.open({ type: "warning", message: "Oops! UUID missing" });
 
     let param = {
-      route: destinationView(uuid),
+      route: godownView(uuid),
       section: section,
       modal: modal,
       form: form,
@@ -122,18 +112,18 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!uuid)
       return notyf.open({ type: "warning", message: "Oops! UUID missing" });
 
-    let param = { route: destinationRestore(uuid), table: godownTable };
+    let param = { route: godownRestore(uuid), table: godownTable };
 
     restoreRecord(param);
   });
 
   $(document).on("click", "#export_print_btn", function () {
     const format = $(this).data("format");
-    printReport(destinationPrint, { format: format });
+    printReport(godownPrint, { format: format });
   });
 
   $(document).on("click", "#export_xlsx_btn", function () {
     const format = $(this).data("format");
-    XlsxReport(destinationExportExcel, { format: format });
+    XlsxReport(godownExportExcel, { format: format });
   });
 });

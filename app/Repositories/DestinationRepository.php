@@ -11,4 +11,13 @@ class DestinationRepository extends BaseRepository
         parent::__construct($destination);
     }
 
+    private function hasDestinationName(Destination $destination): bool
+    {
+        return $destination->destinationName()->exists();
+    }
+
+    public function canDelete(Destination $destination): bool
+    {
+        return $this->hasDestinationName($destination);
+    }
 }

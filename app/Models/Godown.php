@@ -11,7 +11,7 @@ class Godown extends BaseMaster
 
     protected $fillable = [
         'uuid',
-        'destination_name ',
+        'destination_id',
         'godown_name',
         'remark',
         'company_id',
@@ -29,5 +29,10 @@ class Godown extends BaseMaster
     {
         return $this->belongsTo(Company::class);
     }
+    public function destinationName()
+    {
+        return $this->belongsTo(Destination::class, 'destination_id');
+    }
+    
     
 }

@@ -83,19 +83,19 @@
                                             <x-export-dropdown
                                                 :permissions="['godown.print', 'godown.export']"
                                                 label="Export" :actions="[
-                [
-                    'label' => 'Print',
-                    'permission' => 'godown.print',
-                    'id' => 'export_print_btn',
-                    'format' => 'print',
-                ],
-                [
-                    'label' => 'Excel',
-                    'permission' => 'godown.export',
-                    'id' => 'export_xlsx_btn',
-                    'format' => 'xlsx',
-                ],
-            ]" />
+                                                                            [
+                                                                                'label' => 'Print',
+                                                                                'permission' => 'godown.print',
+                                                                                'id' => 'export_print_btn',
+                                                                                'format' => 'print',
+                                                                            ],
+                                                                            [
+                                                                                'label' => 'Excel',
+                                                                                'permission' => 'godown.export',
+                                                                                'id' => 'export_xlsx_btn',
+                                                                                'format' => 'xlsx',
+                                                                            ],
+                                                ]" />
                         @endcanany
                     </div>
                 </div>

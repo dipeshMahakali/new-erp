@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('godowns', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
-            $table->foreignId('destination_name')->constrained('destinations')->onDelete('cascade');
+            $table->foreignId('destination_id')->constrained('destinations')->onDelete('cascade');
             
-            $table->string('godown_name');
-            $table->string('remark');
+            $table->string('godown_name', 255);
+            $table->string('remark', 255)->nullable();
 
             $table->foreignId('company_id')->constrained('companies')->cascadeOnDelete();
 

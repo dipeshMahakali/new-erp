@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Destinations — Print</title>
+    <title>Godowns — Print</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @vite(['resources/assets/vendor/scss/core.scss', 'resources/assets/vendor/js/bootstrap.js'])
     <style>
@@ -159,7 +159,7 @@
     </style>
 </head>
 @php
-$reportTitle = "Destination Report";
+$reportTitle = "Godown Report";
 $page = 1;
 $rowCountOnPage = 0;
 $firstPageRows = 35;

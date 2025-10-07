@@ -397,7 +397,7 @@ return [
                 ],
                 [
                     'url' => 'masters/godowns',
-                    'name' => 'Dodowns',
+                    'name' => 'Godowns',
                     'icon' => 'menu-icon icon-base ti tabler-building-warehouse',
                     'slug' => 'godowns.index',
                     'permission' => 'godown.list',

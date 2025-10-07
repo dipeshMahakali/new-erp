@@ -158,9 +158,9 @@ class DestinationController extends Controller
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
-        // if ($this->repository->canDelete($destination)) {
-        //     return AjaxResponse::error(message: __('messages.unit.has_unit_conversion'));
-        // }
+        if ($this->repository->canDelete($destination)) {
+            return AjaxResponse::error(message: __('messages.destination.has_destination'));
+        }
 
         try {
             $this->repository->delete($destination);
