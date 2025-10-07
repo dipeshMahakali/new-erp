@@ -77,8 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
     calculateRow(rowCtx);
   });
 
-  $(document).on('blur', '#voucher_date, #delivery_days', function () {
-    let orderDate = $('#voucher_date').val();
+  $(document).on('blur', '#order_date, #delivery_days', function () {
+    let orderDate = $('#order_date').val();
     let deliveryDays = $('#delivery_days').val();
     if(orderDate && deliveryDays){
       let dueDate = calculateDueDate(orderDate, deliveryDays);
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       //Order Date to YMD Format
       formData.forEach(field => {
-          if (field.name === 'voucher_date') { 
+          if (field.name === 'order_date') { 
               field.value = formatDateToYMD(field.value);
           }
           if (field.name === 'due_date') { 

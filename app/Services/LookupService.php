@@ -22,9 +22,9 @@ class LookupService
     public function getItemData(int $companyId, int $itemId): array|null
     {
         $item = $this->itemRepository->find(
-            id: $itemId,
-            with: ['taxCategory', 'unit'],
-            filter: ['company_id' => $companyId]
+            id      : $itemId,
+            with    : ['taxCategory', 'unit'],
+            filter  : ['company_id' => $companyId]
         );
 
         if (!$item) {
@@ -32,21 +32,21 @@ class LookupService
         }
 
         return [
-            'name' => $item->name ?? null,
+            'name'              => $item->name ?? null,
             'tax_category_name' => $item->taxCategory->name ?? null,
-            'cgst' => $item->taxCategory->cgst ?? 0,
-            'sgst' => $item->taxCategory->sgst ?? 0,
-            'igst' => $item->taxCategory->igst ?? 0,
-            'unit_name' => $item->unit->name ?? null,
+            'cgst'              => $item->taxCategory->cgst ?? 0,
+            'sgst'              => $item->taxCategory->sgst ?? 0,
+            'igst'              => $item->taxCategory->igst ?? 0,
+            'unit_name'         => $item->unit->name ?? null,
         ];
     }
 
     public function getAccount(int $companyId, int $accountId): array|null
     {
         $account = $this->accountRepository->find(
-            id: (int) $accountId,
-            with: ['bankDetail', 'taxDetail', 'preference', 'currentYearBalance'],
-            filter: ['company_id' => $companyId]
+            id     : (int) $accountId,
+            with   : ['bankDetail', 'taxDetail', 'preference', 'currentYearBalance'],
+            filter : ['company_id' => $companyId]
         );
 
         if (!$account) {
@@ -54,18 +54,19 @@ class LookupService
         }
 
         return [
-            'name' => $account->name ?? null,
+            'id'    => $account->id ?? null,
+            'name'  => $account->name ?? null,
             'account_transaction_type' => (int)$account->state_id === (int)session('company_state_id') ? Account::LOCAL : Account::INTERSTATE,
-            'city' => $account->city ?? null
+            'city'  => $account->city ?? null
         ];
     }
 
     public function getBroker(int $companyId, int $accountId): array|null
     {
         $account = $this->accountRepository->find(
-            id: (int) $accountId,
-            with: [],
-            filter: ['company_id' => $companyId, 'party_type' => 'broker']
+            id      : (int) $accountId,
+            with    : [],
+            filter  : ['company_id' => $companyId, 'party_type' => 'broker']
         );
 
         if (!$account) {

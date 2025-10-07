@@ -14,23 +14,24 @@ return new class extends Migration
         Schema::create('godowns', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->unique();
-            $table->foreignId('destination_id')->constrained('destinations')->onDelete('cascade');
+            $table->foreignId('destination_id')->nullable()->constrained('destinations')->onDelete('cascade');
             
             $table->string('godown_name', 255);
             $table->string('remark', 255)->nullable();
 
-            $table->foreignId('company_id')->constrained('companies')->cascadeOnDelete();
+            $table->foreignId('company_id')->nullable()->constrained('companies')->cascadeOnDelete();
 
-            $table->unique(['company_id', 'name', 'deleted_at']);
             
             $table->boolean('status')->default(true);
             
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
-
+            
             $table->softDeletes();
             $table->timestamps();
+            
+            $table->unique(['company_id', 'godown_name', 'deleted_at']);
         });
     }
 

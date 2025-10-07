@@ -14,12 +14,12 @@ class PurchaseOrderRepository extends BaseRepository
 
     public function getNextVoucherSerial(int $companyId, int $financialYearId): int
     {
-        $lastVoucher = $this->model
+        $lastOrder = $this->model
             ->where('company_id', $companyId)
             ->where('financial_year_id', $financialYearId)
-            ->orderByDesc('voucher_serial')
+            ->orderByDesc('order_serial')
             ->first();
 
-        return $lastVoucher ? $lastVoucher->voucher_serial : 0;
+        return $lastOrder ? $lastOrder->order_serial : 0;
     }
 }

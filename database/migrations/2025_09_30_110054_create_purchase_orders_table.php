@@ -14,16 +14,17 @@ return new class extends Migration
         Schema::create('purchase_orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('company_id')->constrained()->onDelete('cascade');
+            $table->foreignId('financial_year_id')->constrained()->onDelete('cascade');
 
-            $table->bigInteger('voucher_serial');
-            $table->string('voucher_number')->unique();
+            $table->bigInteger('order_serial');
+            $table->string('order_number')->unique();
 
             $table->foreignId('account_id')->nullable()->constrained('accounts')->nullOnDelete(); // supplier
-            $table->sting('account_name')->nullable(); // supplier
-            $table->sting('account_city')->nullable(); // supplier city
+            $table->string('account_name')->nullable(); // supplier
+            $table->string('account_city')->nullable(); // supplier city
             $table->foreignId('broker_id')->nullable()->constrained('accounts')->nullOnDelete();
-            $table->sting('broker_name')->nullable(); // broker
-            $table->sting('broker_city')->nullable(); // broker city
+            $table->string('broker_name')->nullable(); // broker
+            $table->string('broker_city')->nullable(); // broker city
             $table->string('contact_number')->nullable();
             $table->integer('delivery_days')->nullable();
             $table->date('order_date')->nullable();
@@ -37,12 +38,18 @@ return new class extends Migration
             $table->decimal('round_off', 15, 2)->default(0);
             $table->decimal('grand_total', 15, 2)->default(0);
 
+            $table->enum('order_status', ['open', 'close', 'cancel', 'hold'])->default('open');
+            $table->text('remarks')->nullable();
+
             // GST info
-            $table->enum('tax_type', ['local', 'interstate'])->nullable(); // CGST+SGST or IGST
+            $table->enum('tax_type', ['local', 'interstate'])->nullable();
 
             // Other
-            $table->string('status')->default('draft');
-            $table->text('remarks')->nullable();
+            $table->boolean('status')->default(true);
+
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('deleted_by')->nullable()->constrained('users')->nullOnDelete();
 
             $table->softDeletes();
             $table->timestamps();

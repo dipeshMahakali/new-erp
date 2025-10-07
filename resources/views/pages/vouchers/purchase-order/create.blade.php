@@ -272,13 +272,13 @@
                         <!-- Row 1 -->
                         <div class="row g-3">
                             <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.po_number')">
-                                <x-input type="text" name="po_number" id="po_number" value="{{ $voucherNumber }}"
+                                <x-input type="text" name="po_number" id="po_number" value="{{ $orderSerial ?? '' }}"
                                     readonly />
                             </x-form-field-wrapper>
 
-                            <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.voucher_date')" :required="true">
-                                <x-input type="text" name="voucher_date" id="voucher_date" class="date-format voucher_date"
-                                    :placeholder="__('placeholders.purchase_order.voucher_date')" />
+                            <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.order_date')" :required="true">
+                                <x-input type="text" name="order_date" id="order_date" class="date-format voucher_date"
+                                    :placeholder="__('placeholders.purchase_order.order_date')" />
                             </x-form-field-wrapper>
 
                             <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.purchase_order.contract_number')">
@@ -337,7 +337,7 @@
                                 @include('pages.vouchers._total-qty-and-total-amount')
 
                                 <div class="mt-3">
-                                    <textarea class="form-control bg-white non-selectable" name="remark" id="remark" rows="2" placeholder="Enter Remark"></textarea>
+                                    <textarea class="form-control bg-white non-selectable" name="remarks" id="remark" rows="2" placeholder="Enter Remark"></textarea>
                                 </div>
 
                                 <div class="mt-4 d-flex gap-3">

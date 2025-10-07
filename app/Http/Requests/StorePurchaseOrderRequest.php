@@ -31,6 +31,7 @@ class StorePurchaseOrderRequest extends FormRequest
             'due_date'                  => ['nullable', 'date', 'date_format:Y-m-d', 'after_or_equal:order_date'],
             'broker_id'                 => ['required', 'exists:accounts,id'],
             'destination_id'            => ['nullable', 'exists:destinations,id'],
+            'delivery_days'             => ['numeric', 'min:0'],
             'remarks'                   => ['nullable', 'string', 'max:1000'],
             'items'                     => ['required', 'array', 'min:1'],
             'items.*.item_id'           => ['required', 'exists:items,id'],

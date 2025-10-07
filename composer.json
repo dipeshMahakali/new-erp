@@ -41,7 +41,8 @@
     },
     "files": [
       "app/Helpers/Helpers.php",
-      "app/Helpers/MenuHelper.php"
+      "app/Helpers/MenuHelper.php",
+      "app/Helpers/TaxHelper.php"
     ]
   },
   "scripts": {

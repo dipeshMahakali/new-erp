@@ -5,7 +5,7 @@ namespace App\DTOs;
 class PurchaseOrderNumberDTO
 {
     public function __construct(
-        public int $serial,
+        public int $order_serial,
         public string $order_number
     ) {}
 }
