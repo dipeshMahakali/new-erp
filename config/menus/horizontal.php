@@ -450,6 +450,21 @@ return [
                 ],
             ],
             
+            ],
+
+        [
+            'name' => 'Analysis',
+            'icon' => 'menu-icon icon-base ti tabler-chart-bar',
+            'slug' => 'analysis',
+            'submenu' => [
+                [
+                    'name' => 'Dairy Analysis',
+                    'url' => 'analysis/dairy-analysis',
+                    'icon' => 'menu-icon icon-base ti tabler-chart-line',
+                    'slug' => 'dairy-analysis.index',
+                    'permission' => 'purchase_order.create',
+                ],
+            ],
         ],
 
     ],

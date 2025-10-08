@@ -5,6 +5,7 @@ use App\Http\Controllers\LookupController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\CompanySwitchController;
+use App\Http\Controllers\DairyAnalysisController;
 use App\Http\Controllers\PurchaseOrderController;
 
 Route::middleware('auth')->group(
@@ -50,6 +51,22 @@ Route::middleware('auth')->group(
                // Route::get('/list', [PurchaseOrderController::class, 'list'])->name('list');
            });
          });
+
+         Route::prefix('analysis')->group(function () {
+            Route::prefix('dairy-analysis')->as('dairy-analysis.')->group(function () {
+               Route::get('/', [DairyAnalysisController::class, 'index'])->name('index');
+               Route::get('/create', [DairyAnalysisController::class, 'create'])->name('create');
+               Route::post('/', [DairyAnalysisController::class, 'store'])->name('store');
+               // Route::get('/list', [DairyAnalysisController::class, 'list'])->name('list');
+               // Route::get('/{dairyAnalysis}/edit', [DairyAnalysisController::class, 'edit'])->name('edit');
+               // Route::put('/{dairyAnalysis}', [DairyAnalysisController::class, 'update'])->name('update');
+               // Route::delete('/{dairyAnalysis}', [DairyAnalysisController::class, 'destroy'])->name('destroy');
+               // Route::get('/{dairyAnalysis}/show', [DairyAnalysisController::class, 'show'])->name('show');
+               // Route::post('/{dairyAnalysis}/restore', [DairyAnalysisController::class, 'restore'])->name('restore');
+               Route::post('/get-details', [DairyAnalysisController::class, 'getSalesInv']);
+            });
+         });
+         
       });
    }
 );
