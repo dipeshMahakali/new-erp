@@ -1,0 +1,349 @@
+
+@extends('layouts.layoutMaster')
+@section('title', __('Dairy Analysis | Analysis'))
+
+@section('vendor-style')
+    @vite([
+        //select2
+        'resources/assets/vendor/libs/select2/select2.scss',
+        //sweetalert2
+        'resources/assets/vendor/libs/sweetalert2/sweetalert2.scss',
+        //datatables
+        'resources/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.scss',
+        'resources/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.scss',
+        //form validation
+        'resources/assets/vendor/libs/@form-validation/form-validation.scss',
+    ])
+  
+    <style>
+           /* --- Base Voucher Theme --- */
+        body.voucher {
+            font-family: "Inter", "Segoe UI", sans-serif;
+            font-size: 0.9rem;
+            background-color: #f8faf9;
+        }
+
+        /* --- Purchase Voucher Theme --- */
+        body.purchase-voucher {
+            --primary-color: #2b007aff;
+            --primary-light: #eae8f5ff;
+            --text-dark: #1B5E20;
+        }
+
+        /* --- Toolbar --- */
+        .voucher-toolbar {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 8px;
+        }
+
+        .voucher-body {
+            background-color: var(--primary-light);
+            color: var(--primary-light);
+            border : 1px solid  var(--primary-color) !important;
+        }
+
+        table thead tr th {
+            background-color: #efefef85 !important;
+            padding: 5px !important;
+            font-size: 14px !important;
+            border: 1px solid #BFBFBF !important;
+            font-weight: 600 !important;
+            padding-left: 3px !important;
+            padding-right: 3px !important;
+            text-transform: capitalize !important;
+
+        }
+        table{
+            min-height: 11.50rem;
+        }
+        table tbody tr td {
+            padding: 0px !important;
+            /* font-size: 13px !important; */
+            border: 1px solid #BFBFBF !important;
+            /* line-height: 1.2rem !important; */
+
+        }
+
+        .x-small {
+            font-size: 0.7825rem !important;
+        }
+
+        input {
+            padding-left: 3px !important;
+            padding-right: 3px !important;
+            padding-top: 3px !important;
+            padding-bottom: 3px !important;
+        }
+
+        /* Select2 single selection box */
+        .select2-container .select2-selection--single {
+            height: 28px !important;
+            border-radius: 0 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-weight: 600 !important;
+            padding: 0 3px !important;
+            background-color: #fff !important;
+            border: 1px solid #ccc !important;
+            color: #7367f0b3 !important;
+            /* keep consistent look */
+            display: flex;
+            align-items: center;
+            /* vertically center text */
+        }
+
+        /* Text inside select box */
+        .select2-container .select2-selection--single .select2-selection__rendered {
+            padding: 0 !important;
+            margin: 0 !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+            line-height: normal !important;
+            color: #05468c !important;
+            padding-left: 35px !important;
+            /* avoid mismatch */
+        }
+
+
+        /* Arrow on the left */
+        .select2-selection__arrow {
+            left: 5px !important;
+            /* distance from left edge */
+            right: auto !important;
+            /* disable right positioning */
+            height: 100%;
+            /* full height of select box */
+            top: 0;
+        }
+
+
+        /* Dropdown options */
+        .select2-results__option {
+            padding: 4px 6px !important;
+            font-size: 0.9600rem !important;
+        }
+
+        .select2-results__option--highlighted {
+            background: #f0f0f0 !important;
+            color: #000 !important;
+        }
+
+        .select2-selection--single {
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .select2-container--default.select2-container--focus .select2-selection--single {
+            background-color: #000 !important;
+            color: #fff !important;
+            border-color: #666 !important;
+        }
+
+        .select2-container--default.select2-container--focus .select2-selection--single .select2-selection__arrow {
+            color: #fff !important;
+        }
+
+        .select2-container--default.select2-container--focus .select2-selection__rendered {
+            color: #fff !important;
+        }
+
+        .xxl-small {
+            font-size: 0.880rem !important;
+        }
+
+    </style>
+
+@endsection
+
+<!-- Vendor Script -->
+@section('vendor-script')
+    @vite([
+        //select2
+        'resources/assets/vendor/libs/select2/select2.js',
+        //datatables
+        'resources/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js',
+        //form validation
+        'resources/assets/vendor/libs/@form-validation/popular.js',
+        'resources/assets/vendor/libs/@form-validation/bootstrap5.js',
+        'resources/assets/vendor/libs/@form-validation/auto-focus.js',
+        //sweetalert2
+        'resources/assets/vendor/libs/sweetalert2/sweetalert2.js',
+        //Date
+        'resources/assets/vendor/libs/cleave-zen/cleave-zen.js',
+        'resources/assets/vendor/libs/moment/moment.js',
+    ])
+@endsection
+
+@section('page-script')
+    @vite(['resources/js/analysis/dairy-analysis.js'])
+@endsection
+@section('content')
+
+    <body class="voucher purchase-voucher">
+        <div class="voucher-container container">
+            <!-- Toolbar -->
+            <div class="voucher-toolbar d-flex justify-content-between align-items-center px-3 py-2 shadow-sm rounded-3 position-relative">
+                <div>
+                    <a href="" class="btn btn-sm btn-light"> 
+                        <i class="ti tabler-edit me-2"></i>
+                         Edit </a>
+                </div>
+
+                <!-- Center: Page Title -->
+                <h6 class="fw-bold m-0 text-center flex-grow-1 text-white">
+                    Dairy Analysis
+                </h6>
+
+                <!-- Right: Shortcut Dropdown -->
+                <div class="dropdown">
+                    <button id="shortcutDropdownBtn" class="btn btn-sm btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="ti tabler-keyboard-filled text-secondary me-1"></i>Shortcuts
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" style="max-height: 400px; overflow-y: auto;">
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>S</kbd> → Save</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>O</kbd> → P.O.</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>G</kbd> → GRN</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>L</kbd> → Ledger</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>U</kbd> → P.O List</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>R</kbd> → GRN List</span></li>
+                        <li><span class="dropdown-item"><kbd>Alt</kbd> + <kbd>P</kbd> → Invoice List</span></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Voucher Card -->
+            <div class="card voucher-card border-0 shadow-sm mt-3 rounded-4 voucher-body">
+                <div class="card-body px-4 py-2">
+                    <x-form id="dairy_analysis_form">
+                        <x-input type="hidden" name="uuid" id="uuid"
+                            value="{{ \Illuminate\Support\Str::uuid() }}" />
+                        <x-input type="hidden" name="form_mode" id="form_mode"
+                            value="create" />
+
+                        <!-- Row 1 -->
+                        <div class="row g-3">
+                            <div class="col-lg-12 mt-0">
+                                <!-- Sales Details -->
+                                <div class="container-fluid py-4 bg-[#f9f9f7] min-h-screen">
+                                    <!-- Search Area -->
+                                    <div class="card shadow-sm rounded-4 p-2 mb-2 bg-white border-0">
+                                        <div class="row align-items-center">
+                                            <div class="col-lg-6 col-md-8 mb-1 mt-1">
+                                                <div class="input-group" style="box-shadow:unset;">
+                                                    <select class="form-select rounded-start-pill border-end-0" style="max-width: 150px;">
+                                                        <option>Bill No</option>
+                                                        <option>Date</option>
+                                                        <option>Party Name</option>
+                                                    </select>
+                                                    <input type="text" class="form-control rounded-end-pill border-start-0 findArea" placeholder="Search sales bill no...">
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-4 d-flex justify-content-start mb-1 mt-1">
+                                                <button type="button" id='findDetails' class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm">
+                                                    <i class="ti tabler-search me-1"></i> Find
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Sales & Purchase Summary -->
+                                    <div class="row g-4">
+                                        <div class="col-lg-6">
+                                        <div class="card border-0 shadow-sm rounded-4">
+                                            <div class="card-header bg-primary bg-opacity-10 text-primary fw-bold rounded-top-4 mb-2">
+                                                <i class="menu-icon icon-base ti tabler-chart-histogram me-1"></i>
+                                                Sales Summary
+                                            </div>
+                                            <div class="card-body" style="height:13.2rem">
+                                            <div class="row gy-2">
+                                                <div class="col-12"><strong>Name:</strong> <span id="sale_name" class="fw-bold">—</span></div>
+                                                <div class="col-6"><strong>Bill No:</strong> <span id="sale_bill_no">—</span></div>
+                                                <div class="col-6"><strong>Date:</strong> <span id="sale_date">—</span></div>
+                                                <div class="col-6"><strong>Gross Qty:</strong> <span id="sale_gross_qnt">—</span></div>
+                                                <div class="col-6"><strong>GRN No:</strong> <span id="sale_grn_no">—</span></div>
+                                                <div class="col-6"><strong>Incl Tax Rate:</strong> <span id="sale_tax_rate">—</span></div>
+                                                <div class="col-6"><strong>Vehicle No.:</strong> <span id="sale_vehicle_no">—</span></div>
+                                                <div class="col-6"><strong>Amount:</strong> <span id="sale_amount">—</span></div>
+                                                <div class="col-6"><strong>City:</strong> <span id="sale_city">—</span></div>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        </div>
+
+                                        <div class="col-lg-6">
+                                        <div class="card border-0 shadow-sm rounded-4">
+                                            <div class="card-header bg-primary bg-opacity-10 text-primary fw-bold rounded-top-4 mb-2">
+                                                <i class="menu-icon icon-base ti tabler-shopping-cart me-1"></i>
+                                                Purchase Summary
+                                            </div>
+                                            <div class="card-body">
+                                            <div class="row gy-2">
+                                                <div class="col-12"><strong>Name:</strong> <span id="purchase_name" class="fw-bold">—</span></div>
+                                                <div class="col-6"><strong>Bill No:</strong> <span id="purchase_bill_no">—</span></div>
+                                                <div class="col-6"><strong>Date:</strong> <span id="purchase_date">—</span></div>
+                                                <div class="col-6"><strong>Gross Qty:</strong> <span id="purchase_gross_qty">—</span></div>
+                                                <div class="col-6"><strong>GRN No:</strong> <span id="purchase_grn_no">—</span></div>
+                                                <div class="col-6"><strong>Incl Tax Rate:</strong> <span id="purchase_tax_rate">—</span></div>
+                                                <div class="col-6"><strong>Vehicle No.:</strong> <span id="purchase_vehicle_no">—</span></div>
+                                                <div class="col-6"><strong>Amount:</strong> <span id="purchase_net_amount">—</span></div>
+                                                <div class="col-6"><strong>City:</strong> <span id="purchase_city">—</span></div>
+                                                <div class="col-6"><strong>Product:</strong> <span id="purchase_product">—</span></div>
+                                                <div class="col-6"><strong>Destination:</strong> <span id="purchase_destination">—</span></div>
+                                                <div class="col-6"><strong>Condition:</strong> <span id="purchase_condition">—</span></div>
+
+                                            </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bill Details Table -->
+                                    <div class="card mt-2 border-0 shadow-sm rounded-4">
+                                        <div class="card-header bg-white fw-semibold rounded-top-4 d-flex justify-content-between align-items-center" style="padding: 0.7rem;">
+                                        <span>Parameter Details</span>
+                                        <div>
+                                            <button type='button' id='view' class="btn btn-white text-primary shadow-sm px-2 rounded-pill">
+                                                <i class="ti tabler-eye me-1"></i> <span style="font-size:xx-small;">View Bill</span>
+                                            </button>
+                                            <button type='button' id='printPdf' class="btn btn-white text-danger shadow-sm px-2 rounded-pill">
+                                                <i class="ti tabler-pdf me-1"></i> <span style="font-size:xx-small;">Download PDF</span>
+                                            </button>
+                                            <button type='button' id='printExcel' class="btn btn-white text-success shadow-sm px-2 rounded-pill">
+                                                <i class="ti tabler-file-import me-1"></i> <span style="font-size:x-small;">Export Excel</span>
+                                            </button>
+                                        </div>
+                                        </div>
+                                        <div class="table-responsive">
+                                        <table class="table table-hover align-middle text-center mb-0">
+                                            <thead class="table-light sticky-top">
+                                            <tr>
+                                                <th>Element</th>
+                                                <th>Guarantee</th>
+                                                <th>Actual</th>
+                                                <th>Difference%</th>
+                                                <th>Sales Rebate</th>
+                                                <th>Sales Premium</th>
+                                                <th>Purch. Rebate</th>
+                                                <th>Purch. Premium</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody id="parameterTable">
+                                                <tr>
+                                                    <td colspan="8" class="text-muted">No data available.</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot id="paraTotal">
+
+                                            </tfoot>
+                                        </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </x-form>
+                </div>
+            </div>
+        </div>
+    </body>
+
+@endsection

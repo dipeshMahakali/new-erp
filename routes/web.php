@@ -63,7 +63,8 @@ Route::middleware('auth')->group(
                // Route::delete('/{dairyAnalysis}', [DairyAnalysisController::class, 'destroy'])->name('destroy');
                // Route::get('/{dairyAnalysis}/show', [DairyAnalysisController::class, 'show'])->name('show');
                // Route::post('/{dairyAnalysis}/restore', [DairyAnalysisController::class, 'restore'])->name('restore');
-           });
+               Route::post('/get-details', [DairyAnalysisController::class, 'getSalesInv']);
+            });
          });
          
       });
