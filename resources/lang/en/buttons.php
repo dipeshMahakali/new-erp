@@ -14,6 +14,7 @@ return [
     'reset' => 'Reset',
     'select' => 'Select',
     'back_to_list' => 'Back to List',
+    'create_role' => 'Create New Role',
   ],
   'account' => [
     'validate_online_gst' => 'Validate',

@@ -331,4 +331,9 @@ return [
     'godown_name' => 'Godown Name',
     'remark' => 'Remark',    
   ],
+
+  'role' => [
+    'godown_details' => 'General Details',
+    'name' => 'Name',   
+  ],
 ];

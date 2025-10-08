@@ -239,5 +239,14 @@ return [
     'restored' => 'Godown restored successfully.',
     'delete_error' => 'Cannot delete Godown as it is associated with other records.',    
   ],
+
+  'role' => [
+    'exists' => 'role already exists.',
+    'not_found' => 'role not found.',
+    'created' => 'role created successfully.',
+    'updated' => 'role updated successfully.',
+    'deleted' => 'role deleted successfully.',
+    'restored' => 'role restored successfully.',  
+  ],
   
 ];

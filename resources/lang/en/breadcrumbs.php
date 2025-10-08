@@ -65,4 +65,9 @@ return [
     'godown' => [
         'index'  => 'Godown List',
     ],
+
+    'role' => [
+        'index'  => 'Role List',
+    ],
+
 ];
