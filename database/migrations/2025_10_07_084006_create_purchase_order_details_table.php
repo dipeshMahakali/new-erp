@@ -14,13 +14,13 @@ return new class extends Migration
         Schema::create('purchase_order_details', function (Blueprint $table) {
             $table->id();
             $table->foreignId('purchase_order_id')->constrained()->onDelete('cascade');
-            $table->foreignId('destination_id')->nullable()->constrained('destinations')->nullOnDelete();
-            $table->string('destination_name')->nullable();
+            
+            // Item information
             $table->foreignId('item_id')->constrained()->onDelete('cascade');
             $table->string('item_name')->nullable();
-
-            $table->string('unit')->nullable();
+            $table->string('unit_name')->nullable();
             $table->string('hsn_code', 20)->nullable();
+
 
             // Quantity
             $table->decimal('ordered_qty', 15, 4)->default(0);
@@ -45,6 +45,8 @@ return new class extends Migration
             // Totals
             $table->decimal('amount', 15, 2)->default(0); // before tax
             $table->decimal('net_amount', 15, 2)->default(0); // after tax
+
+            $table->boolean('is_closed')->default(false);
 
             $table->string('remarks')->nullable();
 

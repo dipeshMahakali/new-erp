@@ -5,6 +5,7 @@ namespace App\Services;
 use App\DTOs\PurchaseOrderNumberDTO;
 use App\Helpers\TaxHelper;
 use App\Models\PurchaseOrder;
+use App\Models\PurchaseOrderDetail;
 use App\Models\VoucherType;
 use App\Repositories\PurchaseOrderRepository;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +16,8 @@ class PurchaseOrderService
     protected PurchaseOrderRepository $purchaseOrderRepo;
     protected LookupService $lookupService;
 
-    public function __construct(VoucherService $voucherService, PurchaseOrderRepository $purchaseOrderRepo, LookupService $lookupService) {
+    public function __construct(VoucherService $voucherService, PurchaseOrderRepository $purchaseOrderRepo, LookupService $lookupService)
+    {
         $this->voucherService = $voucherService;
         $this->lookupService = $lookupService;
         $this->purchaseOrderRepo = $purchaseOrderRepo;
@@ -24,7 +26,7 @@ class PurchaseOrderService
     public function getNextVoucherNumber(int $companyId, int $financialYearId): PurchaseOrderNumberDTO
     {
         $lastSerial = $this->purchaseOrderRepo->getNextVoucherSerial($companyId, $financialYearId);
-        
+
         $nextSerial = $lastSerial + 1;
         $year = now()->format('Y');
         $prefix = 'PO';
@@ -37,88 +39,38 @@ class PurchaseOrderService
 
     public function createPurchaseOrder(array $data, int $companyId, int $financialYearId)
     {
-        
-        $purchaseOrder = [];
-        $purchaseOrderDetail = [];
-
-        $this->formatData($data, $companyId, $financialYearId);
-
-        
-
-
-        $data['company_id']         = $companyId;
-        $data['financial_year_id']  = $financialYearId;
-        $data['order_serial']       = $orderInfo->order_serial;
-        $data['order_number']       = $orderInfo->order_number;
-        $data['status']             = 'open';
-
-        $qty = 2000;
-        $rate = 1428.57;
-        $inclusiveRate = 1500.00;
-        $cgstRate = 2.5;
-        $sgstRate = 2.5;
-        $igstRate = 2.5;
-        
-        $amount = $qty * $rate; // 2,857,140
-        $cgst = $amount * $cgstRate / 100; // 71,428.50
-        $sgst = $amount * $sgstRate / 100; // 71,428.50
-        $totalTax = $cgst + $sgst; // 142,857
-        $netAmount = $amount + $totalTax; // 3,000,000
-
-
-
-            dd($data);
-
-
         return DB::transaction(function () use ($data, $companyId, $financialYearId) {
 
-            $orderInfo = $this->getNextVoucherNumber(companyId: $companyId, financialYearId: $financialYearId);
+            [$masterData, $items] = $this->prepareOrderData($data, $companyId, $financialYearId);
 
-            
+            $purchaseOrder = PurchaseOrder::create($masterData);
+            foreach ($items as &$item) {
+                $item['purchase_order_id'] = $purchaseOrder->id;
+            }
+            foreach ($items as $item) {
+                $purchaseOrder->details()->create($item);
+            }
+            return $purchaseOrder->load('details');
         });
     }
 
-    public function formatData($data, $companyId, $financialYearId){
+
+    public function prepareOrderData($data, $companyId, $financialYearId) : array
+    {
         $accountDetail  =  $this->lookupService->getAccount($companyId, $data['account_id']);
         $brokerDetail   =  $this->lookupService->getBroker($companyId, $data['broker_id']);
 
         $orderInfo = $this->getNextVoucherNumber(companyId: $companyId, financialYearId: $financialYearId);
-        
-        
-//     $qty = 2000;
-// $rate = 1428.57;
-// $inclusiveRate = 1500.00;
-// $cgstRate = 2.5;
-// $sgstRate = 2.5;
+        $destinationDetail  = $this->lookupService->getDestinationData($companyId, $data['destination_id']);
 
-// $amount = $qty * $rate; // 2,857,140
-// $cgst = $amount * $cgstRate / 100; // 71,428.50
-// $sgst = $amount * $sgstRate / 100; // 71,428.50
-// $totalTax = $cgst + $sgst; // 142,857
-// $netAmount = $amount + $totalTax; // 3,000,000
-    // --- Purchase Order ---
-// $po = PurchaseOrder::create([
-//     'company_id'      => 1,
-//     'voucher_serial'  => 1,
-//     'voucher_number'  => 'PO-2526-0001',
-//     'account_id'      => 1,
-//     'order_date'      => now(),
-//     'due_date'        => now()->addDays(7),
-//     'tax_type'        => 'intra',
-//     'total_quantity'  => $qty,
-//     'subtotal'        => $amount,
-//     'discount_amount' => 0,
-//     'total_tax'       => $totalTax,
-//     'round_off'       => 0,
-//     'grand_total'     => $netAmount,
-//     'status'          => 'draft',
-// ]);
         $grandTotal      = 0;
         $totalTax        = 0;
         $totalQuantity   = 0;
         $subTotal        = 0;
-        // dd($data);
-        $masterData = [
+
+        $accountType = $accountDetail['account_transaction_type'];
+
+        $orderData = [
             'financial_year_id' => $financialYearId,
             'order_serial'      => $orderInfo->order_serial,
             'order_no'          => $orderInfo->order_number,
@@ -128,6 +80,8 @@ class PurchaseOrderService
             'tax_type'          => $accountDetail['account_transaction_type'],
             'account_city'      => $accountDetail['city'],
             'broker_name'       => $brokerDetail['name'],
+            'destination_name'  => $destinationDetail['name'],
+            'destination_id'    => $destinationDetail['id'],
             'broker_id'         => $data['broker_id'],
             'broker_city'       => $brokerDetail['city'],
             'order_date'        => $data['order_date'],
@@ -138,28 +92,97 @@ class PurchaseOrderService
             'status'            => PurchaseOrder::OPEN,
         ];
 
-        $items = [];
-        
-        foreach ($data['items'] as $key => $item) {
-            $itemDetail = $this->lookupService->getItemData($companyId, $item['item_id']);
-            
-            dd(TaxHelper::calculateInclusiveRate(
-                rate: $item['rate'],
-                cgstPercent: $itemDetail['cgst'],
-                sgstPercent: $itemDetail['sgst'],
-                quantity : $item['quantity'],
-            ));
-            $items = [
-                'item_id'     =>  $item['item_id'],
-                'item_name'   =>  $itemDetail['name'],
-                'unit_name'   =>  $itemDetail['unit_name'],
+        $orderItems = [];
 
-                'quantity'    =>  $item['quantity'],
+        foreach ($data['items'] as $key => $item) {
+
+            $itemDetail         = $this->lookupService->getItemData($companyId, $item['item_id']);
+            $conditionDetail  = $this->lookupService->getConditionData($companyId, $item['condition_id']);
+
+            $igstPercent = 0;
+            $cgstPercent = 0;
+            $sgstPercent = 0;
+
+            if ($accountType === PurchaseOrder::TAX_LOCAL) {
+                $cgstPercent = $itemDetail['cgst'];
+                $sgstPercent = $itemDetail['sgst'];
+            } else {
+                $igstPercent = $itemDetail['igst'];
+            }
+
+            $taxDetails = TaxHelper::calculateInclusiveRate(
+                rate: $item['rate'],
+                cgstPercent: $cgstPercent,
+                sgstPercent: $sgstPercent,
+                igstPercent: $igstPercent,
+                accountType: $accountType,
+                quantity: $item['quantity'],
+            );
+
+            $orderItems[] = [
+                'item_id'           =>  $item['item_id'],
+                'item_name'         =>  $itemDetail['name'],
+                'unit_name'         =>  $itemDetail['unit_name'],
+                'hsn_sac_code'      =>  $itemDetail['hsn_sac_code'],
+                'condition_name'    =>  $conditionDetail['name'],
+                'condition_id'      =>  $conditionDetail['id'],
+                'ordered_qty'       =>  $item['quantity'],
+                'remaining_qty'     =>  $item['quantity'],
+                'rate'              =>  $taxDetails['rate'],
+                'inclusive_rate'    =>  $taxDetails['inclusive_rate'],
+                'taxable_amount'    =>  $taxDetails['taxable_amount'],
+                'tax_amount'        =>  $taxDetails['tax_amount'],
+                'cgst_rate'         =>  $cgstPercent,
+                'sgst_rate'         =>  $sgstPercent,
+                'igst_rate'         =>  $igstPercent,
+                'cgst_amount'       =>  $taxDetails['cgst_amount'],
+                'sgst_amount'       =>  $taxDetails['sgst_amount'],
+                'igst_amount'       =>  $taxDetails['igst_amount'],
+                'amount'            =>  $taxDetails['amount'],
+                'net_amount'        =>  $taxDetails['total_amount'],
             ];
+
+            $grandTotal    += $taxDetails['total_amount'];
+            $totalTax      += $taxDetails['tax_amount'];
+            $totalQuantity += $item['quantity'];
+            $subTotal      += $taxDetails['amount'];
         }
 
-    }
-    
+        $orderData['grand_total']    = $grandTotal;
+        $orderData['total_tax']      = $totalTax;
+        $orderData['total_quantity'] = $totalQuantity;
+        $orderData['sub_total']      = $subTotal;
 
-   
+        return [$orderData, $orderItems];
+    }
+
+    public function updatePurchaseOrder(int $orderId, array $data, int $companyId, int $financialYearId)
+    {
+        return DB::transaction(function () use ($orderId, $data, $companyId, $financialYearId) {
+
+            [$orderData, $orderItems] = $this->prepareOrderData($data, $companyId, $financialYearId);
+
+            $purchaseOrder = PurchaseOrder::findOrFail($orderId);
+            $purchaseOrder->update($orderData);
+
+            // Update items
+            $existingItemIds = collect($orderItems)->pluck('item_id')->toArray();
+            PurchaseOrderDetail::where('purchase_order_id', $orderId)
+                ->whereNotIn('item_id', $existingItemIds)
+                ->delete(); // delete removed items
+
+            foreach ($orderItems as &$item) {
+                $item['purchase_order_id'] = $orderId;
+            }
+
+            // Upsert items (insert new or update existing)
+            PurchaseOrderDetail::upsert(
+                $orderItems,
+                ['purchase_order_id', 'item_id'], // unique keys
+                ['ordered_qty', 'rate', 'inclusive_rate', 'amount', 'net_amount', 'taxable_amount', 'tax_amount'] // columns to update
+            );
+
+            return $purchaseOrder->load('details');
+        });
+    }
 }

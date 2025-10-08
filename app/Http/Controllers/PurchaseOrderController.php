@@ -78,8 +78,14 @@ class PurchaseOrderController extends Controller
      */
     public function store(StorePurchaseOrderRequest $request)
     {
-        $validated = $request->validated();
-        $company = $this->service->createPurchaseOrder(data : $validated,companyId: $this->companyId, financialYearId: $this->financialYearId);
+        $purchaseOrder = $this->service->createPurchaseOrder(
+            $request->validated(),
+            companyId: $this->companyId,
+            financialYearId: $this->financialYearId
+        );
+        
+        // return AjaxResponse::success('Purchase order created successfully.', $purchaseOrder);
+
     }
 
     /**

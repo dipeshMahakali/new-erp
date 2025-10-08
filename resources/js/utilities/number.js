@@ -44,4 +44,3 @@ export function formatIndianNumber(num, decimals = 2) {
     return decPart ? intPart + '.' + decPart : intPart;
   }
 }
-

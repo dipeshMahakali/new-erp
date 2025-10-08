@@ -127,6 +127,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const formData = $(this).serializeArray();
     // formData.push({ name: 'tax_type', value: appStore.getAccount()?.account_transaction_type ?? '' });
     // formData.push({ name: 'item_data', value: JSON.stringify(appStore.items) });
+
+    
     
 
 
