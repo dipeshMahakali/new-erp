@@ -129,3 +129,8 @@ $fiscalYearEnd = session('financial_year_end');
 @if (Route::is('godowns.*'))
     @include('_partials.routes.godowns')
 @endif
+
+<!-- Roles -->
+@if (Route::is('roles.*'))
+    @include('_partials.routes.roles')
+@endif

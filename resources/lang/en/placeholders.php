@@ -249,5 +249,9 @@ return [
         'remark' => 'Enter Godown Renark',
     ],
 
+    'role' => [
+        'name' => 'Name',        
+    ],
+
     //===================End Master Module ===================//
 ];

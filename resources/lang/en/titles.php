@@ -154,5 +154,13 @@ return [
     'page_title' => 'Godown | Master',
   ],
 
+  'role' => [
+    'list' => 'Role List',
+    'add' => 'Add role',
+    'edit' => 'Edit role',
+    'view' => 'View role',
+    'page_title' => 'Role',
+  ],
+
 
 ];

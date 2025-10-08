@@ -56,7 +56,7 @@ class GodownController extends Controller
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
-        $destination_id = $this->commonRepository->getDestination($this->companyId);
+        $destination_id = $this->commonRepository->getDestinations($this->companyId);
 
         $modalData = [
             'title'     => __('titles.godown.add'),
@@ -93,7 +93,7 @@ class GodownController extends Controller
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
-        $destination_id = $this->commonRepository->getDestination($this->companyId);
+        $destination_id = $this->commonRepository->getDestinations($this->companyId);
 
         $modalData = [
             'title'     => __('titles.godown.view'),
@@ -116,7 +116,7 @@ class GodownController extends Controller
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
-        $destination_id = $this->commonRepository->getDestination($this->companyId);
+        $destination_id = $this->commonRepository->getDestinations($this->companyId);
 
         $modalData = [
             'title'     => __('titles.godown.edit'),
