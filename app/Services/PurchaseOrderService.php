@@ -28,8 +28,16 @@ class PurchaseOrderService
         $lastSerial = $this->purchaseOrderRepo->getNextVoucherSerial($companyId, $financialYearId);
 
         $nextSerial = $lastSerial + 1;
-        $year = now()->format('Y');
+        
         $prefix = 'PO';
+
+        $financialYearName = session('financial_year_name') ?? now()->format('Y');
+        
+        $year = str_replace(['-', ' ', 'FY'], '', $financialYearName);
+
+        if (strlen($year) > 4) {
+            $year = substr($year, -4);
+        }
 
         return new PurchaseOrderNumberDTO(
             order_serial: $nextSerial,
@@ -42,14 +50,15 @@ class PurchaseOrderService
         return DB::transaction(function () use ($data, $companyId, $financialYearId) {
 
             [$masterData, $items] = $this->prepareOrderData($data, $companyId, $financialYearId);
-
             $purchaseOrder = PurchaseOrder::create($masterData);
             foreach ($items as &$item) {
                 $item['purchase_order_id'] = $purchaseOrder->id;
             }
+
             foreach ($items as $item) {
                 $purchaseOrder->details()->create($item);
             }
+
             return $purchaseOrder->load('details');
         });
     }
@@ -71,33 +80,33 @@ class PurchaseOrderService
         $accountType = $accountDetail['account_transaction_type'];
 
         $orderData = [
+            'uuid'              => $data['uuid'],
+            'company_id'        => $companyId,
             'financial_year_id' => $financialYearId,
             'order_serial'      => $orderInfo->order_serial,
-            'order_no'          => $orderInfo->order_number,
-            'company_id'        => $companyId,
-            'account_name'      => $accountDetail['name'],
+            'order_number'      => $orderInfo->order_number,
             'account_id'        => $accountDetail['id'],
-            'tax_type'          => $accountDetail['account_transaction_type'],
+            'account_name'      => $accountDetail['name'],
             'account_city'      => $accountDetail['city'],
-            'broker_name'       => $brokerDetail['name'],
-            'destination_name'  => $destinationDetail['name'],
-            'destination_id'    => $destinationDetail['id'],
+            'tax_type'          => $accountDetail['account_transaction_type'],
             'broker_id'         => $data['broker_id'],
+            'broker_name'       => $brokerDetail['name'],
             'broker_city'       => $brokerDetail['city'],
+            'destination_id'    => $destinationDetail['id'],
+            'destination_name'  => $destinationDetail['name'],
+            'contract_number'   => $data['contract_number'],
+            'delivery_days'     => $data['delivery_days'],
             'order_date'        => $data['order_date'],
             'due_date'          => $data['due_date'],
-            'delivery_days'     => $data['delivery_days'],
-            'contract_number'   => $data['contract_number'],
             'remarks'           => $data['remarks'],
-            'status'            => PurchaseOrder::OPEN,
+            'order_status'      => PurchaseOrder::OPEN,
         ];
-
         $orderItems = [];
 
         foreach ($data['items'] as $key => $item) {
 
             $itemDetail         = $this->lookupService->getItemData($companyId, $item['item_id']);
-            $conditionDetail  = $this->lookupService->getConditionData($companyId, $item['condition_id']);
+            $conditionDetail    = $this->lookupService->getConditionData($companyId, $item['condition_id']);
 
             $igstPercent = 0;
             $cgstPercent = 0;
@@ -111,12 +120,12 @@ class PurchaseOrderService
             }
 
             $taxDetails = TaxHelper::calculateInclusiveRate(
-                rate: $item['rate'],
-                cgstPercent: $cgstPercent,
-                sgstPercent: $sgstPercent,
-                igstPercent: $igstPercent,
-                accountType: $accountType,
-                quantity: $item['quantity'],
+                rate        : $item['rate'],
+                cgstPercent : $cgstPercent,
+                sgstPercent : $sgstPercent,
+                igstPercent : $igstPercent,
+                accountType : $accountType,
+                quantity    : $item['quantity'],
             );
 
             $orderItems[] = [
@@ -124,23 +133,26 @@ class PurchaseOrderService
                 'item_name'         =>  $itemDetail['name'],
                 'unit_name'         =>  $itemDetail['unit_name'],
                 'hsn_sac_code'      =>  $itemDetail['hsn_sac_code'],
-                'condition_name'    =>  $conditionDetail['name'],
                 'condition_id'      =>  $conditionDetail['id'],
+                'condition_name'    =>  $conditionDetail['name'],
                 'ordered_qty'       =>  $item['quantity'],
+                'received_qty'      =>  0,
                 'remaining_qty'     =>  $item['quantity'],
                 'rate'              =>  $taxDetails['rate'],
                 'inclusive_rate'    =>  $taxDetails['inclusive_rate'],
                 'taxable_amount'    =>  $taxDetails['taxable_amount'],
-                'tax_amount'        =>  $taxDetails['tax_amount'],
                 'cgst_rate'         =>  $cgstPercent,
                 'sgst_rate'         =>  $sgstPercent,
                 'igst_rate'         =>  $igstPercent,
                 'cgst_amount'       =>  $taxDetails['cgst_amount'],
                 'sgst_amount'       =>  $taxDetails['sgst_amount'],
                 'igst_amount'       =>  $taxDetails['igst_amount'],
+                'tax_amount'        =>  $taxDetails['tax_amount'],
                 'amount'            =>  $taxDetails['amount'],
                 'net_amount'        =>  $taxDetails['total_amount'],
             ];
+
+            
 
             $grandTotal    += $taxDetails['total_amount'];
             $totalTax      += $taxDetails['tax_amount'];
@@ -148,6 +160,7 @@ class PurchaseOrderService
             $subTotal      += $taxDetails['amount'];
         }
 
+        // dd($orderItems);
         $orderData['grand_total']    = $grandTotal;
         $orderData['total_tax']      = $totalTax;
         $orderData['total_quantity'] = $totalQuantity;

@@ -13,11 +13,12 @@ return new class extends Migration
     {
         Schema::create('purchase_orders', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->unique();
             $table->foreignId('company_id')->constrained()->onDelete('cascade');
             $table->foreignId('financial_year_id')->constrained()->onDelete('cascade');
 
             $table->bigInteger('order_serial');
-            $table->string('order_number')->unique();
+            $table->string('order_number');
 
             $table->foreignId('account_id')->nullable()->constrained('accounts')->nullOnDelete(); // supplier
             $table->string('account_name')->nullable(); // supplier
@@ -25,14 +26,16 @@ return new class extends Migration
             $table->foreignId('broker_id')->nullable()->constrained('accounts')->nullOnDelete();
             $table->string('broker_name')->nullable(); // broker
             $table->string('broker_city')->nullable(); // broker city
-            $table->string('contact_number')->nullable();
+            $table->foreignId('destination_id')->nullable()->constrained('destinations')->nullOnDelete();
+            $table->string('destination_name')->nullable(); // broker
+            $table->string('contract_number')->nullable();
             $table->integer('delivery_days')->nullable();
-            $table->date('order_date')->nullable();
+            $table->date('order_date')->nullable()->default(null);
             $table->date('due_date')->nullable();
 
             // Totals
             $table->decimal('total_quantity', 15, 4)->default(0);
-            $table->decimal('subtotal', 15, 2)->default(0);
+            $table->decimal('sub_total', 15, 2)->default(0);
             $table->decimal('discount_amount', 15, 2)->default(0);
             $table->decimal('total_tax', 15, 2)->default(0);
             $table->decimal('round_off', 15, 2)->default(0);
@@ -53,6 +56,9 @@ return new class extends Migration
 
             $table->softDeletes();
             $table->timestamps();
+            $table->unique(['company_id', 'financial_year_id', 'order_serial','deleted_at'], 'unique_order_serial');
+            $table->unique(['company_id', 'financial_year_id','order_number', 'deleted_at'], 'unique_order_number');
+            $table->index(['company_id', 'financial_year_id']);
         });
     }
 

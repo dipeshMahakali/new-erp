@@ -24,7 +24,7 @@ class StorePurchaseOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'uuid'                      => ['required', 'uuid', 'unique:vouchers,uuid'],
+            'uuid'                      => ['required', 'uuid', 'unique:purchase_orders,uuid'],
             'account_id'                => ['bail', 'required', 'exists:accounts,id'], //bail to stop further validation after first failure
             'order_date'                => ['required', 'date', 'date_format:Y-m-d', 'before_or_equal:due_date'],
             'contract_number'           => ['nullable', 'string', 'max:255'],

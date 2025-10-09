@@ -11,7 +11,7 @@
 
     <thead>
         <tr>
-            <th>Product</th>
+            <th>Item</th>
             <th>Unit</th>
             <th>Condition</th>
             <th class="text-end">Qty.</th>

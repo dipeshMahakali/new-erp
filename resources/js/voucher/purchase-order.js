@@ -15,6 +15,7 @@ import {
 import { DECIMALS, ACCOUNT_TYPE } from '../config.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  
   new DateInput('.date-format', FINANCIAL_YEAR_START, FINANCIAL_YEAR_END);
 
   const select2FieldIds = ['broker_id', 'account_id', 'destination_id'];
@@ -178,7 +179,8 @@ document.addEventListener('DOMContentLoaded', () => {
           );
         },
         success: function (response) {
-          console.log(response);
+          
+          
           
         },
         error: function (xhr) {

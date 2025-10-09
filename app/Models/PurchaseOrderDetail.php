@@ -6,8 +6,31 @@ use Illuminate\Database\Eloquent\Model;
 
 class PurchaseOrderDetail extends Model
 {
-     protected $fillable = ['purchase_order_id','destination_id','destination_name','item_id',
-                         'item_name','item_code','quantity','unit_price','total_price','tax_id','tax_percent','tax_amount','discount_percent','discount_amount','net_amount'
-                         
-                    ];
+     protected $fillable = [
+          'purchase_order_id',
+          'item_id',
+          'item_name',
+          'unit_name',
+          'hsn_sac_code',
+          'condition_id',
+          'condition_name',
+          'ordered_qty',
+          'received_qty',
+          'remaining_qty',
+          'rate',
+          'inclusive_rate',
+          'discount',
+          'taxable_amount',
+          'cgst_rate',
+          'sgst_rate',
+          'igst_rate',
+          'cgst_amount',
+          'sgst_amount',
+          'igst_amount',
+          'tax_amount',
+          'amount',
+          'net_amount',
+          'is_closed',
+          'remarks'
+     ];
 }

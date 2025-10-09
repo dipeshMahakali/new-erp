@@ -19,8 +19,10 @@ return new class extends Migration
             $table->foreignId('item_id')->constrained()->onDelete('cascade');
             $table->string('item_name')->nullable();
             $table->string('unit_name')->nullable();
-            $table->string('hsn_code', 20)->nullable();
+            $table->string('hsn_sac_code', 20)->nullable();
 
+            $table->foreignId('condition_id')->nullable()->constrained()->onDelete('cascade');
+            $table->string('condition_name')->nullable();
 
             // Quantity
             $table->decimal('ordered_qty', 15, 4)->default(0);
@@ -37,9 +39,9 @@ return new class extends Migration
             $table->decimal('cgst_rate', 5, 2)->default(0);
             $table->decimal('sgst_rate', 5, 2)->default(0);
             $table->decimal('igst_rate', 5, 2)->default(0);
-            $table->decimal('cgst', 15, 2)->default(0);
-            $table->decimal('sgst', 15, 2)->default(0);
-            $table->decimal('igst', 15, 2)->default(0);
+            $table->decimal('cgst_amount', 15, 2)->default(0);
+            $table->decimal('sgst_amount', 15, 2)->default(0);
+            $table->decimal('igst_amount', 15, 2)->default(0);
             $table->decimal('tax_amount', 15, 2)->default(0);
 
             // Totals
@@ -52,6 +54,9 @@ return new class extends Migration
 
             $table->softDeletes();
             $table->timestamps();
+            $table->unique(['purchase_order_id', 'item_id', 'deleted_at'], 'unique_order_item');
+            $table->index('purchase_order_id');
+            $table->index('item_id');
         });
     }
 

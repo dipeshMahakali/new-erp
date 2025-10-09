@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\Traits\HasCompanyContext;
 use Illuminate\Database\Eloquent\Model;
 
 class PurchaseOrder extends Model
 {
+    use HasCompanyContext;
     // General
     const DEFAULT_DELIVERY_DAYS = 15;
 
@@ -20,10 +22,8 @@ class PurchaseOrder extends Model
     const CANCEL  = 'cancel';
 
     protected $fillable = [
-        'financial_year_id','order_serial','order_no','company_id','account_name','account_id','tax_type'
-        ,'account_city','broker_name','destination_name','destination_id','broker_id','broker_city',
-        'order_date','due_date','delivery_days','contract_number','remarks','status','grand_total','total_tax', 'total_quantity','sub_total'
-
+        'uuid','order_number','financial_year_id','order_serial','order_no','company_id','account_name','account_id','tax_type','account_city','broker_name','destination_name','destination_id','broker_id','broker_city',
+        'order_date','due_date','delivery_days','contract_number','remarks','status','grand_total','total_tax', 'total_quantity','sub_total','discount_amount','round_off','order_status','created_by','updated_by','deleted_by'
     ];
 
     public function details(){

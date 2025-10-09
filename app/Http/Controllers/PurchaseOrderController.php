@@ -8,12 +8,14 @@ use App\Models\PurchaseOrder;
 use App\Models\VoucherType;
 use App\Services\MasterDataService;
 use App\Services\PurchaseOrderService;
-use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Throwable;
 
 class PurchaseOrderController extends Controller
 {
@@ -74,19 +76,31 @@ class PurchaseOrderController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a newly created purchase order in storage.
      */
-    public function store(StorePurchaseOrderRequest $request)
+    public function store(StorePurchaseOrderRequest $request): JsonResponse
     {
-        $purchaseOrder = $this->service->createPurchaseOrder(
-            $request->validated(),
-            companyId: $this->companyId,
-            financialYearId: $this->financialYearId
-        );
-        
-        // return AjaxResponse::success('Purchase order created successfully.', $purchaseOrder);
+        try {
+            $purchaseOrder = $this->service->createPurchaseOrder(
+                $request->validated(),
+                companyId: $this->companyId,
+                financialYearId: $this->financialYearId
+            );
 
+            return AjaxResponse::success(
+                message: __('messages.purchase_order.created'),
+                data: $purchaseOrder
+            );
+        } catch (Throwable $e) {
+            report($e);
+            return AjaxResponse::error(
+                message: __('messages.purchase_order.throwable_error'),
+                errors: [], 
+                code: 500
+            );
+        }
     }
+
 
     /**
      * Display the specified resource.

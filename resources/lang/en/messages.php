@@ -249,4 +249,16 @@ return [
     'restored' => 'role restored successfully.',  
   ],
   
+  'purchase_order' => [
+    'exists' => 'Purchase Order already exists.',
+    'not_found' => 'Purchase Order not found.',
+    'created' => 'Purchase Order created successfully.',
+    'updated' => 'Purchase Order updated successfully.',
+    'deleted' => 'Purchase Order deleted successfully.',
+    'restored' => 'Purchase Order restored successfully.',
+
+    'delete_error' => 'Cannot delete Purchase Order as it is associated with other records.',
+    'has_transactions' => 'Cannot delete Purchase Order as it is associated with Purchase Invoice.',
+    'throwable_error' => 'Failed to create purchase order. Please try again later',
+    ]
 ];
