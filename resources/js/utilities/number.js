@@ -44,3 +44,32 @@ export function formatIndianNumber(num, decimals = 2) {
     return decPart ? intPart + '.' + decPart : intPart;
   }
 }
+
+
+export function allowDecimalInput(selector, options = {}) {
+    const decimalPlaces = options.decimalPlaces ?? null; // e.g., 2
+
+    $(document).on('input', selector, function () {
+        let value = $(this).val();
+
+        // Remove invalid characters (allow only digits and one dot)
+        let cleaned = value
+            .replace(/[^0-9.]/g, '')
+            .replace(/(\..*?)\..*/g, '$1'); // only one dot
+
+        // Limit decimal places if provided
+        if (decimalPlaces !== null && cleaned.includes('.')) {
+            let parts = cleaned.split('.');
+            cleaned = parts[0] + '.' + parts[1].substring(0, decimalPlaces);
+        }
+
+        $(this).val(cleaned);
+    });
+
+    // Optional: prevent invalid keypress
+    $(document).on('keypress', selector, function (e) {
+        if ((e.which !== 46 || $(this).val().includes('.')) && (e.which < 48 || e.which > 57)) {
+            e.preventDefault();
+        }
+    });
+}

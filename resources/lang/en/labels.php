@@ -284,7 +284,7 @@ return [
 
   'purchase_order'      => [
     'po_number'         => 'PO Number',
-    'order_date'      => 'Date',
+    'order_date'        => 'Order Date',
     'contract_number'   => 'Contract No.',
     'broker_id'         => 'Broker Name',
     'account_id'        => 'Supplier Name',
