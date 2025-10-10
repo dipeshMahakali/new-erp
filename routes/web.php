@@ -64,6 +64,7 @@ Route::middleware('auth')->group(
                // Route::get('/{dairyAnalysis}/show', [DairyAnalysisController::class, 'show'])->name('show');
                // Route::post('/{dairyAnalysis}/restore', [DairyAnalysisController::class, 'restore'])->name('restore');
                Route::post('/get-details', [DairyAnalysisController::class, 'getSalesInv']);
+               Route::get('/get-parameter-details', [DairyAnalysisController::class, 'getParameterDetails']);
             });
          });
          
