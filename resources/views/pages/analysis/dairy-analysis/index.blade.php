@@ -25,7 +25,7 @@
 
         /* --- Purchase Voucher Theme --- */
         body.purchase-voucher {
-            --primary-color: #2b007aff;
+            --primary-color: #5d30af;;
             --primary-light: #eae8f5ff;
             --text-dark: #1B5E20;
         }
@@ -44,7 +44,7 @@
         }
 
         table thead tr th {
-            background-color: #efefef85 !important;
+            background-color: #ffffff85 !important;
             padding: 5px !important;
             font-size: 14px !important;
             border: 1px solid #BFBFBF !important;
@@ -55,7 +55,7 @@
 
         }
         table{
-            min-height: 11.50rem;
+            min-height: 17rem;
         }
         table tbody tr td {
             padding: 0px !important;
@@ -78,18 +78,17 @@
 
         /* Select2 single selection box */
         .select2-container .select2-selection--single {
-            height: 28px !important;
-            border-radius: 0 !important;
+            height: 37px !important;
+            border-radius: 10rem !important;
             font-family: Arial, Helvetica, sans-serif !important;
             font-weight: 600 !important;
-            padding: 0 3px !important;
+            padding: 7px 50px !important;
             background-color: #fff !important;
-            border: 1px solid #ccc !important;
+            border: 2px solid #ccc !important;
             color: #7367f0b3 !important;
-            /* keep consistent look */
             display: flex;
+            justify-content: center;
             align-items: center;
-            /* vertically center text */
         }
 
         /* Text inside select box */
@@ -227,20 +226,32 @@
                                     <!-- Search Area -->
                                     <div class="card shadow-sm rounded-4 p-2 mb-2 bg-white border-0">
                                         <div class="row align-items-center">
-                                            <div class="col-lg-6 col-md-8 mb-1 mt-1">
-                                                <div class="input-group" style="box-shadow:unset;">
-                                                    <select class="form-select rounded-start-pill border-end-0" style="max-width: 150px;">
+                                            <div class="col-lg-3 col-md-3 d-flex justify-content-start align-items-center gap-4">
+                                                <div>
+                                                    <select class="form-select rounded-pill findArea" placeholder="Search sales bill no..." style="max-width: 150px;">
                                                         <option>Bill No</option>
-                                                        <option>Date</option>
-                                                        <option>Party Name</option>
+                                                        <option value="2365">2365</option>
+                                                        <option value="4561">4561</option>
+                                                        <option value="4181">4181</option>
+                                                        <option value="4364">4364</option>
                                                     </select>
-                                                    <input type="text" class="form-control rounded-end-pill border-start-0 findArea" placeholder="Search sales bill no...">
+                                                    <!-- <input type="text" class="form-control rounded-end-pill border-start-0 findArea" > -->
+                                                </div>
+                                                <div>
+                                                    <button type="button" id='findDetails' class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm">
+                                                        <i class="ti tabler-search me-1"></i> Find
+                                                    </button>
                                                 </div>
                                             </div>
-                                            <div class="col-lg-6 col-md-4 d-flex justify-content-start mb-1 mt-1">
-                                                <button type="button" id='findDetails' class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm">
-                                                    <i class="ti tabler-search me-1"></i> Find
-                                                </button>
+                                            <div class="col-lg-9 col-md-9 d-flex justify-content-end align-items-center">
+                                                <div class="d-flex gap-4">
+                                                    <button type='button' id='printPdf' class="btn btn-white d-none text-warning shadow-sm px-2 rounded-pill">
+                                                        <i class="ti tabler-pdf me-1"></i> <span>Print</span>
+                                                    </button>
+                                                    <button type='button' id='sendEmail' class="btn btn-white d-none text-success shadow-sm px-2 rounded-pill">
+                                                        <i class="ti tabler-mail-share me-1"></i> <span>Send Email</span>
+                                                    </button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -249,11 +260,11 @@
                                     <div class="row g-4">
                                         <div class="col-lg-6">
                                         <div class="card border-0 shadow-sm rounded-4">
-                                            <div class="card-header bg-primary bg-opacity-10 text-primary fw-bold rounded-top-4 mb-2">
+                                            <div class="card-header bg-primary bg-opacity-10 text-primary fw-bold rounded-top-4 mb-2" style="padding:0.6rem;">
                                                 <i class="menu-icon icon-base ti tabler-chart-histogram me-1"></i>
                                                 Sales Summary
                                             </div>
-                                            <div class="card-body" style="height:13.2rem">
+                                            <div class="card-body" style="height:9rem">
                                             <div class="row gy-2">
                                                 <div class="col-12"><strong>Name:</strong> <span id="sale_name" class="fw-bold">—</span></div>
                                                 <div class="col-6"><strong>Bill No:</strong> <span id="sale_bill_no">—</span></div>
@@ -270,29 +281,28 @@
                                         </div>
 
                                         <div class="col-lg-6">
-                                        <div class="card border-0 shadow-sm rounded-4">
-                                            <div class="card-header bg-primary bg-opacity-10 text-primary fw-bold rounded-top-4 mb-2">
-                                                <i class="menu-icon icon-base ti tabler-shopping-cart me-1"></i>
-                                                Purchase Summary
+                                            <div class="card border-0 shadow-sm rounded-4">
+                                                <div class="card-header bg-primary bg-opacity-10 text-primary fw-bold rounded-top-4 mb-2" style="padding:0.6rem;">
+                                                    <i class="menu-icon icon-base ti tabler-shopping-cart me-1"></i>
+                                                    Purchase Summary
+                                                </div>
+                                                <div class="card-body" style="height:9rem">
+                                                    <div class="row gy-2">
+                                                        <div class="col-12"><strong>Name:</strong> <span id="purchase_name" class="fw-bold">—</span></div>
+                                                        <div class="col-4"><strong>Bill No:</strong> <span id="purchase_bill_no">—</span></div>
+                                                        <div class="col-4"><strong>Date:</strong> <span id="purchase_date">—</span></div>
+                                                        <div class="col-4"><strong>Gross Qty:</strong> <span id="purchase_gross_qty">—</span></div>
+                                                        <div class="col-4"><strong>GRN No:</strong> <span id="purchase_grn_no">—</span></div>
+                                                        <div class="col-4"><strong>Incl Tax Rate:</strong> <span id="purchase_tax_rate">—</span></div>
+                                                        <div class="col-4"><strong>Amount:</strong> <span id="purchase_net_amount">—</span></div>
+                                                        <div class="col-4"><strong>City:</strong> <span id="purchase_city">—</span></div>
+                                                        <div class="col-4"><strong>Destination:</strong> <span id="purchase_destination">—</span></div>
+                                                        <div class="col-4"><strong>Condition:</strong> <span id="purchase_condition">—</span></div>
+                                                        <div class="col-4"><strong>Product:</strong> <span id="purchase_product">—</span></div>
+                                                        <div class="col-6"><strong>Vehicle No.:</strong> <span id="purchase_vehicle_no">—</span></div>
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <div class="card-body">
-                                            <div class="row gy-2">
-                                                <div class="col-12"><strong>Name:</strong> <span id="purchase_name" class="fw-bold">—</span></div>
-                                                <div class="col-6"><strong>Bill No:</strong> <span id="purchase_bill_no">—</span></div>
-                                                <div class="col-6"><strong>Date:</strong> <span id="purchase_date">—</span></div>
-                                                <div class="col-6"><strong>Gross Qty:</strong> <span id="purchase_gross_qty">—</span></div>
-                                                <div class="col-6"><strong>GRN No:</strong> <span id="purchase_grn_no">—</span></div>
-                                                <div class="col-6"><strong>Incl Tax Rate:</strong> <span id="purchase_tax_rate">—</span></div>
-                                                <div class="col-6"><strong>Vehicle No.:</strong> <span id="purchase_vehicle_no">—</span></div>
-                                                <div class="col-6"><strong>Amount:</strong> <span id="purchase_net_amount">—</span></div>
-                                                <div class="col-6"><strong>City:</strong> <span id="purchase_city">—</span></div>
-                                                <div class="col-6"><strong>Product:</strong> <span id="purchase_product">—</span></div>
-                                                <div class="col-6"><strong>Destination:</strong> <span id="purchase_destination">—</span></div>
-                                                <div class="col-6"><strong>Condition:</strong> <span id="purchase_condition">—</span></div>
-
-                                            </div>
-                                            </div>
-                                        </div>
                                         </div>
                                     </div>
 
@@ -300,17 +310,6 @@
                                     <div class="card mt-2 border-0 shadow-sm rounded-4">
                                         <div class="card-header bg-white fw-semibold rounded-top-4 d-flex justify-content-between align-items-center" style="padding: 0.7rem;">
                                         <span>Parameter Details</span>
-                                        <div>
-                                            <button type='button' id='view' class="btn btn-white text-primary shadow-sm px-2 rounded-pill">
-                                                <i class="ti tabler-eye me-1"></i> <span style="font-size:xx-small;">View Bill</span>
-                                            </button>
-                                            <button type='button' id='printPdf' class="btn btn-white text-danger shadow-sm px-2 rounded-pill">
-                                                <i class="ti tabler-pdf me-1"></i> <span style="font-size:xx-small;">Download PDF</span>
-                                            </button>
-                                            <button type='button' id='printExcel' class="btn btn-white text-success shadow-sm px-2 rounded-pill">
-                                                <i class="ti tabler-file-import me-1"></i> <span style="font-size:x-small;">Export Excel</span>
-                                            </button>
-                                        </div>
                                         </div>
                                         <div class="table-responsive">
                                         <table class="table table-hover align-middle text-center mb-0">
@@ -318,7 +317,7 @@
                                             <tr>
                                                 <th>Element</th>
                                                 <th>Guarantee</th>
-                                                <th>Actual</th>
+                                                <th style="width:10rem">Actual</th>
                                                 <th>Difference%</th>
                                                 <th>Sales Rebate</th>
                                                 <th>Sales Premium</th>
@@ -335,6 +334,14 @@
 
                                             </tfoot>
                                         </table>
+                                        <div class="d-flex justify-content-center align-items-center p-2 gap-4">
+                                            <button type='submit' id='saveBtn' class="btn btn-white text-primary shadow-sm px-2 rounded-pill">
+                                                <i class="ti tabler-device-floppy me-1"></i> <span>Save</span>
+                                            </button>
+                                            <button type='reset' id='cancelBtn' class="btn btn-white text-danger shadow-sm px-2 rounded-pill">
+                                                <i class="ti tabler-cancel me-1"></i> <span>Cancel</span>
+                                            </button>
+                                        </div>
                                         </div>
                                     </div>
                                 </div>
