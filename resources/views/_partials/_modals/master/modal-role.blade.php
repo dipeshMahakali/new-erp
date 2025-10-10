@@ -2,7 +2,34 @@
 $data = $modalData['data'] ?? null;
 $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 @endphp
-
+<style>
+.table-container {
+  max-height: 580px;
+  scrollbar-color: rgb(7 190 214) #f5f5f5;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+}
+table {
+  width: 100%;  
+}
+thead tr, th {
+  position: sticky;
+  top: 0;    
+  background-color: #ffffff;
+  color: #333;
+  z-index: 1; 
+}
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+}
+.AdministratorAccess{
+    font-size: 12px;
+}
+.modal-body{
+    padding-top:1px !important;   
+}
+</style>
 <!-- Modal Start -->
 <x-modal id="role_modal" :title="$modalData['title'] ?? ''" size="modal-fullscreen" :footer-buttons="[
         [
@@ -28,72 +55,85 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
     <x-form id="role_form">
         {{-- <div class="row g-3"> --}}                   
             <div class="modal-body">                
-                <div class="text-center mb-6">
-                    <h4 class="role-title">Set role permissions</h4>
-                    {{-- <p class="text-body-secondary">Set role permissions</p> --}}
+                <div class="text-center mb-6">                    
                 </div>                
                 <x-input type="hidden" name="id" id="id" :data="$data" value="{{ $modalData['id'] ?? '' }}" />
                 <x-input type="hidden" name="form_mode" id="form_mode" :data="$data" value="{{ $formMode }}" />
 
                     <div class="col-12 form-control-validation mb-3 fv-plugins-icon-container">
-                       <x-form-field-wrapper class="col-lg-12 col-12" :label="__('labels.role.name')"
+                       <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.role.name')"
                         :required="true">
                         <x-input type="text" name="name" id="name" :placeholder="__('placeholders.role.name')"
                             :data="$data" data-key="name" :form-mode="$formMode" />   
                         </x-form-field-wrapper>
                     </div>
                     <div class="col-12">
-                        <h5 class="mb-6">Role Permissions</h5>                        
-                        <div class="table-responsive">                                                      
-                                <table class="table table-bordered table-flush-spacing align-middle">
-                                    <thead class="table">
-                                        <tr>                                                                                       
-                                            <th>Role</th>
-                                            <th>modules</th>
-                                            <th>Permissions</th> 
+                        <h5 class="mb-6">Role Permissions </br>
+                            <dev class="text-nowrap fw-medium AdministratorAccess">
+                                Administrator Access
+                                <i class="icon-base ti tabler-info-circle icon-xs" id="info-icon" data-bs-toggle="tooltip" data-bs-placement="top"
+                                    aria-label="Allows a full access to the system" data-bs-original-title="Allows a full access to the system"></i>
+                            </dev>
+                        </h5>                                                      
+                        <div class="table-responsive table-container">  
+                                <table class="table table-flush-spacing align-middle">
+                                    <thead class="">                                       
+                                        <tr>                                           
+                                            <th colspan="1">modules</th>
+                                            <th colspan="2">Permissions</th>  
+                                            <th colspan="2">
+                                                <div class="d-flex justify-content-end">
+                                                    <div class="form-check mb-0">
+                                                        <input class="form-check-input" type="checkbox" id="selectAll">
+                                                        <label class="form-check-label" for="selectAll"> Select All</label>
+                                                    </div>
+                                                </div>
+                                            </th>
                                         </tr>
-                                    </thead>                                      
-                                        {{-- This section is for displaying the role's name and ID. 
-                                            It should only render in edit/view mode. --}}
-                                        @if ($modalData['form_mode'] !== 'create')
-                                            <tr class="table-primary">
-                                                <td colspan="3" class="fw-bold text-primary px-2">
-                                                    <i class="menu-icon icon-base ti tabler-shield"></i> {{ $modalData['roles']->name }}
-                                                </td>
-                                            </tr>
-                                        @endif                                        
+                                    </thead>                                                                                                                  
+                                    <tbody class="table-responsive px-5">                                       
                                         {{-- Display the list of permissions --}}
                                         @foreach ($modalData['permissions'] as $module => $permissions)
                                             <tr>
-                                                <td></td>
-                                                <td class="fw-semibold text-heading text-nowrap align-middle">
-                                                    <span class="badge bg-info bg-opacity-10 text-info px-3 py-2 fs-6">
-                                                        {{ str_replace('_', ' ', ucfirst($module)) }}
-                                                    </span>
+                                                {{-- Row selector checkbox and module name --}}
+                                                <td class="fw-semibold text-heading text-nowrap align-middle p-5">
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        {{-- Row checkbox --}}
+                                                        <input type="checkbox" class="form-check-input row-checkbox" id="module-{{ $module }}" data-module="{{ $module }}">
+                                                        {{-- Module Name --}}
+                                                        <span class="badge bg-info bg-opacity-10 text-info px-3 py-2 fs-6">
+                                                            {{ str_replace('_', ' ', ucfirst($module)) }}
+                                                        </span>
+                                                    </div>
                                                 </td>
+                                                {{-- Permissions list --}}
                                                 <td>
                                                     <div class="d-flex flex-wrap gap-3">
                                                         @foreach ($permissions as $permKey => $permValue)
                                                             @php
-                                                                $permissionName = is_string($permKey) ? $permValue : $permValue;
-                                                                $checked = false; 
-                                                                if ($modalData['form_mode'] !== 'create') {
-                                                                    // For edit/view, check if the single role has the permission
-                                                                    $checked = isset($modalData['data']->permissions) && in_array($permissionName, $modalData['data']->permissions->pluck('name')->toArray());
-                                                                }
+        $permissionName = is_string($permKey) ? $permValue : $permValue;
+        // ForceDelete skip
+        if (str_contains($permissionName, 'forceDelete')) {
+            continue;
+        }
+        $checked = false;
+        if ($modalData['form_mode'] !== 'create' && isset($modalData['data']->permissions)) {
+            // Check if the current role has this permission
+            $checked = $modalData['data']->permissions->contains('name', $permissionName);
+        }
                                                             @endphp
-                                                            <div class="form-check form-switch d-inline-flex align-items-center me-4 mb-2">
-                                                                <input class="form-check-input" type="checkbox"
-                                                                    {{-- Use a conditional ID for the checkbox. 'new' for create, ID for others. --}}
+                                                            <div class="form-check form-switch roles d-inline-flex align-items-center me-4 mb-2">
+                                                                <input class="form-check-input permission-checkbox" type="checkbox"
+                                                                    data-module="{{ $module }}"
                                                                     id="perm_{{ $modalData['form_mode'] !== 'create' ? $modalData['data']->id : 'new' }}_{{ $permissionName }}"
-                                                                    {{-- Use a conditional name for the checkbox. `permissions[]` for create. --}}
                                                                     name="permissions[{{ $modalData['form_mode'] !== 'create' ? $modalData['data']->id : 'new' }}][]"
                                                                     value="{{ $permissionName }}"
                                                                     @if($checked) checked @endif
-                                                                    @if($modalData['form_mode'] === 'view') disabled @endif>
+                                                                    @if($modalData['form_mode'] === 'view') disabled @endif
+                                                                    >
                                                                 <label class="form-check-label ms-2 small text-muted"
                                                                     for="perm_{{ $modalData['form_mode'] !== 'create' ? $modalData['data']->id : 'new' }}_{{ $permissionName }}">
-                                                                    {{ ucfirst(str_replace(['_', '.'], ' ', $permValue)) }}
+                                                                    {{ ucfirst(str_replace('_', ' ', explode(' ', str_replace(['.'], ' ', $permValue))[1])) }}
                                                                 </label>
                                                             </div>
                                                         @endforeach
@@ -101,16 +141,16 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                                                 </td>
                                             </tr>
                                         @endforeach
-                                    </tbody>
-                                </table>                            
-                        </div>                        
+                                    </tbody>                                    
+                                </table> 
+                        </div>                                                               
                     </div>                                                   
             </div>
     </x-form>
 </x-modal>
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function () {       
         const roleForm = document.getElementById('role_form');
         if (!roleForm) {
             console.error('Form not found: Role form');
@@ -214,12 +254,93 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             });
         } else {
             console.warn('Icon not found: info-icon');
-        }
+        }     
+         selectAllCheckBox();        
+});
 
-       
+function selectAllCheckBox(){
+    const selectAllCheckbox = document.getElementById('selectAll');
+    const allPermissionCheckboxes = document.querySelectorAll('.permission-checkbox');
+    const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+
+    // Reusable function to calculate state for a group of checkboxes
+    const calculateGroupState = (groupCheckboxes) => {
+        const totalPermissions = groupCheckboxes.length;
+        const checkedPermissions = Array.from(groupCheckboxes).filter(cb => cb.checked).length;
+        const disabledPermissions = Array.from(groupCheckboxes).filter(cb => cb.disabled).length;
+        const totalSelectable = totalPermissions - disabledPermissions;
+
+        return {
+            allChecked: checkedPermissions > 0 && checkedPermissions === totalSelectable,
+            indeterminate: checkedPermissions > 0 && checkedPermissions < totalSelectable,
+        };
+    };
+
+    // Update the master "Select All" checkbox state
+    const updateSelectAllState = () => {
+        if (!selectAllCheckbox) return;
+        const state = calculateGroupState(allPermissionCheckboxes);
+        selectAllCheckbox.checked = state.allChecked;
+        selectAllCheckbox.indeterminate = state.indeterminate;
+    };
+
+    // Update a specific row's checkbox state
+    const updateRowState = (rowCheckbox) => {
+        const module = rowCheckbox.dataset.module;
+        const modulePermissionCheckboxes = document.querySelectorAll(`.permission-checkbox[data-module="${module}"]`);
+        const state = calculateGroupState(modulePermissionCheckboxes);
+        rowCheckbox.checked = state.allChecked;
+        rowCheckbox.indeterminate = state.indeterminate;
+    };
+
+    // Event listener for the master "Select All" checkbox
+    if (selectAllCheckbox) {
+        selectAllCheckbox.addEventListener('change', (event) => {
+            const isChecked = event.target.checked;
+            allPermissionCheckboxes.forEach(checkbox => {
+                if (!checkbox.disabled) {
+                    checkbox.checked = isChecked;
+                }
+            });
+            // --- FIX APPLIED HERE ---
+            rowCheckboxes.forEach(checkbox => {
+                if (!checkbox.disabled) {
+                    checkbox.checked = isChecked; // Set the checked state
+                    checkbox.indeterminate = false; // Clear indeterminate state
+                }
+            });
+        });
+    }
+
+    // Event listener for each row's checkbox
+    rowCheckboxes.forEach(rowCheckbox => {
+        rowCheckbox.addEventListener('change', (event) => {
+            const isChecked = event.target.checked;
+            const module = event.target.dataset.module;
+            const modulePermissionCheckboxes = document.querySelectorAll(`.permission-checkbox[data-module="${module}"]`);
+            modulePermissionCheckboxes.forEach(checkbox => {
+                if (!checkbox.disabled) {
+                    checkbox.checked = isChecked;
+                }
+            });
+            updateSelectAllState();
+        });
     });
-   
 
-   
+    // Event listener for each individual permission checkbox
+    allPermissionCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', () => {
+            const module = checkbox.dataset.module;
+            const rowCheckbox = document.getElementById(`module-${module}`);
+            if (rowCheckbox) {
+                updateRowState(rowCheckbox);
+            }
+            updateSelectAllState();
+        });
+    });
 
+    // --- Initialization: Call the update functions once on load ---
+    rowCheckboxes.forEach(updateRowState);
+    updateSelectAllState();
+}
 </script>

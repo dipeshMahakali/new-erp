@@ -27,8 +27,10 @@ class UpdateRoleRequest extends FormRequest
             'name' => [
                 'required',
                 'string',
-                'max:255',                                                                        
-            ],                      
+                'max:255',
+                Rule::unique('roles', 'name')->ignore($roles->id),                                                                                           
+            ],    
+
         ];
     }
 }

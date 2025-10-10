@@ -27,9 +27,7 @@ class StoreRoleRequest extends FormRequest
                 'required',
                 'string',
                 'max:255',
-                // Rule::unique('roles')->where(function ($query) {
-                //     // return $query->whereNull('deleted_at');
-                // }),
+                Rule::unique('roles', 'name')
             ],            
         ];
     }

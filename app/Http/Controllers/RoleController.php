@@ -51,30 +51,34 @@ class RoleController extends Controller
 
     /** Load Create Modal */
     public function create(Request $request): JsonResponse
-    {
+    {        
         if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
-        $roles = Role::all();
-        $permissions = Permission::all();
 
+        $roles = Role::select('id', 'name')
+            ->orderBy('name', 'asc')
+            ->get();
+      
+        $permissions = Permission::select('id', 'name')
+            ->orderBy('name', 'asc')
+            ->get();
+                
         // Group permissions by module
-        $groupedPermissions = [];
-
+        $groupedPermissions = [];       
         foreach ($permissions as $permission) {
             [$module, $action] = explode('.', $permission->name);
-            $groupedPermissions[$module][$action] = $permission->name;
+            $groupedPermissions[$module][$action] = $permission->name;                   
         }
-     
-
+        
         $modalData = [
             'title'     => __('titles.role.add'),            
             'data'      => null,
             'form_mode' => 'create',
-            'roles' => $roles,
-            'permissions' => $groupedPermissions,            
-
+            'roles'     => $roles,
+            'permissions' => $groupedPermissions,                         
         ];
+
         return AjaxResponse::success(message: __('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-role', compact('modalData'))->render(),
         ]);
@@ -83,10 +87,10 @@ class RoleController extends Controller
     /** Store */
     public function store(StoreRoleRequest $request): JsonResponse
     {
-        try {
+        try {            
             $validated = $request->validated();            
             $roles = $this->repository->create($validated);
-
+            $roles->syncPermissions($request->permissions['new']);           
             return AjaxResponse::success(message: __('messages.role.created'), data: $roles, code: 201);
         } catch (Exception $e) {
             return AjaxResponse::error(message: __('messages.common.unexpected_error'), errors: $e->getMessage());
@@ -102,9 +106,15 @@ class RoleController extends Controller
         if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
-         $roleId = $roles->id;
-        $allRoles = Role::find($roleId);
-        $permissions = Permission::all();
+        $roleId = $roles->id;
+
+        $allRoles = Role::select('id', 'name')
+            ->orderBy('name', 'asc')
+            ->get();
+
+        $permissions = Permission::select('id', 'name')
+            ->orderBy('name', 'asc')
+            ->get();
 
         // Group permissions by module
         $groupedPermissions = [];
@@ -129,15 +139,17 @@ class RoleController extends Controller
 
     /** Load Edit Modal */
     public function edit(Request $request, Role $roles): JsonResponse
-    {
+    {       
         if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
-        $roleId = $roles->id;
+        $roleId = $roles->id;                
         $allRoles = Role::find($roleId);
-       
-        $permissions = Permission::all();
+
+        $permissions = Permission::select('id', 'name')
+            ->orderBy('name', 'asc')
+            ->get();
 
         // Group permissions by module
         $groupedPermissions = [];
@@ -158,7 +170,7 @@ class RoleController extends Controller
             'permissions'  => $groupedPermissions,
             'rolePermissions' => $rolePermissions, // Pass assigned permissions
         ];
-
+                
         return AjaxResponse::success(message: __('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-role', compact('modalData'))->render(),
         ]);
@@ -167,10 +179,11 @@ class RoleController extends Controller
     /** Update */
     public function update(UpdateRoleRequest $request, Role $roles): JsonResponse
     {
+        // dd($request->toArray());
         try {
             $validated = $request->validated();
             $updated = $this->repository->update($roles, $validated);
-
+            $roles->syncPermissions($request->permissions);
             return AjaxResponse::success(message: __('messages.role.updated'), data: $updated);
         } catch (Exception $e) {
             return AjaxResponse::error(message: __('messages.common.unexpected_error'), errors: $e->getMessage());
@@ -183,6 +196,13 @@ class RoleController extends Controller
         if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
+
+        // Check if the role has any permissions assigned
+        // dd($roles->toArray());
+        if ($roles->permissions()->count() > 0) {
+            return AjaxResponse::error(message: __('messages.role.has_permissions'));
+        }
+
 
         // if ($this->repository->canDelete($godown)) {
         //     return AjaxResponse::error(message: __('messages.godown.delete_error'));

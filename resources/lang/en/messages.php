@@ -241,12 +241,13 @@ return [
   ],
 
   'role' => [
-    'exists' => 'role already exists.',
-    'not_found' => 'role not found.',
-    'created' => 'role created successfully.',
-    'updated' => 'role updated successfully.',
-    'deleted' => 'role deleted successfully.',
-    'restored' => 'role restored successfully.',  
+    'exists' => 'Role already exists.',
+    'not_found' => 'Role not found.',
+    'created' => 'Role created successfully.',
+    'updated' => 'Role updated successfully.',
+    'deleted' => 'Role deleted successfully.',
+    'restored' => 'Role restored successfully.',
+    'has_permissions' => 'This role cannot be deleted because it has permissions assigned to it. Please remove all permissions before attempting to delete this role.', 
   ],
   
   'purchase_order' => [
