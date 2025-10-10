@@ -9,30 +9,49 @@ import {
   formatIndianNumber,
   appStore,
   formatDateToYMD,
+  formatDateToDMY,
   calculateDueDate,
   allowDecimalInput,
-} from "../utilities/index.js";
+  isWithinFY
+} from '../utilities/index.js';
 
-import { DECIMALS, ACCOUNT_TYPE } from "../config.js";
+import { DECIMALS, ACCOUNT_TYPE } from '../config.js';
 
-document.addEventListener("DOMContentLoaded", () => {
-  new DateInput(".date-format", FINANCIAL_YEAR_START, FINANCIAL_YEAR_END);
+document.addEventListener('DOMContentLoaded', () => {
+  new DateInput('.date-format', FINANCIAL_YEAR_START, FINANCIAL_YEAR_END);
 
-  const select2FieldIds = ["broker_id", "account_id", "destination_id"];
-  const select2FieldClasses = ["item_id", "condition_id"];
+  $(document).on('blur', '#order_date', function () {
+    let orderDate = $(this).val();
+    if (!orderDate) return;
+    orderDate = formatDateToYMD(orderDate);
 
-  initializeSelect2Fields(select2FieldIds, "#");
-  initializeSelect2Fields(select2FieldClasses, ".");
+    if (orderDate && !isWithinFY(orderDate, FINANCIAL_YEAR_START, FINANCIAL_YEAR_END)) {
+      let startFormatted = formatDateToDMY(FINANCIAL_YEAR_START);
+      let endFormatted = formatDateToDMY(FINANCIAL_YEAR_END);
+      showNotification(
+        `Order Date must be within the <u><strong>Financial year</strong><u> : <br>(${startFormatted} to ${endFormatted})`
+      );
+
+      $(this).val('');
+      $('#due_date').val('');
+    }
+  });
+
+  const select2FieldIds = ['broker_id', 'account_id', 'destination_id'];
+  const select2FieldClasses = ['item_id', 'condition_id'];
+
+  initializeSelect2Fields(select2FieldIds, '#');
+  initializeSelect2Fields(select2FieldClasses, '.');
 
   // --- ACCOUNT CHANGE ---
-  $(document).on("change", "#account_id", async function () {
+  $(document).on('change', '#account_id', async function () {
     const accountId = $(this).val();
     if (!accountId) return;
 
     try {
       const { data } = await getAccount({
         accountId,
-        route: Routes.lookup.account,
+        route: Routes.lookup.account
       });
 
       appStore.setAccount(data);
@@ -42,12 +61,12 @@ document.addEventListener("DOMContentLoaded", () => {
       recalculateAllRows(true); // force full recalculation
     } catch (err) {
       appStore.setAccount(null);
-      console.warn("Account data cleared due to error", err);
+      console.warn('Account data cleared due to error', err);
     }
   });
 
   // --- ITEM CHANGE ---
-  $(document).on("change", ".item_id", async function () {
+  $(document).on('change', '.item_id', async function () {
     const itemId = $(this).val();
     const { $row, rowId } = getRowContext(this);
 
@@ -61,76 +80,67 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const { data } = await getItem({ itemId, route: Routes.lookup.item });
       appStore.setItem(rowId, { ...data });
-      $row.find(".unit_name").val(data.unit_name || "");
+      $row.find('.unit_name').val(data.unit_name || '');
 
       // Recalculate this row after item data fetched
-      const rowCtx = { $row, rowId, changedField: "itemChanged" };
+      const rowCtx = { $row, rowId, changedField: 'itemChanged' };
       calculateRow(rowCtx);
     } catch (err) {
       appStore.setItem(rowId, null);
-      console.warn("Item data cleared due to error", err);
+      console.warn('Item data cleared due to error', err);
     }
   });
 
   // --- INPUT CHANGE (quantity/rate/inclusive_rate/amount) ---
-  $(document).on(
-    "blur",
-    ".quantity, .rate, .inclusive_rate, .amount",
-    function () {
-      const rowCtx = getRowContext(this);
-      calculateRow(rowCtx);
-    }
-  );
+  $(document).on('blur', '.quantity, .rate, .inclusive_rate, .amount', function () {
+    const rowCtx = getRowContext(this);
+    calculateRow(rowCtx);
+  });
 
-  $(document).on("blur", "#order_date, #delivery_days", function () {
-    let orderDate = $("#order_date").val();
-    let deliveryDays = $("#delivery_days").val();
+  $(document).on('blur', '#order_date, #delivery_days', function () {
+    let orderDate = $('#order_date').val();
+    let deliveryDays = $('#delivery_days').val();
     if (orderDate && deliveryDays) {
       let dueDate = calculateDueDate(orderDate, deliveryDays);
-      $("#due_date").val(dueDate);
+      $('#due_date').val(dueDate);
     } else {
-      $("#due_date").val("");
+      $('#due_date').val('');
     }
   });
 
-  const purchaseOrderForm = document.getElementById("purchase_order_form");
-  const purchaseOrderFormValidation = FormValidation.formValidation(
-    purchaseOrderForm,
-    {
-      fields: {
-        order_date: { validators: { notEmpty: { message: "Required Field" } } },
-        account_id: { validators: { notEmpty: { message: "Required Field" } } },
-        delivery_days: {
-          validators: { notEmpty: { message: "Required Field" } },
-        },
-        destination_id: {
-          validators: { notEmpty: { message: "Required Field" } },
-        },
+  const purchaseOrderForm = document.getElementById('purchase_order_form');
+  const purchaseOrderFormValidation = FormValidation.formValidation(purchaseOrderForm, {
+    fields: {
+      order_date: { validators: { notEmpty: { message: 'Required Field' } } },
+      account_id: { validators: { notEmpty: { message: 'Required Field' } } },
+      broker_id: { validators: { notEmpty: { message: 'Required Field' } } },
+      delivery_days: {
+        validators: { notEmpty: { message: 'Required Field' } }
       },
-      plugins: {
-        trigger: new FormValidation.plugins.Trigger(),
-        bootstrap5: new FormValidation.plugins.Bootstrap5({
-          eleValidClass: "",
-          rowSelector: ".form-control-validation",
-        }),
-        autoFocus: new FormValidation.plugins.AutoFocus(),
-        // submitButton: new FormValidation.plugins.SubmitButton(),
-      },
-      init: (instance) => {
-        instance.on("plugins.message.placed", function (e) {
-          if (e.element.parentElement.classList.contains("input-group")) {
-            e.element.parentElement.insertAdjacentElement(
-              "afterend",
-              e.messageElement
-            );
-          }
-        });
-      },
+      destination_id: {
+        validators: { notEmpty: { message: 'Required Field' } }
+      }
+    },
+    plugins: {
+      trigger: new FormValidation.plugins.Trigger(),
+      bootstrap5: new FormValidation.plugins.Bootstrap5({
+        eleValidClass: '',
+        rowSelector: '.form-control-validation'
+      }),
+      autoFocus: new FormValidation.plugins.AutoFocus()
+      // submitButton: new FormValidation.plugins.SubmitButton(),
+    },
+    init: instance => {
+      instance.on('plugins.message.placed', function (e) {
+        if (e.element.parentElement.classList.contains('input-group')) {
+          e.element.parentElement.insertAdjacentElement('afterend', e.messageElement);
+        }
+      });
     }
-  );
+  });
 
   // Main form submit
-  $("#purchase_order_form").on("submit", function (e) {
+  $('#purchase_order_form').on('submit', function (e) {
     e.preventDefault();
 
     const formData = $(this).serializeArray();
@@ -138,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // formData.push({ name: 'item_data', value: JSON.stringify(appStore.items) });
 
     purchaseOrderFormValidation.validate().then(function (status) {
-      if (status !== "Valid") return;
+      if (status !== 'Valid') return;
 
       let valid = true;
 
@@ -153,20 +163,17 @@ document.addEventListener("DOMContentLoaded", () => {
         return false;
       }
 
-      let formMode = $("#form_mode").val(); // 'create' or 'edit'
-      let uuid = $("#uuid").val();
-      let url =
-        formMode === "create"
-          ? Routes.purchaseOrder.store
-          : billSundryUpdate(uuid);
-      let method = formMode === "create" ? "POST" : "PUT";
+      let formMode = $('#form_mode').val(); // 'create' or 'edit'
+      let uuid = $('#uuid').val();
+      let url = formMode === 'create' ? Routes.purchaseOrder.store : billSundryUpdate(uuid);
+      let method = formMode === 'create' ? 'POST' : 'PUT';
 
       //Order Date to YMD Format
-      formData.forEach((field) => {
-        if (field.name === "order_date") {
+      formData.forEach(field => {
+        if (field.name === 'order_date') {
           field.value = formatDateToYMD(field.value);
         }
-        if (field.name === "due_date") {
+        if (field.name === 'due_date') {
           field.value = formatDateToYMD(field.value);
         }
       });
@@ -179,10 +186,10 @@ document.addEventListener("DOMContentLoaded", () => {
         data: formData,
         beforeSend: function () {
           setLoading(
-            "#save_btn",
+            '#save_btn',
             true,
-            formMode === "create" ? "Saving.." : "Updating..",
-            formMode === "create" ? "Save" : "Update"
+            formMode === 'create' ? 'Saving..' : 'Updating..',
+            formMode === 'create' ? 'Save' : 'Update'
           );
         },
         success: function (response) {
@@ -190,24 +197,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
           // Assume response.data.order_no contains the new purchase order number
           Swal.fire({
-            title: "Purchase Order Saved!",
+            title: 'Purchase Order Saved!',
             html: `Purchase Order <strong>${response.data.order_serial}</strong> has been created successfully.`,
-            icon: "success",
+            icon: 'success',
             showCancelButton: true,
-            confirmButtonText: "OK",
-            cancelButtonText: "Close",
+            confirmButtonText: 'OK',
+
             focusCancel: true, // focus on Cancel button
             allowOutsideClick: false, // prevent click outside modal to dismiss
-            allowEscapeKey: true, // pressing ESC will dismiss (and we handle it)
-          }).then((result) => {
+            allowEscapeKey: true // pressing ESC will dismiss (and we handle it)
+          }).then(result => {
             location.reload();
-            // if (result.isConfirmed) {
-            //   // Redirect to view page
-            //   // window.location.href = `/purchase-orders/${response.data.id}`;
-            // } else if (result.isDismissed) {
-            //   // Refresh page when Cancel or ESC is pressed
-            //   location.reload();
-            // }
           });
         },
         error: function (xhr) {
@@ -222,35 +222,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
             showErrorModal(errors); // show all errors in modal
           } else {
-            alert("Something went wrong. Please try again.");
+            alert('Something went wrong. Please try again.');
           }
         },
         complete: function () {
           setLoading(
-            "#save_btn",
+            '#save_btn',
             false,
-            formMode === "create" ? "Saving" : "Updating",
-            formMode === "create" ? "Save" : "Update"
+            formMode === 'create' ? 'Saving' : 'Updating',
+            formMode === 'create' ? 'Save' : 'Update'
           );
-        },
+        }
       });
     });
   });
 
-  $("#po_number").focus();
+  $('#po_number').focus();
 });
 
 // Simple field labels
 const fieldLabels = {
-  uuid: "UUID",
-  account_id: "Account",
-  order_date: "Order Date",
-  due_date: "Due Date",
-  contract_number: "Contract Number",
-  broker_id: "Broker",
-  destination_id: "Destination",
-  delivery_days: "Delivery Days",
-  remarks: "Remarks",
+  uuid: 'UUID',
+  account_id: 'Account',
+  order_date: 'Order Date',
+  due_date: 'Due Date',
+  contract_number: 'Contract Number',
+  broker_id: 'Broker',
+  destination_id: 'Destination',
+  delivery_days: 'Delivery Days',
+  remarks: 'Remarks'
 };
 
 // Function to format nested array fields like items.0.unit_name
@@ -268,24 +268,24 @@ function formatFieldLabel(field) {
 
     // Optional: define subField labels
     const subFieldLabels = {
-      item_id: "Item",
-      quantity: "Quantity",
-      rate: "Rate",
-      unit_name: "Unit Name",
-      amount: "Amount",
-      inclusive_rate: "Inclusive Rate",
-      condition_id: "Condition",
+      item_id: 'Item',
+      quantity: 'Quantity',
+      rate: 'Rate',
+      unit_name: 'Unit Name',
+      amount: 'Amount',
+      inclusive_rate: 'Inclusive Rate',
+      condition_id: 'Condition'
     };
 
-    return `Item ${index}: ${subFieldLabels[subField] ?? subField.replace(/_/g, " ")}`;
+    return `Item ${index}: ${subFieldLabels[subField] ?? subField.replace(/_/g, ' ')}`;
   }
 
   // Fallback for other fields
-  return field.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+  return field.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 }
 function showErrorModal(errors) {
   // Remove existing modal if any
-  $("#validationErrorModal").remove();
+  $('#validationErrorModal').remove();
 
   // Build modal HTML with improved spacing
   let errorHtml = `
@@ -311,14 +311,18 @@ function showErrorModal(errors) {
               </p>
             </div>
             <div class="bg-white rounded p-3 border border-danger border-opacity-10">
-              ${errors.map((error, index) => `
+              ${errors
+                .map(
+                  (error, index) => `
                 <div class="d-flex align-items-start bg-danger bg-opacity-10 rounded p-3 ${index === errors.length - 1 ? '' : 'mb-2'}">
                   <div class="bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 me-3" style="width: 24px; height: 24px;">
                     <i class="fa-solid fa-xmark text-danger" style="font-size: 0.75rem;"></i>
                   </div>
                   <span class="text-dark small">${error}</span>
                 </div>
-              `).join('')}
+              `
+                )
+                .join('')}
             </div>
           </div>
           <div class="modal-footer bg-white border-top border-opacity-25 py-3">
@@ -331,22 +335,20 @@ function showErrorModal(errors) {
     </div>
   `;
 
-  $("body").append(errorHtml);
-  let modal = new bootstrap.Modal(
-    document.getElementById("validationErrorModal")
-  );
+  $('body').append(errorHtml);
+  let modal = new bootstrap.Modal(document.getElementById('validationErrorModal'));
   modal.show();
 }
 
-allowDecimalInput(".decimal-format");
+allowDecimalInput('.decimal-format');
 
 function validateItemRows() {
-  const rows = $("#item_table tbody tr").toArray();
+  const rows = $('#item_table tbody tr').toArray();
   for (let i = 0; i < rows.length; i++) {
     const row = $(rows[i]);
-    const item = row.find(".item_id");
-    const quantity = row.find(".quantity");
-    const rate = row.find(".rate");
+    const item = row.find('.item_id');
+    const quantity = row.find('.quantity');
+    const rate = row.find('.rate');
 
     if (!item.val()) {
       showNotification(`Row ${i + 1}: Product is required`);
@@ -368,10 +370,10 @@ function validateItemRows() {
 }
 
 function showNotification(message) {
-  if (typeof notyf !== "undefined") {
+  if (typeof notyf !== 'undefined') {
     notyf.open({
-      type: "error",
-      message: message,
+      type: 'error',
+      message: message
     });
   }
 }
@@ -381,13 +383,10 @@ function showNotification(message) {
 function calculateRow(rowCtx) {
   const { $row, rowId, changedField } = rowCtx;
 
-  let quantity = toNumber($row.find(".quantity").val(), DECIMALS.QTY);
-  let rate = toNumber($row.find(".rate").val(), DECIMALS.RATE);
-  let inclusiveRate = toNumber(
-    $row.find(".inclusive_rate").val(),
-    DECIMALS.RATE
-  );
-  let amount = toNumber($row.find(".amount").val(), DECIMALS.AMOUNT);
+  let quantity = toNumber($row.find('.quantity').val(), DECIMALS.QTY);
+  let rate = toNumber($row.find('.rate').val(), DECIMALS.RATE);
+  let inclusiveRate = toNumber($row.find('.inclusive_rate').val(), DECIMALS.RATE);
+  let amount = toNumber($row.find('.amount').val(), DECIMALS.AMOUNT);
 
   const itemData = appStore.getItem(rowId);
   const accountData = appStore.getAccount();
@@ -416,19 +415,19 @@ function calculateRow(rowCtx) {
   let preciseAmount = amount;
 
   switch (changedField) {
-    case "rate":
+    case 'rate':
       preciseRate = round(rate, 2);
       preciseInclusiveRate = round(preciseRate * (1 + gstPercent / 100), 2);
       preciseAmount = round(quantity * preciseRate, 2);
       break;
 
-    case "inclusiveRate":
+    case 'inclusiveRate':
       preciseInclusiveRate = round(inclusiveRate, 2);
       preciseRate = round(preciseInclusiveRate / (1 + gstPercent / 100), 2);
       preciseAmount = round(quantity * preciseRate, 2);
       break;
 
-    case "amount":
+    case 'amount':
       if (quantity > 0) {
         preciseRate = round(amount / quantity, 2);
         preciseInclusiveRate = round(preciseRate * (1 + gstPercent / 100), 2);
@@ -436,8 +435,8 @@ function calculateRow(rowCtx) {
       }
       break;
 
-    case "itemChanged":
-    case "accountChanged":
+    case 'itemChanged':
+    case 'accountChanged':
     default:
       // Recalculate based on current GST type and existing values
       preciseRate = round(rate, 2);
@@ -447,15 +446,12 @@ function calculateRow(rowCtx) {
   }
 
   const displayRate = formatDecimal(preciseRate, DECIMALS.RATE);
-  const displayInclusiveRate = formatDecimal(
-    preciseInclusiveRate,
-    DECIMALS.RATE
-  );
+  const displayInclusiveRate = formatDecimal(preciseInclusiveRate, DECIMALS.RATE);
   const displayAmount = formatDecimal(preciseAmount, DECIMALS.AMOUNT);
 
-  $row.find(".rate").val(displayRate);
-  $row.find(".inclusive_rate").val(displayInclusiveRate);
-  $row.find(".amount").val(displayAmount);
+  $row.find('.rate').val(displayRate);
+  $row.find('.inclusive_rate').val(displayInclusiveRate);
+  $row.find('.amount').val(displayAmount);
 
   // Store both display and precise values
   appStore.setItem(rowId, {
@@ -469,7 +465,7 @@ function calculateRow(rowCtx) {
     _preciseAmount: preciseAmount,
     cgst,
     sgst,
-    igst,
+    igst
   });
 
   console.log(`Row ${rowId} recalculated (GST ${gstPercent}%)`);
@@ -484,9 +480,7 @@ function updateGSTSummary() {
   if (!accountData || !accountData.account_transaction_type) return;
 
   const supplierType =
-    accountData.account_transaction_type === ACCOUNT_TYPE.LOCAL
-      ? ACCOUNT_TYPE.LOCAL
-      : ACCOUNT_TYPE.INTERSTATE;
+    accountData.account_transaction_type === ACCOUNT_TYPE.LOCAL ? ACCOUNT_TYPE.LOCAL : ACCOUNT_TYPE.INTERSTATE;
 
   const gstSummary = {}; // key = gstPercent, value = { taxable, cgst, sgst, igst }
 
@@ -518,14 +512,10 @@ function updateGSTSummary() {
   appStore.setGST(gstSummary);
 
   // --- Update Header ---
-  const $header = $("#gst_header_row");
+  const $header = $('#gst_header_row');
   $header.empty();
-  $header.append(
-    '<div class="col text-nowrap text-dark x-small">Tax Rate</div>'
-  );
-  $header.append(
-    '<div class="col text-nowrap text-dark x-small">Taxable Amt.</div>'
-  );
+  $header.append('<div class="col text-nowrap text-dark x-small">Tax Rate</div>');
+  $header.append('<div class="col text-nowrap text-dark x-small">Taxable Amt.</div>');
 
   if (supplierType === ACCOUNT_TYPE.LOCAL) {
     $header.append('<div class="col text-nowrap text-dark x-small">CGST</div>');
@@ -535,7 +525,7 @@ function updateGSTSummary() {
   }
 
   // --- Update GST rows ---
-  const $container = $("#gst_values_container");
+  const $container = $('#gst_values_container');
   $container.empty();
 
   let totalTaxable = 0,
@@ -573,7 +563,7 @@ function updateGSTSummary() {
   });
 
   // --- Totals ---
-  const $totalRow = $("#gst_total_row");
+  const $totalRow = $('#gst_total_row');
   $totalRow.empty();
   $totalRow.append('<div class="col text-dark x-small">Total</div>');
   $totalRow.append(
@@ -599,13 +589,13 @@ function updateGSTSummary() {
 function recalculateAllRows(forceFull = false) {
   const accountData = appStore.getAccount();
   if (!accountData) {
-    console.warn("No account data — skipping recalculation.");
+    console.warn('No account data — skipping recalculation.');
     return;
   }
 
-  $("#item_table_body tr").each(function () {
+  $('#item_table_body tr').each(function () {
     const $row = $(this);
-    const rowId = $row.data("row-id");
+    const rowId = $row.data('row-id');
     const itemData = appStore.getItem(rowId);
 
     // Skip rows without valid item
@@ -614,7 +604,7 @@ function recalculateAllRows(forceFull = false) {
     const rowCtx = {
       $row,
       rowId,
-      changedField: forceFull ? "accountChanged" : "",
+      changedField: forceFull ? 'accountChanged' : ''
     };
 
     calculateRow(rowCtx);
@@ -627,48 +617,47 @@ function recalculateAllRows(forceFull = false) {
 
 function getRowContext(el) {
   const $input = $(el);
-  const $row = $input.closest("tr");
+  const $row = $input.closest('tr');
 
-  let changedField = "";
-  if ($input.hasClass("quantity")) changedField = "quantity";
-  else if ($input.hasClass("rate")) changedField = "rate";
-  else if ($input.hasClass("inclusive_rate")) changedField = "inclusiveRate";
-  else if ($input.hasClass("amount")) changedField = "amount";
+  let changedField = '';
+  if ($input.hasClass('quantity')) changedField = 'quantity';
+  else if ($input.hasClass('rate')) changedField = 'rate';
+  else if ($input.hasClass('inclusive_rate')) changedField = 'inclusiveRate';
+  else if ($input.hasClass('amount')) changedField = 'amount';
 
   return {
     $row,
-    rowId: $row.data("row-id"),
-    changedField,
+    rowId: $row.data('row-id'),
+    changedField
   };
 }
 
 function fillAccountDetails() {
   const data = appStore.getAccount();
 
-  $("#account_id_city").html("");
-  $("#account_id_type").html("");
+  $('#account_id_city').html('');
+  $('#account_id_type').html('');
   if (!data) return;
-  let city = data.city ?? "";
-  let accountTransactionType =
-    data.account_transaction_type == ACCOUNT_TYPE.INTERSTATE ? "OGS" : "LOCAL";
+  let city = data.city ?? '';
+  let accountTransactionType = data.account_transaction_type == ACCOUNT_TYPE.INTERSTATE ? 'OGS' : 'LOCAL';
 
-  $("#account_id_city").html(addEllipsis(city, 20));
-  $("#account_id_type").html(addEllipsis(accountTransactionType, 10));
+  $('#account_id_city').html(addEllipsis(city, 20));
+  $('#account_id_type').html(addEllipsis(accountTransactionType, 10));
 }
 
 function calculateTotals() {
   let totalQty = 0;
   let totalAmount = 0;
 
-  $("#item_table_body tr").each(function () {
+  $('#item_table_body tr').each(function () {
     const $row = $(this);
-    const quantity = toNumber($row.find(".quantity").val(), DECIMALS.QTY);
-    const amount = toNumber($row.find(".amount").val(), DECIMALS.AMOUNT);
+    const quantity = toNumber($row.find('.quantity').val(), DECIMALS.QTY);
+    const amount = toNumber($row.find('.amount').val(), DECIMALS.AMOUNT);
 
     totalQty += quantity;
     totalAmount += amount;
   });
 
-  $("#total_qty").html(formatIndianNumber(totalQty, DECIMALS.QTY));
-  $("#total_amount").html(formatIndianNumber(totalAmount, DECIMALS.AMOUNT));
+  $('#total_qty').html(formatIndianNumber(totalQty, DECIMALS.QTY));
+  $('#total_amount').html(formatIndianNumber(totalAmount, DECIMALS.AMOUNT));
 }

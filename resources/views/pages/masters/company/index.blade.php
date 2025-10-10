@@ -34,6 +34,7 @@
         //stepper
         'resources/assets/vendor/libs/bs-stepper/bs-stepper.js',
         'resources/assets/vendor/libs/moment/moment.js',
+        'resources/assets/vendor/libs/cleave-zen/cleave-zen.js'
     ])
 @endsection
 <!-- Page Script -->
@@ -109,12 +110,13 @@
                             </x-form-field-wrapper>
                               <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.company.financial_year_start')" :required="true">
                                 <x-input 
-                                    type="date" 
+                                    type="text" 
                                     name="financial_year_start" 
+                                    class="financial_year_start"
                                     id="financial_year_start" 
                                     :placeholder="__('placeholders.company.financial_year_start')" 
                                     data-key="financial_year_start" 
-                                    value="{{ date('Y-m-d') }}" 
+                                    value="{{ date('d-m-Y') }}" 
                                 />
                             </x-form-field-wrapper> 
 

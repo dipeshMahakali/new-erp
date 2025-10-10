@@ -972,10 +972,10 @@ window.setLoading = function (button, loading = true, savingText = 'Saving...', 
 };
 
 window.notyf = new Notyf({
-  duration: 3000,
+  duration: 6000,
   ripple: true,
   dismissible: false,
-  position: { x: 'right', y: 'top' },
+  position: { x: 'center', y: 'top' },
   types: [
     {
       type: 'info',

@@ -1,3 +1,9 @@
+import {
+  isValidDateDMY,
+  dateMask,
+  formatDateToYMD
+} from '../utilities/index.js';
+
 document.addEventListener("DOMContentLoaded", function () {
   // const taxCategoryTable = $('#tax_category_table').DataTable({
   //   processing: true,
@@ -102,23 +108,24 @@ document.addEventListener("DOMContentLoaded", function () {
         },
       },
       financial_year_start: {
-        validators: {
-          notEmpty: {
-            message: "Please select Year Start From",
-          },
-          regexp: {
-            regexp: /^\d{4}-\d{2}-\d{2}$/,
-            message: "Date must be in YYYY-MM-DD format",
-          },
-          callback: {
-            message: "Invalid date",
-            callback: function (value) {
-              let input = $("#financial_year_start").val();
-              let formatted = moment(input, "DD-MM-YYYY").format("YYYY-MM-DD");
-              return moment(formatted, "YYYY-MM-DD", true).isValid();
-            },
-          },
-        },
+        validators: { notEmpty: { message: "Please select Year Start From" } },
+        // validators: {
+        //   notEmpty: {
+        //     message: "Please select Year Start From",
+        //   },
+        //   regexp: {
+        //     regexp: /^\d{4}-\d{2}-\d{2}$/,
+        //     message: "Date must be in YYYY-MM-DD format",
+        //   },
+        //   callback: {
+        //     message: "Invalid date",
+        //     callback: function (value) {
+        //       let input = $("#financial_year_start").val();
+        //       let formatted = moment(input, "DD-MM-YYYY").format("YYYY-MM-DD");
+        //       return moment(formatted, "YYYY-MM-DD", true).isValid();
+        //     },
+        //   },
+        // },
       },
       gst_number: {
         validators: {
@@ -170,6 +177,18 @@ document.addEventListener("DOMContentLoaded", function () {
     },
   });
 
+  let financialYearStart = document.querySelector('.financial_year_start');
+  
+  dateMask(financialYearStart);
+
+  $(document).on("blur", "#financial_year_start", function () {
+    let date = $(this).val();
+    if(!isValidDateDMY(date)){
+      $(this).val("");
+      companyFormValidation.revalidateField("financial_year_start");
+    }
+  })
+
   $("#company_form").on("submit", function (e) {
     // console.log("call this");
 
@@ -185,6 +204,12 @@ document.addEventListener("DOMContentLoaded", function () {
       let method = formMode === "create" ? "POST" : "PUT";
 
       let swalLoading;
+
+      formData.forEach(field => {
+        if (field.name === 'financial_year_start') {
+          field.value = formatDateToYMD(field.value);
+        }
+      });
 
       $.ajax({
         url,

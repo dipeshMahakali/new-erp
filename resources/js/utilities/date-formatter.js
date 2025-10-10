@@ -1,8 +1,8 @@
 export class DateInput {
     constructor(selector, financialYearStartDate, financialYearEndDate) {
         this.selector = selector;
-        this.financialYearStartDate = new Date(financialYearStartDate);
-        this.financialYearEndDate   = new Date(financialYearEndDate);
+        this.financialYearStartDate = new Date(financialYearStartDate); // For Handle auto set year 
+        this.financialYearEndDate   = new Date(financialYearEndDate);// For Handle auto set year
 
         this.init();
         this.addBlurValidation(); // optional, you can remove if you want to call individually
@@ -58,8 +58,6 @@ export class DateInput {
     }
 
     handleBlur(inputElement) {
-        console.log("hear");
-        
         let input = inputElement.value;
         if (!input) return;
 

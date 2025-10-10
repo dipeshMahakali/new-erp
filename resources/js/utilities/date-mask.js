@@ -25,6 +25,18 @@ export function formatDateToYMD(dateStr) {
     return dateStr; 
 }
 
+export function formatDateToDMY(dateStr) {
+    const parts = dateStr.split('-');
+    if (parts.length === 3) {
+        const [year, month, day] = parts;
+        if (day.length === 2 && month.length === 2 && year.length === 4) {
+            return `${day}-${month}-${year}`;
+        }
+    }
+    return dateStr; // fallback if format is not correct
+}
+
+
 
 export function calculateDueDate(baseDateStr, daysToAdd) {
     // baseDateStr in format DD-MM-YYYY
@@ -40,3 +52,29 @@ export function calculateDueDate(baseDateStr, daysToAdd) {
 
     return `${dd}-${mm}-${yyyy}`;
 }
+
+export function isWithinFY(dateInput, financialYearStart, financialYearEnd) {
+    if (!dateInput || !financialYearStart || !financialYearEnd) return false;
+    const date = new Date(dateInput);
+    return date >= new Date(financialYearStart) && date <= new Date(financialYearEnd);
+}
+
+export function isValidDateDMY(dateStr) {
+    // Regex to match DD-MM-YYYY
+    const regex = /^(\d{2})-(\d{2})-(\d{4})$/;
+    const match = dateStr.match(regex);
+  
+    if (!match) return false; // format not matched
+  
+    const day = parseInt(match[1], 10);
+    const month = parseInt(match[2], 10);
+    const year = parseInt(match[3], 10);
+  
+    // Check valid ranges
+    if (month < 1 || month > 12) return false;
+  
+    const daysInMonth = new Date(year, month, 0).getDate(); // last day of month
+    if (day < 1 || day > daysInMonth) return false;
+  
+    return true;
+  }
