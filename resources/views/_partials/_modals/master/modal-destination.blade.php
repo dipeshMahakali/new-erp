@@ -66,7 +66,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                 legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
                 <div class="row">
                     {{-- country --}}
-                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.country')" :required="true">                      
+                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.country')" id="country_id_section" :required="true">                      
                         <x-select id="country_id" name="country_id" :options="$modalData['countries']->pluck('name', 'id')"
                             :placeHolder="__('placeholders.destination.country')" :selected="$data->country_id ?? 1" :required="true"
                             :disabled="$formMode === 'view'" class="" />
@@ -110,8 +110,8 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                     </x-form-field-wrapper>
                     {{-- Mobile Number --}}
                     <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.mobile')">
-                        <x-input type="number" name="mobile_number" id="mobile" :placeholder="__('placeholders.destination.mobile')"
-                            :data="$data" data-key="mobile" :form-mode="$formMode" />
+                        <x-input type="number" name="mobile_number" id="mobile_number" :placeholder="__('placeholders.destination.mobile')"
+                            :data="$data" data-key="mobile_number" :form-mode="$formMode" />
                     </x-form-field-wrapper>
                     {{-- Phone Number --}}
                     <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.phone')">

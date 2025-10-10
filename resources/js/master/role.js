@@ -28,14 +28,17 @@ document.addEventListener("DOMContentLoaded", function () {
         searchable: false,
         className: "text-center",
       },
-      { data: "name", name: "name" },
       { data: "action", name: "action", orderable: false, searchable: false },
+      { data: "name", name: "name" },
+      { data: "status", name: "status" },
+      { data: "created_by", name: "created_by" },
+      { data: "updated_by", name: "updated_by" },
     ],
   });
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
-    roleTable: ["20px", "80px", "80px"],
+    roleTable: ["80px", "120px", "300px", "110px"],
   };
 
   injectDataTableCSS(tableConfigs);

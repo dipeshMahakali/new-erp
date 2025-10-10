@@ -111,17 +111,17 @@
                         <th class="text-nowrap">Sr No.</th>
                         <th>Action</th>
                         <th>Name</th>
-                        <th>Contact Person Name </th>
+                        <th>Contact Person Name</th>
                         <th>Email</th>                      
                         <th>KMS</th>
                         <th>Address One</th>
-                        <th>Address two</th>
-                        <th>country</th>                         
-                        <th>state</th>
-                        <th>city</th>
-                        <th>district</th>                        
-                        <th>taluka</th>
-                        <th>postal code</th>
+                        <th>Address Two</th>
+                        <th>Country</th>                         
+                        <th>State</th>
+                        <th>City</th>
+                        <th>District</th>                        
+                        <th>Taluka</th>
+                        <th>PIN</th>
                         <th>Mobile Number</th>
                         <th>Phone Number</th>
                         <th>Status</th>

@@ -1,36 +1,36 @@
 @extends('layouts/layoutMaster')
 @section('title', __('titles.role.page_title'))@section('vendor-style')
     @vite([
-            //select2
-            'resources/assets/vendor/libs/select2/select2.scss',
-            //sweetalert2
-            'resources/assets/vendor/libs/sweetalert2/sweetalert2.scss',
-            //datatables
-            'resources/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.scss',
-            'resources/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.scss',
-            //form validation
-            'resources/assets/vendor/libs/@form-validation/form-validation.scss',
-            //spinner
-        // 'resources/assets/vendor/libs/spinkit/spinkit.scss', 'resources/assets/vendor/libs/notiflix/notiflix.scss'
-    ])
+    //select2
+    'resources/assets/vendor/libs/select2/select2.scss',
+    //sweetalert2
+    'resources/assets/vendor/libs/sweetalert2/sweetalert2.scss',
+    //datatables
+    'resources/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.scss',
+    'resources/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.scss',
+    //form validation
+    'resources/assets/vendor/libs/@form-validation/form-validation.scss',
+    //spinner
+    // 'resources/assets/vendor/libs/spinkit/spinkit.scss', 'resources/assets/vendor/libs/notiflix/notiflix.scss'
+])
 @endsection
 
 <!-- Vendor Script -->
 @section('vendor-script')
     @vite([
-            //select2
-            'resources/assets/vendor/libs/select2/select2.js',
-            //datatables
-            'resources/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js',
-            //form validation
-            'resources/assets/vendor/libs/@form-validation/popular.js',
-            'resources/assets/vendor/libs/@form-validation/bootstrap5.js',
-            'resources/assets/vendor/libs/@form-validation/auto-focus.js',
-            //sweetalert2
-            'resources/assets/vendor/libs/sweetalert2/sweetalert2.js',
-            //spinner
-        // 'resources/assets/vendor/libs/notiflix/notiflix.js'
-    ])
+    //select2
+    'resources/assets/vendor/libs/select2/select2.js',
+    //datatables
+    'resources/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js',
+    //form validation
+    'resources/assets/vendor/libs/@form-validation/popular.js',
+    'resources/assets/vendor/libs/@form-validation/bootstrap5.js',
+    'resources/assets/vendor/libs/@form-validation/auto-focus.js',
+    //sweetalert2
+    'resources/assets/vendor/libs/sweetalert2/sweetalert2.js',
+    //spinner
+    // 'resources/assets/vendor/libs/notiflix/notiflix.js'
+])
 @endsection
 
 @section('page-script')
@@ -80,16 +80,19 @@
                 </div>
             </div>
         </div>
-  
+
     {{-- Data Table --}}
     <div class="card">
         <div class="card-datatable table-responsive pt-0">
-            <table id="role_table" class="table data-table">
+            <table id="role_table" class="erp-datatable">
                 <thead>
                     <tr>
                         <th class="text-nowrap">Sr No.</th>
-                        <th>name</th>                                                                                   
                         <th>Action</th>
+                        <th>Name</th>                                                                                   
+                        <th>Status</th>
+                        <th class="text-nowrap">Created By</th>
+                        <th class="text-nowrap">Updated By</th>
                     </tr>
                 </thead>
             </table>
