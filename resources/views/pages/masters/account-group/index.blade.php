@@ -10,6 +10,7 @@
 //datatables
 'resources/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.scss',
 'resources/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.scss',
+'resources/assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.scss',
 //form validation
 'resources/assets/vendor/libs/@form-validation/form-validation.scss',
 ])
@@ -102,7 +103,7 @@
 {{-- Data Table --}}
 <div class="card">
     <div class="card-datatable table-responsive pt-0">
-        <table id="account_group_table" class="table data-table">
+        <table id="account_group_table" class="erp-datatable">
             <thead>
                 <tr>
                     <th class="text-nowrap">Sr No.</th>

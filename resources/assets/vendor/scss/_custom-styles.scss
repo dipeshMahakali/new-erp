@@ -96,58 +96,58 @@ label {
 // .select2-selection__rendered {
 //   font-family: "Rupee Foradian";
 // }
-.data-table {
-  width: 100%;
-  box-shadow:
-    rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
-    rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
-}
 
-.data-table tbody tr td {
-  line-height: 0.9;
-  font-size: 1rem;
-  color: $dark;
-  padding: 3px !important;
-  padding-left: 18px !important;
-  padding-right: 18px !important;
-  border: 1px solid $gray-300 !important;
-  font-family: 'monospace';
-}
-
-.data-table tbody tr:hover {
-  background-color: $gray-100 !important;
-  font-weight: 400;
-}
-
-.data-table thead tr th {
-  font-size: 0.9rem;
-  background-color: $gray-200;
-  border: 1px solid $gray-300 !important;
-  background-color: #ced4da !important;
-  color: black;
-  font-weight: 600 !important;
-  font-size: 15px;
-}
-
-.btn-primary:hover {
-  background-color: #0056b3 !important; /* custom darker blue */
-  border-color: #004085 !important;
-}
-
-.data-table-card-title h5 {
-  font-size: 1.2rem !important;
-  margin-top: 15px;
-  font-weight: 600;
-  font-family: "Courier New", Courier, monospace;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+.erp-datatable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #222;
+  background: #fff;
+}
 
+.erp-datatable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: linear-gradient(180deg,#f7fafc,#f1f5f9);
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  padding: 8px 10px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.erp-datatable tbody tr {
+  border-bottom: 1px solid #eef2f7;
+}
+
+.erp-datatable tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.erp-datatable tbody tr:nth-child(even) {
+  background: #fbfdff;
+}
+
+.erp-datatable tbody tr:hover {
+  background: #eef8ff;
+}
+
+.erp-datatable td {
+  padding: 5px 2px;
+  vertical-align: middle;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 1px;
+  font-size: 0.900rem;
+  font-family: 'Inter', sans-serif;
+}
 /* Firefox */
 input[type="number"] {
   -moz-appearance: textfield;

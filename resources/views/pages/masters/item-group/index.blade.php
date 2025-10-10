@@ -105,7 +105,7 @@
 {{-- Data Table --}}
 <div class="card">
     <div class="card-datatable table-responsive pt-0">
-        <table id="item_group_table" class="table data-table">
+        <table id="item_group_table" class="erp-datatable">
             <thead>
                 <tr>
                     <th class="text-center text-nowrap">Sr No.</th>

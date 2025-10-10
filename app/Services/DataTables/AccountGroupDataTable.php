@@ -14,7 +14,7 @@ class AccountGroupDataTable
                 return ucfirst($row->type);
             })
             ->editColumn('parent_group', function ($row) {
-                return $row->parent->name ?? '-- Primary Group --';
+                return $row->parent->name ?? '<span class="badge bg-label-primary me-4 ms-0">Primary Group</span>';
             })
             ->editColumn('status', function ($row) {
                 return $row->deleted_at ?  '<span class="badge bg-label-danger">Deleted</span>'

@@ -13,6 +13,67 @@
 //form validation
 'resources/assets/vendor/libs/@form-validation/form-validation.scss',
 ])
+<style>
+   
+
+    /* .erp-datatable td.numeric, .erp-datatable th.numeric {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .erp-actions {
+      display:flex;
+      gap:6px;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .erp-actions .btn-icon {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:28px;
+      height:28px;
+      border-radius:6px;
+      border:1px solid transparent;
+      background:transparent;
+      cursor:pointer;
+    }
+
+    .erp-actions .btn-icon:hover {
+      background:#f1f5f9;
+      border-color:#e2e8f0;
+    }
+
+    .badge {
+      display:inline-block;
+      padding:3px 8px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:600;
+      line-height:1;
+    }
+
+    .table-responsive {
+      width:100%;
+      overflow:auto;
+      -webkit-overflow-scrolling:touch;
+      border: 1px solid #e6eef6;
+      border-radius:8px;
+      background: #ffffff;
+      padding:6px;
+    }
+
+    .erp-datatable.compact td { padding:5px 8px; font-size:12px; }
+
+    @media print {
+      .no-print, .dataTables_filter, .dataTables_length, .dataTables_info, .dataTables_paginate {
+        display:none !important;
+      }
+      .erp-datatable { border:none; font-size:11px; }
+      thead th { position:static; }
+    } */
+</style>
 @endsection
 
 <!-- Vendor Script -->
@@ -98,7 +159,7 @@
 {{-- Data Table --}}
 <div class="card">
     <div class="card-datatable table-responsive pt-0">
-        <table id="account_table" class="table data-table">
+        <table id="account_table" class="erp-datatable compact display nowrap">
             <thead>
                 <tr>
                     <th class="text-nowrap">Sr No.</th>
