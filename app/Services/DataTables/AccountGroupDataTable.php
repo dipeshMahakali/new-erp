@@ -10,9 +10,29 @@ class AccountGroupDataTable
     public function getData($query): JsonResponse
     {
         return DataTables::of($query)
-            ->editColumn('type', function ($row) {
-                return ucfirst($row->type);
-            })
+        ->editColumn('type', function ($row) {
+            $type = ucfirst($row->type);
+        
+            switch (strtolower($row->type)) {
+                case 'asset':
+                    $badgeClass = 'badge bg-label-primary';
+                    break;
+                case 'liability':
+                    $badgeClass = 'badge bg-label-danger';
+                    break;
+                case 'expense':
+                    $badgeClass = 'badge bg-label-warning';
+                    break;
+                case 'income':
+                    $badgeClass = 'badge bg-label-success';
+                    break;
+                default:
+                    $badgeClass = 'badge bg-label-secondary';
+                    break;
+            }
+        
+            return '<span class="' . $badgeClass . '">' . $type . '</span>';
+        })
             ->editColumn('parent_group', function ($row) {
                 return $row->parent->name ?? '<span class="badge bg-label-primary me-4 ms-0">Primary Group</span>';
             })
@@ -71,7 +91,7 @@ class AccountGroupDataTable
 
                 return $buttons;
             })
-            ->rawColumns(['action','status','parent_group'])
+            ->rawColumns(['action','status','parent_group','type'])
             ->addIndexColumn()
             ->make(true);
     }

@@ -116,7 +116,7 @@
                     <th>IGST</th>
                     <th>CGST</th>
                     <th>SGST</th>
-                    <th>STATUS</th>
+                    <th>Status</th>
                     <th class="text-nowrap">Created By</th>
                     <th class="text-nowrap">Updated By</th>
                 </tr>

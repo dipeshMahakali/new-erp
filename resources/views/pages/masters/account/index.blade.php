@@ -170,7 +170,7 @@
                     <th class="text-nowrap">Opening Bal.(Dr)</th>
                     <th class="text-nowrap">Opening Bal.(Cr)</th>
                     <th class="text-nowrap">Type Of Dealer</th>
-                    <th>STATUS</th>
+                    <th>Status</th>
                     <th class="text-nowrap">Created By</th>
                     <th class="text-nowrap">Updated By</th>
                 </tr>

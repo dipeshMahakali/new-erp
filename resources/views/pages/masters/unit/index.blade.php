@@ -113,7 +113,7 @@
                     <th>Name</th>
                     <th>Print Name</th>
                     <th>UQC(for GST e-Return)</th>
-                    <th>STATUS</th>
+                    <th>Status</th>
                     <th class="text-nowrap">Created By</th>
                     <th class="text-nowrap">Updated By</th>
                 </tr>

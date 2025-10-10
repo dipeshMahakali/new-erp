@@ -38,13 +38,13 @@ document.addEventListener("DOMContentLoaded", function () {
         className: "text-center",
       },
       { data: "name", name: "name",},
-      { data: "type", name: "type", className: "text-center"},
       {
         data: "parent_group",
         name: "parent_group",
         orderable: false,
         searchable: false,
       },
+      { data: "type", name: "type", className: "text-center"},
       { data: "status", name: "status" },
       {
         data: "created_by",
@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
-    account_group_table: ['80px', '120px', '300px', '150px', '300px','110px', '150px', '150px']
+    account_group_table: ['80px', '120px', '300px', '300px', '150px','110px', '150px', '150px']
   };
 
   injectDataTableCSS(tableConfigs);

@@ -113,7 +113,7 @@
                     <th>Main Unit</th>
                     <th>Sub Unit</th>
                     <th>Con. Factor</th>
-                    <th>STATUS</th>
+                    <th>Status</th>
                     <th class="text-nowrap">Created By</th>
                     <th class="text-nowrap">Updated By</th>
                 </tr>

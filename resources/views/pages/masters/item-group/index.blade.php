@@ -111,7 +111,7 @@
                     <th class="text-center text-nowrap">Sr No.</th>
                     <th class="text-center">Action</th>
                     <th class='text-center'>Name</th>
-                    <th>STATUS</th>
+                    <th>Status</th>
                     <th class="text-nowrap">Created By</th>
                     <th class="text-nowrap">Updated By</th>
                 </tr>
