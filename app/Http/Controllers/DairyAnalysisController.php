@@ -50,8 +50,8 @@ class DairyAnalysisController extends Controller
             'pbill_other_ref_no' => 'REF123',
             'pbill_flag' => 1,
             'qty_rate_details' => [
-                ['qty' => 100, 'rate' => 29.50],
-                ['qty' => 100, 'rate' => 30.10],
+                ['qty' => 32.595, 'rate' => 15400.0],
+                ['qty' => 100, 'rate' => 14400],
             ],
             'pbill_pay_amount' => 5960.00,
         ];

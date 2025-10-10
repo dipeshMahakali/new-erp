@@ -133,17 +133,17 @@
         }
 
         .select2-container--default.select2-container--focus .select2-selection--single {
-            background-color: #000 !important;
-            color: #fff !important;
+            background-color: #ffffffff !important;
+            color: #000000ff !important;
             border-color: #666 !important;
         }
 
         .select2-container--default.select2-container--focus .select2-selection--single .select2-selection__arrow {
-            color: #fff !important;
+            color: #000000ff !important;
         }
 
         .select2-container--default.select2-container--focus .select2-selection__rendered {
-            color: #fff !important;
+            color: #000000ff !important;
         }
 
         .xxl-small {
@@ -294,12 +294,16 @@
                                                         <div class="col-4"><strong>Gross Qty:</strong> <span id="purchase_gross_qty">—</span></div>
                                                         <div class="col-4"><strong>GRN No:</strong> <span id="purchase_grn_no">—</span></div>
                                                         <div class="col-4"><strong>Incl Tax Rate:</strong> <span id="purchase_tax_rate">—</span></div>
-                                                        <div class="col-4"><strong>Amount:</strong> <span id="purchase_net_amount">—</span></div>
                                                         <div class="col-4"><strong>City:</strong> <span id="purchase_city">—</span></div>
                                                         <div class="col-4"><strong>Destination:</strong> <span id="purchase_destination">—</span></div>
                                                         <div class="col-4"><strong>Condition:</strong> <span id="purchase_condition">—</span></div>
                                                         <div class="col-4"><strong>Product:</strong> <span id="purchase_product">—</span></div>
-                                                        <div class="col-6"><strong>Vehicle No.:</strong> <span id="purchase_vehicle_no">—</span></div>
+                                                        <div class="col-5"><strong>Vehicle No.:</strong> <span id="purchase_vehicle_no">—</span></div>
+                                                        <div class="col-7 d-flex gap-2"><strong>Amount:</strong> 
+                                                            <span id="purchase_net_amount">—</span>
+                                                            <span class="detail-span d-none flex-grow-1 bg-light border rounded px-2 py-1 small text-muted fw-bold shadow-sm"
+                                                                style="line-height:1.4;max-height: 32px;width: 8rem;overflow-y: scroll;"></span>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>

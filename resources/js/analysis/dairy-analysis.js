@@ -102,7 +102,33 @@ function populateDairyAnalysisData(res) {
     $("[id='purchase_tax_rate']").text(purchase.pbill_rate || '');
     $("[id='purchase_vehicle_no']").text(purchase.pbill_vehicle_no || '');
     $("[id='purchase_net_amount']").text((purchase.pbill_qty * purchase.pbill_rate).toFixed(2)  || '');
-    
+    let totalAmount = 0;
+    let netAmountDetail = [];
+
+    if (Array.isArray(purchase.qty_rate_details)) {
+        purchase.qty_rate_details.forEach(item => {
+            let qty = parseFloat(item.qty);
+            let rate = parseFloat(item.rate);
+            let amt = qty * rate;
+
+            totalAmount += amt;
+            netAmountDetail.push(`(${rate} × ${qty} = ${amt.toFixed(2)})`);
+        });
+    }
+
+    $("[id='purchase_net_amount]").text(totalAmount.toFixed(2));
+
+    let $detailSpan = $(".detail-span");
+
+    if (netAmountDetail.length > 1) {
+        $detailSpan
+            .removeClass("d-none")        
+            .html(netAmountDetail.join("<br>"));
+    } else {
+        $detailSpan.addClass("d-none")    
+                    .empty();              
+    }
+
     // 🧪 --- PARAMETER TABLE WITH CALCULATIONS ---
     const parameters = res.parameter || [];
     const details = res.general?.dar_details || [];
