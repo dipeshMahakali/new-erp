@@ -2,7 +2,7 @@
 
 namespace App\Repositories;
 
-use Spatie\Permission\Contracts\Role;
+use Spatie\Permission\Models\Role;
 
 class RoleRepository extends BaseRepository
 {

@@ -436,7 +436,7 @@ return [
             'submenu' => [
                 [
                     'name' => 'Roles',
-                    'url' => 'roles',
+                    'url' => 'masters/roles',
                     'icon' => 'menu-icon icon-base ti tabler-shield',
                     'slug' => 'roles.index',
                     'permission' => 'role.list',
