@@ -45,7 +45,7 @@ class BankConfigurationDataTable
         // Edit button (only if not deleted and user has permission)
         if (!$row->deleted_at && auth()->user()->can('bank_configuration.update')) {
           $buttons .= '<span data-uuid="' . $row->uuid . '"
-                                    class="btn btn-text-secondary rounded-pill waves-effect btn-icon edit-record"
+                                    class="erp-btn-icon btn btn-label-warning btn-icon waves-effect edit-record"
                                     title="Edit">
                                 <i class="icon-base text-warning ti tabler-edit"></i>
                              </span>';
@@ -54,7 +54,7 @@ class BankConfigurationDataTable
         // View button (optional permission)
         if (!$row->deleted_at && auth()->user()->can('bank_configuration.view')) {
           $buttons .= '<span data-uuid="' . $row->uuid . '"
-                                class="btn btn-text-secondary rounded-pill waves-effect btn-icon view-record"
+                                class="erp-btn-icon btn btn-label-primary btn-icon waves-effect view-record"
                                 title="View">
                              <i class="icon-base text-primary ti tabler-eye"></i>
                           </span>';
@@ -64,14 +64,14 @@ class BankConfigurationDataTable
         if ($row->deleted_at && auth()->user()->can('bank_configuration.delete')) {
           // Soft-deleted → show Restore button
           $buttons .= '<span data-uuid="' . $row->uuid . '"
-                                    class="btn btn-text-secondary rounded-pill waves-effect btn-icon restore-record"
+                                    class="erp-btn-icon btn btn-text-secondary rounded-pill waves-effect btn-icon restore-record"
                                     title="Restore">
                                 <i class="icon-base text-success ti tabler-restore"></i>
                              </span>';
         } elseif (!$row->deleted_at && auth()->user()->can('bank_configuration.delete')) {
           // Active → show Delete button
           $buttons .= '<span data-uuid="' . $row->uuid . '"
-                                    class="btn btn-text-secondary rounded-pill waves-effect btn-icon delete-record"
+                                    class="erp-btn-icon btn btn-label-danger btn-icon waves-effect delete-record"
                                     title="Delete">
                                 <i class="icon-base text-danger ti tabler-trash"></i>
                              </span>';

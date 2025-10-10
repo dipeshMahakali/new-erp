@@ -148,6 +148,62 @@ input[type="number"]::-webkit-outer-spin-button {
   font-size: 0.900rem;
   font-family: 'Inter', sans-serif;
 }
+
+.erp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+/* Base icon button */
+.erp-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.erp-btn-icon i {
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* Hover effects by type */
+.erp-btn-icon.edit:hover {
+  background: #fff7e6;
+  border-color: #ffe8b3;
+}
+.erp-btn-icon.view:hover {
+  background: #e6f0ff;
+  border-color: #b3d4ff;
+}
+.erp-btn-icon.delete:hover {
+  background: #ffe6e6;
+  border-color: #ffcccc;
+}
+.erp-btn-icon.restore:hover {
+  background: #e6ffec;
+  border-color: #b3ffcc;
+}
+
+/* Optional subtle shadow for consistency */
+.erp-btn-icon:hover {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* For compact tables */
+.erp-btn-icon.sm {
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+}
 /* Firefox */
 input[type="number"] {
   -moz-appearance: textfield;
