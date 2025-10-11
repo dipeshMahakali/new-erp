@@ -7,6 +7,14 @@ use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\CompanySwitchController;
 use App\Http\Controllers\DairyAnalysisController;
 use App\Http\Controllers\PurchaseOrderController;
+use Illuminate\Support\Facades\Auth;
+
+Route::get('/session-status', function () {
+    return response()->json([
+        'company_id' => session('company_id') ?? null,
+        'logged_in' => Auth::check(),
+    ]);
+})->name('session.status');
 
 Route::middleware('auth')->group(
    function () {

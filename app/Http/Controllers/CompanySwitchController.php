@@ -22,8 +22,14 @@ class CompanySwitchController extends Controller
      */
     public function index()
     {
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+
+        $companies = $user->companies()->get();
+
+
         $pageConfigs = ['myLayout' => 'blank'];
-        return view('pages.company-selection.index', ['pageConfigs' => $pageConfigs]);
+        return view('pages.company-selection.index', compact('pageConfigs', 'companies'));
     }
 
     /**

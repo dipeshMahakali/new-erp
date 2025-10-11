@@ -83,8 +83,12 @@
                 console.log(response);
 
                 if (response.success === true) {
-                    window.location.href = response.data.url;
-                }
+                // Update localStorage so other tabs detect it
+                localStorage.setItem('active_company_id', response.data.company_id);
+
+                // Redirect or reload current page
+                window.location.href = response.data.url;
+            }
             },
             error: function(xhr) {
                 console.log('Session could not be set.');

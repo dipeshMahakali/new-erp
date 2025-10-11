@@ -18,6 +18,8 @@ import {
 import { DECIMALS, ACCOUNT_TYPE } from '../config.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  console.log("page load");
+  
   new DateInput('.date-format', FINANCIAL_YEAR_START, FINANCIAL_YEAR_END);
 
   $(document).on('blur', '#order_date', function () {

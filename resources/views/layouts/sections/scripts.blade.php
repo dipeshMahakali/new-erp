@@ -8,7 +8,8 @@
   @vite('resources/assets/vendor/libs/pickr/pickr.js')
 @endif
 
-@vite(['resources/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js', 'resources/assets/vendor/libs/hammer/hammer.js', 'resources/assets/vendor/js/menu.js','resources/assets/vendor/libs/notyf/notyf.js','resources/assets/vendor/libs/notiflix/notiflix.js'])
+@vite(['resources/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js', 'resources/assets/vendor/libs/hammer/hammer.js', 'resources/assets/vendor/js/menu.js','resources/assets/vendor/libs/notyf/notyf.js','resources/assets/vendor/libs/notiflix/notiflix.js',//select2
+        'resources/assets/vendor/libs/select2/select2.js',])
 
 @yield('vendor-script')
 <!-- END: Page Vendor JS-->
@@ -31,3 +32,4 @@
 <!-- END: app JS-->
 
 @stack('scripts')
+

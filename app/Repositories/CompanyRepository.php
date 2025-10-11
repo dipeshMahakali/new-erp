@@ -27,6 +27,6 @@ class CompanyRepository extends BaseRepository
             return $prefix . $nextNumber;
         }
 
-        return $prefix . '0001';
+        return $prefix . '0101';
     }
 }

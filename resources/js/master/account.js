@@ -4,6 +4,7 @@ import { injectDataTableCSS } from '../utilities/data-table';
 
 document.addEventListener('DOMContentLoaded', function () {
   //Data Table
+  console.log("page load");
   const accountTable = $('#account_table').DataTable({
     processing: true,
     serverSide: true,

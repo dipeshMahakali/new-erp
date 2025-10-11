@@ -18,5 +18,9 @@ return [
   ],
   'account' => [
     'validate_online_gst' => 'Validate',
+  ],
+  'company' => [
+    'create' => 'Create New Company'
   ]
+
 ];

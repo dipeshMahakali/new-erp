@@ -541,7 +541,7 @@
 								</li>
 								@if (Auth::check())
 										<li>
-												<a class="btn btn-sm btn-danger d-flex" href="{{ route("logout") }}"
+												<a class="btn btn-sm btn-danger d-flex" id="logout_btn" href="{{ route("logout") }}"
 														onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
 														<small class="align-middle">Logout</small>
 														<i class="icon-base ti tabler-login icon-14px ms-2"></i>
