@@ -30,6 +30,7 @@ $fiscalYearEnd = session('financial_year_end');
     const companyList = "{{ route('company-selection.show') }}";
     
     const setActiveCompany = "{{ route('company-selection.store') }}";
+    const exitCompanyUrl = "{{ route('company-selection.exit') }}";
 
 </script>
 

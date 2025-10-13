@@ -7,6 +7,7 @@ use App\Repositories\CommonRepository;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
+use Throwable;
 
 class CompanySwitchController extends Controller
 {
@@ -77,12 +78,14 @@ class CompanySwitchController extends Controller
             'financial_year_start'   => $company->currentFinancialYear->start_date ?? null,
             'financial_year_end'     => $company->currentFinancialYear->end_date ?? null,
             'company_state_id'       => $company->state_id,
+            'selected_company_uuid'  => $company->uuid
         ]);
 
         return AjaxResponse::success('Company and financial year switched successfully.', [
             'company_id'        => $company->id,
             'financial_year_id' => $company->currentFinancialYear->id,
             'url'               => route('dashboard'),
+            'uuid'              => $company->uuid,
         ]);
     }
 
@@ -104,13 +107,37 @@ class CompanySwitchController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+
+    public function exit(): JsonResponse
     {
-        //
+        try {
+            // Forget all company-related session values
+            session()->forget([
+                'company_id',
+                'financial_year_id',
+                'company_name',
+                'financial_year_name',
+                'financial_year_start',
+                'financial_year_end',
+                'company_state_id',
+                'selected_company_uuid',
+            ]);
+
+            return AjaxResponse::success(
+                message: 'Company exited successfully.',
+                data: ['url' => route('company-selection.index')]
+            );
+        } catch (Throwable $e) {
+            report($e);
+
+            // Return a structured error response
+            return AjaxResponse::error(
+                message: 'Something went wrong while exiting the company. Please try again later.',
+                errors: []
+            );
+        }
     }
+
 
     /**
      * Update the specified resource in storage.

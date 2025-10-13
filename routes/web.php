@@ -22,6 +22,7 @@ Route::middleware('auth')->group(
          Route::get('/', [CompanySwitchController::class, 'index'])->name('index');
          Route::get('/list', [CompanySwitchController::class, 'show'])->name('show');
          Route::post('/', [CompanySwitchController::class, 'store'])->name('store');
+         Route::get('/exit', [CompanySwitchController::class, 'exit'])->name('exit');
       });
 
       Route::prefix('companies')->as('companies.')->group(function () {

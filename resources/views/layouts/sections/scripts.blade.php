@@ -2,7 +2,11 @@
 
 @vite(['resources/assets/vendor/libs/jquery/jquery.js', 'resources/assets/vendor/libs/popper/popper.js',
 'resources/assets/vendor/js/bootstrap.js', 'resources/assets/vendor/libs/node-waves/node-waves.js',
-'resources/assets/vendor/libs/@algolia/autocomplete-js.js',])
+'resources/assets/vendor/libs/@algolia/autocomplete-js.js',
+'resources/assets/vendor/libs/node-waves/node-waves.js',
+//sweetalert2
+'resources/assets/vendor/libs/sweetalert2/sweetalert2.js',
+])
 
 @if ($configData['hasCustomizer'])
   @vite('resources/assets/vendor/libs/pickr/pickr.js')
@@ -32,4 +36,3 @@
 <!-- END: app JS-->
 
 @stack('scripts')
-
