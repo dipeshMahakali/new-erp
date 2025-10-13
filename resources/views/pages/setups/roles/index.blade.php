@@ -82,9 +82,8 @@
                 <thead>
                     <tr>
                         <th class="text-nowrap">Sr No.</th>
-                        <th class="text-center">Action</th>
-                        <th>Name</th>
-                        <th>Status</th>
+                        <th>Action</th>
+                        <th>Name</th>                                                                                                        
                         <th class="text-nowrap">Created By</th>
                         <th class="text-nowrap">Updated By</th>
                     </tr>

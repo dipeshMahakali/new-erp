@@ -111,16 +111,16 @@ th, td {
                                                     <div class="d-flex flex-wrap gap-3">
                                                         @foreach ($permissions as $permKey => $permValue)
                                                             @php
-        $permissionName = is_string($permKey) ? $permValue : $permValue;
-        // ForceDelete skip
-        if (str_contains($permissionName, 'forceDelete')) {
-            continue;
-        }
-        $checked = false;
-        if ($modalData['form_mode'] !== 'create' && isset($modalData['data']->permissions)) {
-            // Check if the current role has this permission
-            $checked = $modalData['data']->permissions->contains('name', $permissionName);
-        }
+                                                                $permissionName = is_string($permKey) ? $permValue : $permValue;
+                                                                // ForceDelete skip
+                                                                if (str_contains($permissionName, 'forceDelete')) {
+                                                                    continue;
+                                                                }
+                                                                $checked = false;
+                                                                if ($modalData['form_mode'] !== 'create' && isset($modalData['data']->permissions)) {
+                                                                    // Check if the current role has this permission
+                                                                    $checked = $modalData['data']->permissions->contains('name', $permissionName);
+                                                                }
                                                             @endphp
                                                             <div class="form-check form-switch roles d-inline-flex align-items-center me-4 mb-2">
                                                                 <input class="form-check-input permission-checkbox" type="checkbox"
@@ -186,7 +186,12 @@ th, td {
                 if (status !== 'Valid') return;               
 
                 let formData = $(roleForm).serializeArray();
+<<<<<<< HEAD
+=======
+                
+>>>>>>> 0e45289 (fix(roles):add capitalization in role name and error fix in role update)
                 let id = $('#id').val();
+                console.log(id);
                 let url = formMode === 'create' ? roleStore : roleUpdate(id);
                 let method = formMode === 'create' ? 'POST' : 'PUT';
 
