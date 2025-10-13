@@ -24,7 +24,7 @@
     .navbar {
         background: var(--dark-bg);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        padding: 0.75rem 0;
+        /* padding: 0px !important; */
     }
 
     .navbar-brand {
@@ -37,16 +37,17 @@
     }
 
     .navbar-brand .logo {
-        background: var(--primary-blue);
+        background: white;
         color: white;
-        width: 36px;
-        height: 36px;
+        width: 58px;
+        height: 58px;
+        
         border-radius: 6px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: 900;
-        font-size: 1.1rem;
+        /* font-weight: 900; */
+        /* font-size: 1.1rem; */
     }
 
     .nav-link {

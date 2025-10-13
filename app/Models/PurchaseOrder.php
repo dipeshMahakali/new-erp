@@ -29,4 +29,20 @@ class PurchaseOrder extends Model
     public function details(){
         return $this->hasMany(PurchaseOrderDetail::class, 'purchase_order_id', 'id');
     }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    // Updater user
+    public function updater()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function deleter()
+    {
+        return $this->belongsTo(User::class, 'deleted_by');
+    }
 }

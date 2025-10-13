@@ -136,15 +136,15 @@
                     localStorage.setItem('user_url', response.data.url);
                     
 
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Company Selected',
-                        text: 'You are being redirected...',
-                        timer: 1500,
-                        showConfirmButton: false
-                    });
-
-                    setTimeout(() => window.location.href = response.data.url, 1500);
+                    // Swal.fire({
+                    //     icon: 'success',
+                    //     title: 'Company Selected',
+                    //     text: 'You are being redirected...',
+                    //     timer: 1500,
+                    //     showConfirmButton: false
+                    // });
+                    window.location.href = response.data.url
+                    // setTimeout(() => window.location.href = response.data.url, 1500);
                 } else {
                     Swal.fire({
                         icon: 'error',

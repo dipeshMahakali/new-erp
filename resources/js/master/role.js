@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
-    roleTable: ["80px", "120px", "300px", "110px"],
+    role_table: ["80px", "120px", "300px", "110px"],
   };
 
   injectDataTableCSS(tableConfigs);

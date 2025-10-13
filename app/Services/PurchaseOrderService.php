@@ -8,19 +8,23 @@ use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderDetail;
 use App\Models\VoucherType;
 use App\Repositories\PurchaseOrderRepository;
+use App\Services\DataTables\PurchaseOrderDataTable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 
 class PurchaseOrderService
 {
     protected VoucherService $voucherService;
     protected PurchaseOrderRepository $purchaseOrderRepo;
     protected LookupService $lookupService;
+    protected PurchaseOrderDataTable $dataTable;
 
-    public function __construct(VoucherService $voucherService, PurchaseOrderRepository $purchaseOrderRepo, LookupService $lookupService)
+    public function __construct(VoucherService $voucherService, PurchaseOrderRepository $purchaseOrderRepo, LookupService $lookupService, PurchaseOrderDataTable $dataTable)
     {
         $this->voucherService = $voucherService;
         $this->lookupService = $lookupService;
         $this->purchaseOrderRepo = $purchaseOrderRepo;
+        $this->dataTable  = $dataTable;
     }
 
     public function getNextVoucherNumber(int $companyId, int $financialYearId): PurchaseOrderNumberDTO
@@ -197,5 +201,21 @@ class PurchaseOrderService
 
             return $purchaseOrder->load('details');
         });
+    }
+
+    public function list(int $companyId,int $financialYearId, Request $request)
+    {
+        $data = $this->purchaseOrderRepo->all(
+            columns: ['*'],
+            with: ['creator:id,name', 'updater:id,name', 'details'],
+            filters: ['company_id' => $companyId, 'financial_year_id' => $financialYearId],
+        //     scopes: [
+        //        fn($query) => $query->status() 
+        //    ],
+            orderBy: 'order_serial'
+        );
+
+        return $this->dataTable->getData($data);
+
     }
 }

@@ -186,8 +186,6 @@ th, td {
                 if (status !== 'Valid') return;               
 
                 let formData = $(roleForm).serializeArray();
-                console.log(formData);
-
                 let id = $('#id').val();
                 let url = formMode === 'create' ? roleStore : roleUpdate(id);
                 let method = formMode === 'create' ? 'POST' : 'PUT';

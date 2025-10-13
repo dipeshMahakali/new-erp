@@ -305,15 +305,14 @@ Route::prefix('godowns')->as('godowns.')->group(function () {
    
 });
 
-Route::prefix('roles')->as('roles.')->group(function () {
-    Route::get('/', [RoleController::class, 'index'])->name('index');
-    Route::get('/create', [RoleController::class, 'create'])->name('create');
-    Route::post('/', [RoleController::class, 'store'])->name('store');
-    Route::get('/{roles}/edit', [RoleController::class, 'edit'])->name('edit');
-    Route::put('/{roles}', [RoleController::class, 'update'])->name('update');
-    Route::delete('/{roles}', [RoleController::class, 'destroy'])->name('destroy');
-    Route::get('/{roles}/show', [RoleController::class, 'show'])->name('show');
-    Route::post('/{roles}/restore', [RoleController::class, 'restore'])->name('restore');
-    Route::get('/list', [RoleController::class, 'list'])->name('list');
-});
-
+// Route::prefix('roles')->as('roles.')->group(function () {
+//     Route::get('/', [RoleController::class, 'index'])->name('index');
+//     Route::get('/create', [RoleController::class, 'create'])->name('create');
+//     Route::post('/', [RoleController::class, 'store'])->name('store');
+//     Route::get('/{roles}/edit', [RoleController::class, 'edit'])->name('edit');
+//     Route::put('/{roles}', [RoleController::class, 'update'])->name('update');
+//     Route::delete('/{roles}', [RoleController::class, 'destroy'])->name('destroy');
+//     Route::get('/{roles}/show', [RoleController::class, 'show'])->name('show');
+//     Route::post('/{roles}/restore', [RoleController::class, 'restore'])->name('restore');
+//     Route::get('/list', [RoleController::class, 'list'])->name('list');
+// });

@@ -13,7 +13,8 @@
 @endsection --}}
 
 @section('page-style')
-    {{-- @vite(['resources/assets/vendor/scss/pages/page-auth.scss']) --}}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    @vite(['resources/assets/vendor/fonts/fontawesome.scss'])
     <style>
         * {
             margin: 0;
@@ -923,7 +924,7 @@
                     style="font-size: 36px; font-weight: 700; margin-bottom: 5px; display: inline-flex; align-items: center;">
                     <span
                         style="color: #0078d4; background: linear-gradient(45deg, #0078d4, #00b7eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 2px 2px 4px rgba(0, 120, 212, 0.3); font-family: 'Arial Black', sans-serif; letter-spacing: 1px;">M</span>
-                    <span style="color: #333;">book</span>
+                    <span style="color: #333;">ERP</span>
                 </div>
                 <div class="tagline">Value Tracked, Wealth Built</div>
             </div>
@@ -1003,7 +1004,7 @@
                     -webkit-background-clip:text; -webkit-text-fill-color:transparent;
                     text-shadow:2px 2px 4px rgba(0,120,212,0.3);
                     font-family:'Arial Black',sans-serif;">M</span><span
-                    style="color:#333;">book</span>
+                    style="color:#333;">ERP</span>
                     
             </div>
             

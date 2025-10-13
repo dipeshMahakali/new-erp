@@ -7,14 +7,15 @@ use App\Http\Controllers\dashboard\Analytics;
 use App\Http\Controllers\CompanySwitchController;
 use App\Http\Controllers\DairyAnalysisController;
 use App\Http\Controllers\PurchaseOrderController;
+use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Auth;
 
-Route::get('/session-status', function () {
-    return response()->json([
-        'company_id' => session('company_id') ?? null,
-        'logged_in' => Auth::check(),
-    ]);
-})->name('session.status');
+// Route::get('/session-status', function () {
+//     return response()->json([
+//         'company_id' => session('company_id') ?? null,
+//         'logged_in' => Auth::check(),
+//     ]);
+// })->name('session.status');
 
 Route::middleware('auth')->group(
    function () {
@@ -24,6 +25,18 @@ Route::middleware('auth')->group(
          Route::post('/', [CompanySwitchController::class, 'store'])->name('store');
          Route::get('/exit', [CompanySwitchController::class, 'exit'])->name('exit');
       });
+
+      Route::prefix('roles')->as('roles.')->group(function () {
+         Route::get('/', [RoleController::class, 'index'])->name('index');
+         Route::get('/create', [RoleController::class, 'create'])->name('create');
+         Route::post('/', [RoleController::class, 'store'])->name('store');
+         Route::get('/{roles}/edit', [RoleController::class, 'edit'])->name('edit');
+         Route::put('/{roles}', [RoleController::class, 'update'])->name('update');
+         Route::delete('/{roles}', [RoleController::class, 'destroy'])->name('destroy');
+         Route::get('/{roles}/show', [RoleController::class, 'show'])->name('show');
+         Route::post('/{roles}/restore', [RoleController::class, 'restore'])->name('restore');
+         Route::get('/list', [RoleController::class, 'list'])->name('list');
+     });
 
       Route::prefix('companies')->as('companies.')->group(function () {
          Route::get('/', [CompanyController::class, 'index'])->name('index');
@@ -57,7 +70,7 @@ Route::middleware('auth')->group(
                // Route::delete('/{purchaseOrder}', [PurchaseOrderController::class, 'destroy'])->name('destroy');
                // Route::get('/{purchaseOrder}/show', [PurchaseOrderController::class, 'show'])->name('show');
                // Route::post('/{purchaseOrder}/restore', [PurchaseOrderController::class, 'restore'])->name('restore');
-               // Route::get('/list', [PurchaseOrderController::class, 'list'])->name('list');
+               Route::get('/list', [PurchaseOrderController::class, 'list'])->name('list');
            });
          });
 

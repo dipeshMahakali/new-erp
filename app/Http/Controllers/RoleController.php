@@ -46,7 +46,8 @@ class RoleController extends Controller
     /** Index Page */
     public function index(): View
     {
-        return view('pages.setups.roles.index');
+        $pageConfigs = ['myLayout' => 'blank'];
+        return view('pages.setups.roles.index', ['pageConfigs' => $pageConfigs]);
     }
 
     /** Load Create Modal */
@@ -89,6 +90,7 @@ class RoleController extends Controller
     {
         try {            
             $validated = $request->validated();            
+            
             $roles = $this->repository->create($validated);
             $roles->syncPermissions($request->permissions['new']);           
             return AjaxResponse::success(message: __('messages.role.created'), data: $roles, code: 201);

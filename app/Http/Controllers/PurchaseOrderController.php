@@ -29,7 +29,7 @@ class PurchaseOrderController extends Controller
     public function __construct(PurchaseOrderService $service, MasterDataService $masterService)
     {
         // Apply middleware for permissions
-        $this->middleware('permission:purchase_order.list')->only(['index', 'list']);
+        // $this->middleware('permission:purchase_order.list')->only(['index']);
         $this->middleware('permission:purchase_order.create')->only(['create', 'store']);
         $this->middleware('permission:purchase_order.update')->only(['edit', 'update']);
         $this->middleware('permission:purchase_order.delete')->only('destroy');
@@ -49,9 +49,22 @@ class PurchaseOrderController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        return $this->service->list(companyId: $this->companyId, financialYearId: $this->financialYearId, request: $request);
+
+
+        // $data = $this->repository->all(
+        //     columns: ['*'],
+        //     with: ['creator:id,name', 'updater:id,name','accountGroup:id,name','currentYearBalance'],
+        //     filters: ['company_id' => $this->companyId, 'party_type' => ['account', 'supplier', 'customer']],
+        //     scopes: [
+        //        fn($query) => $query->status() 
+        //    ],
+        //     orderBy: 'name'
+        // );
+        
+        // return $this->dataTable->getData($data);
     }
 
     /**

@@ -429,28 +429,28 @@ return [
             ]
         ],
 
-        [
-            'name' => 'Setup',
-            'icon' => 'menu-icon icon-base ti tabler-settings',
-            'slug' => 'setups',
-            'submenu' => [
-                [
-                    'name' => 'Roles',
-                    'url' => 'masters/roles',
-                    'icon' => 'menu-icon icon-base ti tabler-shield',
-                    'slug' => 'roles.index',
-                    'permission' => 'role.list',
-                ],
-                [
-                    'name' => 'Users',
-                    'url' => 'users/index',
-                    'icon' => 'menu-icon icon-base ti tabler-users',
-                    'slug' => 'users.index',
-                    'permission' => 'user.list',
-                ],
-            ],
+        // [
+        //     'name' => 'Setup',
+        //     'icon' => 'menu-icon icon-base ti tabler-settings',
+        //     'slug' => 'setups',
+        //     'submenu' => [
+        //         [
+        //             'name' => 'Roles',
+        //             'url' => 'masters/roles',
+        //             'icon' => 'menu-icon icon-base ti tabler-shield',
+        //             'slug' => 'roles.index',
+        //             'permission' => 'role.list',
+        //         ],
+        //         [
+        //             'name' => 'Users',
+        //             'url' => 'users/index',
+        //             'icon' => 'menu-icon icon-base ti tabler-users',
+        //             'slug' => 'users.index',
+        //             'permission' => 'user.list',
+        //         ],
+        //     ],
             
-            ],
+        // ],
 
         [
             'name' => 'Analysis',
