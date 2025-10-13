@@ -122,7 +122,7 @@ class DestinationController extends Controller
         }
 
         $countries = $this->commonRepository->getCountries(['name', 'id']);
-        $states = $this->commonRepository->getStates(['name_with_gst_code', 'id']);
+        $states = $this->commonRepository->getStates(['name_with_gst_code as name', 'id']);
 
         $modalData = [
             'title'     => __('titles.destination.edit'),
