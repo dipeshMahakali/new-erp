@@ -60,7 +60,7 @@ class RoleController extends Controller
         $roles = Role::select('id', 'name')
             ->orderBy('name', 'asc')
             ->get();
-      
+                    
         $permissions = Permission::select('id', 'name')
             ->orderBy('name', 'asc')
             ->get();
@@ -79,7 +79,7 @@ class RoleController extends Controller
             'roles'     => $roles,
             'permissions' => $groupedPermissions,                         
         ];
-
+        
         return AjaxResponse::success(message: __('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-role', compact('modalData'))->render(),
         ]);
@@ -92,7 +92,11 @@ class RoleController extends Controller
             $validated = $request->validated();            
             
             $roles = $this->repository->create($validated);
-            $roles->syncPermissions($request->permissions['new']);           
+
+            // Retrieve the 'new' permissions or default to an empty array
+            $newPermissions = $request->permissions['new'] ?? [];            
+            $roles->syncPermissions($newPermissions);
+
             return AjaxResponse::success(message: __('messages.role.created'), data: $roles, code: 201);
         } catch (Exception $e) {
             return AjaxResponse::error(message: __('messages.common.unexpected_error'), errors: $e->getMessage());

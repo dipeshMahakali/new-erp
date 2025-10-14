@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ajax: {
       url: roleList,
       type: "GET",
-    },
+    },    
     columns: [
       {
         data: "DT_RowIndex",
@@ -28,9 +28,14 @@ document.addEventListener("DOMContentLoaded", function () {
         searchable: false,
         className: "text-center",
       },
-      { data: "action", name: "action", orderable: false, searchable: false },
+      {
+        data: "action",
+        name: "action",
+        orderable: false,
+        searchable: false,
+        className: "text-center",
+      },
       { data: "name", name: "name" },
-      { data: "status", name: "status" },
       { data: "created_by", name: "created_by" },
       { data: "updated_by", name: "updated_by" },
     ],
@@ -38,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
-    role_table: ["80px", "120px", "300px", "110px"],
+    role_table: ["20px", "120px", "280px", "280px", "280px"],
   };
 
   injectDataTableCSS(tableConfigs);

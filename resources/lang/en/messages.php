@@ -261,5 +261,14 @@ return [
     'delete_error' => 'Cannot delete Purchase Order as it is associated with other records.',
     'has_transactions' => 'Cannot delete Purchase Order as it is associated with Purchase Invoice.',
     'throwable_error' => 'Failed to create purchase order. Please try again later',
-    ]
+  ],
+
+  'payee_category' => [
+    'exists' => 'Payee Category already exists.',
+    'not_found' => 'Payee Category not found.',
+    'created' => 'Payee Category created successfully.',
+    'updated' => 'Payee Category updated successfully.',
+    'deleted' => 'Payee Category deleted successfully.',
+    'restored' => 'Payee Category restored successfully.',
+  ],
 ];

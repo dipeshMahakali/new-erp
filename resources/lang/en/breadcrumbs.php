@@ -70,4 +70,8 @@ return [
         'index'  => 'Role List',
     ],
 
+    'payee_category' => [
+        'index'  => 'Payee Category List',
+    ],
+
 ];
