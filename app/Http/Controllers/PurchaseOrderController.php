@@ -58,8 +58,19 @@ class PurchaseOrderController extends Controller
                 request: $request
             );
         }
+
+        $masterData = $this->masterService->purchaseOrderMasterData($this->companyId);
+        $orderSerials = $this->service->getOrdersSerial(companyId: $this->companyId,financialYearId: $this->financialYearId);
+        // dd($orderSerials->toArray());
+
+        $purchaseOrders = $masterData['suppliers'];
+        $suppliers      = $masterData['suppliers'];
+        $brokers        = $masterData['brokers'];
+        $conditions     = $masterData['conditions'];
+        $items          = $masterData['items'];
+        $destinations   = $masterData['destinations'];
     
-        return view('pages.vouchers.purchase-order.index');
+        return view('pages.vouchers.purchase-order.index', compact('suppliers', 'brokers','conditions','items','destinations','orderSerials'));
     }
 
     /**

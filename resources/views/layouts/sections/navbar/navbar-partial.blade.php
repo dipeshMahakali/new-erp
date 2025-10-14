@@ -30,7 +30,7 @@
 		</div>
 @endif
 <div class="navbar-nav-right d-flex align-items-center justify-content-end" id="navbar-collapse">
-<div class="d-flex align-items-center px-3 py-2 rounded bg-primary bg-opacity-10 cursor-pointer select-company"
+<div class="d-flex align-items-center px-3 py-2 rounded bg-primary bg-opacity-10 cursor-pointer select-company" id="company_id_section"
 	data-bs-toggle="tooltip" data-bs-placement="right" title="Exit Org. [CTRL + M]" data-company-id="{{ session('selected_company_uuid') }}">
 	<span class="fw-semibold text-primary-emphasis me-2">
 		@if(session()->has('company_name') && session()->has('financial_year_id'))

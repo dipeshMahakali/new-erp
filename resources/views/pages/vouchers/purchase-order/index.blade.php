@@ -10,10 +10,18 @@
 //datatables
 'resources/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.scss',
 'resources/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.scss',
+'resources/assets/vendor/libs/datatables-select-bs5/select.bootstrap5.scss',
+'resources/assets/vendor/libs/datatables-fixedcolumns-bs5/fixedcolumns.bootstrap5.scss',
+'resources/assets/vendor/libs/datatables-fixedheader-bs5/fixedheader.bootstrap5.scss',
 //form validation
 'resources/assets/vendor/libs/@form-validation/form-validation.scss',
 ])
-
+<style>
+    .form-check-input {
+    transform: scale(1.0);
+    cursor: pointer;
+}
+</style>
 @endsection
 
 <!-- Vendor Script -->
@@ -63,33 +71,113 @@
         <div class="row align-items-center">
 
             <!-- Left side: Filters -->
-            <div class="col-md-9 d-flex flex-wrap align-items-end gap-3">
+            <div class="col-md-10">
+                <form action="" id="purchase_order_filter_form">
+                    <div class="row">
+                        <div class="col-lg-1">
+                            <label for="">Po No</label>
+                            <select name="" id="po_id" class="form-select select2">
+                                <option value=""> -- Po -- </option>
+                                
+                                @foreach ($orderSerials as $serial)
+                                    <option value="{{ $serial->id }}">{{ $serial->order_serial }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-lg-3">
+                            <label for="">Supplier</label>
+                            <select name="" id="account_id" class="form-select select2">
+                                <option value="">
+                                    --Select Supplier --
+                                </option>
+                                @foreach ($suppliers as $supplier)
+                                    <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-lg-2">
+                            <label for="">Broker</label>
+                            <select name="" id="broker_id" class="form-select select2">
+                                <option value=""> --Select Broker -- </option>
+                                @foreach ($brokers as $broker)
+                                    <option value="{{ $broker->id }}">{{ $broker->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-lg-2">
+                            <label for="">Item</label>
+                            <select name="" id="item_id" class="form-select select2">
+                                <option value=""> --Select Item -- </option>
+                                @foreach ($items as $item)
+                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-lg-2">
+                            <label for="">Destination</label>
+                            <select name="" id="destination_id" class="form-select select2">
+                                <option value=""> --Select Destination -- </option>
+                                @foreach ($destinations as $destination)
+                                    <option value="{{ $destination->id }}">{{ $destination->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-lg-2 d-flex align-items-end mt-2">
+                            <!-- Filter button with filter icon -->
+                            <button type="submit" class="btn btn-dark btn-md me-2" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Apply Filter">
+                                <i class="fas fa-filter"></i>
+                            </button>
+                        
+                            <!-- Advanced Filter button with sliders icon -->
+                            <button type="button" class="btn btn-primary btn-md me-2"  id="advanced_filter_btn" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Advance Filter">
+                                <i class="fas fa-sliders-h"></i>
+                            </button>
 
+                            <button type="reset" class="btn btn-secondary btn-md" id="reset_filter_btn" data-bs-toggle="tooltip" data-bs-placement="top"
+                            title="Reset Filter">
+                                <i class="fas fa-rotate-left"></i>
+                            </button>
+                            
+                        </div>
+                    </div>
+                </form>
+                
             </div>
 
             <!-- Right side: Add button -->
-            <div class="col-md-3 d-flex justify-content-md-end gap-2 mt-md-0 mt-2">
-                @can('purchase_order.create')
-                <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="add_purchase_order"
-                    class="btn btn-primary btn-sm fw-bold" />
-                @endcan
-                @canany(['purchase_order.print', 'purchase_order.export', 'purchase_order.csv'])
-                <x-export-dropdown :permissions="['purchase_order.print', 'purchase_order.export', 'purchase_order.csv']" label="Export"
-                    :actions="[
-                            [
-                                'label' => 'Print',
-                                'permission' => 'purchase_order.print',
-                                'id' => 'export_print_btn',
-                                'format' => 'print',
-                            ],
-                            [
-                                'label' => 'Excel',
-                                'permission' => 'purchase_order.export',
-                                'id' => 'export_xlsx_btn',
-                                'format' => 'xlsx',
-                            ],
-                        ]" />
-                @endcanany
+            <div class="col-md-2  mt-md-0">
+                <div class="row">
+                    @can('purchase_order.create')
+                    <div class="col-lg-6 text-end mt-5">
+                
+                    <x-button :label="__('buttons.common.add')" icon="icon-base ti tabler-plus icon-sm" id="add_purchase_order"
+                        class="btn btn-primary btn-sm fw-bold" />
+                    
+                    @endcan
+                    </div>
+                    <div class="col-lg-6 text-start mt-5">
+                    @canany(['purchase_order.print', 'purchase_order.export', 'purchase_order.csv'])
+                    
+                    <x-export-dropdown :permissions="['purchase_order.print', 'purchase_order.export', 'purchase_order.csv']" label="Export"
+                        :actions="[
+                                [
+                                    'label' => 'Print',
+                                    'permission' => 'purchase_order.print',
+                                    'id' => 'export_print_btn',
+                                    'format' => 'print',
+                                ],
+                                [
+                                    'label' => 'Excel',
+                                    'permission' => 'purchase_order.export',
+                                    'id' => 'export_xlsx_btn',
+                                    'format' => 'xlsx',
+                                ],
+                            ]" />
+                    </div>
+                    @endcanany
+                </div>
             </div>
         </div>
     </div>
@@ -99,32 +187,53 @@
 {{-- Data Table --}}
 <div class="card">
     <div class="card-datatable table-responsive pt-0">
-        <table id="purchase_order_table" class="erp-datatable compact display nowrap">
+        <table id="purchase_order_table" class="erp-datatable compact display nowrap table-responsive">
             <thead>
                 <tr>
                     <th>
-                        <input type="checkbox" id="allCheck" class="checkbox" autocomplete="off">
+                        <input type="checkbox" id="allCheck" class="form-check-input" autocomplete="off">
                     </th>
                     <th>Action</th>
                     <th class="text-center">Po No.</th>
                     <th class="text-center">Date</th>
                     <th class="text-center">Due Date</th>
-                    <th>Account Name</th>
-                    <th>Broker Name</th>
+                    <th class="text-start ps-0">Account Name</th>
+                    <th class="text-start ps-0">Broker Name</th>
+                    <th class="text-start ps-0">Contract No.</th>
+                    <th class="text-start ps-0">Item</th>
+                    <th class="text-start ps-0">Unit</th>
+                    <th class="text-start ps-0">Destination</th>
                     <th>Order Qty.</th>
-                    {{-- <th>Contract No.</th>
-                    <th>Item</th>
-                    <th>Destination</th>
-                    <th>Incl. Rate</th>
-                    <th>Rate</th>
-                    <th>Qty.</th>
                     <th>Rec. Qty.</th>
-                    <th>Rem. Qty.</th> --}}
+                    <th>Rem. Qty.</th>
                     <th>Status</th>
-                    <th class="text-nowrap">Created By</th>
-                    <th class="text-nowrap">Updated By</th>
+                    <th class="text-nowrap ps-0">Created By</th>
+                    <th class="text-nowrap ps-0">Updated By</th>
                 </tr>
             </thead>
+            <tfoot>
+                <tr>
+                    <td></td>
+                </tr>
+                <tr>
+                    @for ($i =0 ; $i <10 ; $i++)
+                        <th></th>  
+                    @endfor
+                    <th>Total</th>  
+                    <th class="fw-semibold bg-info-subtle p-2">
+                        <div id="total_order_qty" class="me-4">0.000</div>
+                    </th>
+                    <th class="fw-semibold bg-info-subtle p-2">
+                        <div id="total_rec_qty" class="me-4">0.000</div>
+                    </th>
+                    <th class="fw-semibold bg-info-subtle p-2">
+                        <div id="total_rem_qty" class="me-4">0.000</div>
+                    </th>
+                    @for ($i =0 ; $i <3 ; $i++)
+                        <th></th>  
+                    @endfor
+                </tr>
+            </tfoot>
         </table>
     </div>
 </div>

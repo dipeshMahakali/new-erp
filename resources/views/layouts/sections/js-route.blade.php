@@ -24,6 +24,8 @@ $fiscalYearEnd = session('financial_year_end');
     const FINANCIAL_YEAR_START = {!! json_encode($fiscalYearStart) !!};
     const FINANCIAL_YEAR_END = {!! json_encode($fiscalYearEnd) !!};
 
+    const ACTIVE_COMPANY_UUID = document.getElementById('company_id_section').getAttribute('data-company-id');
+
 
     const dashboard = "{{ route('dashboard') }}";
 

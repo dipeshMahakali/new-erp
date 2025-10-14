@@ -113,13 +113,14 @@ input[type="number"]::-webkit-outer-spin-button {
 .erp-datatable thead th {
   position: sticky;
   top: 0;
-  z-index: 5;
+  // z-index: 5;
   background: linear-gradient(180deg,#f7fafc,#f1f5f9);
   border-bottom: 1px solid #e2e8f0;
   text-align: left;
   padding: 8px 10px;
   font-weight: 600;
   letter-spacing: 0.2px;
+  font-size: 0.920rem;
 }
 
 .erp-datatable tbody tr {
@@ -138,6 +139,10 @@ input[type="number"]::-webkit-outer-spin-button {
   background: #eef8ff;
 }
 
+.erp-datatable tfoot th {
+  font-size: 1rem;
+}
+
 .erp-datatable td {
   padding: 5px 2px;
   vertical-align: middle;
@@ -145,8 +150,13 @@ input[type="number"]::-webkit-outer-spin-button {
   text-overflow: ellipsis;
   overflow: hidden;
   max-width: 1px;
-  font-size: 0.900rem;
+  font-size: 0.970rem;
   font-family: 'Inter', sans-serif;
+}
+
+.form-check-input {
+  transform: scale(1.0);
+  cursor: pointer;
 }
 
 .erp-actions {

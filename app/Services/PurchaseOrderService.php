@@ -205,17 +205,55 @@ class PurchaseOrderService
 
     public function list(int $companyId,int $financialYearId, Request $request)
     {
-        $data = $this->purchaseOrderRepo->all(
-            columns: ['*'],
-            with: ['creator:id,name', 'updater:id,name', 'details'],
-            filters: ['company_id' => $companyId, 'financial_year_id' => $financialYearId],
-        //     scopes: [
-        //        fn($query) => $query->status() 
-        //    ],
-            orderBy: 'order_serial'
-        );
+        $filters = request()->only([
+            'po_id', 
+            'account_id', 
+            'broker_id', 
+            'item_id', 
+            'destination_id'
+        ]);
+        
+        $data = $this->purchaseOrderRepo->query()
+            ->with([
+                'creator:id,name',
+                'updater:id,name',
+                'details' // relation to filter item
+            ])
+            ->where([
+                'company_id' => $companyId,
+                'financial_year_id' => $financialYearId
+            ])
+            // Filter by PO number
+            ->when(!empty($filters['po_id']), function ($query) use ($filters) {
+                $query->where('id', $filters['po_id']);
+            })
+            // Filter by Account
+            ->when(!empty($filters['account_id']), function ($query) use ($filters) {
+                $query->where('account_id', $filters['account_id']);
+            })
+            // Filter by Broker
+            ->when(!empty($filters['broker_id']), function ($query) use ($filters) {
+                $query->where('broker_id', $filters['broker_id']);
+            })
+            // Filter by Destination
+            ->when(!empty($filters['destination_id']), function ($query) use ($filters) {
+                $query->where('destination_id', $filters['destination_id']);
+            })
+            // Filter by Item ID in details (one-to-many)
+            ->when(!empty($filters['item_id']), function ($query) use ($filters) {
+                $query->whereHas('details', function ($q) use ($filters) {
+                    $q->where('item_id', $filters['item_id']);
+                });
+            })
+            ->get();
+        
 
         return $this->dataTable->getData($data);
 
+    }
+
+    public function getOrdersSerial($companyId, $financialYearId)
+    {
+        return $this->purchaseOrderRepo->query()->where(['company_id' =>  $companyId, 'financial_year_id'=> $financialYearId])->get(['order_serial', 'id']);
     }
 }
