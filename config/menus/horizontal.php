@@ -418,6 +418,13 @@ return [
                     'slug' => 'purchase-orders.create',
                     'permission' => 'purchase_order.create',
                 ],
+                [
+                    'name' => 'Purchase Orders List',
+                    'url' => 'vouchers/purchase-orders',
+                    'icon' => 'menu-icon icon-base ti tabler-file-text',
+                    'slug' => 'purchase-orders.list',
+                    'permission' => 'purchase_order.list',
+                ],
             ],
         ],
         [

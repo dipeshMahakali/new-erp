@@ -11,7 +11,9 @@
 <!-- Fonts Icons -->
 @vite(['resources/assets/vendor/fonts/iconify/iconify.css'])
 
-@vite(['resources/assets/vendor/fonts/fontawesome.scss', 'resources/assets/vendor/scss/pages/page-icons.scss'])
+@vite(['resources/assets/vendor/scss/pages/page-icons.scss'])
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 <!-- BEGIN: Vendor CSS-->
 @vite(['resources/assets/vendor/libs/node-waves/node-waves.scss'])

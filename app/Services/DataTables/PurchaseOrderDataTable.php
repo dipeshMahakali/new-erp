@@ -10,17 +10,61 @@ class PurchaseOrderDataTable
     public function getData($query): JsonResponse
     {
         return DataTables::of($query)
+            ->addColumn('check_box', function () {
+                    return '<input type="checkbox" class="checkbox" autocomplete="off">';
+                })
             ->editColumn('status', fn($row) =>
                 $row->status
                     ? '<span class="badge bg-label-success">Active</span>'
                     : '<span class="badge bg-label-danger">Inactive</span>'
             )
+            ->editColumn('order_date', function ($row) {
+                return $row->order_date
+                    ? date('d-m-Y', strtotime($row->order_date))
+                    : '--';
+            })
+            ->editColumn('due_date', function ($row) {
+                if (!$row->due_date) {
+                    return '--';
+                }
+            
+                $dueDate = strtotime($row->due_date);
+                $today = strtotime(date('Y-m-d'));
+            
+                $class = $dueDate < $today ? 'text-danger fw-bold' : ''; // red and bold if past
+            
+                return '<span class="'.$class.'">'.date('d-m-Y', $dueDate).'</span>';
+            })
             ->addColumn('created_by', function ($row) {
                 return $row->creator?->name ?? '--';
             })
             
             ->addColumn('created_by', function ($row) {
                 return $row->creator?->name ?? '--';
+            })
+            ->addColumn('ordered_qty', function ($row) {
+                if ($row->details->isEmpty()) {
+                    return '--';
+                }
+            
+                $details = $row->details;
+            
+                
+                if ($details->count() === 1) {
+                    return '<span class="fw-semibold">' . e($details->first()->ordered_qty) . '</span>';
+                }
+                
+                $html = '<div class="d-flex flex-column gap-1 align-items-end text-end">';
+                foreach ($details as $index => $detail) {
+                    $num = $index + 1;
+                    $html .= '
+                        <div class="d-flex align-items-center justify-content-end">
+                            <span class="text-muted me-2">' . $num . ' ⇒</span>
+                            <span class="fw-semibold">' . e($detail->ordered_qty) . '</span>
+                        </div>';
+                }
+                $html .= '</div>';
+                return $html;
             })
             ->addColumn('updated_by', function ($row) {
                 return $row->updater?->name ?? '--';
@@ -70,7 +114,7 @@ class PurchaseOrderDataTable
 
                 return $buttons;
             })
-            ->rawColumns(['action','status'])
+            ->rawColumns(['action','status','check_box','ordered_qty','due_date'])
             ->addIndexColumn()
             ->make(true);
     }

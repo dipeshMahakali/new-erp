@@ -49,22 +49,17 @@ class PurchaseOrderController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index(Request $request): View|JsonResponse
     {
-        return $this->service->list(companyId: $this->companyId, financialYearId: $this->financialYearId, request: $request);
-
-
-        // $data = $this->repository->all(
-        //     columns: ['*'],
-        //     with: ['creator:id,name', 'updater:id,name','accountGroup:id,name','currentYearBalance'],
-        //     filters: ['company_id' => $this->companyId, 'party_type' => ['account', 'supplier', 'customer']],
-        //     scopes: [
-        //        fn($query) => $query->status() 
-        //    ],
-        //     orderBy: 'name'
-        // );
-        
-        // return $this->dataTable->getData($data);
+        if ($request->ajax()) {
+            return $this->service->list(
+                companyId: $this->companyId,
+                financialYearId: $this->financialYearId,
+                request: $request
+            );
+        }
+    
+        return view('pages.vouchers.purchase-order.index');
     }
 
     /**

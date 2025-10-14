@@ -130,12 +130,13 @@ return [
     'page_title' => 'Dairy Parameter | Master',
   ],
 
-  'purchase_order' => [
+ 'purchase_order' => [
     'list' => 'Purchase Order List',
     'add' => 'Add Purchase Order',
     'edit' => 'Edit Purchase Order',
     'view' => 'View Purchase Order',
-    'page_title' => 'Purchase Order | Voucher',
+    'page_title' => 'Purchase Order - Add',
+    'list_page_title' => 'Purchase Order - List',
   ],
 
   'destination' => [
