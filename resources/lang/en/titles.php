@@ -163,5 +163,13 @@ return [
     'page_title' => 'Role',
   ],
 
+  'payee_category' => [
+    'list' => 'Payee Category List',
+    'add' => 'Add Payee Category',
+    'edit' => 'Edit Payee Category',
+    'view' => 'View Payee Category',
+    'page_title' => 'Payee Category | Master',
+  ],
+
 
 ];

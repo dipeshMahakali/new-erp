@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PayeeCategoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\UnitController;
@@ -34,6 +35,7 @@ use App\Http\Controllers\DairyParameterExportController;
 use App\Http\Controllers\GodownController;
 use App\Http\Controllers\GodownExportController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\PayeeCategoryExportController;
 use App\Models\Godown;
 
 Route::prefix('tax-categories')->as('tax-categories.')->group(function () {
@@ -305,14 +307,31 @@ Route::prefix('godowns')->as('godowns.')->group(function () {
    
 });
 
-// Route::prefix('roles')->as('roles.')->group(function () {
-//     Route::get('/', [RoleController::class, 'index'])->name('index');
-//     Route::get('/create', [RoleController::class, 'create'])->name('create');
-//     Route::post('/', [RoleController::class, 'store'])->name('store');
-//     Route::get('/{roles}/edit', [RoleController::class, 'edit'])->name('edit');
-//     Route::put('/{roles}', [RoleController::class, 'update'])->name('update');
-//     Route::delete('/{roles}', [RoleController::class, 'destroy'])->name('destroy');
-//     Route::get('/{roles}/show', [RoleController::class, 'show'])->name('show');
-//     Route::post('/{roles}/restore', [RoleController::class, 'restore'])->name('restore');
-//     Route::get('/list', [RoleController::class, 'list'])->name('list');
-// });
+Route::prefix('roles')->as('roles.')->group(function () {
+    Route::get('/', [RoleController::class, 'index'])->name('index');
+    Route::get('/create', [RoleController::class, 'create'])->name('create');
+    Route::post('/', [RoleController::class, 'store'])->name('store');
+    Route::get('/{roles}/edit', [RoleController::class, 'edit'])->name('edit');
+    Route::put('/{roles}', [RoleController::class, 'update'])->name('update');
+    Route::delete('/{roles}', [RoleController::class, 'destroy'])->name('destroy');
+    Route::get('/{roles}/show', [RoleController::class, 'show'])->name('show');
+    Route::post('/{roles}/restore', [RoleController::class, 'restore'])->name('restore');
+    Route::get('/list', [RoleController::class, 'list'])->name('list');
+});
+
+Route::prefix('payee-categories')->as('payee-categories.')->group(function () {
+    Route::get('/', [PayeeCategoryController::class, 'index'])->name('index');
+    Route::get('/create', [PayeeCategoryController::class, 'create'])->name('create');
+    Route::post('/', [PayeeCategoryController::class, 'store'])->name('store');
+    Route::get('/{payeeCategory}/edit', [PayeeCategoryController::class, 'edit'])->name('edit');
+    Route::put('/{payeeCategory}', [PayeeCategoryController::class, 'update'])->name('update');
+    Route::delete('/{payeeCategory}', [PayeeCategoryController::class, 'destroy'])->name('destroy');
+    Route::get('/{payeeCategory}/show', [PayeeCategoryController::class, 'show'])->name('show');
+    Route::post('/{payeeCategory}/restore', [PayeeCategoryController::class, 'restore'])->name('restore');
+    Route::get('/list', [PayeeCategoryController::class, 'list'])->name('list');
+    // Print and Export
+    Route::get('/print', [PayeeCategoryExportController::class, 'print'])->name('print');
+    Route::get('/export-excel', [PayeeCategoryExportController::class, 'exportExcel'])->name('export.excel');
+});
+
+

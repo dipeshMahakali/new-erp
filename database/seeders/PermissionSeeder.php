@@ -44,8 +44,9 @@ class PermissionSeeder extends Seeder
             'destination' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
 
             'godown' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
-            
 
+            'payee_category' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
+            
 
 
             

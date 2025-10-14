@@ -336,4 +336,9 @@ return [
     'godown_details' => 'General Details',
     'name' => 'Name',   
   ],
+
+  'payee_category' => [
+    'payee_category_details' => 'Category',
+    'name' => 'Payee Category',
+  ],
 ];

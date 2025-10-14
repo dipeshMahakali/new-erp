@@ -253,5 +253,8 @@ return [
         'name' => 'Name',        
     ],
 
+    'payee_category' => [        
+        'payee_category' => 'Enter Payee Category',        
+    ],
     //===================End Master Module ===================//
 ];

@@ -402,6 +402,13 @@ return [
                     'slug' => 'godowns.index',
                     'permission' => 'godown.list',
                 ],
+                [
+                    'url' => 'masters/payee-categories',
+                    'name' => 'Payee Categories',
+                    'icon' => 'menu-icon icon-base ti tabler-cash',
+                    'slug' => 'payee-categories.index',
+                    'permission' => 'payee_category.list',
+                ],
 
             ],
 

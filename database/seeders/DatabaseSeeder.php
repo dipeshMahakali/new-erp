@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
             DefaultSaleTypeSeeder::class,
             DefaultPurchaseTypeSeeder::class,
             DefaultTaxCategorySeeder::class,
-
+            DefaultPayeeCategorySeeder::class,
 
         ]);
     }
