@@ -20,7 +20,7 @@ return [
   'user_profile' => [
     'user_details' => 'User Details',
     'full_name' => 'Full Name',
-    'curent_password' => 'Current Password',
+    'current_password' => 'Current Password',
     'new_password' => 'New Password',
     'email' => 'Email Id',
     'role' => 'Role',

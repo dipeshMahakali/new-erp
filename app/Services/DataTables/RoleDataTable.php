@@ -26,13 +26,13 @@ class RoleDataTable
             ->addColumn('deleted_by', function ($row) {
                 return $row->deleter?->name ?? '--';
             })
-            ->addColumn('action', function ($row) {
-                $buttons = $this->actionButtons();
-                return view('components.datatable.action-buttons', [
-                    'row' => $row,
-                    'buttons' => $buttons
-                ])->render();
-            })
+            // ->addColumn('action', function ($row) {
+            //     $buttons = $this->actionButtons();
+            //     return view('components.datatable.action-buttons', [
+            //         'row' => $row,
+            //         'buttons' => $buttons
+            //     ])->render();
+            // })
             ->rawColumns(['action', 'status'])
             ->addIndexColumn()
             ->make(true);

@@ -15,6 +15,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Auth;
+
 
 class RoleController extends Controller
 {
@@ -244,7 +246,16 @@ class RoleController extends Controller
             columns: ['*'],            
             orderBy: 'name'
         );
-
+        $user = Auth::user();
+        // Add permission info for each row
+        $data = $data->map(function ($item) use ($user) {
+            $item->can = [
+                'update' => $user->can('role.update'),
+                'view'   => $user->can('role.view'),
+                'delete' => $user->can('role.delete'),
+            ];
+            return $item;
+        });
         return $this->dataTable->getData($data);
     }
 }

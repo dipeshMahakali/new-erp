@@ -29,12 +29,51 @@ document.addEventListener("DOMContentLoaded", function () {
         className: "text-center",
       },
       {
-        data: "action",
+        data: "action", // we will override this in render
         name: "action",
         orderable: false,
         searchable: false,
         className: "text-center",
-      },
+        render: function (data, type, row) {
+            let buttons = '<div class="d-flex align-items-center justify-content-center gap-1">';
+
+            // Edit button
+            if (!row.deleted_at && row.can.update) {
+                buttons += `<span data-id="${row.id}" 
+                                class="erp-btn-icon btn btn-label-warning btn-icon waves-effect edit-record" 
+                                title="Edit">
+                                <i class="icon-base text-warning ti tabler-edit"></i>
+                            </span>`;
+            }
+
+            // View button
+            if (!row.deleted_at && row.can.view) {
+                buttons += `<span data-id="${row.id}" 
+                                class="erp-btn-icon btn btn-label-primary btn-icon waves-effect view-record" 
+                                title="View">
+                                <i class="icon-base text-primary ti tabler-eye"></i>
+                            </span>`;
+            }
+
+            // Delete / Restore button
+            if (row.deleted_at && row.can.delete) {
+                buttons += `<span data-id="${row.id}" 
+                                class="erp-btn-icon btn btn-text-secondary rounded-pill waves-effect btn-icon restore-record" 
+                                title="Restore">
+                                <i class="icon-base text-success ti tabler-restore"></i>
+                            </span>`;
+            } else if (!row.deleted_at && row.can.delete) {
+                buttons += `<span data-id="${row.id}" 
+                                class="erp-btn-icon btn btn-label-danger btn-icon waves-effect delete-record" 
+                                title="Delete">
+                                <i class="icon-base text-danger ti tabler-trash"></i>
+                            </span>`;
+            }
+
+            buttons += '</div>';
+            return buttons;
+        }
+    },
       { data: "name", name: "name" },
       { data: "created_by", name: "created_by" },
       { data: "updated_by", name: "updated_by" },
