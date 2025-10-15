@@ -36,6 +36,8 @@ use App\Http\Controllers\GodownController;
 use App\Http\Controllers\GodownExportController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\PayeeCategoryExportController;
+use App\Http\Controllers\TdsCategoryController;
+use App\Http\Controllers\TdsCategoryExportController;
 use App\Models\Godown;
 
 Route::prefix('tax-categories')->as('tax-categories.')->group(function () {
@@ -332,6 +334,21 @@ Route::prefix('payee-categories')->as('payee-categories.')->group(function () {
     // Print and Export
     Route::get('/print', [PayeeCategoryExportController::class, 'print'])->name('print');
     Route::get('/export-excel', [PayeeCategoryExportController::class, 'exportExcel'])->name('export.excel');
+});
+
+Route::prefix('tds-categories')->as('tds-categories.')->group(function () {
+    Route::get('/', [TdsCategoryController::class, 'index'])->name('index');
+    Route::get('/create', [TdsCategoryController::class, 'create'])->name('create');
+    Route::post('/', [TdsCategoryController::class, 'store'])->name('store');
+    Route::get('/{tdsCategory}/edit', [TdsCategoryController::class, 'edit'])->name('edit');
+    Route::put('/{tdsCategory}', [TdsCategoryController::class, 'update'])->name('update');
+    Route::delete('/{tdsCategory}', [TdsCategoryController::class, 'destroy'])->name('destroy');
+    Route::get('/{tdsCategory}/show', [TdsCategoryController::class, 'show'])->name('show');
+    Route::post('/{tdsCategory}/restore', [TdsCategoryController::class, 'restore'])->name('restore');
+    Route::get('/list', [TdsCategoryController::class, 'list'])->name('list');
+    // Print and Export   
+    Route::get('/print', [TdsCategoryExportController::class, 'print'])->name('print');
+    Route::get('/export-excel', [TdsCategoryExportController::class, 'exportExcel'])->name('export.excel');
 });
 
 

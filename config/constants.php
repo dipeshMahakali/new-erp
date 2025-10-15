@@ -209,4 +209,15 @@ return [
         'customer' => 'Customer',
     ],
 
+    'tds_category_types' => [
+        'tds' => 'TDS',
+        'tcs' => 'TCS',
+        'higher' => 'HIGHER',
+    ],
+    'applicable_to' => [
+        'individual' => 'Individual',
+        'both' => 'Both',
+        'company' => 'Company',
+    ],
+
 ];

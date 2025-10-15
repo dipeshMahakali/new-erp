@@ -409,6 +409,13 @@ return [
                     'slug' => 'payee-categories.index',
                     'permission' => 'payee_category.list',
                 ],
+                [
+                    'url' => 'masters/tds-categories',
+                    'name' => 'TDS Categories',
+                    'icon' => 'menu-icon icon-base ti tabler-report-search',
+                    'slug' => 'tds-categories.index',
+                    'permission' => 'tds_category.list',
+                ],
 
             ],
 

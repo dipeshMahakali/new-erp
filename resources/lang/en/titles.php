@@ -178,5 +178,13 @@ return [
     'page_title' => 'User',
   ],
 
+  'tds_category' => [
+    'list' => 'TDS Category List',
+    'add' => 'Add TDS Category',
+    'edit' => 'Edit TDS Category',
+    'view' => 'View TDS Category',
+    'page_title' => 'TDS Category | Master',
+  ],
+
 
 ];

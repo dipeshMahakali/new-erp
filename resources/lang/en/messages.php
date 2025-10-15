@@ -282,4 +282,13 @@ return [
      'has_user_conversion' => 'Cannot delete User as it is associated with User Conversion Master.',
   ],  
 
+
+  'tds_category' => [
+    'exists' => 'TDS Category already exists.',
+    'not_found' => 'TDS Category not found.',
+    'created' => 'TDS Category created successfully.',
+    'updated' => 'TDS Category updated successfully.',
+    'deleted' => 'TDS Category deleted successfully.',
+    'restored' => 'TDS Category restored successfully.',
+  ],
 ];

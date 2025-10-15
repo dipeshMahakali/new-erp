@@ -28,7 +28,7 @@ class PayeeCategoryDataTable
                 $buttons = '<div class="d-flex align-items-center justify-content-center gap-1">';
 
                 // Edit button (only if not deleted and user has permission)
-                if (!$row->deleted_at && auth()->user()->can('unit.update')) {
+                if (!$row->deleted_at && auth()->user()->can('payee_category.update')) {
                     $buttons .= '<span data-uuid="' . $row->uuid . '"
                                     class="erp-btn-icon btn btn-label-warning btn-icon waves-effect edit-record"
                                     title="Edit">
@@ -37,7 +37,7 @@ class PayeeCategoryDataTable
                 }
 
                 // View button (optional permission)
-                if (!$row->deleted_at && auth()->user()->can('unit.view')) {
+                if (!$row->deleted_at && auth()->user()->can('payee_category.view')) {
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                 class="erp-btn-icon btn btn-label-primary btn-icon waves-effect view-record"
                                 title="View">
@@ -46,14 +46,14 @@ class PayeeCategoryDataTable
                 }
 
                 // Delete or Restore button
-                if ($row->deleted_at && auth()->user()->can('unit.delete')) {
+                if ($row->deleted_at && auth()->user()->can('payee_category.delete')) {
                     // Soft-deleted → show Restore button
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                     class="erp-btn-icon btn btn-text-secondary rounded-pill waves-effect btn-icon restore-record"
                                     title="Restore">
                                 <i class="icon-base text-success ti tabler-restore"></i>
                              </span>';
-                } elseif (!$row->deleted_at && auth()->user()->can('unit.delete')) {
+                } elseif (!$row->deleted_at && auth()->user()->can('payee_category.delete')) {
                     // Active → show Delete button
                     $buttons .= '<span data-uuid="' . $row->uuid . '" 
                                     class="erp-btn-icon btn btn-label-danger btn-icon waves-effect delete-record"

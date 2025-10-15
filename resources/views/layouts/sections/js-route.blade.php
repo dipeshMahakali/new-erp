@@ -146,3 +146,8 @@ $fiscalYearEnd = session('financial_year_end');
 @if (Route::is('users.*'))
     @include('_partials.routes.users')
 @endif
+
+<!-- TDS Category -->
+@if (Route::is('tds-categories.*'))
+    @include('_partials.routes.tds-categories')
+@endif

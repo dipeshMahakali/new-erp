@@ -23,9 +23,9 @@ class PayeeCategory extends BaseMaster
         return 'uuid';
     }
 
-    // public function company()
-    // {
-    //     return $this->belongsTo(Company::class);
-    // }
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
 
 }
