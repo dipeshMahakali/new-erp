@@ -27,7 +27,7 @@
     ]">
     <x-form id="user_form" autocomplete="off">
     {{-- Hidden Inputs --}}
-    <x-input type="hidden" name="id" id="id" :data="$data" value="{{ $modalData['id'] ?? '' }}" />
+    <x-input type="hidden" name="uuid" id="uuid" :data="$data" value="{{ $modalData['uuid'] ?? '' }}" />
     <x-input type="hidden" name="form_mode" id="form_mode" :data="$data" value="{{ $formMode }}" />
 
     <!-- User Details -->
@@ -59,13 +59,43 @@
                     :placeholder="__('placeholders.user.username')" 
                     :data="$data" data-key="username" :form-mode="$formMode" />
             </x-form-field-wrapper>
-
+                @if ($formMode === 'create' || $formMode === 'view')
             <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.user.password')" :required="true">
                 <x-input type="password" name="password" id="password"
                     :placeholder="__('placeholders.user.password')" 
-                    :form-mode="$formMode" />
+                    :data="$data" :form-mode="$formMode" />
             </x-form-field-wrapper>
+            @endif
         </div>
+
+    <div class="row">
+
+            <!-- Status -->
+        @if ($formMode === 'edit' || $formMode === 'view')
+            <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.user.status')" :required="true">
+                <input type="hidden" name="status" value="0">
+                <label class="switch switch-primary">
+                    <input 
+                        type="checkbox" 
+                        name="status" 
+                        id="status"
+                        class="switch-input" 
+                        value="1" 
+                        {{ old('status', $data->status ?? false) ? 'checked' : '' }}
+                    />
+                    <span class="switch-toggle-slider">
+                        <span class="switch-on">
+                            <i class="icon-base ti tabler-check"></i>
+                        </span>
+                        <span class="switch-off">
+                            <i class="icon-base ti tabler-x"></i>
+                        </span>
+                    </span>
+                </label>
+            </x-form-field-wrapper>
+        @endif
+    </div>
+
     </x-form-fieldset>
 </x-form>
 </x-modal>
@@ -114,8 +144,9 @@
                 console.log("formData", formData);
 
 
-                let id = $('#id').val();  
-                let url = formMode === 'create' ? userStore : userUpdate(id);
+                let uuid= $('#uuid').val(); 
+                
+                let url = formMode === 'create' ? userStore : userUpdate(uuid);
                 let method = formMode === 'create' ? 'POST' : 'PUT';
 
                 $.ajax({

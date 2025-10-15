@@ -58,80 +58,80 @@ class UserController extends Controller
         ]);
     }
 
-     /** Load View Modal */
+    /** Load View Modal */
     public function show(Request $request, User $user): JsonResponse
     {
-       if (!$request->ajax()) {
+        if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $modalData = [
-            'title'     => __('titles.user.view'),
-            'uuid'      => null,
-            'data'      => $user,
+            'title' => __('titles.user.view'),
+            'uuid' => null,
+            'data' => $user,
             'form_mode' => 'view',
         ];
 
-        return AjaxResponse::success(message:__('messages.modal.load_success'),data: [
+        return AjaxResponse::success(message: __('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-user', compact('modalData'))->render(),
         ]);
     }
 
-   
-   /** Store */
+
+    /** Store */
     public function store(StoreUserRequest $request): JsonResponse
     {
         try {
             $validated = $request->validated();
-            $user = $this->repository->create($validated);
             // $validated['uuid'] = (string) Str::uuid();
+            $user = $this->repository->create($validated);
 
 
-            return AjaxResponse::success(message: __('messages.user.created'),data: $user);
+            return AjaxResponse::success(message: __('messages.user.created'), data: $user);
         } catch (Exception $e) {
-            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'), errors: $e->getMessage());
         }
     }
 
-        /** Load Edit Modal */
+    /** Load Edit Modal */
     public function edit(Request $request, User $user): JsonResponse
     {
-       if (!$request->ajax()) {
+        if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
         $modalData = [
-            'title'     => __('titles.user.edit'),
-            'id'      => $user->id,
-            'data'      => $user,
+            'title' => __('titles.user.edit'),
+            'uuid' => $user->uuid,
+            'data' => $user,
             'form_mode' => 'edit',
         ];
 
-        return AjaxResponse::success(message:__('messages.modal.load_success'),data: [
+        // dd($modalData);
+
+        return AjaxResponse::success(message: __('messages.modal.load_success'), data: [
             'html' => view('_partials._modals.master.modal-user', compact('modalData'))->render(),
         ]);
     }
 
-     /** Update */
-    public function update(UpdateUserRequest $request, User $user): JsonResponse
+    /** Update */
+    public function update(UpdateUserRequest $request , User $user): JsonResponse
     {
-        
+   
         try {
             $validated = $request->validated();
-            
             $updated = $this->repository->update($user, $validated);
 
-            return AjaxResponse::success(message: __('messages.user.updated'),data: $updated);
+            return AjaxResponse::success(message: __('messages.user.updated'), data: $updated);
         } catch (Exception $e) {
-            return AjaxResponse::error(message:__('messages.common.unexpected_error'),errors: $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'), errors: $e->getMessage());
         }
-        
     }
 
-          /** Delete */
+    /** Delete */
     public function destroy(Request $request, User $user): JsonResponse
     {
-       if (!$request->ajax()) {
+        if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
@@ -140,14 +140,14 @@ class UserController extends Controller
             $this->repository->delete($user);
             return AjaxResponse::success(message: __('messages.user.deleted'));
         } catch (Exception $e) {
-            return AjaxResponse::error(message: __('messages.common.unexpected_error'),errors: $e->getMessage());
+            return AjaxResponse::error(message: __('messages.common.unexpected_error'), errors: $e->getMessage());
         }
     }
 
-     /** Restore */
+    /** Restore */
     public function restore(Request $request, string $uuid): JsonResponse
     {
-       if (!$request->ajax()) {
+        if (!$request->ajax()) {
             return AjaxResponse::error(message: __('messages.request.type'));
         }
 
@@ -160,10 +160,10 @@ class UserController extends Controller
     }
 
     /** List (DataTable) */
-      public function list(): JsonResponse
+    public function list(): JsonResponse
     {
         $data = $this->repository->all(
-            columns: ['*'],            
+            columns: ['*'],
             orderBy: 'name'
         );
 

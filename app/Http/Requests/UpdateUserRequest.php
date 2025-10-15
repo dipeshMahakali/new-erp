@@ -33,7 +33,7 @@ class UpdateUserRequest extends FormRequest
 
                     ->ignore($user->uuid, 'uuid'),
             ],
-            // 'uuid' => 'required',
+            'uuid' => 'required',
 
             'email' => [
                 'required',
@@ -48,13 +48,13 @@ class UpdateUserRequest extends FormRequest
                 'max:255',
             ],
 
-            'password' => [
-                'required',
-                'string',
-                'min:8',
-            ],
+            // 'password' => [
+            //     'required',
+            //     'string',
+            //     'min:8',
+            // ],
+            'status'    => ['boolean'],
 
-             'phone_number' => ['nullable', 'string', 'max:20'],
         ];
     }
 }

@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
-    user_table: ["80px", "120px", "240px", "180px"],
+    user_table: ["80px", "120px", "240px", "210px"],
   };
 
   injectDataTableCSS(tableConfigs);
@@ -58,12 +58,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Edit Record
   $(document).on("click", ".edit-record", function () {
-    const id = $(this).data("id");    
-    if (!id)
+    const uuid = $(this).data("uuid");    
+    if (!uuid)
       return notyf.open({ type: "warning", message: "Oops! ID missing" });
 
     let param = {
-      route: userEdit(id),
+      route: userEdit(uuid),
       section: section,
       modal: modal,
     };
@@ -74,22 +74,22 @@ document.addEventListener("DOMContentLoaded", function () {
   // Delete Record
   $(document).on("click", ".delete-record", function (e) {
     e.preventDefault();
-    const id = $(this).data("id");    
-    if (!id)
+    const uuid = $(this).data("uuid");    
+    if (!uuid)
       return notyf.open({ type: "warning", message: "Oops! ID missing" });
 
-    let param = { route: userDestroy(id), table: userTable };
+    let param = { route: userDestroy(uuid), table: userTable };
     deleteRecord(param);
   });
 
   // View Record
   $(document).on("click", ".view-record", function () {
-    const id = $(this).data("id");
-    if (!id)
+    const uuid = $(this).data("uuid");
+    if (!uuid)
       return notyf.open({ type: "warning", message: "Oops! ID missing" });
 
     let param = {
-      route: userView(id),
+      route: userView(uuid),
       section: section,
       modal: modal,
       form: form,
@@ -100,13 +100,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Restore Record
   $(document).on("click", ".restore-record", function () {
-    const id = $(this).data("id");
-    if (!id)
+    const uuid = $(this).data("uuid");
+    if (!uuid)
       return notyf.open({ type: "warning", message: "Oops! ID missing" });
 
-    let param = { route: userRestore(id), table: userTable };
+    let param = { route: userRestore(uuid), table: userTable };
 
     restoreRecord(param);
+  });
+
+  userTable.on('draw', function () {
+    // Re-activate Bootstrap tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
   });
 
 });
