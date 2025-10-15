@@ -9,6 +9,7 @@ use App\Http\Controllers\DairyAnalysisController;
 use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\UserController;
 
 // Route::get('/session-status', function () {
 //     return response()->json([
@@ -94,6 +95,17 @@ Route::middleware('auth')->group(
    }
 );
 
+Route::prefix('users')->as('users.')->group(function () {
+            Route::get('/', [UserController::class, 'index'])->name('index');
+         Route::get('/create', [UserController::class, 'create'])->name('create');
+         Route::post('/', [UserController::class, 'store'])->name('store');
+         Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit');
+         Route::put('/{user}/update', [UserController::class, 'update'])->name('update');
+         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
+         Route::get('/{user}/show', [UserController::class, 'show'])->name('show');
+         Route::post('/{user}/restore', [UserController::class, 'restore'])->name('restore');
+         Route::get('/list', [UserController::class, 'list'])->name('list');
+      });   
 
 Route::fallback(function () {
    return response()->view('errors.404', [], 404);

@@ -271,4 +271,15 @@ return [
     'deleted' => 'Payee Category deleted successfully.',
     'restored' => 'Payee Category restored successfully.',
   ],
+  'user' => [
+    'exists' => 'User already exists.',
+    'not_found' => 'User not found.', 
+    'created' => 'User created successfully.',
+    'updated' => 'User updated successfully.',
+    'deleted' => 'User deleted successfully.',
+    'restored' => 'User restored successfully.',
+    'delete_error' => 'Cannot delete User as it is associated with other records.',
+     'has_user_conversion' => 'Cannot delete User as it is associated with User Conversion Master.',
+  ],  
+
 ];

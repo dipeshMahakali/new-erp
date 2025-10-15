@@ -141,4 +141,7 @@ $fiscalYearEnd = session('financial_year_end');
 <!-- Payee Category -->
 @if (Route::is('payee-categories.*'))
     @include('_partials.routes.payee-categories')
+<!-- Users -->
+@if (Route::is('users.*'))
+    @include('_partials.routes.users')
 @endif

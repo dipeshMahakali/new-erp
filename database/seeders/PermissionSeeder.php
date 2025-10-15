@@ -16,7 +16,7 @@ class PermissionSeeder extends Seeder
 
         $modules = [
             'role' => ['list', 'view', 'create', 'update', 'delete'],
-            'user' => ['list', 'view', 'create', 'update', 'delete'],
+            'user' => ['list', 'view', 'create', 'update'],
             'tax_category' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
             'account_group' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],
             'account' => ['list', 'view', 'create', 'update', 'delete', 'restore', 'forceDelete', 'export', 'print'],

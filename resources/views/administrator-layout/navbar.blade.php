@@ -15,6 +15,16 @@
                 {{-- <li class="nav-item">
                     <a class="nav-link active" href="#"> <i class="fas fa-plus-circle"></i></i>Select Company</a>
                 </li> --}}
+                <li class="nav-item dropdown me-1">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-user me-2"></i>User
+                        </a>
+                        <ul class="dropdown-menu">
+                            @can('user.list')
+                                <li><a class="dropdown-item" href="{{ route('users.index') }}"><i class="fa-solid fa-users me-2"></i>User List</a></li>
+                            @endcan
+                        </ul>
+                </li>
                 @canany(['role.list'])
                     <li class="nav-item dropdown me-1">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
@@ -37,7 +47,7 @@
                 <form method="POST" id="logout-form" action="{{ route("logout") }}">
                     @csrf
                 </form>
-                
+
             </ul>
         </div>
     </div>

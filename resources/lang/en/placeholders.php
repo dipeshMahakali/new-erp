@@ -256,5 +256,12 @@ return [
     'payee_category' => [        
         'payee_category' => 'Enter Payee Category',        
     ],
+    'user' => [
+        'name' => 'Enter User Name',
+        'email' => 'Enter Email',
+        'username' => 'Enter Username',
+        'password' => 'Enter Password',
+    ],
+
     //===================End Master Module ===================//
 ];
