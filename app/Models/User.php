@@ -25,8 +25,14 @@ class User extends Authenticatable
         'email',
         'password',
         'username',
+        'status',
         
     ];
+
+    public function getRouteKeyName(): string
+    {
+        return 'uuid';
+    }
 
     /**
      * The attributes that should be hidden for serialization.
