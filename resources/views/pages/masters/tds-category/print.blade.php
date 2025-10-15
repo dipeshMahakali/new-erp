@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <title>TDS Category — Print</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    @vite(['resources/assets/vendor/scss/core.scss','resources/assets/vendor/js/bootstrap.js'])
+    @vite(['resources/assets/vendor/scss/core.scss', 'resources/assets/vendor/js/bootstrap.js'])
     <style>
         body {
             font-family: 'Public Sans', sans-serif;
@@ -142,6 +142,15 @@
                 width: 100%;
                 border-collapse: collapse;
             }
+            .report-company,
+            .report-subtitle,
+            .report-title {
+                margin: 0 !important;
+                /* kill default margins in print */
+                padding: 0 !important;
+                line-height: 1.1 !important;
+                /* tighter line spacing */
+            }
         }
         @page {
     margin: 10mm; /* Or any value */
@@ -183,8 +192,8 @@ $otherPageRows = 38
             <tbody>
                 @forelse($table['body'] as $row)
                 @php
-                $rowCountOnPage++;
-                $currentPageLimit = $page === 1 ? $firstPageRows : $otherPageRows;
+    $rowCountOnPage++;
+    $currentPageLimit = $page === 1 ? $firstPageRows : $otherPageRows;
                 @endphp
 
                 <tr>
@@ -198,8 +207,8 @@ $otherPageRows = 38
                 {{-- Page break --}}
                 @if ($rowCountOnPage >= $currentPageLimit && !$loop->last)
                 @php
-                $page++;
-                $rowCountOnPage = 0; // reset counter for new page
+        $page++;
+        $rowCountOnPage = 0; // reset counter for new page
                 @endphp
 
             </tbody>

@@ -30,7 +30,12 @@ class TdsCategoryExport implements FromView, WithEvents
     {
         $rows = $this->tdsCategory->map(function ($tdsCate) {
             return [
-                $tdsCate->category_name,               
+                $tdsCate->category_name,
+                $tdsCate->section,
+                $tdsCate->rate,
+                $tdsCate->applicable_to,
+                $tdsCate->type,
+                $tdsCate->description,               
             ];
         });
 
@@ -72,12 +77,14 @@ class TdsCategoryExport implements FromView, WithEvents
                 for ($i = 1; $i <= $totalColumn; $i++) {
                     $columnLetter = Coordinate::stringFromColumnIndex($i);
 
-                    if (in_array($columnLetter, ['A', 'B'])) {
-                        $widths[$i] = 45;
-                    } elseif (in_array($columnLetter, ['C'])) {
+                    if (in_array($columnLetter, ['A'])) {
                         $widths[$i] = 25;
-                    } else {
-                        $widths[$i] = 20; // default width for others
+                    } elseif (in_array($columnLetter, ['B', 'C', 'E'])) {
+                        $widths[$i] = 15;
+                    } elseif (in_array($columnLetter, ['F'])) {
+                        $widths[$i] = 60;
+                    } elseif (in_array($columnLetter, ['D'])) {
+                        $widths[$i] = 30; 
                     }
                 }
 

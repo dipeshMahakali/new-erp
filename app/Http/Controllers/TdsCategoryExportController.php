@@ -139,7 +139,7 @@ class TdsCategoryExportController extends Controller
             orderBy: 'category_name'
         );
 
-        $headings = ['Category Name', ' Section', 'Rate', 'Applicable To Company / Individual'];
+        $headings = ['Category Name', ' Section', 'Rate', 'Applicable To Company / Individual' , 'Type', 'Description'];
 
 
         $directory = 'master_reports';

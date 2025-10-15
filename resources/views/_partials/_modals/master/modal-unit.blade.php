@@ -1,6 +1,6 @@
 @php
-    $data = $modalData['data'] ?? null;
-    $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
+$data = $modalData['data'] ?? null;
+$formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 @endphp
 
 <!-- Modal Start -->
@@ -77,6 +77,7 @@
             fields: {
                 name: { validators: { notEmpty: { message: 'Please enter Unit Name' } } },
                 print_name: { validators: { notEmpty: { message: 'Please enter Unit Print Name' } } },
+                uqc: { validators: { notEmpty: { message: 'Please enter UQC Name' } } },
             },
             plugins: {
                 trigger: new FormValidation.plugins.Trigger(),

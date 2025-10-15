@@ -48,8 +48,8 @@ document.addEventListener('DOMContentLoaded', function () {
       "220px",  //action
       "250px",  //category_name
       "100px",  //section
-      "80px",  //rate      
-      "180px",  //applicable_to
+      "80px",   //rate      
+      "190px",  //applicable_to
       "120px",  //status
       "150px",  //created_by
       "150px",  //updated_by
@@ -121,5 +121,14 @@ document.addEventListener('DOMContentLoaded', function () {
   $(document).on('click', '#export_xlsx_btn', function () {
     const format = $(this).data('format');
     XlsxReport(tdsCategoryExportExcel, { format: format });
+  });
+  tdsCategoryTable.on("draw", function () {
+    // Re-activate Bootstrap tooltips
+    const tooltipTriggerList = [].slice.call(
+      document.querySelectorAll('[data-bs-toggle="tooltip"]')
+    );
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
   });
 });
