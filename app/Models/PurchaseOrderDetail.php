@@ -31,4 +31,15 @@ class PurchaseOrderDetail extends Model
           'is_closed',
           'remarks'
      ];
+
+     public function purchaseOrder()
+     {
+         return $this->belongsTo(PurchaseOrder::class, 'purchase_order_id', 'id');
+     }
+
+
+     public function item() { return $this->belongsTo(Item::class, 'item_id'); }
+     public function unit() { return $this->belongsTo(Unit::class, 'unit_id'); }
+     public function condition() { return $this->belongsTo(Condition::class, 'condition_id'); }
+     
 }

@@ -66,7 +66,7 @@ Route::middleware('auth')->group(
                Route::get('/', [PurchaseOrderController::class, 'index'])->name('index');
                Route::get('/create', [PurchaseOrderController::class, 'create'])->name('create');
                Route::post('/', [PurchaseOrderController::class, 'store'])->name('store');
-               // Route::get('/{purchaseOrder}/edit', [PurchaseOrderController::class, 'edit'])->name('edit');
+               Route::get('/edit/{purchaseOrder?}', [PurchaseOrderController::class, 'edit'])->name('edit');
                // Route::put('/{purchaseOrder}', [PurchaseOrderController::class, 'update'])->name('update');
                // Route::delete('/{purchaseOrder}', [PurchaseOrderController::class, 'destroy'])->name('destroy');
                // Route::get('/{purchaseOrder}/show', [PurchaseOrderController::class, 'show'])->name('show');

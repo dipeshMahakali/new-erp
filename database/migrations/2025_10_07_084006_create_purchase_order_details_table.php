@@ -18,7 +18,7 @@ return new class extends Migration
             // Item information
             $table->foreignId('item_id')->constrained()->onDelete('cascade');
             // $table->string('item_name')->nullable();
-            // $table->string('unit_name')->nullable();
+            $table->string('unit_id')->nullable();
             // $table->string('hsn_sac_code', 20)->nullable();
 
             $table->foreignId('condition_id')->nullable()->constrained()->onDelete('cascade');

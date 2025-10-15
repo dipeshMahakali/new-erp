@@ -46,4 +46,34 @@ class PurchaseOrder extends Model
     {
         return $this->belongsTo(User::class, 'deleted_by');
     }
+
+    public function account()
+    {
+        return $this->belongsTo(Account::class, 'account_id', 'id');
+
+    }
+
+    public function broker()
+    {
+        return $this->belongsTo(Account::class, 'broker_id', 'id');
+
+    }
+
+    public function destination()
+    {
+        return $this->belongsTo(Destination::class, 'destination_id', 'id');
+
+    }
+
+    public function items()
+    {
+        return $this->hasManyThrough(
+            Item::class,
+            PurchaseOrderDetail::class,
+            'purchase_order_id', // FK on details table
+            'id',               // PK on items table
+            'id',               // PK on purchase_orders
+            'item_id'           // FK on details table
+        );
+    }
 }

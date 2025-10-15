@@ -234,7 +234,7 @@
             <div
                 class="voucher-toolbar d-flex justify-content-between align-items-center px-3 py-2 shadow-sm rounded-3 position-relative">
                 <div>
-                    <a href="" class="btn btn-sm btn-light"> 
+                    <a href="{{ route('purchase-orders.edit') }}" class="btn btn-sm btn-light"> 
                         <i class="fas fa-edit me-2"></i>
                          Edit </a>
                 </div>

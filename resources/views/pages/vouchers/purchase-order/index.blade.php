@@ -205,7 +205,7 @@ input[type="checkbox"]:indeterminate {
                     <th class="text-start ps-0">Broker Name</th>
                     <th class="text-start ps-0">Contract No.</th>
                     <th class="text-start ps-0">Item</th>
-                    <th class="text-start ps-0">Unit</th>
+                    {{-- <th class="text-start ps-0">Unit</th> --}}
                     <th class="text-start ps-0">Destination</th>
                     <th>Order Qty.</th>
                     <th>Rec. Qty.</th>
@@ -220,18 +220,18 @@ input[type="checkbox"]:indeterminate {
                     <td></td>
                 </tr>
                 <tr>
-                    @for ($i =0 ; $i <10 ; $i++)
+                    @for ($i =0 ; $i <9 ; $i++)
                         <th></th>  
                     @endfor
                     <th>Total</th>  
                     <th class="fw-semibold bg-info-subtle p-2">
-                        <div id="total_order_qty" class="me-4">0.000</div>
+                        <div id="total_order_qty">0.000</div>
                     </th>
                     <th class="fw-semibold bg-info-subtle p-2">
-                        <div id="total_rec_qty" class="me-4">0.000</div>
+                        <div id="total_rec_qty">0.000</div>
                     </th>
                     <th class="fw-semibold bg-info-subtle p-2">
-                        <div id="total_rem_qty" class="me-4">0.000</div>
+                        <div id="total_rem_qty">0.000</div>
                     </th>
                     @for ($i =0 ; $i <3 ; $i++)
                         <th></th>  

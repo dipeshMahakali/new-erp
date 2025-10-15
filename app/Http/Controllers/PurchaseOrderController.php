@@ -132,9 +132,27 @@ class PurchaseOrderController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(PurchaseOrder $purchaseOrder)
+    public function edit(Request $request, ?PurchaseOrder $purchaseOrder = null): View|JsonResponse
     {
-        //
+        if ($request->ajax() && $request->has('order_id')) {
+            $order = PurchaseOrder::with('details.item')->find($request->order_id);
+            return AjaxResponse::success(
+                message: __('messages.purchase_order.created'),
+                data: $order
+            );
+        }
+        $masterData = $this->masterService->purchaseOrderMasterData($this->companyId);
+        $orderSerials = $this->service->getOrdersSerial(companyId: $this->companyId,financialYearId: $this->financialYearId);
+
+        $purchaseOrders = $masterData['suppliers'];
+        $suppliers      = $masterData['suppliers'];
+        $brokers        = $masterData['brokers'];
+        $conditions     = $masterData['conditions'];
+        $items          = $masterData['items'];
+        $destinations   = $masterData['destinations'];
+    
+        
+        return view('pages.vouchers.purchase-order.edit', compact('orderSerials','suppliers', 'brokers','conditions','items','destinations','orderSerials'));
     }
 
     /**

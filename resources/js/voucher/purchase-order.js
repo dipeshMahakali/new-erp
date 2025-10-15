@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  const select2FieldIds = ['broker_id', 'account_id', 'destination_id'];
+  const select2FieldIds = ['broker_id', 'account_id', 'destination_id','order_serial'];
   const select2FieldClasses = ['item_id', 'condition_id'];
 
   initializeSelect2Fields(select2FieldIds, '#');

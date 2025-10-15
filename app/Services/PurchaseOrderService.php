@@ -6,25 +6,24 @@ use App\DTOs\PurchaseOrderNumberDTO;
 use App\Helpers\TaxHelper;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderDetail;
-use App\Models\VoucherType;
 use App\Repositories\PurchaseOrderRepository;
-use App\Services\DataTables\PurchaseOrderDataTable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Yajra\DataTables\Facades\DataTables;
 
 class PurchaseOrderService
 {
     protected VoucherService $voucherService;
     protected PurchaseOrderRepository $purchaseOrderRepo;
     protected LookupService $lookupService;
-    protected PurchaseOrderDataTable $dataTable;
 
-    public function __construct(VoucherService $voucherService, PurchaseOrderRepository $purchaseOrderRepo, LookupService $lookupService, PurchaseOrderDataTable $dataTable)
+    public function __construct(VoucherService $voucherService, PurchaseOrderRepository $purchaseOrderRepo, LookupService $lookupService)
     {
         $this->voucherService = $voucherService;
         $this->lookupService = $lookupService;
         $this->purchaseOrderRepo = $purchaseOrderRepo;
-        $this->dataTable  = $dataTable;
+        
     }
 
     public function getNextVoucherNumber(int $companyId, int $financialYearId): PurchaseOrderNumberDTO
@@ -32,11 +31,11 @@ class PurchaseOrderService
         $lastSerial = $this->purchaseOrderRepo->getNextVoucherSerial($companyId, $financialYearId);
 
         $nextSerial = $lastSerial + 1;
-        
+
         $prefix = 'PO';
 
         $financialYearName = session('financial_year_name') ?? now()->format('Y');
-        
+
         $year = str_replace(['-', ' ', 'FY'], '', $financialYearName);
 
         if (strlen($year) > 4) {
@@ -68,10 +67,10 @@ class PurchaseOrderService
     }
 
 
-    public function prepareOrderData($data, $companyId, $financialYearId) : array
+    public function prepareOrderData($data, $companyId, $financialYearId): array
     {
         $accountDetail  =  $this->lookupService->getAccount($companyId, $data['account_id']);
-        
+
         $orderInfo = $this->getNextVoucherNumber(companyId: $companyId, financialYearId: $financialYearId);
 
         $grandTotal      = 0;
@@ -122,12 +121,12 @@ class PurchaseOrderService
             }
 
             $taxDetails = TaxHelper::calculateInclusiveRate(
-                rate        : $item['rate'],
-                cgstPercent : $cgstPercent,
-                sgstPercent : $sgstPercent,
-                igstPercent : $igstPercent,
-                accountType : $accountType,
-                quantity    : $item['quantity'],
+                rate: $item['rate'],
+                cgstPercent: $cgstPercent,
+                sgstPercent: $sgstPercent,
+                igstPercent: $igstPercent,
+                accountType: $accountType,
+                quantity: $item['quantity'],
             );
 
             $orderItems[] = [
@@ -154,7 +153,7 @@ class PurchaseOrderService
                 'net_amount'        =>  $taxDetails['total_amount'],
             ];
 
-            
+
 
             $grandTotal    += $taxDetails['total_amount'];
             $totalTax      += $taxDetails['tax_amount'];
@@ -201,57 +200,66 @@ class PurchaseOrderService
         });
     }
 
-    public function list(int $companyId,int $financialYearId, Request $request)
+    public function list(int $companyId, int $financialYearId, Request $request)
     {
-        $filters = request()->only([
-            'po_id', 
-            'account_id', 
-            'broker_id', 
-            'item_id', 
-            'destination_id'
-        ]);
+        $filters = $request->only(['po_id','account_id','broker_id','item_id','destination_id']);
+        $mainSelect = ['id','order_serial','account_id','broker_id','destination_id','contract_number','order_date','due_date','status','updated_by','created_by'];
+        $detailsSelect = ['purchase_order_id','item_id','ordered_qty','received_qty','remaining_qty','rate','inclusive_rate'];
+        $query = $this->getFilteredQuery($companyId, $financialYearId, $filters, $mainSelect, $detailsSelect);
         
-        $data = $this->purchaseOrderRepo->query()
+        $user = Auth::user();
+
+        return DataTables::of($query)
+            ->addColumn('can', function () use ($user) {
+                /** @var \App\Models\User $user */
+                return [
+                    'update' => $user->can('purchase_order.update'),
+                    'view'   => $user->can('purchase_order.view'),
+                    'delete' => $user->can('purchase_order.delete'),
+                ];
+            })
+        ->make(true);
+    }
+    
+
+    public function getOrdersSerial($companyId, $financialYearId)
+    {
+        return $this->purchaseOrderRepo->query()->where(['company_id' =>  $companyId, 'financial_year_id' => $financialYearId])->get(['order_serial', 'id']);
+    }
+
+    public function getFilteredQuery(
+        int $companyId,
+        int $financialYearId,
+        array $filters,
+        array $mainSelect = ['*'],
+        array $detailsSelect = ['*'] 
+    )
+    {
+        return $this->purchaseOrderRepo->query()
             ->with([
                 'creator:id,name',
                 'updater:id,name',
-                'details' // relation to filter item
+                'deleter:id,name',
+                'account:id,name,city',
+                'broker:id,name,city',
+                'destination:id,name',
+                'details' => function ($q) use ($detailsSelect) {
+                    $q->select($detailsSelect);
+                },
+                'details.item:id,name,unit_id',
+                'details.unit:id,name',
+                'details.condition:id,name'
             ])
             ->where([
                 'company_id' => $companyId,
                 'financial_year_id' => $financialYearId
             ])
-            // Filter by PO number
-            ->when(!empty($filters['po_id']), function ($query) use ($filters) {
-                $query->where('id', $filters['po_id']);
-            })
-            // Filter by Account
-            ->when(!empty($filters['account_id']), function ($query) use ($filters) {
-                $query->where('account_id', $filters['account_id']);
-            })
-            // Filter by Broker
-            ->when(!empty($filters['broker_id']), function ($query) use ($filters) {
-                $query->where('broker_id', $filters['broker_id']);
-            })
-            // Filter by Destination
-            ->when(!empty($filters['destination_id']), function ($query) use ($filters) {
-                $query->where('destination_id', $filters['destination_id']);
-            })
-            // Filter by Item ID in details (one-to-many)
-            ->when(!empty($filters['item_id']), function ($query) use ($filters) {
-                $query->whereHas('details', function ($q) use ($filters) {
-                    $q->where('item_id', $filters['item_id']);
-                });
-            })
-            ->get();
-        
-
-        return $this->dataTable->getData($data);
-
-    }
-
-    public function getOrdersSerial($companyId, $financialYearId)
-    {
-        return $this->purchaseOrderRepo->query()->where(['company_id' =>  $companyId, 'financial_year_id'=> $financialYearId])->get(['order_serial', 'id']);
+            ->when(!empty($filters['po_id']), fn($q) => $q->where('id', $filters['po_id']))
+            ->when(!empty($filters['account_id']), fn($q) => $q->where('account_id', $filters['account_id']))
+            ->when(!empty($filters['broker_id']), fn($q) => $q->where('broker_id', $filters['broker_id']))
+            ->when(!empty($filters['destination_id']), fn($q) => $q->where('destination_id', $filters['destination_id']))
+            ->when(!empty($filters['item_id']), fn($q) => $q->whereHas('details', fn($d) => $d->where('item_id', $filters['item_id'])))
+            ->when(!empty($filters['condition_id']), fn($q) => $q->whereHas('details', fn($d) => $d->where('condition_id', $filters['condition_id'])))
+            ->select($mainSelect);
     }
 }
