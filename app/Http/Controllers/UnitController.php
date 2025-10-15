@@ -109,7 +109,7 @@ class UnitController extends Controller
         }
 
         $modalData = [
-            'title'     => __('titles.tax_category.edit'),
+            'title'     => __('titles.unit.edit'),
             'uuid'      => $unit->uuid,
             'data'      => $unit,
             'form_mode' => 'edit',

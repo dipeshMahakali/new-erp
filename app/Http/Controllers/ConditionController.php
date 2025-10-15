@@ -118,7 +118,7 @@ class ConditionController extends Controller
         }
 
         $modalData = [
-            'title'     => __('titles.tax_category.edit'),
+            'title'     => __('titles.condition.edit'),
             'uuid'      => $condition->uuid,
             'data'      => $condition,
             'form_mode' => 'edit',

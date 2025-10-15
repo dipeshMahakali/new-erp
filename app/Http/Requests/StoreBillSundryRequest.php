@@ -39,7 +39,7 @@ class StoreBillSundryRequest extends FormRequest
                 'max:255',
             ],
             'bill_sundry_type' => ['required', Rule::in(BillSundry::BILL_SUNDRY_TYPE)],
-            'default_value' => 'nullable|numeric',
+            'default_value' => 'required|numeric',
             'bill_sundry_amount_round_off' => ['required', Rule::in(BillSundry::BILL_SUNDRY_AMOUNT_ROUND_OFF)],
             'uuid' => 'required|uuid|unique:bill_sundries,uuid',
             'purchase_adjust_in_amount' => ['required', Rule::in(BillSundry::PURCHASE_ADJUST_IN_AMOUNT)],

@@ -314,6 +314,7 @@ $hideSection = array_keys(array_filter($hideSectionArray, fn($v) => $v === true)
                 name: { validators: { notEmpty: { message: 'Please enter name' } } },
                 print_name: { validators: { notEmpty: { message: 'Please enter Print name' } } },
                 bill_sundry_type : { validators: { notEmpty: { message: 'Please select bill sundry type' } } },
+                default_value:{validators:{notEmpty:{message:'Please enter default value'}}},
                 bill_sundry_amount_round_off : { validators: { notEmpty: { message: 'Please select Round off Yes/No' } } },
                 bill_sundry_nature: { validators: { notEmpty: { message: 'Please select bill sundry nature' } } },
 

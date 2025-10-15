@@ -118,7 +118,7 @@ class UnitConversionController extends Controller
         $units = $this->commonRepository->getUnits($this->companyId,['name','id']);
 
         $modalData = [
-            'title'     => __('titles.tax_category.edit'),
+            'title'     => __('titles.unit_conversion.edit'),
             'uuid'      => $unitConversion->uuid,
             'data'      => $unitConversion,
              'units'     => $units,
