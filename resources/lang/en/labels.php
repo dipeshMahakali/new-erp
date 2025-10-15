@@ -341,4 +341,16 @@ return [
     'payee_category_details' => 'Category',
     'name' => 'Payee Category',
   ],
+  'user' => [
+    'user_details' => 'User Details',
+    'name' => 'Name',
+    'email' => 'Email',
+    'username' => 'User Name',
+    'role' => 'Role',
+    'password' => 'Password',
+    'confirm_password' => 'Confirm Password',
+    'phone_number' => 'Phone Number',
+    'profile_picture' => 'Profile Picture',
+    'status' => 'Status',
+  ],
 ];

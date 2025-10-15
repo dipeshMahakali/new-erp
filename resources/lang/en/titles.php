@@ -170,6 +170,13 @@ return [
     'view' => 'View Payee Category',
     'page_title' => 'Payee Category | Master',
   ],
+  'user' => [
+    'list' => 'User List',
+    'add' => 'Add User',
+    'edit' => 'Edit User',
+    'view' => 'View User',
+    'page_title' => 'User',
+  ],
 
 
 ];
