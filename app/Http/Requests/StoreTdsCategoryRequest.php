@@ -35,9 +35,9 @@ class StoreTdsCategoryRequest extends FormRequest
                 }),
             ],
             'uuid' => 'required|uuid|unique:tds_categories,uuid',
-            'section' => 'required',
+            'section' => 'required|unique:tds_categories',
             'description' => 'required',
-            'rate' => 'required',
+            'rate' => 'required|nullable|numeric|min:0',
             'type' => ['required', Rule::in(TdsCategory::TYPES)],
             'applicable_to' => 'required',           
         ];

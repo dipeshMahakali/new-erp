@@ -35,7 +35,7 @@ class StoreTaxCategoryRequest extends FormRequest
                 }),
             ],
             'uuid' => 'required|uuid|unique:tax_categories,uuid',
-            'type' => ['required|string', Rule::in(TaxCategory::TYPES)],
+            'type' => ['required', 'string', Rule::in(TaxCategory::TYPES)],
             'igst' => 'nullable|numeric|max:100',
             'cgst' => 'nullable|numeric|max:100',
             'sgst' => 'nullable|numeric|max:100',

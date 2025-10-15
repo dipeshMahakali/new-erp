@@ -150,6 +150,15 @@
                 width: 100%;
                 border-collapse: collapse;
             }
+            .report-company,
+            .report-subtitle,
+            .report-title {
+                margin: 0 !important;
+                /* kill default margins in print */
+                padding: 0 !important;
+                line-height: 1.1 !important;
+                /* tighter line spacing */
+            }
         }
 
         @page {

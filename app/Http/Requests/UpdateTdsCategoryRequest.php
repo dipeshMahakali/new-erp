@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
+use App\Models\TdsCategory;
 
 class UpdateTdsCategoryRequest extends FormRequest
 {
@@ -35,8 +36,8 @@ class UpdateTdsCategoryRequest extends FormRequest
             ],
             'section' => 'required',
             'description' => 'required',
-            'rate' => 'required|numeric',
-            'type' => 'required',
+            'rate' => 'required|nullable|numeric|min:0',
+            'type' => ['required', Rule::in(TdsCategory::TYPES)],
             'applicable_to' => 'required',
         ];
     }

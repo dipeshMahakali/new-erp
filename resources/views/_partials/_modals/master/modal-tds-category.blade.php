@@ -35,28 +35,27 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             <!-- Payee Category Details -->
             <x-form-fieldset title="{{ __('labels.tds_category.tds_category_details') }}" fieldset-class="border rounded p-3 mb-3"
                 legend-class="float-none w-auto px-2 fw-bold fs-6 bg-primary-subtle" row-class="">
-                <div class="row">                     
-                    {{-- Category Name --}}
-                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.tds_category.category_name')" :required="true">
-                        <x-input type="text" name="category_name" id="category_name"
-                            :placeholder="__('placeholders.tds_category.category_name')" :data="$data" data-key="category_name"
-                            :form-mode="$formMode" />
-                    </x-form-field-wrapper>
+                <div class="row"> 
                     {{-- Section --}}
-                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.tds_category.section')" :required="true">
+                    <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.tds_category.section')" :required="true">
                         <x-input type="text" name="section" id="section" :placeholder="__('placeholders.tds_category.section')"
                             :data="$data" data-key="section" :form-mode="$formMode" />
                     </x-form-field-wrapper>
-                </div> 
-                <div class="row">
-                    {{-- Rate --}}
-                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.tds_category.rate')" :required="true">
-                        <x-input type="number" name="rate" id="rate"
-                            :placeholder="__('placeholders.tds_category.rate')" :data="$data" data-key="rate"
+                    {{-- Category Name --}}
+                    <x-form-field-wrapper class="col-lg-8 col-12" :label="__('labels.tds_category.category_name')" :required="true">
+                        <x-input type="text" name="category_name" id="category_name"
+                            :placeholder="__('placeholders.tds_category.category_name')" :data="$data" data-key="category_name"
                             :form-mode="$formMode" />
+                    </x-form-field-wrapper>                                        
+                </div> 
+                <div class="row"> 
+                    {{-- Rate --}}
+                    <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.tds_category.rate')" :required="true">
+                        <x-input type="number" name="rate" id="rate" value="{{ $data->rate ?? '0.00' }}"
+                            :placeholder="__('placeholders.tds_category.rate')" :data="$data" data-key="rate" :form-mode="$formMode" />
                     </x-form-field-wrapper>
                     {{-- type --}}
-                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.tds_category.type')" :required="true">
+                    <x-form-field-wrapper class="col-lg-3 col-12" :label="__('labels.tds_category.type')" :required="true">
                         @php
                             $tdsTypes = config('constants.tds_category_types');
                         @endphp
@@ -64,8 +63,6 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                             :placeHolder="__('placeholders.tds_category.type')" :selected="$data->type ?? ''" :required="true"
                             :disabled="$formMode === 'view'" class="" />
                     </x-form-field-wrapper>
-                </div>
-                <div class="row">
                     {{-- Applicable To --}}
                     <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.tds_category.applicable_to')" :required="true">
                         @php
@@ -75,8 +72,10 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                             :placeHolder="__('placeholders.tds_category.applicable_to')" :selected="$data->applicable_to ?? ''" :required="true"
                             :disabled="$formMode === 'view'" class="" />
                     </x-form-field-wrapper>
+                </div>
+                <div class="row">                    
                     {{-- Description --}}                    
-                    <x-form-field-wrapper class="col-lg-6 col-12" :label="__('labels.tds_category.description')" :required="true">
+                    <x-form-field-wrapper class="col-lg-12 col-12" :label="__('labels.tds_category.description')" :required="true">
                         <x-input multiline name="description" id="description"
                             :placeholder="__('placeholders.tds_category.description')" :data="$data" data-key="description"
                             :form-mode="$formMode" />
@@ -101,10 +100,15 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         const formMode = $('#form_mode').val();
 
         if (formMode === 'view') return; // disable submit in view mode
-
+        
         const tdsCategoryFormValidation = FormValidation.formValidation(tdsCategoryForm, {
             fields: {
-                category_name: { validators: { notEmpty: { message: 'Please Enter Tds Category' } } },                
+                category_name: { validators: { notEmpty: { message: 'Please Enter Tds Category' } } },
+                section: { validators: { notEmpty: { message: 'Please Enter Section' } } },
+                rate: { validators: { notEmpty: { message: 'Please Enter Rate' } } },
+                type: { validators: { notEmpty: { message: 'Please Select type' } } },
+                applicable_to: { validators: { notEmpty: { message: 'Please Select Applicable To' } } },
+                description: { validators: { notEmpty: { message: 'Please Enter Description' } } },                        
             },
             plugins: {
                 trigger: new FormValidation.plugins.Trigger(),
@@ -128,8 +132,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
 
                 let formData = $(tdsCategoryForm).serializeArray();
                 console.log("formData", formData);
-
-
+                                        
                 let uuid = $('#uuid').val();
                 let url = formMode === 'create' ? tdsCategoryStore : tdsCategoryUpdate(uuid);
                 let method = formMode === 'create' ? 'POST' : 'PUT';
