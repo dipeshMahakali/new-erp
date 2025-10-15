@@ -116,11 +116,10 @@ function populateDairyAnalysisData(res) {
         });
     }
 
-    $("[id='purchase_net_amount]").text(totalAmount.toFixed(2));
-
     let $detailSpan = $(".detail-span");
-
+    
     if (netAmountDetail.length > 1) {
+        $("[id='purchase_net_amount']").text((totalAmount.toFixed(2)+'=>' || ''));
         $detailSpan
             .removeClass("d-none")        
             .html(netAmountDetail.join("<br>"));
@@ -133,7 +132,7 @@ function populateDairyAnalysisData(res) {
     const parameters = res.parameter || [];
     const details = res.general?.dar_details || [];
     const salesAmount = parseFloat(sales.sbill_qty * sales.sbill_rate) || 0;
-    const purchaseAmount = parseFloat((purchase.pbill_qty * purchase.pbill_rate).toFixed(2) ) || 0;
+    const purchaseAmount = parseFloat(Number($("[id='purchase_net_amount']").text().replace('=>',"")) || 0);
     
     let tableHTML = "";
     
@@ -179,12 +178,12 @@ function populateDairyAnalysisData(res) {
         // Build table row
         tableHTML += `
             <tr class="data-row" data-element-id="${elementId}" data-element-range="${elementRange}">
-                <td class="text-start p-1">${param.element_name || '-'}</td>
+                <td class="text-start text-nowrap p-1 fw-bold">${param.element_name || '-'}</td>
                 <td class="text-end p-1">${guarantee.toFixed(4)}</td>
                 <td>
-                    <input type="text" 
+                    <input type="number" 
                            name="actual" 
-                           class="form-control text-end actual-input" 
+                           class="form-control decimal text-end actual-input" 
                            data-index="${i}"
                            data-element-id="${elementId}"
                            data-guarantee="${guarantee}"
@@ -313,14 +312,14 @@ function calculateTotals(salesAmount, purchaseAmount) {
                 $("#paraTotal").html(`
                     <tr class="fw-bold">
                         <td colspan="4" class="text-end text-uppercase text-primary">Total Sales Rebate:</td>
-                        <td class="text-danger">${totalSalesRebate.toFixed(2)}</td>
-                        <td>0.00</td>
-                        <td class="text-danger">${totalPurchaseRebate.toFixed(2)}</td>
-                        <td>0.00</td>
+                        <td class="text-danger text-end px-1">${totalSalesRebate.toFixed(2)}</td>
+                        <td class="text-end px-1">0.00</td>
+                        <td class="text-danger text-end px-1">${totalPurchaseRebate.toFixed(2)}</td>
+                        <td class="text-end px-1">0.00</td>
                     </tr>
                     <tr class="fw-bold border-top-2">
-                        <td colspan="4"></td>
-                        <td colspan="2" class="text-end text-uppercase text-primary">Purchase Bill Pay Amount:</td>
+                        <td colspan="2"></td>
+                        <td colspan="4" class="text-end text-uppercase text-primary">Purchase Bill Pay Amount:</td>
                         <td class="text-success">${(purchaseAmount - totalPurchaseRebate).toFixed(2)}</td>
                         <td></td>
                     </tr>
