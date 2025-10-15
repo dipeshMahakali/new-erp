@@ -186,42 +186,19 @@ $hideSection = array_keys(array_filter($hideSectionArray, fn($v) => $v === true)
 
     const saleTypeFormValidation = FormValidation.formValidation(saleTypeForm, {
         fields: {
-            name: { validators: { notEmpty: { message: 'Please enter Tax Category name' } } },
-            type: { validators: { notEmpty: { message: 'Please Select Tax Type' } } },
-            cgst: { 
+            name: { validators: { notEmpty: { message: 'Please enter Sale Type name' } } },
+            account_id: { validators: { notEmpty: { message: 'Please Select Sale Type' } } },
+            taxation_type: { 
+                validators: { notEmpty:{message:'Please Select Taxation Type'}}
+            },
+            region: { 
                 validators: { 
-                    numeric: { 
-                        message: 'CGST must be a number'
-                    },
-                    greaterThan: {
-                        min: 0,
-                        inclusive: true,
-                         message: 'CGST must be 0 or greater'
-                    }
+                    notEmpty:{message:'Please Select Region'}
                 }
             },
-             sgst: { 
+            transaction_type: { 
                 validators: { 
-                    numeric: { 
-                        message: 'SGST must be a number'
-                    },
-                    greaterThan: {
-                        min: 0,
-                        inclusive: true,
-                         message: 'SGST must be 0 or greater'
-                    }
-                }
-            },
-             igst: { 
-                validators: { 
-                    numeric: { 
-                        message: 'IGST must be a number'
-                    },
-                    greaterThan: {
-                        min: 0,
-                        inclusive: true,
-                         message: 'IGST must be 0 or greater'
-                    }
+                    notEmpty:{message:'Please Select Transaction Type'}
                 }
             },
             },

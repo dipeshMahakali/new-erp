@@ -109,9 +109,9 @@
         <tr>
           <th class="text-nowrap">Sr No.</th>
           <th class='text-center'>Action</th>
-          <th class='text-center'>Bank Id</th>
-          <th class='text-center'>RTGS ID</th>
-          <th class="text-center">Cheque Id</th>
+          <th class='text-center'>Bank Name</th>
+          <th class='text-center'>RTGS Name</th>
+          <th class="text-center">Cheque Name</th>
           <th class="text-center text-nowrap">STATUS</th>
           <th class="text-nowrap">Created By</th>
           <th class="text-nowrap">Updated By</th>

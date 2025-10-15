@@ -80,4 +80,9 @@ class Account extends BaseMaster
     {
         return $this->belongsTo(AccountGroup::class, 'account_group_id');
     }
+    public function bankDetails()
+    {
+        return $this->hasMany(AccountBankDetail::class, 'account_id');
+    }
+
 }

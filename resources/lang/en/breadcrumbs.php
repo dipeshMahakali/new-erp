@@ -14,7 +14,7 @@ return [
         'index'  => 'Account Group List',
     ],
     'unit' => [
-        'index'  => 'Account Group List',
+        'index'  => 'Unit List',
     ],
     'unit_conversion' => [
         'index'  => 'Unit Conversion List',

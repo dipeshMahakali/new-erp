@@ -89,6 +89,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
         fields: {
             name: { validators: { notEmpty: { message: 'Please enter Element Name' } } },
             print_name: { validators: { notEmpty: { message: 'Please enter Element Print Name' } } },
+            range: { validators: { notEmpty: { message: 'Please enter Range' } } },
             },
         plugins: {
             trigger: new FormValidation.plugins.Trigger(),

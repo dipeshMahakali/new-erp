@@ -115,12 +115,19 @@ class CommonRepository
 
     public function getBankDetails()
     {
-        return Account::with('bankDetail:id,bank_name,account_id')
-        ->get()
-        ->pluck('bankDetail')
-        ->filter()
-        ->mapWithKeys(fn($detail) => [$detail->id => $detail->bank_name])
-        ->toArray();
+        $group = $this->accountGroupRepo->all(
+            with: ['accounts.bankDetails'],
+            filters: ['code' => 130],
+        )->first();
+
+        $bankDetails = $group->accounts
+            ->flatMap->bankDetails
+            ->sortBy('id')
+            ->map(fn($b) => ['id' => $b->id, 'bank_name' => $b->bank_name])
+            ->values();
+
+        return $bankDetails->pluck('bank_name','id');
+
     }
 
     public function getCompanies($columns = ['*'],)

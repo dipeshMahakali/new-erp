@@ -59,7 +59,7 @@ $parameter_details_length=$modalData['dairy_paramerter_length'];
                                    
                                     <x-select id="element_id" name="element_id"  :placeHolder="__('placeholders.dairy_parameter.element')"
                                         :options="collect($modalData['element']->pluck('name', 'id'))"
-                                        :selected="$data->condition_id ?? ''" :required="true" :disabled="$formMode === 'view'"
+                                        :selected="$data->element_id ?? ''" :required="true" :disabled="$formMode === 'view'"
                                         class="" />
                                     
                                 </x-form-field-wrapper>

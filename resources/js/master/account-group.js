@@ -140,4 +140,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const format = $(this).data("format");
     XlsxReport(accountGroupExportExcel, { format: format });
   });
+
+  accountGroupTable.on('draw', function () {
+    // Re-activate Bootstrap tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+  });
+
 });

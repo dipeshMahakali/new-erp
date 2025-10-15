@@ -112,4 +112,12 @@ document.addEventListener("DOMContentLoaded", function () {
     restoreRecord(param);
   });
 
+  roleTable.on('draw', function () {
+    // Re-activate Bootstrap tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+  });
+
 });
