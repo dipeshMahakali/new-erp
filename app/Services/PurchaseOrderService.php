@@ -71,10 +71,8 @@ class PurchaseOrderService
     public function prepareOrderData($data, $companyId, $financialYearId) : array
     {
         $accountDetail  =  $this->lookupService->getAccount($companyId, $data['account_id']);
-        $brokerDetail   =  $this->lookupService->getBroker($companyId, $data['broker_id']);
-
+        
         $orderInfo = $this->getNextVoucherNumber(companyId: $companyId, financialYearId: $financialYearId);
-        $destinationDetail  = $this->lookupService->getDestinationData($companyId, $data['destination_id']);
 
         $grandTotal      = 0;
         $totalTax        = 0;
@@ -90,14 +88,14 @@ class PurchaseOrderService
             'order_serial'      => $orderInfo->order_serial,
             'order_number'      => $orderInfo->order_number,
             'account_id'        => $accountDetail['id'],
-            'account_name'      => $accountDetail['name'],
-            'account_city'      => $accountDetail['city'],
+            // 'account_name'      => $accountDetail['name'],
+            // 'account_city'      => $accountDetail['city'],
             'tax_type'          => $accountDetail['account_transaction_type'],
             'broker_id'         => $data['broker_id'],
-            'broker_name'       => $brokerDetail['name'],
-            'broker_city'       => $brokerDetail['city'],
-            'destination_id'    => $destinationDetail['id'],
-            'destination_name'  => $destinationDetail['name'],
+            // 'broker_name'       => $brokerDetail['name'],
+            // 'broker_city'       => $brokerDetail['city'],
+            'destination_id'    => $data['destination_id'],
+            // 'destination_name'  => $destinationDetail['name'],
             'contract_number'   => $data['contract_number'],
             'delivery_days'     => $data['delivery_days'],
             'order_date'        => $data['order_date'],
@@ -110,7 +108,7 @@ class PurchaseOrderService
         foreach ($data['items'] as $key => $item) {
 
             $itemDetail         = $this->lookupService->getItemData($companyId, $item['item_id']);
-            $conditionDetail    = $this->lookupService->getConditionData($companyId, $item['condition_id']);
+            // $conditionDetail    = $this->lookupService->getConditionData($companyId, $item['condition_id']);
 
             $igstPercent = 0;
             $cgstPercent = 0;
@@ -134,11 +132,11 @@ class PurchaseOrderService
 
             $orderItems[] = [
                 'item_id'           =>  $item['item_id'],
-                'item_name'         =>  $itemDetail['name'],
-                'unit_name'         =>  $itemDetail['unit_name'],
-                'hsn_sac_code'      =>  $itemDetail['hsn_sac_code'],
-                'condition_id'      =>  $conditionDetail['id'],
-                'condition_name'    =>  $conditionDetail['name'],
+                // 'item_name'         =>  $itemDetail['name'],
+                // 'unit_name'         =>  $itemDetail['unit_name'],
+                // 'hsn_sac_code'      =>  $itemDetail['hsn_sac_code'],
+                'condition_id'      =>  $item['condition_id'],
+                // 'condition_name'    =>  $conditionDetail['name'],
                 'ordered_qty'       =>  $item['quantity'],
                 'received_qty'      =>  0,
                 'remaining_qty'     =>  $item['quantity'],

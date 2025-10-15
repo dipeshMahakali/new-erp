@@ -22,7 +22,8 @@ class PurchaseOrder extends Model
     const CANCEL  = 'cancel';
 
     protected $fillable = [
-        'uuid','order_number','financial_year_id','order_serial','order_no','company_id','account_name','account_id','tax_type','account_city','broker_name','destination_name','destination_id','broker_id','broker_city',
+        'uuid','order_number','financial_year_id','order_serial','order_no','company_id',
+        'account_id','tax_type','destination_id','broker_id',
         'order_date','due_date','delivery_days','contract_number','remarks','status','grand_total','total_tax', 'total_quantity','sub_total','discount_amount','round_off','order_status','created_by','updated_by','deleted_by'
     ];
 

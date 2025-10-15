@@ -21,6 +21,10 @@
     transform: scale(1.0);
     cursor: pointer;
 }
+
+input[type="checkbox"]:indeterminate {
+  appearance: auto !important;
+}
 </style>
 @endsection
 

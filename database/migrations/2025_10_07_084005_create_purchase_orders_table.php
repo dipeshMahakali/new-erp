@@ -21,13 +21,13 @@ return new class extends Migration
             $table->string('order_number');
 
             $table->foreignId('account_id')->nullable()->constrained('accounts')->nullOnDelete(); // supplier
-            $table->string('account_name')->nullable(); // supplier
-            $table->string('account_city')->nullable(); // supplier city
+            // $table->string('account_name')->nullable(); // supplier
+            // $table->string('account_city')->nullable(); // supplier city
             $table->foreignId('broker_id')->nullable()->constrained('accounts')->nullOnDelete();
-            $table->string('broker_name')->nullable(); // broker
-            $table->string('broker_city')->nullable(); // broker city
+            // $table->string('broker_name')->nullable(); // broker
+            // $table->string('broker_city')->nullable(); // broker city
             $table->foreignId('destination_id')->nullable()->constrained('destinations')->nullOnDelete();
-            $table->string('destination_name')->nullable(); // broker
+            // $table->string('destination_name')->nullable(); // broker
             $table->string('contract_number')->nullable();
             $table->integer('delivery_days')->nullable();
             $table->date('order_date')->nullable()->default(null);

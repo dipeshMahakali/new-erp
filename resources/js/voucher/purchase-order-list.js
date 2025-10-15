@@ -115,20 +115,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   purchaseOrderTable.page.len(20).draw();
 
-  $('#purchase_order_table tbody').on('change', 'input.row-select', function () {
-    $(this).closest('tr').toggleClass('bg-warning-subtle', this.checked);
-    updateHeaderCheckbox();
-  });
-
-  $('#allCheck').on('change', function () {
-    var rows = purchaseOrderTable.rows({ search: 'applied' }).nodes();
-    var checked = this.checked;
-
-    $('input.row-select', rows).each(function () {
-      $(this).prop('checked', checked);
-      $(this).closest('tr').toggleClass('bg-warning-subtle', checked);
-    });
-  });
+  
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {
@@ -160,9 +147,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   initializeSelect2Fields(select2FieldIds, '#');
 
-  $('#purchase_order_filter_form').on('submit', function (e) {
-    e.preventDefault();
-  });
 
   $('#purchase_order_filter_form').on('submit', function (e) {
     e.preventDefault();
@@ -179,14 +163,50 @@ document.addEventListener('DOMContentLoaded', function () {
     purchaseOrderTable.ajax.reload();
   });
 
-  $('#reset_filter_btn').on('click', function () {
-    localStorage.removeItem(`purchaseOrderFilters_company_${ACTIVE_COMPANY_UUID}`);
+  // ✅ Checkbox logic
+$('#purchase_order_table tbody').on('change', 'input.row-select', function () {
+  $(this).closest('tr').toggleClass('bg-warning-subtle', this.checked);
+  updateHeaderCheckbox(purchaseOrderTable);
+});
 
-    $('#purchase_order_filter_form')[0].reset();
-    $('.select2').val(null).trigger('change');
+$('#allCheck').on('change', function () {
+  const checked = this.checked;
+  const rows = purchaseOrderTable.rows({ search: 'applied' }).nodes();
+  $('input.row-select', rows).prop('checked', checked);
+  $(rows).toggleClass('bg-warning-subtle', checked);
+  updateHeaderCheckbox(purchaseOrderTable);
+});
 
-    purchaseOrderTable.ajax.reload();
+purchaseOrderTable.on('draw', function () {
+  // Re-activate Bootstrap tooltips
+  const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+  tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl);
   });
+
+  // Reset header checkbox too if needed
+  $('#allCheck').prop('checked', false).prop('indeterminate', false);
+});
+
+
+purchaseOrderTable.on('draw', function () {
+  $('#allCheck').prop('checked', false).prop('indeterminate', false);
+});
+
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(btn => {
+  btn.addEventListener('click', () => {
+      bootstrap.Tooltip.getInstance(btn)?.hide();
+  });
+});
+
+// ✅ Reset Filters
+$('#reset_filter_btn').on('click', function () {
+  localStorage.removeItem(`purchaseOrderFilters_company_${ACTIVE_COMPANY_UUID}`);
+  $('#purchase_order_filter_form')[0].reset();
+  $('.select2').val(null).trigger('change');
+  purchaseOrderTable.ajax.reload();
+});
+  
 });
 
 function getSelected() {
@@ -200,22 +220,18 @@ function getSelected() {
   console.log(selectedValues); // Example output: ["1", "2"]
 }
 
-
-// Update header checkbox based on row selection
-function updateHeaderCheckbox() {
-  var rows = purchaseOrderTable.rows({ search: 'applied' }).nodes();
-  var $all = $('input.row-select', rows);
-  var $checked = $('input.row-select:checked', rows);
-  var $header = $('#allCheck');
+function updateHeaderCheckbox(purchaseOrderTable) {
+  if (!purchaseOrderTable) return; // safety
+  const rows = purchaseOrderTable.rows({ search: 'applied' }).nodes();
+  const $all = $('input.row-select', rows);
+  const $checked = $('input.row-select:checked', rows);
+  const $header = $('#allCheck');
 
   if ($checked.length === 0) {
-    $header.prop('checked', false);
-    $header.prop('indeterminate', false);
+    $header.prop('checked', false).prop('indeterminate', false);
   } else if ($checked.length === $all.length) {
-    $header.prop('checked', true);
-    $header.prop('indeterminate', false);
+    $header.prop('checked', true).prop('indeterminate', false);
   } else {
-    $header.prop('checked', false);
-    $header.prop('indeterminate', true); // partial selection
+    $header.prop('checked', false).prop('indeterminate', true);
   }
 }

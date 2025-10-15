@@ -9,11 +9,9 @@ class PurchaseOrderDetail extends Model
      protected $fillable = [
           'purchase_order_id',
           'item_id',
-          'item_name',
-          'unit_name',
-          'hsn_sac_code',
+          
           'condition_id',
-          'condition_name',
+          
           'ordered_qty',
           'received_qty',
           'remaining_qty',

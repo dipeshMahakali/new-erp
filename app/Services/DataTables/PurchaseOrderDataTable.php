@@ -14,7 +14,7 @@ class PurchaseOrderDataTable
     {
         return DataTables::of($query)
             ->addColumn('check_box', function ($row) {
-                return '<input type="checkbox"  class="checkbox form-check-input row-select" autocomplete="off" value='. e($row->id) .'>';
+                return '<input type="checkbox"  class="checkbox form-check-input row-select me-1" autocomplete="off" value='. e($row->id) .'>';
             })
             ->editColumn('order_serial', function ($row) {
                 return $row->order_serial;
@@ -210,49 +210,42 @@ class PurchaseOrderDataTable
                 return $row->deleter?->name ?? '--';
             })
             ->addColumn('action', function ($row) {
-                $buttons = '<div class="d-flex align-items-center justify-content-center gap-1">';
-
-                // Edit button (only if not deleted and user has permission)
-                if (!$row->deleted_at && auth()->user()->can('account.update')) {
-                    $buttons .= '<span data-uuid="' . $row->uuid . '"
-                                    class="erp-btn-icon erp-btn-icon btn btn-label-warning btn-icon waves-effect edit-record"
-                                    title="Edit">
-                                <i class="icon-base text-warning ti tabler-edit"></i>
-                             </span>';
-                }
-
-                // View button (optional permission)
-                if (!$row->deleted_at && auth()->user()->can('account.view')) {
-                    $buttons .= '<span data-uuid="' . $row->uuid . '" 
-                                class="erp-btn-icon erp-btn-icon btn btn-label-primary btn-icon waves-effect view-record"
-                                title="View">
-                             <i class="icon-base text-primary ti tabler-eye"></i>
-                          </span>';
-                }
-
-                // Delete or Restore button
-                if ($row->deleted_at && auth()->user()->can('account.delete')) {
-                    // Soft-deleted → show Restore button
-                    $buttons .= '<span data-uuid="' . $row->uuid . '" 
-                                    class="erp-btn-icon erp-btn-icon btn btn-text-secondary rounded-pill waves-effect btn-icon restore-record"
-                                    title="Restore">
-                                <i class="icon-base text-success ti tabler-restore"></i>
-                             </span>';
-                } elseif (!$row->deleted_at && auth()->user()->can('account.delete')) {
-                    // Active → show Delete button
-                    $buttons .= '<span data-uuid="' . $row->uuid . '" 
-                                    class="erp-btn-icon erp-btn-icon btn btn-label-danger btn-icon waves-effect delete-record"
-                                    title="Delete">
-                                <i class="icon-base text-danger ti tabler-trash"></i>
-                             </span>';
-                }
-
-                $buttons .= '</div>';
-
-                return $buttons;
+                $buttons = $this->actionButtons();
+                return view('components.datatable.action-buttons', [
+                    'row' => $row,
+                    'buttons' => $buttons
+                ])->render();
             })
+            
             ->rawColumns(['action', 'status', 'check_box', 'ordered_qty', 'received_qty', 'remaining_qty', 'due_date', 'account_name', 'broker_name','item_name','unit_name'])
             // ->addIndexColumn()
             ->make(true);
+    }
+
+    private function actionButtons(){
+        return  [
+            [
+                'type' => 'edit',
+                'permission' => 'purchase_order.update',
+                'title' => 'Edit',
+                'icon' => 'ti tabler-edit',
+                'class' => 'btn-label-warning',
+            ],
+            [
+                'type' => 'view',
+                'permission' => 'purchase_order.view',
+                'title' => 'View',
+                'icon' => 'ti tabler-eye',
+                'class' => 'btn-label-primary',
+            ],
+            [
+                'type' => 'delete',
+                'permission' => 'purchase_order.delete',
+                'title' => 'Delete',
+                'icon' => 'ti tabler-trash',
+                'class' => 'btn-label-danger',
+                'show_if_deleted' => false,
+            ],
+        ];
     }
 }

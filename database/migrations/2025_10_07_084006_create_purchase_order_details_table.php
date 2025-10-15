@@ -17,12 +17,12 @@ return new class extends Migration
             
             // Item information
             $table->foreignId('item_id')->constrained()->onDelete('cascade');
-            $table->string('item_name')->nullable();
-            $table->string('unit_name')->nullable();
-            $table->string('hsn_sac_code', 20)->nullable();
+            // $table->string('item_name')->nullable();
+            // $table->string('unit_name')->nullable();
+            // $table->string('hsn_sac_code', 20)->nullable();
 
             $table->foreignId('condition_id')->nullable()->constrained()->onDelete('cascade');
-            $table->string('condition_name')->nullable();
+            // $table->string('condition_name')->nullable();
 
             // Quantity
             $table->decimal('ordered_qty', 15, 4)->default(0);
