@@ -352,5 +352,15 @@ return [
     'phone_number' => 'Phone Number',
     'profile_picture' => 'Profile Picture',
     'status' => 'Status',
+
+  ],
+    'tds_category' => [
+    'tds_category_details' => 'Category',
+    'section' => 'Section',
+    'category_name' => 'Category Name',
+    'rate' => 'Rate',
+    'type' => 'Type',
+    'applicable_to' => 'Applicable To',
+    'description' => 'Description',
   ],
 ];

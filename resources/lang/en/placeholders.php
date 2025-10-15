@@ -263,5 +263,14 @@ return [
         'password' => 'Enter Password',
     ],
 
+
+    'tds_category' => [
+        'section' => 'Enter Section Name',
+        'category_name' => 'Enter Category Name',
+        'rate' => 'Enter Rate',
+        'type' => '--Select Type--',
+        'applicable_to' => '--Select Applicable Type--',
+        'description' => ' Enter Description',
+    ],
     //===================End Master Module ===================//
 ];

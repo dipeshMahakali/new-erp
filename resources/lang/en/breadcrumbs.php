@@ -74,4 +74,8 @@ return [
         'index'  => 'Payee Category List',
     ],
 
+    'tds_category' => [
+        'index'  => 'TDS Category List',
+    ],
+
 ];

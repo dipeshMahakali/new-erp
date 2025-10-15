@@ -149,7 +149,7 @@
     </style>
 </head>
 @php
-$reportTitle = "Payee Category Report";
+$reportTitle = "TDS Category Report";
 $page = 1;
 $rowCountOnPage = 0;
 $firstPageRows = 35;
