@@ -101,10 +101,10 @@ use Illuminate\Support\Facades\Auth;
               <x-input type="email" name="email" id="email" :placeholder="__('placeholders.user_profile.email')" :data="$data"
                 data-key="email" :form-mode="$formMode" />
             </x-form-field-wrapper> --}}
-            <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6" :label="__('labels.user_profile.curent_password')"
+            <x-form-field-wrapper class="col-lg-4 col-sm-6 col-md-6" :label="__('labels.user_profile.current_password')"
               :required="false">
               <x-input type="text" name="current_password" id="current_password"
-                :placeholder="__('placeholders.user_profile.curent_password')" :data="$data" data-key="current_password"
+                :placeholder="__('placeholders.user_profile.current_password')" :data="$data" data-key="current_password"
                 :form-mode="$formMode" />
             </x-form-field-wrapper>
             <x-form-field-wrapper id='lockout' class="col-lg-4 col-sm-6 col-md-6 text-danger" hidden='true'
@@ -158,7 +158,7 @@ use Illuminate\Support\Facades\Auth;
                     greaterThan: {
                         min: 0,
                         inclusive: true,
-                        message: 'Enter Atleast 10 digits'
+                        message: 'Enter At least 10 digits'
                     },
                 }
             },

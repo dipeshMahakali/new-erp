@@ -201,7 +201,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
             });
         });
         
-         setTimeout(() => { $('#category_name').focus(); }, 400);
+         setTimeout(() => { $('#section').focus(); }, 400);
     });
 
 </script>
