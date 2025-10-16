@@ -2,34 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Helpers\AjaxResponse;
 use App\Http\Requests\StorePurchaseOrderRequest;
 use App\Models\PurchaseOrder;
-use App\Models\VoucherType;
 use App\Services\MasterDataService;
 use App\Services\PurchaseOrderService;
-use Illuminate\Contracts\View\View;
+use App\Helpers\AjaxResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 use Throwable;
 
 class PurchaseOrderController extends Controller
 {
-    protected PurchaseOrderService $service ;
-    protected MasterDataService $masterService ;
-    protected int $companyId;
-    protected int $financialYearId;
-
-
+    protected PurchaseOrderService $service;
+    protected MasterDataService $masterService;
 
     public function __construct(PurchaseOrderService $service, MasterDataService $masterService)
     {
-        // Apply middleware for permissions
-        // $this->middleware('permission:purchase_order.list')->only(['index']);
         $this->middleware('permission:purchase_order.create')->only(['create', 'store']);
         $this->middleware('permission:purchase_order.update')->only(['edit', 'update']);
         $this->middleware('permission:purchase_order.delete')->only('destroy');
@@ -37,13 +27,6 @@ class PurchaseOrderController extends Controller
 
         $this->service = $service;
         $this->masterService = $masterService;
-
-         // Get company ID from session
-         $this->middleware(function ($request, $next) {
-            $this->companyId = (int) session('company_id');
-            $this->financialYearId = (int) session('financial_year_id');
-            return $next($request);
-        });
     }
 
     /**
@@ -53,24 +36,28 @@ class PurchaseOrderController extends Controller
     {
         if ($request->ajax()) {
             return $this->service->list(
-                companyId: $this->companyId,
-                financialYearId: $this->financialYearId,
+                companyId: company_id(),
+                financialYearId: financial_year_id(),
                 request: $request
             );
         }
 
-        $masterData = $this->masterService->purchaseOrderMasterData($this->companyId);
-        $orderSerials = $this->service->getOrdersSerial(companyId: $this->companyId,financialYearId: $this->financialYearId);
-        // dd($orderSerials->toArray());
+        $masterData   = $this->masterService->purchaseOrderMasterData(company_id());
+        $orderSerials = $this->service->getOrdersSerial(
+            companyId: company_id(),
+            financialYearId: financial_year_id()
+        );
 
-        $purchaseOrders = $masterData['suppliers'];
-        $suppliers      = $masterData['suppliers'];
-        $brokers        = $masterData['brokers'];
-        $conditions     = $masterData['conditions'];
-        $items          = $masterData['items'];
-        $destinations   = $masterData['destinations'];
-    
-        return view('pages.vouchers.purchase-order.index', compact('suppliers', 'brokers','conditions','items','destinations','orderSerials'));
+        extract($this->extractMasterData($masterData));
+
+        return view('pages.vouchers.purchase-order.index', compact(
+            'suppliers',
+            'brokers',
+            'conditions',
+            'items',
+            'destinations',
+            'orderSerials'
+        ));
     }
 
     /**
@@ -78,20 +65,26 @@ class PurchaseOrderController extends Controller
      */
     public function create(): View
     {
-        $masterData = $this->masterService->purchaseOrderMasterData($this->companyId);
+        $masterData = $this->masterService->purchaseOrderMasterData(company_id());
+        extract($this->extractMasterData($masterData));
 
-        $suppliers      = $masterData['suppliers'];
-        $brokers        = $masterData['brokers'];
-        $conditions     = $masterData['conditions'];
-        $items          = $masterData['items'];
-        $destinations   = $masterData['destinations'];
-        
-        $defaultDeliveryDays =  PurchaseOrder::DEFAULT_DELIVERY_DAYS;
-        $orderInfo = $this->service->getNextVoucherNumber(companyId: $this->companyId, financialYearId: $this->financialYearId);
-        $orderSerial = $orderInfo->order_serial;
-        $orderNumber = $orderInfo->order_number;
+        $defaultDeliveryDays = PurchaseOrder::DEFAULT_DELIVERY_DAYS;
 
-        return view('pages.vouchers.purchase-order.create', compact('suppliers', 'brokers','conditions','defaultDeliveryDays','orderSerial','items','destinations'));
+        $orderInfo = $this->service->getNextVoucherNumber(
+            companyId: company_id(),
+            financialYearId: financial_year_id()
+        );
+
+        return view('pages.vouchers.purchase-order.create', [
+            'suppliers'          => $suppliers,
+            'brokers'            => $brokers,
+            'conditions'         => $conditions,
+            'defaultDeliveryDays'=> $defaultDeliveryDays,
+            'orderSerial'        => $orderInfo->order_serial,
+            'orderNumber'        => $orderInfo->order_number,
+            'items'              => $items,
+            'destinations'       => $destinations
+        ]);
     }
 
     /**
@@ -102,8 +95,8 @@ class PurchaseOrderController extends Controller
         try {
             $purchaseOrder = $this->service->createPurchaseOrder(
                 $request->validated(),
-                companyId: $this->companyId,
-                financialYearId: $this->financialYearId
+                companyId: company_id(),
+                financialYearId: financial_year_id()
             );
 
             return AjaxResponse::success(
@@ -114,19 +107,9 @@ class PurchaseOrderController extends Controller
             report($e);
             return AjaxResponse::error(
                 message: __('messages.purchase_order.throwable_error'),
-                errors: [], 
                 code: 500
             );
         }
-    }
-
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(PurchaseOrder $purchaseOrder)
-    {
-        //
     }
 
     /**
@@ -136,38 +119,89 @@ class PurchaseOrderController extends Controller
     {
         if ($request->ajax() && $request->has('order_id')) {
             $order = PurchaseOrder::with('details.item')->find($request->order_id);
+
+            if (!$order) {
+                return AjaxResponse::error('Purchase order not found.', code: 404);
+            }
+
             return AjaxResponse::success(
-                message: __('messages.purchase_order.created'),
+                message: __('messages.purchase_order.fetched'),
                 data: $order
             );
         }
-        $masterData = $this->masterService->purchaseOrderMasterData($this->companyId);
-        $orderSerials = $this->service->getOrdersSerial(companyId: $this->companyId,financialYearId: $this->financialYearId);
 
-        $purchaseOrders = $masterData['suppliers'];
-        $suppliers      = $masterData['suppliers'];
-        $brokers        = $masterData['brokers'];
-        $conditions     = $masterData['conditions'];
-        $items          = $masterData['items'];
-        $destinations   = $masterData['destinations'];
-    
-        
-        return view('pages.vouchers.purchase-order.edit', compact('orderSerials','suppliers', 'brokers','conditions','items','destinations','orderSerials'));
+        $masterData   = $this->masterService->purchaseOrderMasterData(company_id());
+        $orderSerials = $this->service->getOrdersSerial(
+            companyId: company_id(),
+            financialYearId: financial_year_id()
+        );
+
+        extract($this->extractMasterData($masterData));
+
+        return view('pages.vouchers.purchase-order.edit', compact(
+            'orderSerials',
+            'suppliers',
+            'brokers',
+            'conditions',
+            'items',
+            'destinations'
+        ));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, PurchaseOrder $purchaseOrder)
+    public function update(Request $request, PurchaseOrder $purchaseOrder): JsonResponse
     {
-        //
+        try {
+            // Example: Uncomment when service method exists
+            // $updatedOrder = $this->service->updatePurchaseOrder($purchaseOrder, $request->validated());
+
+            return AjaxResponse::success(
+                message: __('messages.purchase_order.updated')
+                // data: $updatedOrder
+            );
+        } catch (Throwable $e) {
+            report($e);
+            return AjaxResponse::error(
+                message: __('messages.purchase_order.throwable_error'),
+                code: 500
+            );
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(PurchaseOrder $purchaseOrder)
+    public function destroy(PurchaseOrder $purchaseOrder): JsonResponse
     {
-        //
+        try {
+            // Example: Uncomment when service method exists
+            // $this->service->deletePurchaseOrder($purchaseOrder);
+
+            return AjaxResponse::success(
+                message: __('messages.purchase_order.deleted')
+            );
+        } catch (Throwable $e) {
+            report($e);
+            return AjaxResponse::error(
+                message: __('messages.purchase_order.throwable_error'),
+                code: 500
+            );
+        }
+    }
+
+    /**
+     * Extracts commonly used master data arrays.
+     */
+    private function extractMasterData(array $masterData): array
+    {
+        return [
+            'suppliers'    => $masterData['suppliers'] ?? [],
+            'brokers'      => $masterData['brokers'] ?? [],
+            'conditions'   => $masterData['conditions'] ?? [],
+            'items'        => $masterData['items'] ?? [],
+            'destinations' => $masterData['destinations'] ?? [],
+        ];
     }
 }

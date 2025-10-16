@@ -1,8 +1,8 @@
 @php
 use Illuminate\Support\Facades\Route;
 
-$fiscalYearStart = session('financial_year_start');
-$fiscalYearEnd = session('financial_year_end');
+$fiscalYearStart = financial_year_start();
+$fiscalYearEnd = financial_year_end();
 
     
 

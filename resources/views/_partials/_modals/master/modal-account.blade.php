@@ -206,7 +206,7 @@
 
                             <x-form-field-wrapper class="col-lg-5 col-12"  :label="__('labels.account.state_id')" id="state_id_section">
                                 <x-select id="state_id" name="state_id" :options="$modalData['states']->pluck('name', 'id')" :placeHolder="__('placeholders.account.state_id')"
-                            :selected="$data->state_id  ?? session('company_state_id')"  :disabled="$formMode === 'view'"
+                            :selected="$data->state_id  ?? company_state_id()"  :disabled="$formMode === 'view'"
                             class="" />
                         </x-form-field-wrapper>
 

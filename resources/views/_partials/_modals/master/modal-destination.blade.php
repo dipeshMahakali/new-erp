@@ -74,7 +74,7 @@ $formMode = $modalData['form_mode'] ?? 'create'; // create | edit | view
                     {{-- state --}}
                     <x-form-field-wrapper class="col-lg-4 col-12" :label="__('labels.destination.state')" id="state_id_section" :required="true">
                         <x-select id="state_id" name="state_id" :options="$modalData['states']->pluck('name', 'id')"
-                            :placeHolder="__('placeholders.destination.state')" :selected="$data->state_id ?? session('company_state_id')" :required="true"
+                            :placeHolder="__('placeholders.destination.state')" :selected="$data->state_id ?? company_state_id()" :required="true"
                             :disabled="$formMode === 'view'" class="" />
                     </x-form-field-wrapper>
                     {{-- City --}}

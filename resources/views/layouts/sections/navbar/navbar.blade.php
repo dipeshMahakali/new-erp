@@ -19,8 +19,8 @@
         <div class="d-flex align-items-center px-3 py-1 rounded bg-primary bg-opacity-10 cursor-pointer select-company"
           data-bs-toggle="tooltip" id='companyName' data-bs-placement="right" title="Change Org. [CTRL + M]">
           <span class="fw-semibold text-primary-emphasis me-2">
-            @if(session()->has('company_name') && session()->has('financial_year_id'))
-            {{ session('company_name') }}
+            @if(company_id() && financial_year_id())
+            {{ company_name() }}
             @endif
           </span>
           {{-- <i class="icon-base ti tabler-switch-vertical text-primary-emphasis" data-bs-toggle="tooltip"

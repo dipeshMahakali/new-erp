@@ -577,7 +577,7 @@ document.addEventListener('DOMContentLoaded', function () {
     fixedColumns: { leftColumns: 2 }
   });
 
-  purchaseOrderTable.page.len(20).draw();
+  // purchaseOrderTable.page.len(20).draw();
 
   // ===============Start Append Data table css =========================
   const tableConfigs = {

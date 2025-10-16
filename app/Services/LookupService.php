@@ -64,7 +64,7 @@ class LookupService
         return [
             'id'    => $account->id ?? null,
             'name'  => $account->name ?? null,
-            'account_transaction_type' => (int)$account->state_id === (int)session('company_state_id') ? Account::LOCAL : Account::INTERSTATE,
+            'account_transaction_type' => (int)$account->state_id === company_state_id() ? Account::LOCAL : Account::INTERSTATE,
             'city'  => $account->city ?? null
         ];
     }

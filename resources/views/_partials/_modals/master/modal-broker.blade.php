@@ -121,7 +121,7 @@ $selectedBrokerGroupeId = $modalData['selected_broker_group_id'] ?? null;
                 </x-form-field-wrapper>
                 <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.broker.state_id')" >
                     <x-select id="state_id" name="state_id" :placeHolder="__('placeholders.broker.state_id')"
-                        :options="collect($modalData['states']->pluck('name', 'id'))" :selected="$data->state_id  ?? session('company_state_id')"
+                        :options="collect($modalData['states']->pluck('name', 'id'))" :selected="$data->state_id  ?? company_state_id()"
                          :disabled="$formMode === 'view'" class="" />
                 </x-form-field-wrapper>
             </div>
