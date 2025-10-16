@@ -265,7 +265,7 @@
                 <div class="card-body px-4 py-3">
                     <x-form id="purchase_order_form">
                         <x-input type="hidden" name="uuid" id="uuid"
-                            value="{{ \Illuminate\Support\Str::uuid() }}" />
+                            value="{{ uuid() }}" />
                         <x-input type="hidden" name="form_mode" id="form_mode"
                             value="create" />
 

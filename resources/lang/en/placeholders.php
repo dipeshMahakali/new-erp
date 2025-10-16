@@ -216,14 +216,15 @@ return [
     ],
 
     'purchase_order'   => [
-        'po_number'      => 'Enter PO No.',
-        'order_date'     => 'DD-MM-YYYY',
-        'contract_number'=> 'Contract No.',
-        'broker_id'      => 'Select Broker',
-        'account_id'     => 'Select Supplier',
-        'delivery_days'  => 'Enter Delivery Days',
-        'destination_id' => 'Enter Destination',
-        'due_date'       => 'DD-MM-YYYY',
+        'po_number'           => 'Enter PO No.',
+        'order_date'          => 'DD-MM-YYYY',
+        'contract_number'     => 'Contract No.',
+        'broker_id'           => 'Select Broker',
+        'account_id'          => 'Select Supplier',
+        'delivery_days'       => 'Enter Delivery Days',
+        'destination_id'      => 'Enter Destination',
+        'due_date'            => 'DD-MM-YYYY',
+        'purchase_order_id'   => '--Select P.O.--',
     ],
 
     'destination' => [

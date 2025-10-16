@@ -234,9 +234,9 @@
             <div
                 class="voucher-toolbar d-flex justify-content-between align-items-center px-3 py-2 shadow-sm rounded-3 position-relative">
                 <div>
-                    <a href="" class="btn btn-sm btn-light"> 
-                        <i class="fas fa-edit me-2"></i>
-                         Edit </a>
+                    <a href="{{ route('purchase-orders.create') }}" class="btn btn-sm btn-light"> 
+                        <i class="fas fa-plus me-2"></i>
+                         Add </a>
                 </div>
 
                 <!-- Center: Page Title -->
@@ -264,8 +264,6 @@
             <div class="card voucher-card border-0 shadow-sm mt-3 rounded-4 voucher-body">
                 <div class="card-body px-4 py-3">
                     <x-form id="purchase_order_form">
-                        <x-input type="hidden" name="uuid" id="uuid"
-                            value="{{ \Illuminate\Support\Str::uuid() }}" />
                         <x-input type="hidden" name="form_mode" id="form_mode"
                             value="create" />
 
@@ -280,7 +278,8 @@
                                 <x-select id="order_serial" name="order_serial"  :options="collect($orderSerials->pluck('order_serial', 'id'))" />
                             </x-form-field-wrapper> --}}
                             <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.broker_id')" :required="true">
-                                <x-select id="order_serial" name="order_serial"   :options="collect($orderSerials->pluck('order_serial', 'id'))" :placeHolder="__('placeholders.purchase_order.broker_id')"/>
+                                <x-select id="purchase_order_id" name="purchase_order_id"   :options="collect($orderSerials->pluck('order_serial', 'id'))" :placeHolder="__('placeholders.purchase_order.purchase_order_id')"
+                                    :selected="$purchaseOrderId ?? null"/>
                             </x-form-field-wrapper>
                             
                             <x-form-field-wrapper class="col-lg-2 col-12" :label="__('labels.purchase_order.order_date')" :required="true">

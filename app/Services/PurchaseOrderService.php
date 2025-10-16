@@ -224,7 +224,7 @@ class PurchaseOrderService
 
     public function getOrdersSerial($companyId, $financialYearId)
     {
-        return $this->purchaseOrderRepo->query()->where(['company_id' =>  $companyId, 'financial_year_id' => $financialYearId])->get(['order_serial', 'id']);
+        return $this->purchaseOrderRepo->query()->where(['company_id' =>  $companyId, 'financial_year_id' => $financialYearId])->orderBy('id','desc')->get(['order_serial', 'id']);
     }
 
     public function getFilteredQuery(
@@ -261,5 +261,14 @@ class PurchaseOrderService
             ->when(!empty($filters['item_id']), fn($q) => $q->whereHas('details', fn($d) => $d->where('item_id', $filters['item_id'])))
             ->when(!empty($filters['condition_id']), fn($q) => $q->whereHas('details', fn($d) => $d->where('condition_id', $filters['condition_id'])))
             ->select($mainSelect);
+    }
+
+    public function getEditData(int $purchaseOrderId, int $companyId, int $financialYearId)
+    {
+        return $this->purchaseOrderRepo->query()
+            ->where('id', $purchaseOrderId)
+            ->where('company_id', $companyId)
+            ->where('financial_year_id', $financialYearId)
+            ->first();
     }
 }

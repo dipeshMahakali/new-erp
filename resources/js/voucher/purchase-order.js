@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  const select2FieldIds = ['broker_id', 'account_id', 'destination_id','order_serial'];
+  const select2FieldIds = ['broker_id', 'account_id', 'destination_id','purchase_order_id'];
   const select2FieldClasses = ['item_id', 'condition_id'];
 
   initializeSelect2Fields(select2FieldIds, '#');
@@ -239,7 +239,46 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  $('#po_number').focus();
+  if($('#po_number')){
+    $('#po_number').focus();
+  }
+
+  if($('#purchase_order_id')){
+    $('#purchase_order_id').focus();
+  }
+  
+  const purchaseOrderId = $('#purchase_order_id').val();
+
+  if (purchaseOrderId) {
+      loadPurchaseOrderData(purchaseOrderId);
+  }
+
+  $('#purchase_order_id').on('change', function() {
+      const id = $(this).val();
+      if (id) {
+          loadPurchaseOrderData(id);
+      }
+  });
+
+  function loadPurchaseOrderData(id) {
+      $.ajax({
+          url: Routes.purchaseOrder.edit(purchaseOrderId),
+          method: 'GET',
+          data: { purchase_order_id: purchaseOrderId },
+          success: function(response) {
+              if(response.success) {
+                  // Populate form fields here
+                  const data = response.data;
+                  console.log(data);
+                  // Example:
+                  // $('#broker_id').val(data.broker_id).trigger('change');
+              }
+          },
+          error: function(err) {
+              console.error('Error loading purchase order', err);
+          }
+      });
+  }
 });
 
 // Simple field labels

@@ -79,7 +79,7 @@ class PurchaseOrderController extends Controller
             'suppliers'          => $suppliers,
             'brokers'            => $brokers,
             'conditions'         => $conditions,
-            'defaultDeliveryDays'=> $defaultDeliveryDays,
+            'defaultDeliveryDays' => $defaultDeliveryDays,
             'orderSerial'        => $orderInfo->order_serial,
             'orderNumber'        => $orderInfo->order_number,
             'items'              => $items,
@@ -115,27 +115,39 @@ class PurchaseOrderController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Request $request, ?PurchaseOrder $purchaseOrder = null): View|JsonResponse
+    public function edit(Request $request, ?int $purchaseOrderId = null): View|JsonResponse
     {
-        if ($request->ajax() && $request->has('order_id')) {
-            $order = PurchaseOrder::with('details.item')->find($request->order_id);
+        
+        if ($request->ajax() && $request->has('purchase_order_id')) {
 
-            if (!$order) {
+            if ($request->has('purchase_order_id')) {
+
+                $purchaseOrder = $this->service->getEditData(
+                    purchaseOrderId : $request->purchase_order_id,
+                    companyId: company_id(),
+                    financialYearId: financial_year_id()
+                );
+            }
+
+            if ($purchaseOrder) {
+                $purchaseOrder->load(['details']); 
+            }
+            
+            if (!$purchaseOrder) {
                 return AjaxResponse::error('Purchase order not found.', code: 404);
             }
 
             return AjaxResponse::success(
                 message: __('messages.purchase_order.fetched'),
-                data: $order
+                data: $purchaseOrder
             );
         }
-
-        $masterData   = $this->masterService->purchaseOrderMasterData(company_id());
         $orderSerials = $this->service->getOrdersSerial(
             companyId: company_id(),
             financialYearId: financial_year_id()
         );
 
+        $masterData = $this->masterService->purchaseOrderMasterData(company_id());
         extract($this->extractMasterData($masterData));
 
         return view('pages.vouchers.purchase-order.edit', compact(
@@ -144,9 +156,11 @@ class PurchaseOrderController extends Controller
             'brokers',
             'conditions',
             'items',
-            'destinations'
+            'destinations',
+            'purchaseOrderId'
         ));
     }
+
 
     /**
      * Update the specified resource in storage.

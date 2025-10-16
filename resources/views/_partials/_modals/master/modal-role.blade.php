@@ -186,10 +186,7 @@ th, td {
                 if (status !== 'Valid') return;               
 
                 let formData = $(roleForm).serializeArray();
-<<<<<<< HEAD
-=======
                 
->>>>>>> 0e45289 (fix(roles):add capitalization in role name and error fix in role update)
                 let id = $('#id').val();
                 console.log(id);
                 let url = formMode === 'create' ? roleStore : roleUpdate(id);

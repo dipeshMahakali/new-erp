@@ -403,7 +403,7 @@ document.addEventListener('DOMContentLoaded', function () {
         render: function (data, type, row) {
           let buttons = '<div class="d-flex align-items-center justify-content-center gap-1">';
           if (row.can.update) {
-            let editUrl = Routes.purchaseOrder.edit.replace(':id', row.id);
+            let editUrl = Routes.purchaseOrder.edit(row.id);
             buttons += `<a data-id="${row.id}" href="${editUrl}" class="erp-btn-icon btn btn-label-warning btn-icon waves-effect edit-record" title="Edit">
                           <i class="icon-base text-warning ti tabler-edit"></i>
                       </a>`;

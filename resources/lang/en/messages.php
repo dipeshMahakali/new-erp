@@ -257,6 +257,7 @@ return [
     'updated' => 'Purchase Order updated successfully.',
     'deleted' => 'Purchase Order deleted successfully.',
     'restored' => 'Purchase Order restored successfully.',
+    'fetched' => 'Purchase Order data fetched successfully',
 
     'delete_error' => 'Cannot delete Purchase Order as it is associated with other records.',
     'has_transactions' => 'Cannot delete Purchase Order as it is associated with Purchase Invoice.',
