@@ -1,4 +1,4 @@
-@extends('layouts/layoutMaster')
+@extends('layouts.layoutMaster')
 @section('title', __('titles.purchase_order.list_page_title'))
 
 @section('vendor-style')
@@ -134,10 +134,13 @@ input[type="checkbox"]:indeterminate {
                             </button>
                         
                             <!-- Advanced Filter button with sliders icon -->
-                            <button type="button" class="btn btn-primary btn-md me-2"  id="advanced_filter_btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                            title="Advance Filter">
+                            <button type="button" class="btn btn-primary btn-md me-2"  id="advanced_filter_btn" data-bs-placement="top"
+                            title="Advance Filter" data-bs-toggle="offcanvas" data-bs-target="#offcanvasResponsive" aria-controls="offcanvasResponsive">
                                 <i class="fas fa-sliders-h"></i>
                             </button>
+                            <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasResponsive" aria-labelledby="offcanvasResponsiveLabel" style="width: 30rem;">
+                                @include('pages.vouchers.purchase-order._filter-offcanvas')
+                            </div>
 
                             <button type="reset" class="btn btn-secondary btn-md" id="reset_filter_btn" data-bs-toggle="tooltip" data-bs-placement="top"
                             title="Reset Filter">

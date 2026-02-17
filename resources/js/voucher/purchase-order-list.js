@@ -20,6 +20,9 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#destination_id')
       .val(savedFilters.destination_id || '')
       .trigger('change');
+    $('#startDate').val(savedFilters.start_date || '').trigger('change');
+    $('#endDate').val(savedFilters.end_date || '').trigger('change');
+    $('#status').val(savedFilters.status || '').trigger('change');
   }
 
   // const purchaseOrderTable = $('#purchase_order_table').DataTable({
@@ -617,6 +620,9 @@ document.addEventListener('DOMContentLoaded', function () {
       account_id: $('#account_id').val(),
       broker_id: $('#broker_id').val(),
       item_id: $('#item_id').val(),
+      start_date: $('#startDate').val(),
+      end_date: $('#endDate').val(),
+      status: $('#status').val(),
       destination_id: $('#destination_id').val()
     };
     localStorage.setItem(`purchaseOrderFilters_company_${ACTIVE_COMPANY_UUID}`, JSON.stringify(filters));
@@ -666,6 +672,37 @@ document.addEventListener('DOMContentLoaded', function () {
     $('.select2').val(null).trigger('change');
     purchaseOrderTable.ajax.reload();
   });
+
+  const btn = document.getElementById('advanced_filter_btn');
+  new bootstrap.Tooltip(btn, {
+    trigger: 'hover', // show on hover
+    placement: 'top'
+  });
+  // select2
+  $('#status').select2({
+    dropdownParent: $('#offcanvasResponsive')
+  });
+
+  $('#status').on("select2:open", function () {
+  let searchInput = $(this).data("select2").$dropdown.find(".select2-search__field");
+
+  searchInput.on("keydown", function (event) {
+    if (event.which === 13) {
+      $('#status').select2("close");
+      if (typeof moveFocusToNextField === 'function') {
+        moveFocusToNextField($('#status'));
+        }
+      }
+    });
+  });
+
+  const dateInputs = document.querySelectorAll('.date-format');
+  dateInputs.forEach(input => {
+    input.addEventListener('input', (e) => {
+      autoFormatDate(e.target);
+    });
+  });
+
 });
 
 function getSelected() {
@@ -715,4 +752,21 @@ function renderDetailsList(details, field, bullets = true, alignEnd = false) {
   });
   html += '</div>';
   return html;
+}
+
+function autoFormatDate(input) {
+  let value = input.value.replace(/[^0-9]/g, ''); // Remove all non-numeric characters
+
+  // Insert separators based on length
+  if (value.length > 2) {
+    value = value.slice(0, 2) + '-' + value.slice(2);
+  }
+  if (value.length > 5) {
+    value = value.slice(0, 5) + '-' + value.slice(5);
+  }
+  if(value.length > 10){
+    value=value.slice(0,10)+'';
+  }
+  // Update the input field value
+  input.value = value;
 }
